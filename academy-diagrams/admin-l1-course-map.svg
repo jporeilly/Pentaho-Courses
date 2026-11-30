@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="336" viewBox="0 0 1080 336" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1080" height="336" fill="#ffffff"/>
+<path d="M212 84L301 84" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M500 84L589 84" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M788 84L865 84" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M966 224L966 131" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M690 128C647 128 647 221 604 221" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="16" y="40" width="196" height="88" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="46" cy="84" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(34 72) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="76" y="67" font-size="14" font-weight="700" fill="#78350f">Browser</text>
+<text x="76" y="84" font-size="12" fill="#78350f">the User Console</text>
+<text x="76" y="99" font-size="12" fill="#78350f">for every user</text>
+<rect x="304" y="40" width="196" height="88" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="334" cy="84" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(322 72) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></g>
+<text x="364" y="67" font-size="14" font-weight="700" fill="#0f172a">Tomcat</text>
+<text x="364" y="84" font-size="12" fill="#0f172a">ports, TLS, cookies,</text>
+<text x="364" y="99" font-size="12" fill="#0f172a">memory: module 1</text>
+<rect x="592" y="40" width="196" height="88" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="622" cy="84" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(610 72) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="652" y="67" font-size="14" font-weight="700" fill="#3b0764">Pentaho Server</text>
+<text x="652" y="84" font-size="12" fill="#3b0764">login, Home, samples,</text>
+<text x="652" y="99" font-size="12" fill="#3b0764">logging: module 2</text>
+<rect x="868" y="40" width="196" height="88" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="898" cy="84" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(886 72) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="928" y="67" font-size="14" font-weight="700" fill="#14532d">Pentaho Repository</text>
+<text x="928" y="84" font-size="12" fill="#14532d">users, content, mail,</text>
+<text x="928" y="99" font-size="12" fill="#14532d">data sources: module 3</text>
+<rect x="225.45" y="71.5" width="62.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="256.5" y="89.5" text-anchor="middle" font-size="12" fill="#334155">HTTP(S)</text>
+<rect x="519.75" y="71.5" width="49.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="544.5" y="89.5" text-anchor="middle" font-size="12" fill="#334155">hosts</text>
+<rect x="789.15" y="71.5" width="74.69999999999999" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="826.5" y="89.5" text-anchor="middle" font-size="12" fill="#334155">stores in</text>
+<rect x="868" y="224" width="196" height="88" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="898" cy="268" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(886 256) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g>
+<text x="928" y="251" font-size="14" font-weight="700" fill="#1e3a8a">PDI client</text>
+<text x="928" y="268" font-size="12" fill="#1e3a8a">drivers, connections,</text>
+<text x="928" y="283" font-size="12" fill="#1e3a8a">logging: module 4</text>
+<rect x="925.5" y="157.5" width="81" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="966" y="175.5" text-anchor="middle" font-size="12" fill="#334155">repository</text>
+<text x="966" y="190.5" text-anchor="middle" font-size="12" fill="#334155">connection</text>
+<rect x="448" y="224" width="196" height="88" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="478" cy="268" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(466 256) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></g>
+<text x="508" y="251" font-size="14" font-weight="700" fill="#78350f">Keeping it running</text>
+<text x="508" y="268" font-size="12" fill="#78350f">logs, Ops Mart, support,</text>
+<text x="508" y="283" font-size="12" fill="#78350f">upgrades: module 5</text>
+<rect x="593.9" y="162" width="106.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="647" y="180" text-anchor="middle" font-size="12" fill="#334155">logs and audit</text>
+</svg>

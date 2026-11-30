@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="380" viewBox="0 0 856 380" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="856" height="380" fill="#ffffff"/>
+<rect x="268" y="16" width="268" height="348" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5"/>
+<path d="M268 28a12 12 0 0 1 12-12h244a12 12 0 0 1 12 12v32h-268z" fill="#475569"/>
+<g transform="translate(281 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></g>
+<text x="308" y="36" font-size="14" font-weight="700" fill="#ffffff">~/.kettle</text>
+<text x="308" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">or $KETTLE_HOME/.kettle</text>
+<path d="M216 179C248.5 179 248.5 109 281 109" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M216 189C248.5 189 248.5 207 281 207" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M216 199C248.5 199 248.5 305 281 305" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M116 286L116 231" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M520 109C558.5 109 558.5 73 597 73" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M520 207L597 189" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M520 305L597 305" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="16" y="150" width="200" height="78" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="46" cy="189" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(34 177) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g>
+<text x="76" y="179.5" font-size="14" font-weight="700" fill="#1e3a8a">PDI client</text>
+<text x="76" y="196.5" font-size="12" fill="#1e3a8a">Spoon, Pan, Kitchen</text>
+<rect x="284" y="70" width="236" height="78" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="314" cy="109" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(302 97) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></g>
+<text x="344" y="92" font-size="14" font-weight="700" fill="#0f172a">kettle.properties</text>
+<text x="344" y="109" font-size="12" fill="#0f172a">global variables:</text>
+<text x="344" y="124" font-size="12" fill="#0f172a">workshops 28, 29</text>
+<rect x="284" y="168" width="236" height="78" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="314" cy="207" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(302 195) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="344" y="190" font-size="14" font-weight="700" fill="#0f172a">shared.xml</text>
+<text x="344" y="207" font-size="12" fill="#0f172a">System connections:</text>
+<text x="344" y="222" font-size="12" fill="#0f172a">workshops 26, 29</text>
+<rect x="284" y="266" width="236" height="78" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="314" cy="305" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(302 293) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="344" y="288" font-size="14" font-weight="700" fill="#0f172a">repositories.xml</text>
+<text x="344" y="305" font-size="12" fill="#0f172a">repository connections:</text>
+<text x="344" y="320" font-size="12" fill="#0f172a">workshop 27</text>
+<rect x="16" y="286" width="200" height="78" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="46" cy="325" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(34 313) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></g>
+<text x="76" y="308" font-size="14" font-weight="700" fill="#0f172a">lib/</text>
+<text x="76" y="325" font-size="12" fill="#0f172a">JDBC drivers:</text>
+<text x="76" y="340" font-size="12" fill="#0f172a">workshop 25</text>
+<rect x="600" y="150" width="236" height="78" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="630" cy="189" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(618 177) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="660" y="172" font-size="14" font-weight="700" fill="#14532d">hibernate database</text>
+<text x="660" y="189" font-size="12" fill="#14532d">pg_hibernate,</text>
+<text x="660" y="204" font-size="12" fill="#14532d">live_logging_info</text>
+<rect x="600" y="266" width="236" height="78" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="630" cy="305" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(618 293) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="660" y="288" font-size="14" font-weight="700" fill="#3b0764">Pentaho Server</text>
+<text x="660" y="305" font-size="12" fill="#3b0764">the pentaho-server</text>
+<text x="660" y="320" font-size="12" fill="#3b0764">repository</text>
+<rect x="600" y="34" width="236" height="78" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="630" cy="73" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(618 61) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></g>
+<text x="660" y="63.5" font-size="14" font-weight="700" fill="#14532d">pentaho_dilogs</text>
+<text x="660" y="80.5" font-size="12" fill="#14532d">where runs are logged</text>
+<rect x="184.9" y="137.5" width="106.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="238" y="155.5" text-anchor="middle" font-size="12" fill="#334155">reads at start</text>
+<rect x="91.25" y="246" width="49.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="116" y="264" text-anchor="middle" font-size="12" fill="#334155">loads</text>
+<rect x="533.75" y="78.5" width="49.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="558.5" y="96.5" text-anchor="middle" font-size="12" fill="#334155">names</text>
+<rect x="514.85" y="185.5" width="87.3" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="558.5" y="203.5" text-anchor="middle" font-size="12" fill="#334155">connects to</text>
+<rect x="514.85" y="292.5" width="87.3" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="558.5" y="310.5" text-anchor="middle" font-size="12" fill="#334155">connects to</text>
+</svg>
