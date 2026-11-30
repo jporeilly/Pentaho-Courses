@@ -29,8 +29,8 @@
 <circle cx="898" cy="84" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
 <g transform="translate(886 72) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
 <text x="928" y="67" font-size="14" font-weight="700" fill="#14532d">Pentaho Repository</text>
-<text x="928" y="84" font-size="12" fill="#14532d">users, content, mail,</text>
-<text x="928" y="99" font-size="12" fill="#14532d">data sources: module 3</text>
+<text x="928" y="84" font-size="12" fill="#14532d">users, content,</text>
+<text x="928" y="99" font-size="12" fill="#14532d">schedules: module 3</text>
 <rect x="225.45" y="71.5" width="62.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="256.5" y="89.5" text-anchor="middle" font-size="12" fill="#334155">HTTP(S)</text>
 <rect x="519.75" y="71.5" width="49.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
@@ -50,7 +50,7 @@
 <circle cx="478" cy="268" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
 <g transform="translate(466 256) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></g>
 <text x="508" y="251" font-size="14" font-weight="700" fill="#78350f">Keeping it running</text>
-<text x="508" y="268" font-size="12" fill="#78350f">logs, Ops Mart, support,</text>
+<text x="508" y="268" font-size="12" fill="#78350f">logs, Ops Mart, backups,</text>
 <text x="508" y="283" font-size="12" fill="#78350f">upgrades: module 5</text>
 <rect x="593.9" y="162" width="106.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="647" y="180" text-anchor="middle" font-size="12" fill="#334155">logs and audit</text>
