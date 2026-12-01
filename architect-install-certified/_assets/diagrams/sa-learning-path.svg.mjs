@@ -65,8 +65,13 @@
 //     128): all five mandatory courses plus a proctored exam, booked and
 //     sat through Kryterion's Webassessor, online from your own computer
 //     or at a Kryterion-authorised test centre.
-//   - Build: page "Built against" (198): Pentaho EE 11.0.0.0-237; only
-//     Installation goes further, applying service pack 3 (11.0.0.3-312).
+//   - Build: the course owner, 2026-11-25: every course runs Pentaho EE
+//     11.0.0.3-312 (service pack 3) except PDI in 2 Hours and Installation;
+//     Installation installs the 11.0.0.0-237 archive and applies the
+//     service pack itself. Owner, 2026-11-29: Containers and High
+//     Availability use the 11.0.0.3-312 packages directly.
+//     The owner, 2026-11-26: the build is written "11.0.0.3 (SP3)" in
+//     course text and on the Sandbox, so the footer uses that form.
 //
 // Colors by role: slate the two groups (core, Speciality) and the build
 // note, blue DI Developer (Spoon, a tool you use), violet the courses
@@ -141,8 +146,8 @@ const es = step({ y: rowsB[2], role: 'server', iconName: 'log-in', title: '5 · 
 // ── Certification and the build ───────────────────────────────────────
 const cert = step({ y: CERT_Y, role: 'check', iconName: 'award', title: 'Certified Solution Architect', chipText: 'Certification · proctored exam',
   lines: ['All five mandatory courses plus a proctored exam', 'Booked and sat through Kryterion\'s Webassessor:', 'online from your own computer, or at a Kryterion-authorised test centre'] });
-d.bar({ x: PX, y: BAR_Y, w: PW, h: BAR_H, role: 'support', iconName: 'tag', title: 'Built against Pentaho EE 11.0.0.0-237',
-  line: 'Only Installation goes further: it applies service pack 3, taking the build to 11.0.0.3-312' });
+d.bar({ x: PX, y: BAR_Y, w: PW, h: BAR_H, role: 'support', iconName: 'tag', title: 'Built against Pentaho EE 11.0.0.3 (SP3)',
+  line: 'Installation installs 11.0.0.0-237 from the archive, then applies the service pack itself' });
 
 // ── The flow ──────────────────────────────────────────────────────────
 // Down the middle from each step to the next, the pill halfway through

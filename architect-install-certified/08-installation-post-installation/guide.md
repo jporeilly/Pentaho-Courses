@@ -15,7 +15,7 @@
 >
 > **Prerequisites:** The server from [Install Pentaho Server](../06-installation-archive-pentaho-server/guide.md), and optionally its systemd service, `pentaho-server`
 >
-> **Estimated time:** 40 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 

@@ -72,8 +72,8 @@
 <rect x="16" y="940" width="768" height="56" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="48" cy="968" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
 <g transform="translate(36 956) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g>
-<text x="78" y="965" font-size="14" font-weight="700" fill="#0f172a">Built against Pentaho EE 11.0.0.0-237</text>
-<text x="78" y="983" font-size="12" fill="#0f172a">Only Installation goes further: it applies service pack 3, taking the build to 11.0.0.3-312</text>
+<text x="78" y="965" font-size="14" font-weight="700" fill="#0f172a">Built against Pentaho EE 11.0.0.3 (SP3)</text>
+<text x="78" y="983" font-size="12" fill="#0f172a">Installation installs 11.0.0.0-237 from the archive, then applies the service pack itself</text>
 <rect x="305.95" y="170" width="188.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="400" y="188" text-anchor="middle" font-size="12" fill="#334155">pipelines the platform runs</text>
 <rect x="318.55" y="323.5" width="162.9" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>

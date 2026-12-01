@@ -21,7 +21,7 @@
 > * From the Support Portal, the service pack's files: see step 1
 > * 22 GB of free disk space
 >
-> **Estimated time:** 45 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 
