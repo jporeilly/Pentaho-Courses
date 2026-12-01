@@ -1,0 +1,25 @@
+{
+  "title": "PDI Logging",
+  "description": "Send every run's log to the pentaho_dilogs tables.",
+  "order": 30,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "trans-log-db",
+      "kind": "file-contains",
+      "label": "KETTLE_TRANS_LOG_DB names live_logging_info",
+      "path": "~/.kettle/kettle.properties",
+      "text": "KETTLE_TRANS_LOG_DB=live_logging_info"
+    },
+    {
+      "id": "live-conn",
+      "kind": "file-contains",
+      "label": "live_logging_info is in ~/.kettle/shared.xml",
+      "path": "~/.kettle/shared.xml",
+      "text": "<name>live_logging_info</name>"
+    }
+  ]
+}

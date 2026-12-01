@@ -1,0 +1,17 @@
+{
+  "title": "Remove the Geo Plugin",
+  "description": "Move the Geo Service plugin out of the server.",
+  "order": 15,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "geo-moved",
+      "kind": "file-exists",
+      "label": "pentaho-geo moved to /opt/pentaho/removed-plugins",
+      "path": "/opt/pentaho/removed-plugins/pentaho-geo/plugin.xml"
+    }
+  ]
+}

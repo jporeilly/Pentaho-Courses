@@ -1,0 +1,9 @@
+{
+  "title": "BA & PDI Operations Mart",
+  "description": "Load the BA and PDI Operations Marts and read their reports.",
+  "order": 38,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false
+}

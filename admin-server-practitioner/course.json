@@ -1,0 +1,114 @@
+{
+  "id": "admin-server-practitioner",
+  "title": "Administrator - Practitioner",
+  "description": "Take a freshly installed Pentaho 11 Server on Ubuntu to production: harden Tomcat, configure the server, manage the repository, administer the PDI client, and keep it running with logs, the Operations Mart, support and upgrades.",
+  "version": "0.1.0",
+  "kind": "workshop",
+  "level": {
+    "number": 1,
+    "name": "Practitioner"
+  },
+  "mode": "sequential",
+  "welcome": {
+    "caption": "Welcome Tour: coming soon"
+  },
+  "theme": {
+    "accent": "#1d5fbf"
+  },
+  "contact": {
+    "to": "academy@pentaho.com",
+    "webhookUrl": "",
+    "heading": "Contact Us",
+    "blurb": "Ask us anything about the course, or tell us what you would like to know about Pentaho products and services. This is separate from the exam.",
+    "messagePlaceholder": "What would you like to know?",
+    "sendLabel": "Send"
+  },
+  "launchers": {
+    "puc": {
+      "label": "Pentaho User Console",
+      "action": "Log into",
+      "url": "http://localhost:8080/pentaho"
+    },
+    "spoon": {
+      "label": "Pentaho Data Integration",
+      "action": "Start",
+      "linux": "~/Pentaho/design-tools/data-integration/spoon.sh"
+    }
+  },
+  "assistant": {
+    "ollamaURL": "http://localhost:11434",
+    "mcpURL": "https://docs.pentaho.com/~gitbook/mcp",
+    "defaultProfile": "cpu",
+    "models": {
+      "cpu": "llama3.2:3b",
+      "gpu": "gemma4:12b"
+    },
+    "ladder": [
+      "gemma4:12b",
+      "qwen2.5:7b"
+    ],
+    "subject": "administering a Pentaho 11 Server on Linux: Tomcat hardening, server configuration files, the Pentaho Repository, the PDI client's drivers, connections and logging, and support, logs and upgrades",
+    "suggestions": [
+      "How do I make Tomcat redirect HTTP to HTTPS?",
+      "Where does the PDI client keep its shared database connections?",
+      "Which log4j2 logger shows the SQL Mondrian runs?",
+      "What should I back up before applying a service pack?"
+    ]
+  },
+  "moduleSummaries": [
+    {
+      "title": "Getting Started",
+      "summary": "How to get the most out of this guide, the server the workshops expect, and the lab accounts they use."
+    },
+    {
+      "title": "Tomcat Hardening & Configuration",
+      "summary": "Secure and tune the Tomcat that hosts the Pentaho Server: address, banner, TLS, HTTPS only, cookies, the shutdown port, memory and garbage-collection logging, and deployed applications."
+    },
+    {
+      "title": "Pentaho Server Configuration",
+      "summary": "The settings you change in files: the login pages, the Home page, sample data, the Geo plugin, and log rotation with log4j2 and logrotate."
+    },
+    {
+      "title": "Pentaho Repository Management",
+      "summary": "Users and roles, content in and out, authentication and password rules, the mail server, licenses, caches and data sources, and every user's schedules and blockout times."
+    },
+    {
+      "title": "PDI Client",
+      "summary": "Drivers, shared connections, the repository connection, kettle.properties, logging to database tables, version history and purging."
+    },
+    {
+      "title": "Support, Troubleshooting & Upgrades",
+      "summary": "Get help with the right facts, find problems in the logs, read the Operations Mart, prepare an upgrade you can reverse, and back up the repository every night."
+    },
+    {
+      "title": "Capstone Project",
+      "summary": "Hand the server over to production: hardened, HTTPS only, monitored, backed up and documented."
+    }
+  ],
+  "completionCertificate": {
+    "requires": {
+      "labChecks": [
+        "40-capstone-production-handover"
+      ]
+    },
+    "title": "Pentaho Administrator - Practitioner Level",
+    "topics": [
+      "Tomcat hardening and TLS",
+      "Pentaho Server configuration",
+      "Repository users, content, schedules and settings",
+      "PDI client administration",
+      "Logging and the Operations Mart",
+      "Support, backup and upgrades"
+    ],
+    "capstone": "Completed a capstone project: a Pentaho Server handed over to production, HTTPS only, hardened, monitored and backed up, with an upgrade handover note.",
+    "validYears": 2,
+    "signatory": {
+      "name": "Jason Allaway",
+      "title": "President Pentaho - A Leo Software Group Company"
+    },
+    "watermark": "PENTAHO"
+  },
+  "install": {
+    "code": "ADM"
+  }
+}

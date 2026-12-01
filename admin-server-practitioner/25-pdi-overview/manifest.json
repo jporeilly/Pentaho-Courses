@@ -1,0 +1,9 @@
+{
+  "title": "PDI Client",
+  "description": "Where the PDI client keeps drivers, connections, repositories and variables.",
+  "order": 25,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 10,
+  "hasVideo": false
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="240" viewBox="0 0 1112 240" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1112" height="240" fill="#ffffff"/>
+<path d="M200 120L237 120" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M424 120L461 120" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M648 120L685 120" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M872 120L909 120" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="16" y="72" width="184" height="96" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="46" cy="120" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(34 108) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g>
+<text x="76" y="103" font-size="14" font-weight="700" fill="#1e3a8a">PDI runs</text>
+<text x="76" y="120" font-size="12" fill="#1e3a8a">Spoon, Pan,</text>
+<text x="76" y="135" font-size="12" fill="#1e3a8a">Kitchen, server</text>
+<rect x="240" y="72" width="184" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="270" cy="120" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(258 108) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></g>
+<text x="300" y="103" font-size="14" font-weight="700" fill="#14532d">pentaho_dilogs</text>
+<text x="300" y="120" font-size="12" fill="#14532d">trans_logs,</text>
+<text x="300" y="135" font-size="12" fill="#14532d">job_logs, step_logs</text>
+<rect x="464" y="72" width="184" height="96" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="494" cy="120" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(482 108) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></g>
+<text x="524" y="103" font-size="14" font-weight="700" fill="#3b0764">Ops Mart ETL</text>
+<text x="524" y="120" font-size="12" fill="#3b0764">the dimension and</text>
+<text x="524" y="135" font-size="12" fill="#3b0764">datamart jobs</text>
+<rect x="688" y="72" width="184" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="718" cy="120" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(706 108) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></g>
+<text x="748" y="103" font-size="14" font-weight="700" fill="#14532d">operations mart</text>
+<text x="748" y="120" font-size="12" fill="#14532d">dim_date, dim_time,</text>
+<text x="748" y="135" font-size="12" fill="#14532d">fact_execution</text>
+<rect x="912" y="72" width="184" height="96" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="942" cy="120" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(930 108) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g>
+<text x="972" y="103" font-size="14" font-weight="700" fill="#78350f">Reports</text>
+<text x="972" y="120" font-size="12" fill="#78350f">Last Run,</text>
+<text x="972" y="135" font-size="12" fill="#78350f">Failure Rate</text>
+<rect x="181.15" y="20" width="74.69999999999999" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="218.5" y="38" text-anchor="middle" font-size="12" fill="#334155">logging</text>
+<text x="218.5" y="53" text-anchor="middle" font-size="12" fill="#334155">variables</text>
+<rect x="411.45" y="35.5" width="62.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="442.5" y="53.5" text-anchor="middle" font-size="12" fill="#334155">read by</text>
+<rect x="644.9" y="35.5" width="43.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="666.5" y="53.5" text-anchor="middle" font-size="12" fill="#334155">load</text>
+<rect x="853.15" y="35.5" width="74.69999999999999" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="890.5" y="53.5" text-anchor="middle" font-size="12" fill="#334155">report on</text>
+<rect x="225.35000000000002" y="183.5" width="213.29999999999998" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="332" y="201.5" text-anchor="middle" font-size="12" fill="#334155">workshop 30: hibernate database</text>
+<rect x="673.35" y="183.5" width="213.29999999999998" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="780" y="201.5" text-anchor="middle" font-size="12" fill="#334155">workshop 38: hibernate database</text>
+</svg>

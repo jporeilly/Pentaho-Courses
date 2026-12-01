@@ -1,0 +1,9 @@
+{
+  "title": "Tomcat Hardening & Configuration",
+  "description": "Where Tomcat's settings live in the Pentaho Server, and how the module's workshops fit together.",
+  "order": 1,
+  "kind": "page",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false
+}

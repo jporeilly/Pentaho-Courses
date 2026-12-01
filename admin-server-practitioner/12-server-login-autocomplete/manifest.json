@@ -1,0 +1,18 @@
+{
+  "title": "Login Autocomplete",
+  "description": "Keep users on the classic login page, which turns autocomplete off.",
+  "order": 12,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "new-login-off",
+      "kind": "file-contains",
+      "label": "show-new-login-page is false",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/pentaho.xml",
+      "text": "<show-new-login-page>false</show-new-login-page>"
+    }
+  ]
+}

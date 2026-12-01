@@ -1,0 +1,18 @@
+{
+  "title": "Advanced Logging — Mondrian, Reporting SQL, HTTP & Tomcat Manager",
+  "description": "Log Mondrian and report SQL, time every request, and take a thread dump.",
+  "order": 37,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "access-time",
+      "kind": "file-contains",
+      "label": "The access log records the time taken (%D)",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/conf/server.xml",
+      "text": "%s %b %D"
+    }
+  ]
+}

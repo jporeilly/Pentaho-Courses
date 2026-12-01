@@ -1,0 +1,9 @@
+{
+  "title": "Users & Roles",
+  "description": "Create a role with chosen permissions and a user in it, and deal with the sample users.",
+  "order": 18,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false
+}

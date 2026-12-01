@@ -1,0 +1,25 @@
+{
+  "title": "Secure & HttpOnly Cookies",
+  "description": "Mark the session cookie Secure and HttpOnly, and give every cookie SameSite=Lax.",
+  "order": 6,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "cookie-secure",
+      "kind": "file-contains",
+      "label": "The session cookie is Secure (web.xml cookie-config)",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/webapps/pentaho/WEB-INF/web.xml",
+      "text": "<secure>true</secure>"
+    },
+    {
+      "id": "samesite",
+      "kind": "file-contains",
+      "label": "Cookies carry SameSite=Lax (conf/context.xml)",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/conf/context.xml",
+      "text": "sameSiteCookies=\"lax\""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Settings & Data Sources",
+  "description": "Refresh caches, clear old generated files, add a connection and remove the sample data sources.",
+  "order": 23,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false
+}

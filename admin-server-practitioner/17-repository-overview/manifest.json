@@ -1,0 +1,9 @@
+{
+  "title": "Pentaho Repository Management",
+  "description": "What the Pentaho Repository holds and how you manage it, in the console and through the API.",
+  "order": 17,
+  "kind": "page",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false
+}

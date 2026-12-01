@@ -1,0 +1,25 @@
+{
+  "title": "Increase Memory Limits",
+  "description": "Set a 4 GB to 8 GB heap in tomcat/bin/setenv.sh, where upgrades leave it alone, and log every garbage collection.",
+  "order": 8,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "heap",
+      "kind": "file-contains",
+      "label": "setenv.sh sets -Xmx8g",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/bin/setenv.sh",
+      "text": "-Xmx8g"
+    },
+    {
+      "id": "gc-log",
+      "kind": "file-contains",
+      "label": "setenv.sh logs every garbage collection to gc.log",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/bin/setenv.sh",
+      "text": "-Xlog:gc:file="
+    }
+  ]
+}

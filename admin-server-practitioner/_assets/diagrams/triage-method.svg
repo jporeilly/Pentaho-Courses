@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="200" viewBox="0 0 1112 200" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1112" height="200" fill="#ffffff"/>
+<path d="M202 100L236 100" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M425 100L459 100" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M648 100L682 100" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M871 100L905 100" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="16" y="48" width="186" height="104" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="46" cy="100" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(34 88) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></g>
+<text x="76" y="75.5" font-size="14" font-weight="700" fill="#78350f">1. Define it</text>
+<text x="76" y="92.5" font-size="12" fill="#78350f">what, who,</text>
+<text x="76" y="107.5" font-size="12" fill="#78350f">since when,</text>
+<text x="76" y="122.5" font-size="12" fill="#78350f">what changed</text>
+<rect x="239" y="48" width="186" height="104" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="269" cy="100" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(257 88) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></g>
+<text x="299" y="83" font-size="14" font-weight="700" fill="#78350f">2. Find evidence</text>
+<text x="299" y="100" font-size="12" fill="#78350f">each layer's log,</text>
+<text x="299" y="115" font-size="12" fill="#78350f">in time order</text>
+<rect x="462" y="48" width="186" height="104" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="492" cy="100" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(480 88) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g>
+<text x="522" y="83" font-size="14" font-weight="700" fill="#78350f">3. Reproduce it</text>
+<text x="522" y="100" font-size="12" fill="#78350f">small, repeatable,</text>
+<text x="522" y="115" font-size="12" fill="#78350f">one layer at a time</text>
+<rect x="685" y="48" width="186" height="104" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="715" cy="100" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(703 88) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></g>
+<text x="745" y="83" font-size="14" font-weight="700" fill="#78350f">4. Log carefully</text>
+<text x="745" y="100" font-size="12" fill="#78350f">one logger, no</text>
+<text x="745" y="115" font-size="12" fill="#78350f">restart, note times</text>
+<rect x="908" y="48" width="186" height="104" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="938" cy="100" r="19" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<g transform="translate(926 88) scale(1)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></g>
+<text x="968" y="83" font-size="14" font-weight="700" fill="#0f172a">Fix, or a ticket</text>
+<text x="968" y="100" font-size="12" fill="#0f172a">with the evidence</text>
+<text x="968" y="115" font-size="12" fill="#0f172a">and diagnostics</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "title": "Logging Framework — log4j2, BareTail & Security Logging",
+  "description": "Follow logs live, read log4j2's routing, and log every login to its own file.",
+  "order": 36,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "security-log",
+      "kind": "file-exists",
+      "label": "security.log was written",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/logs/security.log"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Pentaho Server Configuration",
+  "description": "The settings you change in files: login pages, Home, samples, plugins and logging.",
+  "order": 10,
+  "kind": "page",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false
+}

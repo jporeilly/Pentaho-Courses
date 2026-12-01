@@ -1,0 +1,24 @@
+{
+  "title": "Enforce HTTPS",
+  "description": "Redirect every HTTP request to HTTPS, then relax it again for the later modules.",
+  "order": 5,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "redirect-port",
+      "kind": "file-contains",
+      "label": "The HTTP connector sends HTTPS requests to port 8443 (redirectPort)",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/conf/server.xml",
+      "text": "redirectPort=\"8443\""
+    },
+    {
+      "id": "server-answers",
+      "kind": "http-ok",
+      "label": "The User Console's login page answers at http://localhost:8080/pentaho/Login",
+      "url": "http://localhost:8080/pentaho/Login"
+    }
+  ]
+}

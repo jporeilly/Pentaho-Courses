@@ -1,0 +1,25 @@
+{
+  "title": "Mail Server",
+  "description": "Point the server at a test mail server and send the test message.",
+  "order": 21,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "smtp-port",
+      "kind": "file-contains",
+      "label": "The mail server is localhost:2525",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/smtp-email/email_config.xml",
+      "text": "<mail.smtp.port>2525</mail.smtp.port>"
+    },
+    {
+      "id": "mail-received",
+      "kind": "dir-not-empty",
+      "label": "The test message arrived in ~/mail-sink",
+      "path": "~/mail-sink",
+      "min": 1
+    }
+  ]
+}

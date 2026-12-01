@@ -1,0 +1,18 @@
+{
+  "title": "Before You Start",
+  "description": "Orient yourself: the guide, the server the workshops expect, the lab accounts, and the exam.",
+  "order": 0,
+  "kind": "page",
+  "stepCount": 10,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true,
+  "checks": [
+    {
+      "id": "server-answers",
+      "kind": "http-ok",
+      "label": "The User Console's login page answers at http://localhost:8080/pentaho/Login",
+      "url": "http://localhost:8080/pentaho/Login"
+    }
+  ]
+}

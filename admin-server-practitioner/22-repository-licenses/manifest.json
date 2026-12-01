@@ -1,0 +1,9 @@
+{
+  "title": "Licenses",
+  "description": "Read the server's licenses and report the days left on each.",
+  "order": 22,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 10,
+  "hasVideo": false
+}

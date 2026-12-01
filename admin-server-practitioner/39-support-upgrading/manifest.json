@@ -1,0 +1,25 @@
+{
+  "title": "Upgrading the Pentaho Server",
+  "description": "Inventory your changes, take and prove a full backup, read the unmerged service pack files, and back up the repository databases every night.",
+  "order": 39,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 35,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "backup",
+      "kind": "dir-not-empty",
+      "label": "A backup in /opt/pentaho/backups",
+      "path": "/opt/pentaho/backups",
+      "min": 1
+    },
+    {
+      "id": "nightly-backup",
+      "kind": "file-contains",
+      "label": "cron dumps the repository databases every night",
+      "path": "/etc/cron.d/pentaho-db-backup",
+      "text": "/usr/local/bin/pentaho-db-backup.sh"
+    }
+  ]
+}

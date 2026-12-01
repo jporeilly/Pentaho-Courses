@@ -1,0 +1,24 @@
+{
+  "title": "Enable SSL/TLS",
+  "description": "Add an HTTPS connector on 8443 with a PKCS12 keystore, TLS 1.2 and 1.3 only.",
+  "order": 4,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "keystore",
+      "kind": "file-exists",
+      "label": "The keystore tomcat/ssl/keystore.p12 exists",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/ssl/keystore.p12"
+    },
+    {
+      "id": "tls-protocols",
+      "kind": "file-contains",
+      "label": "The 8443 connector accepts TLS 1.2 and 1.3 only",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/conf/server.xml",
+      "text": "protocols=\"TLSv1.2+TLSv1.3\""
+    }
+  ]
+}

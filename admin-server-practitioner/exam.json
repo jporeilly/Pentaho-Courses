@@ -1,0 +1,853 @@
+{
+  "title": "Practitioner Exam",
+  "description": "40 questions drawn from a pool of 55, covering the five taught modules; the sixth, the Capstone Project, is assessed by its own checks rather than by the exam. Pass mark is 80%. This is an open-book exam — take your time, browse any module to refresh your memory, or ask the AI assistant for help. Your answers are saved as you go, so leaving the page to look something up is fine. Explanations show after submission so you can learn from any answers you missed.",
+  "passMark": 80,
+  "questionsPerAttempt": 40,
+  "shuffle": true,
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbzsCLkWA07Nr7qQCwibn6_RiyhYi33xzeq529mlYhf3xYZPAxKOntIN-Wd1qjv4M4c/exec",
+  "questions": [
+    {
+      "id": "adm-m2-q1",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Apply",
+      "scenario": "You must serve the User Console at /analytics instead of /pentaho.",
+      "prompt": "Which change actually moves the console from /pentaho to /analytics?",
+      "options": [
+        "Setting path=\"/analytics\" in the application's META-INF/context.xml",
+        "Renaming the folder tomcat/webapps/pentaho to tomcat/webapps/analytics",
+        "Changing fully-qualified-server-url in server.properties",
+        "Editing the meta refresh in tomcat/webapps/ROOT/index.jsp"
+      ],
+      "correct": 1,
+      "explanation": "Tomcat takes a web application's context path from its folder name under **webapps** and ignores `path` and `docbase` in the application's own `context.xml` (it logs `failed to set property [docbase]`). The other files must follow, but only the rename moves the console.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Change the Web Application Name & Port"
+    },
+    {
+      "id": "adm-m2-q2",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Analyze",
+      "scenario": "After changing the HTTP port to 8090 and restarting, `curl http://localhost:8090/pentaho/Login` gets no answer, but port 8080 still answers.",
+      "prompt": "What is the most likely cause?",
+      "options": [
+        "server.properties still names port 8080",
+        "Tomcat needs a reboot of the operating system to bind a new port",
+        "Port 8090 is reserved for the AJP connector",
+        "The commented-out connector further down server.xml was edited instead of the active one"
+      ],
+      "correct": 3,
+      "explanation": "`server.xml` contains a commented-out connector that also says `8080`. Tomcat ignores it, so editing it changes nothing; `ss -ltnp | grep java` shows the ports Tomcat really listens on.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Change the Web Application Name & Port"
+    },
+    {
+      "id": "adm-m2-q3",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Understand",
+      "prompt": "What does Pentaho's stock server.xml do about the server's identity on error pages?",
+      "options": [
+        "It sets server=\" \" on every connector",
+        "It deletes ServerInfo.properties from catalina.jar",
+        "Nothing: every error page shows Apache Tomcat/10.1.x",
+        "It sets showServerInfo=\"false\" on the ErrorReportValve, so error pages do not name the server"
+      ],
+      "correct": 3,
+      "explanation": "Pentaho sets `showServerInfo=\"false\"` on the `ErrorReportValve`, and Tomcat 10.1 sends no `Server` header unless the connector's `server` attribute is set. Setting `server` would *add* a header.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Remove the Server Banner"
+    },
+    {
+      "id": "adm-m2-q4",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Evaluate",
+      "scenario": "You add tomcat/lib/org/apache/catalina/util/ServerInfo.properties with server.info=Pentaho Server.",
+      "prompt": "Which statement about the override is true?",
+      "options": [
+        "It must be placed inside catalina.jar",
+        "It also changes what tomcat/bin/version.sh prints, so Support can no longer see the real version",
+        "Error pages and the start-up log show the replacement name, while version.sh still prints the real Tomcat version",
+        "It only works if showServerInfo is true"
+      ],
+      "correct": 2,
+      "explanation": "Tomcat's common class loader searches the `tomcat/lib` folder itself before the jars in it, so your `ServerInfo.properties` wins over the copy in `catalina.jar`. `version.sh` runs with its own class path and still prints `Apache Tomcat/10.1.57`, so you and Support can still read the real version.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Remove the Server Banner"
+    },
+    {
+      "id": "adm-m2-q5",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Apply",
+      "scenario": "You copy the commented-out 8443 connector from server.xml and add keystoreFile and keystorePass attributes to it.",
+      "prompt": "Why does the server start on HTTP only, with warnings in catalina.out?",
+      "options": [
+        "Tomcat 10.1 reads TLS settings from a nested SSLHostConfig and Certificate; the old connector attributes are ignored",
+        "PKCS12 keystores are not supported by Tomcat 10.1",
+        "Port 8443 requires root privileges",
+        "The keystore password must be changeit and nothing else"
+      ],
+      "correct": 0,
+      "explanation": "In Tomcat 10.1 the old `keystoreFile`, `keystorePass` and `sslProtocol` attributes are ignored (`failed to set property`), and the connector then fails with `No SSLHostConfig element was found`. Use `<SSLHostConfig>` with a `<Certificate>`.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Enable SSL/TLS"
+    },
+    {
+      "id": "adm-m2-q6",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Evaluate",
+      "prompt": "Which is the better way to test the self-signed HTTPS connector with curl?",
+      "options": [
+        "curl --cacert pointing at the exported server certificate",
+        "curl --insecure --tlsv1.0",
+        "Test only in a browser and accept the warning",
+        "curl -k, because it is quicker"
+      ],
+      "correct": 0,
+      "explanation": "`--cacert` trusts exactly your certificate and still checks the connection, as a production client would; `-k` switches checking off and would also accept an impostor.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Enable SSL/TLS"
+    },
+    {
+      "id": "adm-m2-q7",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Apply",
+      "prompt": "Where should the CONFIDENTIAL security constraint go so it covers every application, ROOT included, and survives an upgrade that replaces the Pentaho application?",
+      "options": [
+        "pentaho-solutions/system/pentaho.xml",
+        "tomcat/conf/context.xml",
+        "tomcat/webapps/pentaho/WEB-INF/web.xml",
+        "tomcat/conf/web.xml"
+      ],
+      "correct": 3,
+      "explanation": "`tomcat/conf/web.xml` holds defaults for every application and is not part of the Pentaho application an upgrade replaces. Tomcat redirects to the connector's `redirectPort` before Spring Security sees the request.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Enforce HTTPS"
+    },
+    {
+      "id": "adm-m2-q8",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Analyze",
+      "scenario": "After adding <secure>true</secure> to the session cookie, users logging in at http://<server IP>:8080/pentaho return to the login page, while http://localhost:8080 on the server works.",
+      "prompt": "Why can't the remote users log in?",
+      "options": [
+        "The CookieProcessor is only valid in server.xml",
+        "SameSite=Lax blocks cookies from other hosts",
+        "Browsers keep a Secure cookie only from HTTPS or localhost, so over plain HTTP the session cookie is dropped",
+        "HttpOnly stops the login form's JavaScript from reading the password"
+      ],
+      "correct": 2,
+      "explanation": "Tomcat sets `Secure` on every response; a browser stores and returns a `Secure` cookie only for a secure origin (HTTPS, or `localhost`). Turn on `Secure` cookies together with the HTTPS redirect.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Secure & HttpOnly Cookies"
+    },
+    {
+      "id": "adm-m2-q9",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Evaluate",
+      "prompt": "Which change keeps a clean service stop and stops an unprivileged local user from stopping the server?",
+      "options": [
+        "Set port=\"-1\" on the Server element",
+        "Change the port, bind it to 127.0.0.1 and set a random shutdown command, with the server stopped first",
+        "Leave the port and change only the AJP connector",
+        "Block port 8005 with a firewall rule and keep the SHUTDOWN command"
+      ],
+      "correct": 1,
+      "explanation": "`stop-pentaho.sh` stops Tomcat by sending the command to the port, so disabling it (`-1`) leaves `systemd` to kill the process. Change port and command while the server is stopped: the stop script reads them from `server.xml`.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Change the SHUTDOWN Port & Command"
+    },
+    {
+      "id": "adm-m2-q10",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Apply",
+      "prompt": "Why does tomcat/bin/setenv.sh with -Xms4g -Xmx8g win over start-pentaho.sh's -Xms2048m -Xmx6144m?",
+      "options": [
+        "catalina.sh reads setenv.sh after start-pentaho.sh has set CATALINA_OPTS, and the JVM uses the last -Xms and -Xmx it is given",
+        "The JVM always picks the largest -Xmx",
+        "It does not: start-pentaho.sh's values apply",
+        "setenv.sh replaces start-pentaho.sh"
+      ],
+      "correct": 0,
+      "explanation": "Both pairs reach the command line in order; the JVM uses the last occurrence. `setenv.sh` is shipped by no Pentaho package, so upgrades leave it alone.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Increase Memory Limits"
+    },
+    {
+      "id": "adm-m3-q1",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Apply",
+      "prompt": "Which single setting removes the evaluator panel from both the classic and the new login page?",
+      "options": [
+        "show-username-password=false in pentaho.xml",
+        "Removing the users suzy and pat",
+        "login-show-users-list=false in pentaho.xml",
+        "login-show-sample-users-hint=false in pentaho.xml"
+      ],
+      "correct": 3,
+      "explanation": "The classic `PUCLogin.jsp` reads `login-show-sample-users-hint`, and the new login page gets the same setting as `showUsers` from the login plugin's `/api/v0/system-settings`.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Disable \"Login as an Evaluator\""
+    },
+    {
+      "id": "adm-m3-q2",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Understand",
+      "prompt": "After the evaluator hint is turned off, what is still true?",
+      "options": [
+        "The new login page is disabled",
+        "The sample users and their published password still exist until you change or remove them",
+        "The sample users are deleted automatically",
+        "admin can no longer log in with the password `password`"
+      ],
+      "correct": 1,
+      "explanation": "Hiding the hint hides the panel only. The sample users remain until an administrator changes their passwords or deletes them.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Disable \"Login as an Evaluator\""
+    },
+    {
+      "id": "adm-m3-q3",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Analyze",
+      "prompt": "What does setting show-new-login-page to false in pentaho.xml do?",
+      "options": [
+        "It removes the switch link from the classic login page and makes the new page show 'Login is currently disabled'",
+        "It adds autocomplete=\"off\" to the new login page's fields",
+        "It deletes the login plugin",
+        "It forces HTTPS on the login page"
+      ],
+      "correct": 0,
+      "explanation": "In 11.0 the classic page sets `autocomplete=\"off\"` and the new page does not. The setting keeps users on the classic page and shows a disabled message on the new one.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Login Autocomplete"
+    },
+    {
+      "id": "adm-m3-q4",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Apply",
+      "prompt": "Which change hides Getting Started, Recents and Favorites on the classic Home page?",
+      "options": [
+        "Removing the pas-home plugin",
+        "<home-widgets>none</home-widgets> in pentaho.xml",
+        "Deleting the Steel Wheels folder",
+        "disabled_widgets=getting-started,recents,favorites in mantle/home/properties/config.properties"
+      ],
+      "correct": 3,
+      "explanation": "The Home page fetches `config.properties` and skips the widgets listed in `disabled_widgets`. The file lives under `webapps/pentaho`, so it goes on the re-apply list after upgrades.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Disable Home Perspective Widgets"
+    },
+    {
+      "id": "adm-m3-q5",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Evaluate",
+      "scenario": "A production server must lose its sample database and content, but the team uses the Operations Mart reports.",
+      "prompt": "Which approach matches the course and keeps a rollback?",
+      "options": [
+        "Stop HSQLDB with stop_hypersonic.sh and leave everything else",
+        "Delete pentaho-solutions/system/default-content",
+        "Delete data/ and the Pentaho Operations Mart folder, as the documentation says",
+        "Remove the HSQLDB blocks and SystemStatusFilter from web.xml, move data/ and the sample zips aside, trash Steel Wheels, and keep the Operations Mart"
+      ],
+      "correct": 3,
+      "explanation": "The web.xml blocks stop HSQLDB starting on 9001; moving `data/` keeps its repository SQL scripts; the Operations Mart is the server's own monitoring content, not sample data.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Remove Sample Data"
+    },
+    {
+      "id": "adm-m3-q6",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Understand",
+      "prompt": "Why does deleting pentaho-samples-ee.zip.<date> from default-content not remove Steel Wheels from the repository?",
+      "options": [
+        "default-content is read-only",
+        "The zip was already imported at the first start and renamed; the repository holds its own copy",
+        "The server re-imports it from a cache",
+        "Steel Wheels is stored in HSQLDB"
+      ],
+      "correct": 1,
+      "explanation": "Each `.zip` in `default-content` is imported at start and renamed with the date when the import succeeds. Removing samples means removing the files *and* the repository content.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Remove Sample Data"
+    },
+    {
+      "id": "adm-m3-q7",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Apply",
+      "prompt": "How do you check from a terminal that the server no longer loads the Geo Service?",
+      "options": [
+        "curl the /pentaho/api/plugin-manager/ids list and look for pentaho-geo",
+        "grep for geo in catalina.out",
+        "Run tomcat/bin/version.sh",
+        "Check that port 9001 is closed"
+      ],
+      "correct": 0,
+      "explanation": "The plugin manager registers every folder in `pentaho-solutions/system` with a `plugin.xml`; its ids API shows whether `pentaho-geo` is still registered.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Remove the Geo Plugin"
+    },
+    {
+      "id": "adm-m3-q8",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Apply",
+      "prompt": "Which file and change make pentaho.log roll over at 10 MB as well as daily, compressed?",
+      "options": [
+        "tomcat/conf/logging.properties: java.util.logging.FileHandler.limit",
+        "pentaho-solutions/system/log4j.xml: MaxFileSize",
+        "tomcat/bin/setenv.sh: -Dlog.rotate=10MB",
+        "tomcat/webapps/pentaho/WEB-INF/classes/log4j2.xml: a SizeBasedTriggeringPolicy and a .gz filePattern on PENTAHOFILE"
+      ],
+      "correct": 3,
+      "explanation": "Pentaho 11 logs with Log4j 2; the server's configuration is `log4j2.xml` in the application's classes. A `.gz` ending in `filePattern` compresses each rolled file.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Configure Log File Rotation (log4j2)"
+    },
+    {
+      "id": "adm-m3-q9",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Analyze",
+      "prompt": "Why does a change to log4j2.xml take effect without restarting the server?",
+      "options": [
+        "systemd watches the file",
+        "It does not; a restart is always needed",
+        "monitorInterval=\"30\" makes log4j2 re-read the file every 30 seconds",
+        "Tomcat restarts the application when a classes file changes"
+      ],
+      "correct": 2,
+      "explanation": "The `Configuration` element sets `monitorInterval=\"30\"`, so levels, appenders and rollover rules can be changed on a live server.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Configure Log File Rotation (log4j2)"
+    },
+    {
+      "id": "adm-m4-q1",
+      "module": "Pentaho Repository Management",
+      "bloom": "Apply",
+      "scenario": "A new role must let analysts open, run and schedule reports, and nothing administrative.",
+      "prompt": "Which operation permissions give the role exactly that?",
+      "options": [
+        "Read Content only",
+        "Read Content, Execute and Schedule Content",
+        "Administer Security only",
+        "Publish Content and Manage Data Sources"
+      ],
+      "correct": 1,
+      "explanation": "**Read Content**, **Execute** and **Schedule Content** (`org.pentaho.scheduler.manage`) let users open, run and schedule content; **Administer Security** would make them administrators.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Users & Roles"
+    },
+    {
+      "id": "adm-m4-q2",
+      "module": "Pentaho Repository Management",
+      "bloom": "Understand",
+      "prompt": "What does Change Password in Users & Roles ask for besides the new password?",
+      "options": [
+        "The administrator's own password",
+        "The user's old password",
+        "A reason for the change",
+        "Nothing else"
+      ],
+      "correct": 0,
+      "explanation": "The dialog has **Administrator Password**, and the REST `updatePassword` call needs `administratorPassword`: an unattended session cannot be used to take over accounts.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Users & Roles"
+    },
+    {
+      "id": "adm-m5-q1",
+      "module": "PDI Client",
+      "bloom": "Analyze",
+      "prompt": "What happens to a deleted user's /home folder?",
+      "options": [
+        "It is deleted with the user",
+        "It moves to /public",
+        "It moves to the trash",
+        "It stays, with its content, until an administrator deals with it"
+      ],
+      "correct": 3,
+      "explanation": "Deleting a user does not delete `/home/<user>`; reports and schedules a leaver owned must not vanish. The Repository Explorer still shows the folder.",
+      "source": "Administrator - Practitioner: PDI Client — Repository Connection"
+    },
+    {
+      "id": "adm-m4-q3",
+      "module": "Pentaho Repository Management",
+      "bloom": "Apply",
+      "prompt": "Which tool exports a repository folder to a zip from a terminal, with its permissions manifest?",
+      "options": [
+        "pg_dump of the jackrabbit database",
+        "purge-utility.sh",
+        "import-export.sh --export with --path and --file-path",
+        "tar on pentaho-solutions/system"
+      ],
+      "correct": 2,
+      "explanation": "`import-export.sh` calls the repository REST API like **Browse Files** and writes `exportManifest.xml` with owners and access control lists into the zip.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Upload & Download Content"
+    },
+    {
+      "id": "adm-m4-q4",
+      "module": "Pentaho Repository Management",
+      "bloom": "Apply",
+      "prompt": "Where do you require 10-character passwords with a special character for User Console users?",
+      "options": [
+        "PostgreSQL's password_encryption setting",
+        "PUC_USER_PASSWORD_LENGTH and PUC_USER_PASSWORD_REQUIRE_SPECIAL_CHARACTER in security.properties",
+        "The Authentication page's Local options",
+        "Spring Security's applicationContext-spring-security-memory.xml"
+      ],
+      "correct": 1,
+      "explanation": "Both settings ship switched off in `security.properties`; after a restart the console and the REST API refuse weak new passwords.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Authentication Method"
+    },
+    {
+      "id": "adm-m4-q5",
+      "module": "Pentaho Repository Management",
+      "bloom": "Evaluate",
+      "scenario": "You turned on the password rules and restarted the server.",
+      "prompt": "Can `admin` still log in with its old password, `password`?",
+      "options": [
+        "Yes: the rules apply when a password is set, not to passwords already stored",
+        "No: every existing password is re-checked at login",
+        "Only until the next restart",
+        "Only from localhost"
+      ],
+      "correct": 0,
+      "explanation": "Stored passwords are hashes and cannot be tested against the rules; turn the rules on before creating users, or force changes afterwards.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Authentication Method"
+    },
+    {
+      "id": "adm-m4-q6",
+      "module": "Pentaho Repository Management",
+      "bloom": "Analyze",
+      "scenario": "Test Email Configuration reports that the connection was successful.",
+      "prompt": "Why can the test succeed while scheduled reports to other people fail?",
+      "options": [
+        "The test does not connect to the server at all",
+        "Scheduled mail uses a different port",
+        "Test Email Configuration ignores Authentication Type",
+        "The test sends from the From address to the same address, which a relay may accept while refusing to relay to others"
+      ],
+      "correct": 3,
+      "explanation": "**Test Email Configuration** sends one message from the **From** address to itself. Prove delivery to another address before you tell users mail works.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Mail Server"
+    },
+    {
+      "id": "adm-m4-q7",
+      "module": "Pentaho Repository Management",
+      "bloom": "Understand",
+      "prompt": "What does an expired ANALYSIS-EE entry break?",
+      "options": [
+        "Only the PDI client",
+        "Nothing until the server restarts",
+        "Analyzer, while the rest of the server keeps working",
+        "The whole server stops"
+      ],
+      "correct": 2,
+      "explanation": "Each Enterprise Edition feature checks its own license entry, so an expiry switches off that feature alone.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Licenses"
+    },
+    {
+      "id": "adm-m4-q8",
+      "module": "Pentaho Repository Management",
+      "bloom": "Apply",
+      "prompt": "Users report Analyzer shows yesterday's numbers after a database fix. What clears it without a restart?",
+      "options": [
+        "Restarting PostgreSQL",
+        "Tools > Refresh > Mondrian Schema Cache",
+        "Tools > Refresh > System Settings",
+        "Administration > Settings > Delete Now"
+      ],
+      "correct": 1,
+      "explanation": "The Mondrian schema cache holds schemas and query results; refreshing it makes the next report query the database again.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Settings & Data Sources"
+    },
+    {
+      "id": "adm-m4-q9",
+      "module": "Pentaho Repository Management",
+      "bloom": "Analyze",
+      "prompt": "Why does the New Connection dialog in Manage Data Sources offer only Generic, Hypersonic, MonetDB, MySQL, PostgreSQL and Snowflake?",
+      "options": [
+        "Those are the databases whose JDBC drivers are in tomcat/lib",
+        "Pentaho 11 supports only those",
+        "The license limits the list",
+        "The list depends on the user's role"
+      ],
+      "correct": 0,
+      "explanation": "The server can connect only to databases whose drivers are on its class path, `tomcat/lib`; add a vendor's jar and restart to connect to another.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Settings & Data Sources"
+    },
+    {
+      "id": "adm-m5-q2",
+      "module": "PDI Client",
+      "bloom": "Apply",
+      "scenario": "Developers and server-run transformations must both reach a MySQL database.",
+      "prompt": "Where does the MySQL jar go for each?",
+      "options": [
+        "~/.kettle for both",
+        "pentaho-solutions/system/kettle for both",
+        "Only tomcat/lib; Spoon reads it from the server",
+        "data-integration/lib for the PDI client, tomcat/lib for the server, each followed by a restart"
+      ],
+      "correct": 3,
+      "explanation": "Each Java process reads drivers from its own class path at start: the client's `lib`, the server's `tomcat/lib`.",
+      "source": "Administrator - Practitioner: PDI Client — JDBC Drivers"
+    },
+    {
+      "id": "adm-m5-q3",
+      "module": "PDI Client",
+      "bloom": "Analyze",
+      "prompt": "What does 'Driver class could not be found' in a transformation's log tell you?",
+      "options": [
+        "The database is down",
+        "The connection name is misspelled",
+        "The driver jar is missing from the class path of the process that ran it",
+        "The database password is wrong"
+      ],
+      "correct": 2,
+      "explanation": "The message comes before any connection attempt: Java could not load the driver class. Check the `lib` folder of the machine that ran it.",
+      "source": "Administrator - Practitioner: PDI Client — JDBC Drivers"
+    },
+    {
+      "id": "adm-m5-q4",
+      "module": "PDI Client",
+      "bloom": "Understand",
+      "prompt": "Where does PDI 11 store a connection created under Configurations > Database connections in Spoon, while Spoon is not connected to a repository?",
+      "options": [
+        "data-integration/simple-jndi/jdbc.properties",
+        "~/.kettle/shared.xml, as a System connection",
+        "Inside the open transformation only",
+        "The Pentaho Repository"
+      ],
+      "correct": 1,
+      "explanation": "PDI 11 marks these **[System]** and keeps them in `$KETTLE_HOME/.kettle/shared.xml`, which Spoon, Pan and Kitchen read for the same user. Connected to a repository, new connections go to the repository.",
+      "source": "Administrator - Practitioner: PDI Client — Database Connections"
+    },
+    {
+      "id": "adm-m5-q5",
+      "module": "PDI Client",
+      "bloom": "Evaluate",
+      "prompt": "Is the password in shared.xml protected?",
+      "options": [
+        "It is obfuscated (Encrypted 2be98...), not encrypted; protect the file with permissions",
+        "Yes, it is encrypted with the server's keystore",
+        "It is stored in clear text",
+        "It is not stored at all"
+      ],
+      "correct": 0,
+      "explanation": "PDI's default `Encr` encoding hides the password from a glance; `encr.sh -kettle` gives the same string. File permissions are the real protection.",
+      "source": "Administrator - Practitioner: PDI Client — Database Connections"
+    },
+    {
+      "id": "adm-m5-q6",
+      "module": "PDI Client",
+      "bloom": "Apply",
+      "prompt": "How does a scheduler on another machine run /public/Sales/tr_regional_sales from the repository?",
+      "options": [
+        "pan.sh -file=http://server:8080/pentaho/public/Sales/tr_regional_sales.ktr",
+        "kitchen.sh -url=... -trans=...",
+        "It cannot; only Spoon reads the repository",
+        "pan.sh -rep=pentaho-server -user=... -pass=... -dir=/public/Sales -trans=tr_regional_sales, with the same repositories.xml"
+      ],
+      "correct": 3,
+      "explanation": "Pan and Kitchen look `-rep` up in `~/.kettle/repositories.xml`, log in to its URL and load the content from the repository.",
+      "source": "Administrator - Practitioner: PDI Client — Repository Connection"
+    },
+    {
+      "id": "adm-m5-q7",
+      "module": "PDI Client",
+      "bloom": "Analyze",
+      "scenario": "A job writes to a folder literally named ${OUTPUT_DIR} when run by the scheduler, but works in Spoon.",
+      "prompt": "What is the most likely cause?",
+      "options": [
+        "The variable name is case-insensitive",
+        "Pan ignores variables",
+        "The scheduler runs as another user or with another KETTLE_HOME, so it reads a different kettle.properties",
+        "kettle.properties is read only by Spoon"
+      ],
+      "correct": 2,
+      "explanation": "PDI leaves an undefined variable as literal text. With another `KETTLE_HOME`, a different (or empty) `kettle.properties` is read.",
+      "source": "Administrator - Practitioner: PDI Client — kettle.properties"
+    },
+    {
+      "id": "adm-m5-q8",
+      "module": "PDI Client",
+      "bloom": "Apply",
+      "prompt": "What makes every transformation without its own logging settings log to pentaho_dilogs.trans_logs?",
+      "options": [
+        "pdi.log in tomcat/logs",
+        "KETTLE_TRANS_LOG_DB, _SCHEMA and _TABLE in kettle.properties, with the named connection available in shared.xml",
+        "A logging step in every transformation",
+        "Setting the server's root logger to DEBUG"
+      ],
+      "correct": 1,
+      "explanation": "The global logging variables are the defaults for any transformation whose own **Logging** tab is empty; `_DB` must name a connection the run can see.",
+      "source": "Administrator - Practitioner: PDI Client — PDI Logging"
+    },
+    {
+      "id": "adm-m5-q9",
+      "module": "PDI Client",
+      "bloom": "Apply",
+      "prompt": "What do you change to keep version history and ask for a comment on every save?",
+      "options": [
+        "versioningEnabled=true and versionCommentsEnabled=true in repository.spring.properties, then restart the server",
+        "A check box in Spoon's Options",
+        "A setting in each folder's properties",
+        "Nothing: versioning is on by default in 11.0"
+      ],
+      "correct": 0,
+      "explanation": "In 11.0 both are `false` by default; it is one server-wide setting in `repository.spring.properties`.",
+      "source": "Administrator - Practitioner: PDI Client — Version Control & Comments"
+    },
+    {
+      "id": "adm-m5-q10",
+      "module": "PDI Client",
+      "bloom": "Evaluate",
+      "prompt": "Which purge-utility.sh option is the safest for routine clean-up?",
+      "options": [
+        "-purgeFiles",
+        "-purgeFiles -purgeSharedObjects",
+        "-purgeRevisions on every run",
+        "-versionCount=n, which keeps the newest n versions and never touches the current file"
+      ],
+      "correct": 3,
+      "explanation": "Purging is permanent. `-versionCount` (or `-purgeBeforeDate`) trims history; `-purgeFiles` removes the content itself.",
+      "source": "Administrator - Practitioner: PDI Client — Purging the Repository"
+    },
+    {
+      "id": "adm-m6-q1",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Evaluate",
+      "prompt": "Which first line best opens a support case?",
+      "options": [
+        "\"Please call me\"",
+        "\"Same problem as last time\"",
+        "\"All scheduled reports have failed since 02:00; finance month-end is today\"",
+        "\"URGENT!!! Pentaho is broken\""
+      ],
+      "correct": 2,
+      "explanation": "Severity follows business impact; a first line with what fails, since when and why it matters routes the case to the right engineer.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Getting Help — Support Portal, Tickets & the Support Utility"
+    },
+    {
+      "id": "adm-m6-q2",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Apply",
+      "prompt": "What must you do before attaching a diagnostics archive?",
+      "options": [
+        "Delete the logs from it",
+        "Read it for secrets and personal data, even if the collector masks passwords",
+        "Nothing, the collector removes everything sensitive",
+        "Encrypt it with the server keystore"
+      ],
+      "correct": 1,
+      "explanation": "Masking catches known patterns; logs can still hold user names, paths and, at debug level, data values.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Getting Help — Support Portal, Tickets & the Support Utility"
+    },
+    {
+      "id": "adm-m6-q3",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Analyze",
+      "scenario": "One Analyzer report is slow for every user; others are fast.",
+      "prompt": "Which step best isolates the problem?",
+      "options": [
+        "Run the report's SQL directly in psql and compare its time with the report",
+        "Restart the server",
+        "Raise the root logger to DEBUG",
+        "Reinstall the Analyzer plugin"
+      ],
+      "correct": 0,
+      "explanation": "Separating the layers (database, engine, browser) halves the search each time; a restart destroys the state you are investigating.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Identifying & Reproducing Issues"
+    },
+    {
+      "id": "adm-m6-q4",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Apply",
+      "prompt": "Which configuration logs every login attempt, with user and client address, to its own file without filling pentaho.log?",
+      "options": [
+        "Root level DEBUG",
+        "org.pentaho at INFO",
+        "The access log valve",
+        "Loggers for org.springframework.security.authentication and ...web.authentication at DEBUG, additivity=\"false\", with their own RollingFile appender"
+      ],
+      "correct": 3,
+      "explanation": "`additivity=\"false\"` stops the messages from also reaching the root's appenders, so one file gets exactly those messages.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Logging Framework — log4j2, BareTail & Security Logging"
+    },
+    {
+      "id": "adm-m6-q5",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Understand",
+      "prompt": "Which Linux command follows a log the way BareTail does, and keeps working across log4j2 rollovers?",
+      "options": [
+        "cat",
+        "grep -c",
+        "tail -F (re-opens the file by name)",
+        "tail -f (keeps the original file open)"
+      ],
+      "correct": 2,
+      "explanation": "`tail -F` follows the file name, so it re-opens the new `pentaho.log` after a rollover; `tail -f` follows the old file.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Logging Framework — log4j2, BareTail & Security Logging"
+    },
+    {
+      "id": "adm-m6-q6",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Apply",
+      "prompt": "Which logger shows the SQL Mondrian sends to the database for an Analyzer report?",
+      "options": [
+        "org.hibernate",
+        "mondrian.sql",
+        "mondrian.mdx",
+        "org.pentaho.reporting.engine.classic.core.modules.misc.datafactory.sql"
+      ],
+      "correct": 1,
+      "explanation": "`mondrian.mdx` shows the MDX it receives; `mondrian.sql` the SQL it runs, with timings.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Advanced Logging — Mondrian, Reporting SQL, HTTP & Tomcat Manager"
+    },
+    {
+      "id": "adm-m6-q7",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Analyze",
+      "prompt": "On the lab server, where does the thread dump from kill -3 on the Pentaho Server's Java process end up?",
+      "options": [
+        "In catalina.out, because the start script sends the process's standard output there",
+        "In pentaho.log, through log4j2",
+        "Nowhere, until -XX:+DisplayVMOutputToStderr is set",
+        "In the systemd journal of pentaho-server"
+      ],
+      "correct": 0,
+      "explanation": "The JVM prints a thread dump to its standard output. `catalina.sh`, which `start-pentaho.sh` calls, appends the process's standard output and standard error to `catalina.out` (`ls -l /proc/<pid>/fd/1 /proc/<pid>/fd/2` shows it), so the dump lands there without any extra option.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Advanced Logging — Mondrian, Reporting SQL, HTTP & Tomcat Manager"
+    },
+    {
+      "id": "adm-m6-q8",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Understand",
+      "prompt": "In Tomcat 10.1's access log, what does %D record?",
+      "options": [
+        "The time in milliseconds",
+        "The date",
+        "The bytes sent",
+        "The time to process the request, in microseconds"
+      ],
+      "correct": 3,
+      "explanation": "Tomcat 10 changed `%D` to microseconds; `%T` is seconds.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Advanced Logging — Mondrian, Reporting SQL, HTTP & Tomcat Manager"
+    },
+    {
+      "id": "adm-m6-q9",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Apply",
+      "prompt": "What loads the PDI Operations Mart from the pentaho_dilogs tables?",
+      "options": [
+        "The purge utility",
+        "Nothing: the server loads it live",
+        "Update_Dimensions_then_Logging_Datamart.kjb in DI Ops Mart ETL, after Fill_in_DIM_DATE_and_DIM_TIME has run once",
+        "UpdateAuditData.xaction"
+      ],
+      "correct": 2,
+      "explanation": "The DI mart is loaded by its ETL jobs (schedule them); the BA mart by `UpdateAuditData.xaction` from the audit log.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — BA & PDI Operations Mart"
+    },
+    {
+      "id": "adm-m6-q10",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Evaluate",
+      "prompt": "Which customization does a service pack keep without any work from you?",
+      "options": [
+        "log4j2.xml in the application's classes",
+        "tomcat/bin/setenv.sh",
+        "Changes in tomcat/webapps/pentaho/WEB-INF/web.xml",
+        "The Home page's config.properties"
+      ],
+      "correct": 1,
+      "explanation": "No Pentaho package ships `setenv.sh`, so upgrades leave it alone; files inside `webapps/pentaho` are replaced and must be re-applied.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Upgrading the Pentaho Server"
+    },
+    {
+      "id": "adm-m6-q11",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Analyze",
+      "scenario": "After a service pack, the server folder holds files ending in .post_upgrade.",
+      "prompt": "What do start-pentaho.sh.merge.post_upgrade and similar files mean?",
+      "options": [
+        "The service pack kept your file and left its new version beside it for you to merge",
+        "The upgrade failed and must be re-run",
+        "They are backups of your files",
+        "They are applied at the next restart"
+      ],
+      "correct": 0,
+      "explanation": "The Upgrade Installer keeps files you may have customized and writes its version beside them; until you merge, the server runs the old file.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Upgrading the Pentaho Server"
+    },
+    {
+      "id": "adm-m6-q12",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Apply",
+      "prompt": "Why does the backup script stop the server before archiving files and dumping the databases?",
+      "options": [
+        "pg_dump cannot run while Tomcat is up",
+        "tar cannot read open files",
+        "To free memory",
+        "So the files (including Jackrabbit's) and the three databases are from the same moment"
+      ],
+      "correct": 3,
+      "explanation": "Jackrabbit keeps index and journal files beside the `jackrabbit` database; a backup taken while the server writes can disagree with itself.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Upgrading the Pentaho Server"
+    },
+    {
+      "id": "adm-m4-q10",
+      "module": "Pentaho Repository Management",
+      "bloom": "Analyze",
+      "scenario": "A user who scheduled a nightly transformation leaves, and you delete the account.",
+      "prompt": "What happens to the schedule?",
+      "options": [
+        "It stays, still Normal, and every run fails with User not found in pentaho.log",
+        "It is deleted with the user",
+        "It is paused until an administrator takes it over",
+        "It keeps running as admin"
+      ],
+      "correct": 0,
+      "explanation": "Deleting a user does not touch the scheduler. The job keeps its owner and fires on time; the server tries to run it as that user, cannot find them, and writes `UsernameNotFoundException: User not found` to `pentaho.log`. List a leaver's schedules and delete or re-create them before you delete the account.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Schedules & Blockout Times"
+    },
+    {
+      "id": "adm-m4-q11",
+      "module": "Pentaho Repository Management",
+      "bloom": "Apply",
+      "scenario": "Database maintenance runs every night from 01:00 to 03:00, and users schedule reports at all hours.",
+      "prompt": "What stops their scheduled runs from firing during maintenance?",
+      "options": [
+        "A daily blockout time starting at 01:00 with a two-hour duration, in the Schedules perspective",
+        "Pausing every user's schedules by hand each evening",
+        "Removing the Schedule Content permission from every role",
+        "Stopping the Pentaho Server at 01:00"
+      ],
+      "correct": 0,
+      "explanation": "A blockout time is checked before every scheduled run of every user; a run whose fire time falls inside it is skipped. It is created in **Schedules > Create Blockout Time** and stored as a scheduler job of its own.",
+      "source": "Administrator - Practitioner: Pentaho Repository Management — Schedules & Blockout Times"
+    },
+    {
+      "id": "adm-m3-q10",
+      "module": "Pentaho Server Configuration",
+      "bloom": "Understand",
+      "scenario": "Your logrotate rule for tomcat/logs/catalina.out uses copytruncate.",
+      "prompt": "Why copytruncate rather than renaming the file?",
+      "options": [
+        "Tomcat opens catalina.out once and keeps it open, so a renamed file would still receive its output",
+        "copytruncate compresses the file",
+        "Renaming needs a restart of logrotate",
+        "log4j2 renames catalina.out itself"
+      ],
+      "correct": 0,
+      "explanation": "`catalina.sh` opens `catalina.out` for appending when the server starts and never reopens it. `copytruncate` copies the file and empties it in place, so the server's next line lands in the empty file; a rename would leave the server writing to the renamed copy.",
+      "source": "Administrator - Practitioner: Pentaho Server Configuration — Configure Log File Rotation (log4j2)"
+    },
+    {
+      "id": "adm-m2-q11",
+      "module": "Tomcat Hardening & Configuration",
+      "bloom": "Analyze",
+      "scenario": "Users report freezes of several seconds. gc.log shows Pause Full lines, and collections that bring the heap from 7990M only to 7950M of 8192M.",
+      "prompt": "What does the log tell you?",
+      "options": [
+        "The heap is too small for the work: collections free almost nothing, and an OutOfMemoryError is likely",
+        "The heap is too large and should be reduced",
+        "Garbage collection is working normally",
+        "The GC log is rotating too often"
+      ],
+      "correct": 0,
+      "explanation": "Healthy G1 `Pause Young` collections bring the heap back down to a low figure. `Pause Full` and collections that leave the heap close to its size mean the live data does not fit; the long pauses are the freezes users see.",
+      "source": "Administrator - Practitioner: Tomcat Hardening & Configuration — Increase Memory Limits"
+    },
+    {
+      "id": "adm-m6-q13",
+      "module": "Support, Troubleshooting & Upgrades",
+      "bloom": "Apply",
+      "scenario": "A cron job dumps the repository databases every night as the pentaho user.",
+      "prompt": "How should pg_dump get the database password?",
+      "options": [
+        "From ~/.pgpass, mode 600, with pg_dump -w so it fails instead of prompting",
+        "Written in the cron line",
+        "Typed in when cron asks for it",
+        "From PGPASSWORD set in /etc/environment for every user"
+      ],
+      "correct": 0,
+      "explanation": "`~/.pgpass` readable only by its owner keeps the password out of the crontab and the process list. Cron has no one to type a password, so `-w` makes `pg_dump` fail at once instead of hanging.",
+      "source": "Administrator - Practitioner: Support, Troubleshooting & Upgrades — Upgrading the Pentaho Server"
+    }
+  ]
+}

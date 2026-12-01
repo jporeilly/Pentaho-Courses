@@ -1,0 +1,17 @@
+{
+  "title": "Purging the Repository",
+  "description": "Purge old versions with the purge utility, and check the result.",
+  "order": 32,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "purge-log",
+      "kind": "file-exists",
+      "label": "The purge utility ran (~/purge-utility.log)",
+      "path": "~/purge-utility.log"
+    }
+  ]
+}

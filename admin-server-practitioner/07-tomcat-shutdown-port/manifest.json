@@ -1,0 +1,18 @@
+{
+  "title": "Change the SHUTDOWN Port & Command",
+  "description": "Move the shutdown port to 127.0.0.1:8015 with a random command.",
+  "order": 7,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "shutdown-port",
+      "kind": "file-contains",
+      "label": "The shutdown port is 8015 on 127.0.0.1",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/conf/server.xml",
+      "text": "port=\"8015\" address=\"127.0.0.1\""
+    }
+  ]
+}

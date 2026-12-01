@@ -1,0 +1,18 @@
+{
+  "title": "Remove Unwanted Applications",
+  "description": "Audit the deployed applications and move the Steel Wheels style application out.",
+  "order": 9,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "removed-webapps",
+      "kind": "dir-not-empty",
+      "label": "sw-style moved to /opt/pentaho/removed-webapps",
+      "path": "/opt/pentaho/removed-webapps",
+      "min": 1
+    }
+  ]
+}

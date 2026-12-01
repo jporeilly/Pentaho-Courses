@@ -1,0 +1,17 @@
+{
+  "title": "JDBC Drivers",
+  "description": "Add the MySQL driver to the PDI client and prove it loads.",
+  "order": 26,
+  "kind": "workshop",
+  "stepCount": 2,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "mysql-driver",
+      "kind": "file-exists",
+      "label": "mysql-connector-j-9.0.0.jar is in the PDI client's lib folder",
+      "path": "~/Pentaho/design-tools/data-integration/lib/mysql-connector-j-9.0.0.jar"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Change the Web Application Name & Port",
+  "description": "Serve the console at another port and context path, then put the default address back.",
+  "order": 2,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "default-address",
+      "kind": "http-ok",
+      "label": "The console is back at http://localhost:8080/pentaho",
+      "url": "http://localhost:8080/pentaho/Login"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Schedules & Blockout Times",
+  "description": "Find every user's schedules, clean up after a user who leaves, and keep scheduled runs out of a maintenance window.",
+  "order": 24,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false
+}

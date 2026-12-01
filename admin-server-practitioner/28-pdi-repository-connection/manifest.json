@@ -1,0 +1,18 @@
+{
+  "title": "Repository Connection",
+  "description": "Register, browse and run content from the Pentaho Repository in the PDI client.",
+  "order": 28,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "repo",
+      "kind": "file-contains",
+      "label": "pentaho-server is in ~/.kettle/repositories.xml",
+      "path": "~/.kettle/repositories.xml",
+      "text": "<name>pentaho-server</name>"
+    }
+  ]
+}

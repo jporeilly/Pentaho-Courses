@@ -1,0 +1,18 @@
+{
+  "title": "Disable \"Login as an Evaluator\"",
+  "description": "Hide the evaluator logins on both login pages.",
+  "order": 11,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "hint-off",
+      "kind": "file-contains",
+      "label": "login-show-sample-users-hint is false",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/pentaho.xml",
+      "text": "<login-show-sample-users-hint>false</login-show-sample-users-hint>"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Configure Log File Rotation (log4j2)",
+  "description": "Roll pentaho.log by size and day, compress it and delete old files without a restart, and rotate catalina.out with logrotate.",
+  "order": 16,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 25,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "rotation",
+      "kind": "file-contains",
+      "label": "PENTAHOFILE rolls to compressed pentaho.<date>.<n>.log.gz files",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/webapps/pentaho/WEB-INF/classes/log4j2.xml",
+      "text": "pentaho.%d{yyyy-MM-dd}.%i.log.gz"
+    }
+  ]
+}

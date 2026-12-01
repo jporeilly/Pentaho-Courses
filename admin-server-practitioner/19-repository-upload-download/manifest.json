@@ -1,0 +1,17 @@
+{
+  "title": "Upload & Download Content",
+  "description": "Upload, download, export and import repository content.",
+  "order": 19,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "export-zip",
+      "kind": "file-exists",
+      "label": "Your export, ~/Sales-export.zip",
+      "path": "~/Sales-export.zip"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Identifying & Reproducing Issues",
+  "description": "A method for defining, locating and reproducing a problem.",
+  "order": 35,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 10,
+  "hasVideo": false
+}

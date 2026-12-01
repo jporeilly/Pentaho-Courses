@@ -1,0 +1,24 @@
+{
+  "title": "Remove the Server Banner",
+  "description": "Stop error pages and Tomcat's banner from naming the web server and its version.",
+  "order": 3,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "serverinfo",
+      "kind": "file-exists",
+      "label": "ServerInfo.properties overrides Tomcat's name and version",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/lib/org/apache/catalina/util/ServerInfo.properties"
+    },
+    {
+      "id": "show-report",
+      "kind": "file-contains",
+      "label": "Error pages show no report (showReport=\"false\")",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/conf/server.xml",
+      "text": "showReport=\"false\""
+    }
+  ]
+}

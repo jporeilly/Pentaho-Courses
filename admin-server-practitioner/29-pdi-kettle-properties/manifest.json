@@ -1,0 +1,18 @@
+{
+  "title": "kettle.properties",
+  "description": "Add machine-wide variables and see how KETTLE_HOME decides which file PDI reads.",
+  "order": 29,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 10,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "lab-env",
+      "kind": "file-contains",
+      "label": "LAB_ENVIRONMENT is set in kettle.properties",
+      "path": "~/.kettle/kettle.properties",
+      "text": "LAB_ENVIRONMENT=training"
+    }
+  ]
+}
