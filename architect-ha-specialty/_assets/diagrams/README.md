@@ -63,7 +63,10 @@ Quartz row lock). Keep one icon per thing across the diagrams:
 | `cpu` | a Carte slave, the Carte cluster |
 | `workflow` | Spoon, and a clustering schema |
 | `square-terminal` | a command line: `curl` |
-| `cloud` | Tray.io |
+| `cloud` | Tray.io, and `carte-flow`, its stand-in |
+| `monitor` | your lab machine |
+| `cable` | the lab network `ha-lab` |
+| `package` | the package cache |
 | `plug` | the Tray.io On-Premises Agent |
 | `heart-pulse` | the `chk_haproxy` health check |
 | `octagon-x` | a stopped service |
@@ -76,3 +79,6 @@ Quartz row lock). Keep one icon per thing across the diagrams:
 | `ha-shared-state` | Deploy Pentaho in HA (02), part 6, after test 6: what the two nodes share in `db-01` (the `cl_j_` journal with `NODE_1` and `NODE_2`, Quartz's check-ins and `TRIGGER_ACCESS` lock in the `qrtz6_` tables, `hibernate`), and that sessions are not shared |
 | `carte-master-slaves` | Carte Cluster for Pentaho Data Integration Execution HA (03), part 2: `CarteMaster` on `9001`, `CarteSlaveOne` and `CarteSlaveTwo` on `9002` registering themselves, the master checking them, `getSlaves`, and Spoon's `HA_Carte_Cluster` |
 | `trayio-carte-poll` | Tray.io Integration with Pentaho Carte (04), end of part 2: the trigger, `runJob` answering at once with the job's ID, the Script step, the `jobStatus` loop with a 10 s delay, and the notification |
+| `ha-lab-machine` | Before You Start (00), "The lab: eight hosts on one machine": the lab machine `10.0.1.1` and its four tools, the network `ha-lab` and the package cache, and the eight hosts in the Pentaho cluster and the Carte cluster |
+| `carte-cluster-split` | Carte Cluster (03), part 4, after "One transformation, three transformations": Kitchen with Run clustered, each slave's Generate Rows, Count rows and Remote output, the sockets from `40000`, and the master's Remote input, Add up the counts and Write to log, `total_rows = 200000` |
+| `carte-flow-run` | Tray.io Integration (04), part 2, after the workflow table: `carte-flow`'s numbered steps against the Carte master, `executeJob`, `script-1`, the `jobStatus` loop every 5 s, and `notify-1` |

@@ -13,7 +13,7 @@
   },
   "title": "Solution Architect - High Availability Specialty",
   "description": "Deploy the Pentaho Server for high availability: two server nodes behind an HAProxy pair with a Keepalived virtual IP, one shared PostgreSQL repository, the Jackrabbit cluster journal and clustered Quartz, then Carte clustering for Pentaho Data Integration execution and Tray.io driving it through the Carte REST API.",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "kind": "workshop",
   "level": {
     "number": 2,
@@ -25,8 +25,14 @@
   },
   "launchers": {
     "puc": {
-      "name": "Pentaho User Console",
-      "url": "http://localhost:8080/pentaho"
+      "label": "Pentaho User Console",
+      "action": "Log into",
+      "url": "http://10.0.1.100/pentaho"
+    },
+    "spoon": {
+      "label": "Pentaho Data Integration",
+      "action": "Start",
+      "linux": "~/Pentaho/design-tools/data-integration/spoon.sh"
     }
   },
   "assistant": {
@@ -83,11 +89,11 @@
   "moduleSummaries": [
     {
       "title": "Getting Started",
-      "summary": "How to get the most out of this guide, and the hosts the cluster needs: eight Ubuntu machines on one subnet, the Pentaho Server and Pentaho Data Integration archives, and time kept in step on all of them."
+      "summary": "How to get the most out of this guide, and the lab: eight Ubuntu hosts on one network, all on your lab machine, each with its own name, address, ssh and sudo, and the Pentaho archives the workshops unpack."
     },
     {
       "title": "High Availability",
-      "summary": "Production HA from the installation guide: two Pentaho nodes behind an HAProxy pair with Keepalived VIP failover, a shared PostgreSQL 14 repository, the Jackrabbit cluster journal and Quartz clustering - plus Carte clustering for Pentaho Data Integration execution and Tray.io driving event-based ETL through the Carte REST API."
+      "summary": "Production HA from the installation guide: two Pentaho nodes behind an HAProxy pair with Keepalived VIP failover, a shared PostgreSQL 17 repository, the Jackrabbit cluster journal and Quartz clustering - plus Carte clustering for Pentaho Data Integration execution and Tray.io driving event-based ETL through the Carte REST API."
     }
   ],
   "install": {

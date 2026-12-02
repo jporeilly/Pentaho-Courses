@@ -1,0 +1,17 @@
+{
+  "name": "Pentaho ETL Trigger - Daily Load",
+  "trigger": { "type": "schedule", "every_seconds": 120 },
+  "authentication": "carte",
+  "defaults": { "customer_id": "ALL", "load_date": "2026-12-02" },
+  "start_url": "http://10.0.1.40:9001/kettle/executeJob/?job=/opt/pentaho/etl/LoadCustomer.kjb&level=Basic&CUSTOMER_ID={{payload.customer_id}}&LOAD_DATE={{payload.load_date}}",
+  "job_name": "LoadCustomer",
+  "poll": {
+    "status_url": "http://10.0.1.40:9001/kettle/jobStatus/?name={{job_name}}&id={{job_id}}&xml=Y",
+    "every_seconds": 5,
+    "max_polls": 60
+  },
+  "notify": {
+    "success": "Pentaho ETL job completed successfully",
+    "error": "Pentaho ETL job ended: {{status}}"
+  }
+}

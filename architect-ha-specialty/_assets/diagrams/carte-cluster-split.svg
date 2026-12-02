@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="800" height="560" fill="#ffffff"/>
+<rect x="336" y="16" width="448" height="200" rx="12" fill="#fffbeb" stroke="#fef3c7" stroke-width="1.5"/>
+<path d="M336 28a12 12 0 0 1 12-12h424a12 12 0 0 1 12 12v32h-448z" fill="#b45309"/>
+<g transform="translate(349 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></g>
+<text x="376" y="36" font-size="14" font-weight="700" fill="#ffffff">tr_ha_cluster_rows (master)</text>
+<text x="376" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">CarteMaster, 10.0.1.40:9001</text>
+<rect x="16" y="296" width="376" height="196" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M16 308a12 12 0 0 1 12-12h352a12 12 0 0 1 12 12v32h-376z" fill="#6d28d9"/>
+<g transform="translate(29 306) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+<text x="56" y="316" font-size="14" font-weight="700" fill="#ffffff">(HA_Carte_Cluster:CarteSlaveOne)</text>
+<text x="56" y="332" font-size="11.5" fill="#ffffff" opacity="0.92">10.0.1.41:9002</text>
+<rect x="408" y="296" width="376" height="196" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M408 308a12 12 0 0 1 12-12h352a12 12 0 0 1 12 12v32h-376z" fill="#6d28d9"/>
+<g transform="translate(421 306) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+<text x="448" y="316" font-size="14" font-weight="700" fill="#ffffff">(HA_Carte_Cluster:CarteSlaveTwo)</text>
+<text x="448" y="332" font-size="11.5" fill="#ffffff" opacity="0.92">10.0.1.42:9002</text>
+<path d="M482 102L495 102" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M628 102L641 102" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M182 382L223 382" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M301 412L301 429" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M574 382L615 382" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M693 412L693 429" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M301 296L397 219" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M693 296L437 219" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M156 92L156 293" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="16" y="16" width="280" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="46" cy="54" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(34 42) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></g>
+<text x="76" y="37" font-size="14" font-weight="700" fill="#1e3a8a">Kitchen, lab machine</text>
+<text x="76" y="54" font-size="12" fill="#1e3a8a">jb_run_clustered.kjb</text>
+<text x="76" y="69" font-size="12" fill="#1e3a8a">Run clustered: split, send, monitor</text>
+<rect x="352" y="72" width="130" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="368" y="92.5" font-size="14" font-weight="700" fill="#78350f">Remote input</text>
+<text x="368" y="109.5" font-size="12" fill="#78350f">from both slaves</text>
+<rect x="498" y="72" width="130" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="514" y="92.5" font-size="14" font-weight="700" fill="#78350f">Add up the</text>
+<text x="514" y="109.5" font-size="12" fill="#78350f">counts</text>
+<rect x="644" y="72" width="124" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="660" y="107" font-size="14" font-weight="700" fill="#78350f">Write to log</text>
+<rect x="498" y="148" width="270" height="52" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="514" y="164.5" font-size="14" font-weight="700" fill="#0f172a">total_rows = 200000</text>
+<text x="514" y="181.5" font-size="12" fill="#0f172a">slaves = 2</text>
+<rect x="32" y="352" width="150" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="48" y="372.5" font-size="14" font-weight="700" fill="#3b0764">Generate Rows</text>
+<text x="48" y="389.5" font-size="12" fill="#3b0764">100,000 rows</text>
+<rect x="226" y="352" width="150" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="242" y="372.5" font-size="14" font-weight="700" fill="#3b0764">Count rows</text>
+<text x="242" y="389.5" font-size="12" fill="#3b0764">its own count</text>
+<rect x="226" y="432" width="150" height="48" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="242" y="461" font-size="14" font-weight="700" fill="#3b0764">Remote output</text>
+<rect x="424" y="352" width="150" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="440" y="372.5" font-size="14" font-weight="700" fill="#3b0764">Generate Rows</text>
+<text x="440" y="389.5" font-size="12" fill="#3b0764">100,000 rows</text>
+<rect x="618" y="352" width="150" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="634" y="372.5" font-size="14" font-weight="700" fill="#3b0764">Count rows</text>
+<text x="634" y="389.5" font-size="12" fill="#3b0764">its own count</text>
+<rect x="618" y="432" width="150" height="48" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="634" y="461" font-size="14" font-weight="700" fill="#3b0764">Remote output</text>
+<rect x="310.8" y="238" width="68.4" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="345" y="256" text-anchor="middle" font-size="12" fill="#334155">socket</text>
+<text x="345" y="271" text-anchor="middle" font-size="12" fill="#334155">40000 up</text>
+<rect x="90.30000000000001" y="180" width="131.39999999999998" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="156" y="198" text-anchor="middle" font-size="12" fill="#334155">sends each part,</text>
+<text x="156" y="213" text-anchor="middle" font-size="12" fill="#334155">monitors all three</text>
+<rect x="236.65" y="515.5" width="326.7" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="400" y="533.5" text-anchor="middle" font-size="12" fill="#334155">All transformations in the cluster have finished.</text>
+</svg>

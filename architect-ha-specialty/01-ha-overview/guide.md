@@ -5,7 +5,7 @@ Installation Guide, bundled in [Deploy Pentaho in HA](../02-ha-deploy/guide.md):
 two Pentaho application nodes behind an HAProxy load-balancer pair with a
 Keepalived virtual IP, one shared PostgreSQL repository, and Carte
 clustering for Pentaho Data Integration execution, with Tray.io driving
-event-based ETL through the Carte REST API. It runs on virtual machines, one role per machine; the last page sketches
+event-based ETL through the Carte REST API. It runs on separate machines, one role per machine (in this course's lab, eight hosts on your lab machine); the last page sketches
 the same principles on K3s.
 
 ## Server roles
@@ -16,7 +16,7 @@ the same principles on K3s.
 | lb-02  | HAProxy secondary + Keepalived BACKUP             |
 | pentaho-node-01 | Pentaho Server node 1                    |
 | pentaho-node-02 | Pentaho Server node 2                    |
-| db-01  | PostgreSQL 14 - the three repository databases    |
+| db-01  | PostgreSQL 17 - the three repository databases    |
 | carte-master, carte-slave-01, carte-slave-02 | Carte master and slaves for Pentaho Data Integration execution |
 
 <div align="center">

@@ -8,7 +8,7 @@
 //   - 01-ha-overview, "Server roles": lb-01 is HAProxy primary and
 //     Keepalived MASTER (holds the VIP), lb-02 HAProxy secondary and
 //     Keepalived BACKUP; pentaho-node-01 and pentaho-node-02 are the two
-//     Pentaho Server nodes; db-01 is PostgreSQL 14 with the three
+//     Pentaho Server nodes; db-01 is PostgreSQL 17 with the three
 //     repository databases; carte-master, carte-slave-01 and
 //     carte-slave-02 run Pentaho Data Integration execution.
 //   - 01-ha-overview, intro: Tray.io drives event-based ETL through the
@@ -85,7 +85,7 @@ d.arrow({ x1: lbp.cx - 20, y1: lbp.b, x2: n1.cx, y2: np.y - 3, vertical: true, l
 d.arrow({ x1: lbp.cx + 20, y1: lbp.b, x2: n2.cx, y2: np.y - 3, vertical: true, label: ':8080, cookie S2', lx: 402, ly: 402 });
 
 // db-01, the one shared repository (green: a store).
-const db = d.box({ x: 141, y: 608, w: 250, h: 72, role: 'store', iconName: 'database', title: 'db-01  10.0.1.30', lines: ['PostgreSQL 14:', 'jackrabbit, quartz, hibernate'] });
+const db = d.box({ x: 141, y: 608, w: 250, h: 72, role: 'store', iconName: 'database', title: 'db-01  10.0.1.30', lines: ['PostgreSQL 17:', 'jackrabbit, quartz, hibernate'] });
 // Both nodes reach it on 5432.
 d.arrow({ x1: n1.cx, y1: np.b, x2: db.cx - 50, y2: db.y - 3, vertical: true, label: '5432', ly: 586 });
 d.arrow({ x1: n2.cx, y1: np.b, x2: db.cx + 50, y2: db.y - 3, vertical: true, label: '5432', ly: 586 });

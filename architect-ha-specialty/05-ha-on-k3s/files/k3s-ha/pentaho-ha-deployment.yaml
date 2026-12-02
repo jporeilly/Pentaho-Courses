@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: pentaho-server
-          image: localhost/pentaho/pentaho-server:11.0.0.0-237
+          image: localhost/pentaho/pentaho-server:11.0.0.3-312
           ports: [{ containerPort: 8080 }]
           env:
             - name: POD_NAME

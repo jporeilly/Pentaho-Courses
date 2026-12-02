@@ -3,7 +3,7 @@
   "description": "",
   "order": 3,
   "kind": "workshop",
-  "stepCount": 5,
+  "stepCount": 4,
   "hasVideo": false,
-  "estimatedMinutes": 45
+  "estimatedMinutes": 55
 }

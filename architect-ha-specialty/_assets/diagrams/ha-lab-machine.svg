@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="800" height="600" fill="#ffffff"/>
+<rect x="16" y="16" width="768" height="150" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#1d4ed8"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">Your lab machine</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">10.0.1.1 on ha-lab: your workstation for the whole course</text>
+<rect x="16" y="290" width="500" height="294" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M16 302a12 12 0 0 1 12-12h476a12 12 0 0 1 12 12v32h-500z" fill="#6d28d9"/>
+<g transform="translate(29 300) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="56" y="310" font-size="14" font-weight="700" fill="#ffffff">The Pentaho cluster</text>
+<text x="56" y="326" font-size="11.5" fill="#ffffff" opacity="0.92">Deploy Pentaho in HA</text>
+<rect x="540" y="290" width="244" height="294" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M540 302a12 12 0 0 1 12-12h220a12 12 0 0 1 12 12v32h-244z" fill="#6d28d9"/>
+<g transform="translate(553 300) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+<text x="580" y="310" font-size="14" font-weight="700" fill="#ffffff">The Carte cluster</text>
+<text x="580" y="326" font-size="11.5" fill="#ffffff" opacity="0.92">Carte Cluster, Tray.io Integration</text>
+<path d="M300 166C300 184.5 300 184.5 300 203" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M200 250C200 268.5 200 268.5 200 287" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M556 250C556 268.5 556 268.5 556 287" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M600 228L579 228" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="32" y="72" width="172" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="110" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(50 98) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></g>
+<text x="92" y="93" font-size="14" font-weight="700" fill="#1e3a8a">Terminal</text>
+<text x="92" y="110" font-size="12" fill="#1e3a8a">ssh &lt;host&gt;</text>
+<text x="92" y="125" font-size="12" fill="#1e3a8a">as labuser, sudo</text>
+<rect x="220" y="72" width="172" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="250" cy="110" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(238 98) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="280" y="93" font-size="14" font-weight="700" fill="#78350f">Browser</text>
+<text x="280" y="110" font-size="12" fill="#78350f">10.0.1.100/pentaho</text>
+<text x="280" y="125" font-size="12" fill="#78350f">:8888/stats</text>
+<rect x="408" y="72" width="172" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="438" cy="110" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(426 98) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g>
+<text x="468" y="93" font-size="14" font-weight="700" fill="#1e3a8a">Spoon</text>
+<text x="468" y="110" font-size="12" fill="#1e3a8a">the Carte cluster</text>
+<text x="468" y="125" font-size="12" fill="#1e3a8a">schema</text>
+<rect x="596" y="72" width="172" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="626" cy="110" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(614 98) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g>
+<text x="656" y="93" font-size="14" font-weight="700" fill="#1e3a8a">carte-flow</text>
+<text x="656" y="110" font-size="12" fill="#1e3a8a">the Tray.io</text>
+<text x="656" y="125" font-size="12" fill="#1e3a8a">stand-in</text>
+<rect x="16" y="206" width="560" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="48" cy="228" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(36 216) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></g>
+<text x="78" y="225" font-size="14" font-weight="700" fill="#134e4a">ha-lab  10.0.1.0/24</text>
+<text x="78" y="243" font-size="12" fill="#134e4a">every host has its own address and name</text>
+<rect x="600" y="200" width="184" height="56" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="630" cy="228" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(618 216) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></g>
+<text x="660" y="218.5" font-size="14" font-weight="700" fill="#0f172a">Package cache</text>
+<text x="660" y="235.5" font-size="12" fill="#0f172a">10.0.1.1:3142</text>
+<rect x="32" y="346" width="150" height="60" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="376" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(50 364) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<text x="92" y="366.5" font-size="14" font-weight="700" fill="#0f172a">lb-01</text>
+<text x="92" y="383.5" font-size="12" fill="#0f172a">10.0.1.20</text>
+<rect x="199" y="346" width="134" height="60" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="229" cy="376" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(217 364) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></g>
+<text x="259" y="366.5" font-size="14" font-weight="700" fill="#134e4a">VIP</text>
+<text x="259" y="383.5" font-size="12" fill="#134e4a">10.0.1.100</text>
+<rect x="350" y="346" width="150" height="60" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="380" cy="376" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(368 364) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g>
+<text x="410" y="366.5" font-size="14" font-weight="700" fill="#0f172a">lb-02</text>
+<text x="410" y="383.5" font-size="12" fill="#0f172a">10.0.1.21</text>
+<rect x="32" y="430" width="222" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="460" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(50 448) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="92" y="450.5" font-size="14" font-weight="700" fill="#3b0764">pentaho-node-01</text>
+<text x="92" y="467.5" font-size="12" fill="#3b0764">10.0.1.10</text>
+<rect x="278" y="430" width="222" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="308" cy="460" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(296 448) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="338" y="450.5" font-size="14" font-weight="700" fill="#3b0764">pentaho-node-02</text>
+<text x="338" y="467.5" font-size="12" fill="#3b0764">10.0.1.11</text>
+<rect x="155" y="512" width="222" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="185" cy="542" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(173 530) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="215" y="532.5" font-size="14" font-weight="700" fill="#14532d">db-01</text>
+<text x="215" y="549.5" font-size="12" fill="#14532d">10.0.1.30</text>
+<rect x="556" y="346" width="212" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="586" cy="376" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(574 364) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></g>
+<text x="616" y="366.5" font-size="14" font-weight="700" fill="#78350f">carte-master</text>
+<text x="616" y="383.5" font-size="12" fill="#78350f">10.0.1.40</text>
+<rect x="556" y="430" width="212" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="586" cy="460" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(574 448) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+<text x="616" y="450.5" font-size="14" font-weight="700" fill="#3b0764">carte-slave-01</text>
+<text x="616" y="467.5" font-size="12" fill="#3b0764">10.0.1.41</text>
+<rect x="556" y="512" width="212" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="586" cy="542" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(574 530) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+<text x="616" y="532.5" font-size="14" font-weight="700" fill="#3b0764">carte-slave-02</text>
+<text x="616" y="549.5" font-size="12" fill="#3b0764">10.0.1.42</text>
+<rect x="143.75" y="256" width="112.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="200" y="274" text-anchor="middle" font-size="12" fill="#334155">ssh, http, 5432</text>
+<rect x="502.9" y="256" width="106.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="556" y="274" text-anchor="middle" font-size="12" fill="#334155">ssh, 9001-9002</text>
+</svg>
