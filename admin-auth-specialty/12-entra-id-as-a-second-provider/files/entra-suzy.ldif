@@ -1,0 +1,21 @@
+# Adds the Entra ID test user to the lab's OpenLDAP directory, and makes her a Power User.
+# Load it with (Entra ID as a Second Provider, tab 4):
+#   ldapmodify -x -H ldap://localhost -D "cn=admin,dc=pentaho,dc=local" -W -f ~/Downloads/entra-suzy.ldif
+# On a customer's server, put their tenant's domain in place of pentahoacademylab.onmicrosoft.com.
+#
+# This entry has no password attribute. Entra ID checks suzy's sign-in, so the directory only needs her name and group.
+
+# The user: her uid is her full Entra ID name, the UPN Pentaho receives.
+dn: uid=suzy@pentahoacademylab.onmicrosoft.com,ou=users,dc=pentaho,dc=local
+changetype: add
+objectClass: inetOrgPerson
+uid: suzy@pentahoacademylab.onmicrosoft.com
+cn: Suzy
+sn: Suzy
+mail: suzy@pentahoacademylab.onmicrosoft.com
+
+# Add her to the existing Power User group, which gives her the Power User role.
+dn: cn=Power User,ou=groups,dc=pentaho,dc=local
+changetype: modify
+add: member
+member: uid=suzy@pentahoacademylab.onmicrosoft.com,ou=users,dc=pentaho,dc=local

@@ -1,0 +1,80 @@
+{
+  "title": "Capstone: Single Sign-On for a Client",
+  "description": "Capstone: one Pentaho Server 11 for Meridian Freight, with Kerberos silent sign-in for office staff, a Keycloak realm for contractors, roles from nested Active Directory groups, and a redacted hand-over with a decision record.",
+  "order": 17,
+  "kind": "workshop",
+  "stepCount": 12,
+  "estimatedMinutes": 120,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "cap-nested",
+      "kind": "file-contains",
+      "label": "Roles follow Active Directory's nested groups",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-security-ldap.properties",
+      "text": "1.2.840.113556.1.4.1941"
+    },
+    {
+      "id": "cap-two-forms",
+      "kind": "file-contains",
+      "label": "Users are found by sign-in name and by Kerberos principal",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-security-ldap.properties",
+      "text": "(|(sAMAccountName\\={0})(userPrincipalName\\={0}))"
+    },
+    {
+      "id": "cap-spnego",
+      "kind": "file-contains",
+      "label": "Office staff are signed in silently (SPNEGO)",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-spring-security.xml",
+      "text": "value-ref=\"spnegoEntryPoint\""
+    },
+    {
+      "id": "cap-meridian",
+      "kind": "file-contains",
+      "label": "Meridian's Keycloak realm is registered",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-spring-security-oauth.properties",
+      "text": "meridian.registration-id=meridian"
+    },
+    {
+      "id": "cap-ldap-copy",
+      "kind": "file-contains",
+      "label": "The hand-over's directory settings have the bind password redacted",
+      "path": "~/Workshop-AUTH-Specialty/capstone/solution/applicationContext-security-ldap.properties",
+      "text": "contextSource.password=<placeholder>"
+    },
+    {
+      "id": "cap-oauth-copy",
+      "kind": "file-contains",
+      "label": "The hand-over's OIDC settings have the client secret redacted",
+      "path": "~/Workshop-AUTH-Specialty/capstone/solution/applicationContext-spring-security-oauth.properties",
+      "text": "meridian.client-secret=<placeholder>"
+    },
+    {
+      "id": "cap-realm",
+      "kind": "file-contains",
+      "label": "The meridian realm is exported, with its Pentaho client",
+      "path": "~/Workshop-AUTH-Specialty/capstone/solution/meridian-realm.json",
+      "text": "login/oauth2/code/meridian"
+    },
+    {
+      "id": "cap-signins",
+      "kind": "file-contains",
+      "label": "The sign-ins are recorded",
+      "path": "~/Workshop-AUTH-Specialty/capstone/solution/signins.md",
+      "text": "contractor.lee"
+    },
+    {
+      "id": "cap-decisions",
+      "kind": "file-contains",
+      "label": "The decision record is written",
+      "path": "~/Workshop-AUTH-Specialty/capstone/solution/sso-decisions.md",
+      "text": "## 6. What you would change for production"
+    },
+    {
+      "id": "cap-server-up",
+      "kind": "http-ok",
+      "label": "The Pentaho Server answers",
+      "url": "http://localhost:8080/pentaho/Login"
+    }
+  ]
+}

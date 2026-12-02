@@ -1,0 +1,31 @@
+{
+  "title": "Configure IWA Prerequisites",
+  "description": "",
+  "order": 14,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "iwa-krb5",
+      "kind": "file-contains",
+      "label": "The Kerberos client knows the PENTAHO.LAB realm",
+      "path": "/etc/krb5.conf",
+      "text": "default_realm = PENTAHO.LAB"
+    },
+    {
+      "id": "iwa-site-name",
+      "kind": "file-contains",
+      "label": "The Pentaho site has its name in the domain",
+      "path": "/etc/hosts",
+      "text": "pentaho.pentaho.lab"
+    },
+    {
+      "id": "iwa-keytab",
+      "kind": "file-exists",
+      "label": "The keytab is on the server",
+      "path": "/etc/pentaho/pentaho.keytab"
+    }
+  ]
+}

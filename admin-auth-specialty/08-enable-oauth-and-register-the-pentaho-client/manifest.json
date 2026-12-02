@@ -1,0 +1,31 @@
+{
+  "title": "Enable OAuth and Register the Pentaho Client",
+  "description": "",
+  "order": 8,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "oauth-on",
+      "kind": "file-contains",
+      "label": "OAuth sign-in is switched on",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/security.properties",
+      "text": "enable-oauth-authentication=true"
+    },
+    {
+      "id": "oauth-global-logout",
+      "kind": "file-contains",
+      "label": "Signing out also ends the identity provider's session",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-spring-security-oauth.properties",
+      "text": "enable-global-logout=true"
+    },
+    {
+      "id": "oauth-logo",
+      "kind": "file-exists",
+      "label": "The Keycloak button has its logo",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/webapps/pentaho-style/images/keycloak.svg"
+    }
+  ]
+}

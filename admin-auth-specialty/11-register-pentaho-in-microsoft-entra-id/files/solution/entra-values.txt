@@ -1,0 +1,29 @@
+The lab registration's values (Register Pentaho in Microsoft Entra ID), where an
+administrator finds each one in a real tenant's Microsoft Entra admin center, and
+the endpoints in both forms. The lab's Entra ID is the course's simulator on
+http://localhost:8280 (setup-auth-lab.sh).
+
+Value                     In the lab                                   In the Entra admin center
+Tenant ID                 ef97b478-01fc-42f0-ae9d-cd9ef026261c         Entra ID > Overview > Tenant ID
+Tenant domain             pentahoacademylab.onmicrosoft.com            Entra ID > Domain names
+Application (client) ID   2b1d6c4e-5a7f-4c83-9e10-6f2a8b4d3c71         App registrations > Pentaho Server > Overview
+Client secret             Lab~Entra.Secret-2026                        App registrations > Pentaho Server > Certificates & secrets:
+                                                                       the Value, shown once (not the Secret ID)
+Test user                 suzy@pentahoacademylab.onmicrosoft.com       Entra ID > Users > User principal name
+                          (the simulator accepts any password)
+
+Redirect URIs (App registrations > Pentaho Server > Authentication > Web)
+  http://localhost:8080/pentaho/login/oauth2/code/entra   the Pentaho callback; ends in the registration-id, entra
+  http://localhost:8080/pentaho/                          where the browser lands after sign-out
+
+Metadata document
+  lab:   http://localhost:8280/ef97b478-01fc-42f0-ae9d-cd9ef026261c/.well-known/openid-configuration
+  real:  https://login.microsoftonline.com/<tenant ID>/v2.0/.well-known/openid-configuration
+
+Endpoint                  The lab's Entra ID (http://localhost:8280/<tenant ID>/...)   A real tenant
+issuer                    http://localhost:8280/<tenant ID>                            https://login.microsoftonline.com/<tenant ID>/v2.0
+authorization_endpoint    .../authorize                                                https://login.microsoftonline.com/<tenant ID>/oauth2/v2.0/authorize
+token_endpoint            .../token                                                    https://login.microsoftonline.com/<tenant ID>/oauth2/v2.0/token
+jwks_uri                  .../jwks                                                     https://login.microsoftonline.com/<tenant ID>/discovery/v2.0/keys
+userinfo_endpoint         .../userinfo                                                 https://graph.microsoft.com/oidc/userinfo
+end_session_endpoint      .../endsession                                               https://login.microsoftonline.com/<tenant ID>/oauth2/v2.0/logout

@@ -1,0 +1,23 @@
+{
+  "title": "LDAP with OpenLDAP",
+  "description": "",
+  "order": 4,
+  "kind": "workshop",
+  "stepCount": 7,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "ldap-backups",
+      "kind": "file-exists",
+      "label": "The three files are backed up before the switch to LDAP",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-security-ldap.properties.bak"
+    },
+    {
+      "id": "ldap-security-backup",
+      "kind": "file-exists",
+      "label": "security.properties is backed up",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/security.properties.bak"
+    }
+  ]
+}

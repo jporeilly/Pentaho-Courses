@@ -1,0 +1,10 @@
+{
+  "title": "Register Pentaho in Microsoft Entra ID",
+  "description": "",
+  "order": 11,
+  "kind": "workshop",
+  "stepCount": 2,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "checks": []
+}

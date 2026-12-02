@@ -1,0 +1,778 @@
+{
+  "title": "Specialty Exam",
+  "description": "30 questions drawn at random from a pool of 48, covering directory sign-on, OpenID Connect with Keycloak and Entra ID, and Kerberos/IWA silent login. Pass mark is 80%. Open-book — browse any module to refresh your memory or ask the AI assistant for help. Your answers are saved as you go, so leaving the page to look something up is fine. Explanations show after submission so you can learn from any answers you missed.",
+  "passMark": 80,
+  "questionsPerAttempt": 30,
+  "shuffle": true,
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbzsCLkWA07Nr7qQCwibn6_RiyhYi33xzeq529mlYhf3xYZPAxKOntIN-Wd1qjv4M4c/exec",
+  "questions": [
+    {
+      "id": "auth-m1-q1",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "A customer's project plan says: \"Phase 2: replace the LDAP provider with Keycloak, so users and roles move to Keycloak.\" The customer's users and groups live in OpenLDAP today.",
+      "prompt": "What is wrong with the plan, as Pentaho 11 works?",
+      "options": [
+        "Nothing: once OAuth is on, Pentaho reads each user's roles from Keycloak's realm roles",
+        "Keycloak is an authentication mechanism only: the LDAP provider must stay to supply roles",
+        "Keycloak can replace LDAP only after every user has been copied into Jackrabbit first",
+        "Keycloak works only with Jackrabbit, so the LDAP provider must be removed in Phase 1"
+      ],
+      "correct": 1,
+      "explanation": "In Pentaho 11, OpenID Connect is an **authentication mechanism, not a security provider**: Keycloak proves who the user is and hands Pentaho a name, and Pentaho then asks its security provider (Jackrabbit or LDAP) for that name's roles. Pentaho does not read Keycloak's realm roles, so the LDAP provider stays in place and Keycloak is added in front of it.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Getting Started — Authentication in Pentaho 11"
+    },
+    {
+      "id": "auth-m1-q2",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "A bank runs Active Directory. Its staff work at domain-joined Windows desktops and expect to open internal web applications without ever seeing a login page.",
+      "prompt": "Which combination fits this customer best?",
+      "options": [
+        "Jackrabbit for roles, and OpenID Connect through Entra ID for sign-in",
+        "The LDAP provider pointed at OpenLDAP, and the login form for sign-in",
+        "Jackrabbit for roles, and Kerberos for sign-in with no fallback at all",
+        "Active Directory for roles, and Kerberos with the login form as fallback"
+      ],
+      "correct": 3,
+      "explanation": "Pick the security provider from **where the users already live** (Active Directory, through the LDAP provider) and the mechanism from **how they already sign in** (a domain ticket, so Kerberos/IWA). The login form stays as the fallback for anyone without a ticket. Jackrabbit would mean maintaining a second copy of every user, and OpenID Connect still shows a sign-in page at the identity provider.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Getting Started — Authentication in Pentaho 11"
+    },
+    {
+      "id": "auth-m1-q3",
+      "module": "Getting Started",
+      "bloom": "Analyze",
+      "scenario": "A retailer keeps its staff in Active Directory, but half of its Pentaho users are agency contractors on their own laptops, outside the domain. The agency signs everyone in to the retailer's other web apps through a cloud identity provider.",
+      "prompt": "What should the Pentaho Server use?",
+      "options": [
+        "Active Directory as the security provider, and OpenID Connect for sign-in",
+        "The identity provider as the security provider, and the login form for sign-in",
+        "Jackrabbit for the contractors' roles, and Active Directory for the staff's roles",
+        "Kerberos for everyone, with the contractors' laptops joined to the domain first"
+      ],
+      "correct": 0,
+      "explanation": "Contractors outside the domain are the case for **OpenID Connect**, while roles still come from **one security provider**, here Active Directory. Pentaho cannot take roles from two providers at once, so splitting contractors into Jackrabbit and staff into AD is not an option, and an identity provider is never a security provider in Pentaho 11.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Getting Started — Authentication in Pentaho 11"
+    },
+    {
+      "id": "auth-m1-q4",
+      "module": "Getting Started",
+      "bloom": "Evaluate",
+      "scenario": "An architect proposes one Pentaho 11 Server that offers silent Kerberos sign-in, a Keycloak button, an Entra ID button and the login form, with roles from Active Directory for some users and from Jackrabbit for others.",
+      "prompt": "Which part of the proposal cannot work?",
+      "options": [
+        "Offering a Kerberos ticket and the login form on the same Pentaho Server",
+        "Offering two identity provider buttons side by side on one login page",
+        "Taking roles from Active Directory and from Jackrabbit at the same time",
+        "Taking roles from Active Directory for users who sign in through Keycloak"
+      ],
+      "correct": 2,
+      "explanation": "Authentication mechanisms **combine**: one server can accept a Kerberos ticket, several identity provider buttons and the login form at once, and roles from AD serve users of every mechanism. The **security provider does not combine**: `provider` in `security.properties` names one, so roles always come from one place.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Getting Started — Authentication in Pentaho 11"
+    },
+    {
+      "id": "auth-m2-q1",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Understand",
+      "scenario": "A security auditor asks how the Pentaho Server checks an LDAP user's password, and whether it keeps a copy of it.",
+      "prompt": "What is the correct answer to give the auditor?",
+      "options": [
+        "It reads the user's `userPassword` hash with the bind account and compares the hashes",
+        "It stores a hash of the password at the first sign-in, and checks against that copy",
+        "It binds to the directory as the user it found, so the directory checks the password",
+        "It asks the bind account's session to verify the password, then caches the answer"
+      ],
+      "correct": 2,
+      "explanation": "The LDAP provider first binds as the service account and searches for the user, then **binds again as the user it found, with the password typed**. If that bind succeeds, the password is right: the **directory** checks it, and Pentaho never reads or stores it. That is also why a password changed in the directory takes effect at the next sign-in.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — Overview of Directory Sign-On"
+    },
+    {
+      "id": "auth-m2-q2",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Apply",
+      "scenario": "An administrator copies a working OpenLDAP `applicationContext-security-ldap.properties` to a new server and changes only the connection and the search bases to point at Active Directory. The bind works, but every user who types their Windows sign-in name is refused.",
+      "prompt": "Which change lets the AD users sign in?",
+      "options": [
+        "Set `userSearch.searchFilter` to `(sAMAccountName={0})` instead of `(uid={0})`",
+        "Set `populator.groupSearchFilter` to `(memberOf={0})` instead of `(member={0})`",
+        "Set `allUsernamesSearch.usernameAttribute` to `sAMAccountName` instead of `uid`",
+        "Set `populator.searchSubtree` to `true`, so the search reaches users below the base"
+      ],
+      "correct": 0,
+      "explanation": "OpenLDAP users sign in with `uid`, Active Directory users with **`sAMAccountName`**, and the **user search filter** is where that difference lives. With `(uid={0})`, Pentaho finds no AD entry for the typed name, so there is nothing to bind as. `allUsernamesSearch` only fills the sharing lists, and the populator runs after the user is found.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — Active Directory with a Simulated Domain"
+    },
+    {
+      "id": "auth-m2-q3",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Analyze",
+      "scenario": "In Active Directory, `maria` is a member of `Sales Analysts`, and `Sales Analysts` is a member of `Power User`. She signs in to Pentaho but has no Power User role. The populator uses `(member={0})`.",
+      "prompt": "Which change gives maria the Power User role?",
+      "options": [
+        "Set `populator.searchSubtree=true`, so the group search covers every level",
+        "Add `Sales Analysts` to `adminRole`, so the group maps to a Pentaho role",
+        "Set `populator.groupRoleAttribute` to `memberOf` in place of `cn`",
+        "Use the filter `(member:1.2.840.113556.1.4.1941:={0})` for the populator"
+      ],
+      "correct": 3,
+      "explanation": "`1.2.840.113556.1.4.1941` is **AD's `LDAP_MATCHING_RULE_IN_CHAIN`**: with it, `member` matches every group above the user, however deep the nesting, and the domain controller walks the chain in one search. `searchSubtree` only widens the search to entries below the base; it does not follow group-in-group membership.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — Active Directory with a Simulated Domain"
+    },
+    {
+      "id": "auth-m2-q4",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Apply",
+      "scenario": "An administrator fills in every connection, search and mapping setting in `applicationContext-security-ldap.properties` and restarts the server. The directory users cannot sign in, but `suzy` still signs in with her old Jackrabbit password.",
+      "prompt": "What did the administrator miss?",
+      "options": [
+        "Setting `enable-oauth-authentication=true` in `security.properties`",
+        "Setting `provider=ldap` in `security.properties`",
+        "Setting `providerType=ldap` in `repository.spring.properties`",
+        "Removing `jackrabbit/repository.xml`, so the old users go"
+      ],
+      "correct": 1,
+      "explanation": "**`provider` in `security.properties`** chooses which security beans Pentaho wires in at start-up: `jackrabbit` (the default) or `ldap`. Until it says `ldap`, the LDAP settings are never used. `enable-oauth-authentication` switches on OpenID Connect, which is a different thing, and `repository.xml` must never be deleted.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — LDAP with OpenLDAP"
+    },
+    {
+      "id": "auth-m2-q5",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Analyze",
+      "scenario": "A server is moved from OpenLDAP to Active Directory, where the administrator account is `pentahoadmin` and there is no `admin`. The connection, searches, `adminUser` and `adminRole` are already set for the domain.",
+      "prompt": "Which other setting must change, and where?",
+      "options": [
+        "`singleTenantAdminUserName` in `repository.spring.properties`: set it to `pentahoadmin`",
+        "`contextSource.userDn` in `applicationContext-security-ldap.properties`: set it to `admin@pentaho.lab`",
+        "`provider` in `security.properties`: set it to `ad`",
+        "Nothing: Pentaho takes the repository administrator from `adminUser`"
+      ],
+      "correct": 0,
+      "explanation": "**`singleTenantAdminUserName`** in `repository.spring.properties` names the repository's administrator, the account Pentaho uses for system work, so it must be a user the directory knows: `pentahoadmin`. `adminUser` maps the system administrator in the LDAP settings but does not replace it, and `provider` stays `ldap` for Active Directory. A wrong name here gave no visible error on the lab server, which is exactly why it must be checked by hand.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — LDAP with OpenLDAP"
+    },
+    {
+      "id": "auth-m2-q6",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Evaluate",
+      "scenario": "On a customer's production server, the repository administrator is changing from `admin` to the directory account `biadmin`. The repository holds two years of reports and dashboards.",
+      "prompt": "What is the right way to handle the repository?",
+      "options": [
+        "Leave the repository alone: Pentaho moves it to the new administrator at start-up",
+        "Delete `jackrabbit/repository.xml` too, so the repository is rebuilt to match",
+        "Export the content first, then delete the `jackrabbit/repository` folder only",
+        "Delete the `jackrabbit/repository` folder, then restore it after the first start"
+      ],
+      "correct": 2,
+      "explanation": "When the administrator changes, the course **deletes the `jackrabbit/repository` folder** so the server builds a fresh repository for the new administrator. That **removes everything stored in it**, so on a real server you export what you need first, and you **never delete `jackrabbit/repository.xml`**, the repository's configuration. Restoring the old folder would bring back the old administrator with it.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — LDAP with OpenLDAP"
+    },
+    {
+      "id": "auth-m2-q7",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Apply",
+      "scenario": "After a move to Active Directory, the user list in the User Console's sharing dialog shows workstation names such as `WS-0142$` beside the real users. `allUsernamesSearch.searchFilter` is `(objectClass=user)`.",
+      "prompt": "Which filter keeps the computer accounts out?",
+      "options": [
+        "`(&(objectClass=user)(objectClass=inetOrgPerson))`",
+        "`(&(objectClass=group)(objectCategory=person))`",
+        "`(|(objectClass=user)(objectCategory=person))`",
+        "`(&(objectClass=user)(objectCategory=person))`"
+      ],
+      "correct": 3,
+      "explanation": "In Active Directory, computers have the object class `user` too, but **not the category `person`**, so the filter must require **both** with `&`. An `|` would match every computer again, AD users are not `inetOrgPerson` (that is OpenLDAP's class), and `group` would list groups instead of users.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — Active Directory with a Simulated Domain"
+    },
+    {
+      "id": "auth-m2-q8",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Apply",
+      "scenario": "Pentaho binds to a customer's Active Directory with `contextSource.userDn=CN=svc-pentaho,OU=Service Accounts,DC=corp,DC=example`. The directory team moves the account to a new OU, and every Pentaho sign-in starts failing.",
+      "prompt": "Which bind name would have survived the move?",
+      "options": [
+        "The account's display name, `Pentaho Service`, which AD matches anywhere",
+        "The `user@domain` form, `svc-pentaho@corp.example`, which AD also accepts",
+        "The DN of the domain root, `DC=corp,DC=example`, with the account's password",
+        "The relative name `CN=svc-pentaho` on its own, without the OU path"
+      ],
+      "correct": 1,
+      "explanation": "Active Directory accepts a full DN, the **`user@domain` form** and the `DOMAIN\\user` form for a bind. The `user@domain` form is the easiest to get right because it **does not depend on where the account sits in the tree**, so moving the account to another OU changes nothing. A display name or a partial DN is not a bind name AD accepts.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — Active Directory with a Simulated Domain"
+    },
+    {
+      "id": "auth-m3-q1",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Understand",
+      "scenario": "A customer's security team is reviewing OpenID Connect sign-on for Pentaho 11 and asks which systems ever see a user's password.",
+      "prompt": "What is the accurate answer?",
+      "options": [
+        "The Pentaho Server, which forwards it to the identity provider's token endpoint",
+        "The Pentaho Server and the security provider, which checks it against the directory",
+        "The identity provider and the browser's cookie store, which keeps it for global logout",
+        "Only the identity provider: Pentaho sees a short-lived code and the tokens for it"
+      ],
+      "correct": 3,
+      "explanation": "In the **authorization code flow**, the user types the password into the **identity provider's own page**. Pentaho receives only an authorization code, which it exchanges for tokens at the token endpoint with its own client ID and secret, never the user's password. The security provider then supplies roles, but it never checks a password for an OIDC sign-in.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — How OIDC Sign-On Works in Pentaho 11"
+    },
+    {
+      "id": "auth-m3-q2",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Analyze",
+      "scenario": "Keycloak has just redirected the browser back to `http://localhost:8080/pentaho/login/oauth2/code/keycloak` with an authorization code.",
+      "prompt": "What does the Pentaho Server do next?",
+      "options": [
+        "It redirects the browser to the authorization endpoint again, to confirm the code",
+        "It sends the code to the token endpoint with its client ID and secret for an ID token",
+        "It reads the username straight from the code and asks the security provider for roles",
+        "It passes the code to the JWK set endpoint, which returns the user's verified claims"
+      ],
+      "correct": 1,
+      "explanation": "The code is only a short-lived ticket. Pentaho **exchanges it at the token endpoint**, proving itself with its client ID and client secret, and receives an ID token. It then checks the token's signature against the **JWK set**, which publishes public keys, not claims, reads the username, and looks up the roles.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — How OIDC Sign-On Works in Pentaho 11"
+    },
+    {
+      "id": "auth-m3-q3",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Apply",
+      "scenario": "A registration named `keycloak` is in place on a server at `http://localhost:8080/pentaho`. When a user selects the Keycloak button, Keycloak shows `Invalid parameter: redirect_uri` instead of its login page.",
+      "prompt": "What should the administrator put on the client's Valid redirect URIs?",
+      "options": [
+        "`http://localhost:8080/pentaho/login/oauth2/code/keycloak`",
+        "`http://localhost:8180/realms/pentaho/protocol/openid-connect/auth`",
+        "`http://localhost:8080/pentaho/oauth2/authorization/pentaho-server`",
+        "`http://localhost:8080/pentaho/Login?provider=keycloak`"
+      ],
+      "correct": 0,
+      "explanation": "Pentaho 11's callback is always **`/login/oauth2/code/<registration-id>`** under the Pentaho address, and Keycloak refuses to send a code anywhere not on the client's list. The list must hold it exactly as `keycloak.redirect-uri` has it. The client ID `pentaho-server` does not appear in the path, and the `auth` URL is Keycloak's own endpoint.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Keycloak as the Identity Provider"
+    },
+    {
+      "id": "auth-m3-q4",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Analyze",
+      "scenario": "To tidy the file, an administrator renames every `keycloak.` key in `applicationContext-spring-security-oauth.properties` to `kc.`, leaving each value as it was, including `kc.registration-id=keycloak`. After a restart, Keycloak sign-in no longer works.",
+      "prompt": "Why did the change break it?",
+      "options": [
+        "Key prefixes must be the name of the identity provider product, so `kc.` is unknown",
+        "The prefix is also the client ID, so Keycloak no longer recognizes the client",
+        "Each prefix must equal its registration's `registration-id`, which is still `keycloak`",
+        "Renamed keys are read only after the `jackrabbit/repository` folder is recreated"
+      ],
+      "correct": 2,
+      "explanation": "Pentaho finds a registration by its key prefix, and the prefix must equal that registration's **`registration-id` value**, which also ends the redirect URI. Rename one, and you must rename the others to match, Keycloak's Valid redirect URIs included. The prefix is yours to choose; the client ID is a separate key, `client-id`.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Enable OAuth and Register the Pentaho Client"
+    },
+    {
+      "id": "auth-m3-q5",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Understand",
+      "scenario": "With `provider=jackrabbit` and OAuth on, `suzy` signs in through Keycloak and has the Power User role. Nobody has defined any roles in the Keycloak realm.",
+      "prompt": "Where did her Power User role come from?",
+      "options": [
+        "From Keycloak's default realm role, which Pentaho maps to Power User",
+        "From Jackrabbit, where Pentaho looked up the name Keycloak sent it",
+        "From the `profile` scope in the ID token, which carries Pentaho roles",
+        "From the Keycloak client's default scopes, copied into Jackrabbit"
+      ],
+      "correct": 1,
+      "explanation": "Keycloak only **proves who the user is**. Pentaho reads her name from the token and asks its **security provider**, here Jackrabbit, which roles that name holds. Because the Keycloak user is named `suzy`, exactly like Pentaho's default Jackrabbit user, her roles line up. Pentaho does not read roles or scopes from the token.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Match OIDC Users to Jackrabbit or LDAP Roles"
+    },
+    {
+      "id": "auth-m3-q6",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Apply",
+      "scenario": "Users sign in through Keycloak. After selecting Log Out in the User Console, a user selects the Keycloak button again and is signed straight back in without a password.",
+      "prompt": "Which setting makes logout end the Keycloak session too?",
+      "options": [
+        "`enable-global-logout=true` in `security.properties`, beside the OAuth switch",
+        "`keycloak.post-logout-redirect-uri` set to the address of Keycloak's logout page",
+        "`keycloak.scope` with `offline_access` added after `openid,profile,email`",
+        "`enable-global-logout=true` in `applicationContext-spring-security-oauth.properties`"
+      ],
+      "correct": 3,
+      "explanation": "**`enable-global-logout`** sits at the top of **`applicationContext-spring-security-oauth.properties`**, outside any registration, and is **false by default**: only the Pentaho session ends, and the identity provider signs the user straight back in. Set to `true`, logout also ends the session at the identity provider through `end-session-endpoint`. It is not a `security.properties` setting, and `post-logout-redirect-uri` is only where the browser lands afterwards.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Enable OAuth and Register the Pentaho Client"
+    },
+    {
+      "id": "auth-m3-q7",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Apply",
+      "scenario": "An administrator adds a complete, correct Keycloak registration to `applicationContext-spring-security-oauth.properties` and restarts the server. The login page still shows only the username and password fields.",
+      "prompt": "What should the administrator check first?",
+      "options": [
+        "That `security.properties` has `enable-oauth-authentication=true`",
+        "That `security.properties` has `provider=oauth` in place of `jackrabbit`",
+        "That `keycloak.position` is `1`, since `0` hides the provider's button",
+        "That `keycloak.authorization-grant-type` is `client_credentials`"
+      ],
+      "correct": 0,
+      "explanation": "OAuth is **off by default**. **`enable-oauth-authentication=true` in `security.properties`** adds the identity providers' buttons and the redirect handling behind them. `provider` is a different setting that still names the security provider (there is no `oauth` provider), `position` `0` is simply the first button, and the grant type is always `authorization_code`.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Enable OAuth and Register the Pentaho Client"
+    },
+    {
+      "id": "auth-m3-q8",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Evaluate",
+      "scenario": "At Meridian Freight, contractors sign in through a `meridian` Keycloak realm and take their roles from Active Directory, where `Meridian Contractors` is nested inside `Report Author`. To speed things up, Meridian's security team proposes giving `contractor.lee` a Report Author role in Keycloak instead.",
+      "prompt": "What should the consultant advise?",
+      "options": [
+        "Do it, and also add `roles` to `meridian.scope`, so Pentaho reads the role",
+        "Do it, and point `meridian.user-name-attribute-name` at the realm's roles claim",
+        "Skip it: Pentaho never reads Keycloak roles; keep `contractor.lee` in AD by that exact name",
+        "Skip it: create `contractor.lee` in Jackrabbit with Report Author, alongside AD"
+      ],
+      "correct": 2,
+      "explanation": "Keycloak only proves who the contractor is; **Pentaho never reads Keycloak roles**. Pentaho takes the name from the token and asks **Active Directory**, so `contractor.lee` must exist there **under exactly the same name**, in `Meridian Contractors`. `user-name-attribute-name` chooses the username claim, not roles, and roles cannot come from Jackrabbit and AD at once.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Match OIDC Users to Jackrabbit or LDAP Roles"
+    },
+    {
+      "id": "auth-m4-q1",
+      "module": "OpenID Connect with Microsoft Entra ID",
+      "bloom": "Apply",
+      "scenario": "After adding an Entra ID registration, every Entra ID sign-in fails with `AADSTS7000215: Invalid client secret provided`. The administrator copied the GUID shown beside the new secret in **Certificates & secrets**, then left the page.",
+      "prompt": "What is the fix?",
+      "options": [
+        "Create a new client secret, and paste its **Value** into `entra.client-secret`",
+        "Paste the Application (client) ID into `entra.client-secret` in place of the GUID",
+        "Paste the **Secret ID** into `entra.client-id`, and leave the secret as it is",
+        "Upload a TLS certificate to the app instead, and leave `entra.client-secret` empty"
+      ],
+      "correct": 0,
+      "explanation": "The most common cause of AADSTS7000215 is copying the **Secret ID instead of the Value**. Entra ID **shows the Value only once**, on the page where the secret was created, so the fix is a new secret: copy its Value into `entra.client-secret` and restart. The Secret ID and the client ID are identifiers, not secrets.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Microsoft Entra ID — Register Pentaho in Microsoft Entra ID"
+    },
+    {
+      "id": "auth-m4-q2",
+      "module": "OpenID Connect with Microsoft Entra ID",
+      "bloom": "Apply",
+      "scenario": "A server at `http://localhost:8080/pentaho` has an Entra ID registration whose `registration-id` is `entra`. Selecting the Entra ID button shows `AADSTS50011`: the redirect URI does not match.",
+      "prompt": "Which redirect URI must the app registration list?",
+      "options": [
+        "`https://login.microsoftonline.com/<tenant ID>/oauth2/v2.0/authorize`",
+        "`http://localhost:8080/pentaho/login/oauth2/code/azure`",
+        "`http://localhost:8080/pentaho/`, the post-logout address, which covers it",
+        "`http://localhost:8080/pentaho/login/oauth2/code/entra`, matching exactly"
+      ],
+      "correct": 3,
+      "explanation": "AADSTS50011 means the redirect URI Pentaho sent is **not on the app registration's list**. Pentaho's callback is `/login/oauth2/code/<registration-id>`, so for `entra` it ends in **`/entra`**, and it must match `entra.redirect-uri` exactly, scheme, port and trailing slash included. `azure` is the shipped sample's name, and the post-logout address is a separate entry.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Microsoft Entra ID — Entra ID as a Second Provider"
+    },
+    {
+      "id": "auth-m4-q3",
+      "module": "OpenID Connect with Microsoft Entra ID",
+      "bloom": "Analyze",
+      "scenario": "The roles come from OpenLDAP, which holds `uid=suzy` in the `Power User` group. Suzy signs in through Entra ID, with `entra.user-name-attribute-name=preferred_username`. Entra ID accepts her password, but the Pentaho login page then says User account not found.",
+      "prompt": "Why does Pentaho refuse her?",
+      "options": [
+        "Entra ID strips group claims from the token unless the app has the Graph permission",
+        "OpenLDAP is checked only for Keycloak users; Entra ID users need Jackrabbit accounts",
+        "Pentaho looks up her UPN, `suzy@<tenant domain>`, and the directory knows only `suzy`",
+        "Pentaho reads `name` for Entra ID users whatever the registration says, so it gets `Suzy`"
+      ],
+      "correct": 2,
+      "explanation": "`preferred_username` holds Entra ID's **user principal name**, which always carries the tenant's domain. Pentaho searches the directory for that **exact name** and finds nothing, because OpenLDAP only knows `uid=suzy`, so it refuses the sign-in. Either the directory gets a user with the UPN, or `user-name-attribute-name` points at a claim whose values the directory already holds. Pentaho does not read group claims from the token in any case.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Microsoft Entra ID — Entra ID as a Second Provider"
+    },
+    {
+      "id": "auth-m4-q4",
+      "module": "OpenID Connect with Microsoft Entra ID",
+      "bloom": "Evaluate",
+      "scenario": "An administrator starts from the shipped `azure.` sample, which sets `user-name-attribute-name=name`, for a tenant of 4,000 users. Two of them are called `Alex Kim`.",
+      "prompt": "Which claim should the registration use, and why?",
+      "options": [
+        "`name`, as shipped: the display name is what users see in the User Console",
+        "`preferred_username`: the UPN is unique in the tenant and has no spaces",
+        "`email`: every Entra ID account carries a mail address in its ID token",
+        "`name`, with the directory's users renamed to their display names to match"
+      ],
+      "correct": 1,
+      "explanation": "**`user-name-attribute-name`** chooses the claim that becomes the Pentaho username. For Entra ID, **`preferred_username` holds the UPN**, unique in the tenant. `name` is the **display name**: not unique (two `Alex Kim`s would share one Pentaho account) and full of spaces, a poor choice. `email` is sent only for accounts that have a mail address.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Microsoft Entra ID — Overview of Entra ID Sign-On"
+    },
+    {
+      "id": "auth-m4-q5",
+      "module": "OpenID Connect with Microsoft Entra ID",
+      "bloom": "Understand",
+      "scenario": "A server already signs users in through Keycloak. The customer wants an Entra ID button beside it, with roles still from OpenLDAP for both.",
+      "prompt": "What does adding Entra ID take on the Pentaho Server?",
+      "options": [
+        "A second `security.properties` file, one per identity provider",
+        "Replacing the Keycloak registration, since Pentaho reads only one",
+        "Switching `provider` to `ldap,entra`, so both providers are read",
+        "One more registration, with its own prefix and redirect URI"
+      ],
+      "correct": 3,
+      "explanation": "Pentaho 11 reads **one registration per identity provider**, and **each registration adds its own button**, labeled by `client-name` and placed by `position`, with its own redirect path ending in its `registration-id`. Nothing else moves: the Keycloak registration and the OpenLDAP security provider stay exactly as they are, and Okta would join the same way.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Microsoft Entra ID — Entra ID as a Second Provider"
+    },
+    {
+      "id": "auth-m4-q6",
+      "module": "OpenID Connect with Microsoft Entra ID",
+      "bloom": "Analyze",
+      "scenario": "On a customer's production server, the administrator tries to register `http://bi.example.com:8080/pentaho/login/oauth2/code/entra` as a Web redirect URI in the app registration, and Entra ID refuses it. The same pattern with `localhost` worked in the lab.",
+      "prompt": "What must change before Entra ID accepts the URI?",
+      "options": [
+        "The Pentaho Server must be reachable over `https`, with a TLS certificate",
+        "The app registration must be made multi-tenant, so outside hosts are accepted",
+        "The URI must drop the port, since Entra ID accepts only the default port 80",
+        "The registration must ask for the `offline_access` scope as well as `openid`"
+      ],
+      "correct": 0,
+      "explanation": "Entra ID requires **`https` redirect URIs**, with **one exception: `http://localhost`**, which never leaves the machine. Over plain `http` to any other host, an authorization code could be read on the network and exchanged for the user's tokens. Tenancy and scopes have nothing to do with which redirect URIs are allowed.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Microsoft Entra ID — Register Pentaho in Microsoft Entra ID"
+    },
+    {
+      "id": "auth-m5-q1",
+      "module": "Kerberos and IWA",
+      "bloom": "Understand",
+      "scenario": "With SPNEGO switched on, a browser that is not yet signed in requests the User Console.",
+      "prompt": "What does the Pentaho Server send back first?",
+      "options": [
+        "A redirect to the domain controller's sign-in page, with a return address",
+        "A `200` page that asks the browser to run `kinit` for the user",
+        "A `401 Unauthorized` with `WWW-Authenticate: Negotiate`, and the login page",
+        "A `403 Forbidden`, until the browser sends its ticket-granting ticket"
+      ],
+      "correct": 2,
+      "explanation": "The SPNEGO entry point answers with **`401` and `WWW-Authenticate: Negotiate`**, and shows the `/Login` page in the same response. A browser with a ticket asks the KDC for a service ticket and repeats the request with `Authorization: Negotiate <ticket>`; a browser without one just shows the form. The browser never sends its ticket-granting ticket to the server.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Enable Kerberos SPNEGO Silent Login"
+    },
+    {
+      "id": "auth-m5-q2",
+      "module": "Kerberos and IWA",
+      "bloom": "Apply",
+      "scenario": "Suzy has run `kinit suzy`, and `klist` shows her ticket. The SPN is `HTTP/pentaho.pentaho.lab`. She opens `http://localhost:8080/pentaho` and gets the normal login page.",
+      "prompt": "What should she do?",
+      "options": [
+        "Run `kinit -k` with the keytab, so her ticket names the Pentaho Server",
+        "Open `http://pentaho.pentaho.lab:8080/pentaho`, the name in the SPN",
+        "Add `localhost` to `network.negotiate-auth.trusted-uris` in Firefox",
+        "Register a second SPN, `HTTP/localhost`, on the `pentaho-http` account"
+      ],
+      "correct": 1,
+      "explanation": "The browser asks the KDC for a ticket to **the name in the address bar**, and **no SPN exists for `localhost`**, so there is no ticket to send. The site must be opened by the name in the SPN. Trusting `localhost` does not create an SPN, and `kinit -k` with the keytab gets a ticket as the server, not as suzy.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Overview of Kerberos and IWA"
+    },
+    {
+      "id": "auth-m5-q3",
+      "module": "Kerberos and IWA",
+      "bloom": "Apply",
+      "scenario": "Suzy has a ticket and opens `http://pentaho.pentaho.lab:8080/pentaho`, but gets the login page. `pentaho.log` shows no SPNEGO activity, and Firefox's Negotiate log says the site is not trusted.",
+      "prompt": "What is the fix?",
+      "options": [
+        "Export the keytab again, since a stale key stops the ticket being sent",
+        "Add `spnegoAuthenticationProcessingFilter` to the `/**` filter chain",
+        "Sync the clocks with `timedatectl set-ntp true` on both machines",
+        "Set `network.negotiate-auth.trusted-uris` to `.pentaho.lab`, then restart Firefox"
+      ],
+      "correct": 3,
+      "explanation": "Firefox only answers a Negotiate challenge from sites on **`network.negotiate-auth.trusted-uris`**. Its own log saying the site is not trusted puts the problem in the browser, before any ticket is sent. The leading dot covers every host in the domain. A stale keytab or clock skew fails on the server after a ticket arrives, and here none arrived.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Troubleshooting IWA Login Failures"
+    },
+    {
+      "id": "auth-m5-q4",
+      "module": "Kerberos and IWA",
+      "bloom": "Understand",
+      "scenario": "A colleague asks why the Kerberos workshop downloads extra jars into `WEB-INF/lib`, when OpenID Connect needed only configuration.",
+      "prompt": "What is the reason?",
+      "options": [
+        "Pentaho 11 ships Spring Security 6.5 with the OAuth2 client but no Kerberos classes",
+        "Pentaho 11's Kerberos jars are built for Java 8 and must be swapped for Java 21 ones",
+        "Kerberos support is licensed separately, and the jars carry the license key file",
+        "The jars replace Spring Security 6.5, which cannot run Kerberos and OAuth together"
+      ],
+      "correct": 0,
+      "explanation": "Pentaho 11 ships Spring Security 6.5 with the OAuth2 client, but **no Kerberos (SPNEGO) libraries**. The course adds **spring-security-kerberos 2.2.0**, `core` and `web`, which is built against Spring Security 6.5 and Jakarta Servlet 6. They sit beside the existing Spring Security jars and replace nothing, so OAuth keeps working.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Enable Kerberos SPNEGO Silent Login"
+    },
+    {
+      "id": "auth-m5-q5",
+      "module": "Kerberos and IWA",
+      "bloom": "Analyze",
+      "scenario": "Silent sign-in worked on Monday. On Thursday, everyone with a ticket gets an HTTP Status 500 error page, and `catalina.out` shows `Clock skew too great` for every ticket. Nobody changed the keytab or the SPN.",
+      "prompt": "What should the administrator do?",
+      "options": [
+        "Export a new keytab, since the key expires after three days by default",
+        "Raise the browser's Negotiate timeout, so slow tickets are accepted",
+        "Turn on time sync on the Pentaho host and the DC, and check `timedatectl`",
+        "Remove and re-add the SPN, so the KDC issues tickets with fresh timestamps"
+      ],
+      "correct": 2,
+      "explanation": "Kerberos rejects tickets when **clocks differ by more than five minutes**. A host whose clock has drifted produces exactly this, with no change to the keytab or SPN. The fix is **time sync** (`sudo timedatectl set-ntp true`) on both machines. A keytab does not expire on a schedule, and re-adding the SPN does not touch the clocks.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Troubleshooting IWA Login Failures"
+    },
+    {
+      "id": "auth-m5-q6",
+      "module": "Kerberos and IWA",
+      "bloom": "Analyze",
+      "scenario": "A helpdesk technician reset the password of the `pentaho-http` service account. Since then every silent sign-in ends on an HTTP Status 500 error page, and `catalina.out` shows `KrbException: Checksum failed`.",
+      "prompt": "What is the cause and the fix?",
+      "options": [
+        "The SPN was removed with the reset: add `HTTP/pentaho.pentaho.lab` again",
+        "The key version went up: export the keytab again and restart Pentaho",
+        "The account now expires: run `samba-tool user setexpiry --noexpiry`",
+        "The password must be set in `applicationContext-spring-security.xml`"
+      ],
+      "correct": 1,
+      "explanation": "A password reset gives the account a new key and **raises its key version number (KVNO)**, so the keytab no longer matches: the server cannot open the tickets, and the JDK reports `Checksum failed` (or `Specified version of key is not available`). **Export the keytab again** and restart the Pentaho Server. Pentaho never needs the account's password, which is the point of a keytab, and a reset does not remove the SPN.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Configure IWA Prerequisites"
+    },
+    {
+      "id": "auth-m5-q7",
+      "module": "Kerberos and IWA",
+      "bloom": "Analyze",
+      "scenario": "At Meridian Freight, the LDAP provider uses AD's nested-group populator and `userSearch.searchFilter=(sAMAccountName={0})`. `dev.patel` gets the Business Analyst role when he types his password on the login form. After `kinit dev.patel`, the browser shows an HTTP Status 500 error page, and `pentaho.log` says `Successfully validated dev.patel@PENTAHO.LAB`, then `User not found`.",
+      "prompt": "Which change fixes the silent sign-in?",
+      "options": [
+        "Set the populator back to `(member={0})`, since tickets cannot use the in-chain rule",
+        "Add `dev.patel` to `Business Analyst` directly, as tickets skip nested groups",
+        "Set `user-name-attribute-name` to `sAMAccountName` in the OAuth properties",
+        "Use `(|(sAMAccountName={0})(userPrincipalName={0}))` as the user search filter"
+      ],
+      "correct": 3,
+      "explanation": "`Successfully validated` means **Kerberos worked and the LDAP lookup failed**. A ticket carries the full principal, **`dev.patel@PENTAHO.LAB`**, which `(sAMAccountName={0})` never matches. Active Directory stores that form in `userPrincipalName`, so the `(|...)` filter finds a typed name and a ticket alike. The nested-group populator is fine: it already works for the form sign-in.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Enable Kerberos SPNEGO Silent Login"
+    },
+    {
+      "id": "auth-m5-q8",
+      "module": "Kerberos and IWA",
+      "bloom": "Evaluate",
+      "scenario": "A customer creates a new service account, `svc-bi`, and registers `HTTP/bi.corp.example` on it for Pentaho. An older account, `svc-reports`, still holds the same SPN from a retired tool. Silent sign-in fails for everyone.",
+      "prompt": "What should the administrator conclude and do?",
+      "options": [
+        "The KDC cannot tell which key to use: keep the SPN on one account, checking with `setspn -Q`",
+        "Two SPNs give two keys: export a keytab from each account and merge them into one file",
+        "The browser picks the newest account: wait for the old account's tickets to expire",
+        "The SPN is fine on both: add `svc-reports` to the Pentaho filter chain as well"
+      ],
+      "correct": 0,
+      "explanation": "**An SPN may belong to only one account in the domain.** The KDC encrypts a ticket with the key of the account that owns the SPN; if two accounts claim it, it cannot tell which key to use, and tickets fail. Remove it from `svc-reports`, and on a customer's domain **check with `setspn -Q HTTP/<host>`** before adding one. Merging keytabs does not resolve the duplicate.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Configure IWA Prerequisites"
+    },
+    {
+      "id": "auth-m5-q9",
+      "module": "Kerberos and IWA",
+      "bloom": "Apply",
+      "scenario": "While setting up the Kerberos client on the Ubuntu server, `kinit pentahoadmin` fails with `Cannot find KDC for realm PENTAHO.LAB`.",
+      "prompt": "What should the administrator check?",
+      "options": [
+        "That the keytab is owned by the account the Pentaho Server runs as",
+        "That Firefox's `network.negotiate-auth.trusted-uris` covers `.pentaho.lab`",
+        "That `/etc/krb5.conf` names `dc1.pentaho.lab` as the KDC, and that the name resolves",
+        "That `userSearch.searchFilter` also matches the `userPrincipalName` attribute"
+      ],
+      "correct": 2,
+      "explanation": "`Cannot find KDC` means the **Ubuntu server cannot find the domain controller**: check that **`/etc/krb5.conf` names the KDC** and that `ping dc1.pentaho.lab` answers, so the name resolves. The realm is case-sensitive too: `pentaho.lab` is not `PENTAHO.LAB`. `kinit` here uses a password, so neither the keytab, Firefox nor the LDAP filter is involved yet.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Configure IWA Prerequisites"
+    },
+    {
+      "id": "auth-m1-q5",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "A customer signs in to Pentaho 10.2 with SAML through a plugin from the Support Portal, and is planning the move to Pentaho 11.",
+      "prompt": "What should you tell them about SAML on Pentaho 11?",
+      "options": [
+        "SAML is built into Pentaho 11 and replaces the plugin",
+        "SAML is not among Pentaho 11's documented security providers: plan for OpenID Connect, and ask support about the plugin before relying on it",
+        "Pentaho 11 converts SAML assertions to OpenID Connect tokens automatically",
+        "SAML works unchanged, because Pentaho 11 still reads the 10.2 plugin's settings"
+      ],
+      "correct": 1,
+      "explanation": "The Pentaho 11 documentation lists LDAP, MSAD, JDBC, SSO, **OIDC / OAuth 2.0** and others, but **not SAML**, which the 10.2 documentation described as a Support Portal plugin. Identity providers that speak SAML almost always speak OpenID Connect too, and Pentaho 11 ships OIDC.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Getting Started — Authentication in Pentaho 11"
+    },
+    {
+      "id": "auth-m2-q9",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Apply",
+      "scenario": "A setting copied from the lab, `contextSource.providerUrl=ldap\\://dc01.corp.example\\:389`, makes every sign-in fail on a customer's domain, and the log shows `Strong(er) authentication required`.",
+      "prompt": "What should the administrator do?",
+      "options": [
+        "Ask the domain administrators to allow simple binds over plain LDAP",
+        "Bind anonymously instead, leaving `contextSource.userDn` empty",
+        "Use `ldaps://dc01.corp.example:636`, and trust the domain's CA certificate in the Java the server runs on",
+        "Use port `3268`, the global catalog, which never asks for encryption"
+      ],
+      "correct": 2,
+      "explanation": "A real domain controller **refuses a simple bind over plain LDAP**, because the password would cross the network unencrypted; the lab's Samba DC is set to allow it only to keep the workshop short. Use **LDAPS on 636**, and import the domain's CA certificate into the truststore of the Java the Pentaho Server runs on. Weakening the domain, or binding anonymously, is not the answer.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — Active Directory with a Simulated Domain"
+    },
+    {
+      "id": "auth-m2-q10",
+      "module": "Directory Sign-On: LDAP and Active Directory",
+      "bloom": "Analyze",
+      "scenario": "After the move to Active Directory, the User Console's sharing dialog lists `Administrator`, `Guest` and `krbtgt` beside the real users, although `allUsernamesSearch.searchFilter` already excludes computer accounts.",
+      "prompt": "Which change keeps the domain's built-in accounts out of the list?",
+      "options": [
+        "Add `(!(sAMAccountName=krbtgt))` to `userSearch.searchFilter`",
+        "Set `populator.searchSubtree=true`",
+        "Delete the built-in accounts from the domain",
+        "Narrow `allUsernamesSearch.searchBase` to the OU that holds the Pentaho users"
+      ],
+      "correct": 3,
+      "explanation": "`Administrator`, `Guest` and `krbtgt` are **people to Active Directory** (`objectCategory=person`), so the computer-account filter keeps them. Listing users from **the OU where the Pentaho users live** leaves them out. `userSearch` decides who can sign in, not who is listed, and the built-in accounts are needed by the domain.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Directory Sign-On: LDAP and Active Directory — Active Directory with a Simulated Domain"
+    },
+    {
+      "id": "auth-m3-q9",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Analyze",
+      "scenario": "After a new Keycloak registration, users sign in at Keycloak and are sent back to Pentaho, whose login page then says User account not found, even for `admin`. Keycloak's log shows `CODE_TO_TOKEN_ERROR` with `invalid_client_credentials`. The administrator pasted the client secret into `keycloak.client-secret` exactly as Keycloak shows it.",
+      "prompt": "What is wrong?",
+      "options": [
+        "Pentaho reads `client-secret` only in the form `encr.sh -kettle` writes: encrypt the secret and paste the whole `Encrypted ...` line",
+        "The users do not exist in Jackrabbit",
+        "The redirect URI is missing from the client's Valid redirect URIs",
+        "Keycloak needs Direct access grants turned on for the Pentaho client"
+      ],
+      "correct": 0,
+      "explanation": "Pentaho passes `client-secret` through the **same decoder the PDI tools use for stored passwords**, so a plain secret is decoded into something else, and Keycloak refuses the token request with **`invalid_client_credentials`**. Encrypt it with `./encr.sh -kettle '<secret>'` from the `pentaho-server` folder. A missing redirect URI fails before the Keycloak login page, and `admin` exists in Jackrabbit.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Enable OAuth and Register the Pentaho Client"
+    },
+    {
+      "id": "auth-m3-q10",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Apply",
+      "scenario": "An administrator creates `suzy` in a new Keycloak 26 realm with only a username, a password and Email verified on. When suzy signs in through Pentaho's Keycloak button, Keycloak shows an Update Account Information form instead of returning to Pentaho.",
+      "prompt": "How should the administrator create the users?",
+      "options": [
+        "With the Temporary option on, so Keycloak skips the form",
+        "With an email, a first name and a last name, which Keycloak's user profile requires",
+        "With a Pentaho role in Keycloak's role mappings",
+        "As a service account on the pentaho-server client"
+      ],
+      "correct": 1,
+      "explanation": "Keycloak 26's default **user profile requires an email, a first name and a last name**. A user without them is stopped by the **Update Account Information** required action at their first sign-in. Fill the three fields in when you create the user, or import a realm that has them. Roles in Keycloak are never read by Pentaho.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Keycloak as the Identity Provider"
+    },
+    {
+      "id": "auth-m3-q11",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Understand",
+      "scenario": "With `provider=jackrabbit` and Keycloak sign-in working, a new starter, `newhire`, is created in Keycloak but not in Pentaho, and signs in through the Keycloak button.",
+      "prompt": "What happens?",
+      "options": [
+        "Pentaho creates `newhire` in Jackrabbit on first sign-in, with no roles",
+        "Pentaho signs `newhire` in with the Authenticated role only",
+        "Keycloak accepts the password, and Pentaho refuses the sign-in with User account not found",
+        "Keycloak refuses the password, because the user has no Pentaho account"
+      ],
+      "correct": 2,
+      "explanation": "Keycloak only **proves who the user is**. Pentaho then looks the name up in its **security provider** to find the user's roles; when it finds nobody, it **refuses the sign-in** and its login page says User account not found. Every OIDC user needs a matching account in the security provider.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Match OIDC Users to Jackrabbit or LDAP Roles"
+    },
+    {
+      "id": "auth-m3-q12",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Apply",
+      "scenario": "The login page shows the Keycloak button, but with a broken-image icon. The registration says `keycloak.image-uri=/pentaho-style/images/keycloak.svg`.",
+      "prompt": "What is the fix?",
+      "options": [
+        "Remove `image-uri`: Pentaho then downloads Keycloak's logo itself",
+        "Set `keycloak.client-name` to the image's name",
+        "Turn on `enable-global-logout`, which loads the provider's branding",
+        "Put an image at `tomcat/webapps/pentaho-style/images/keycloak.svg`, or point `image-uri` at a web address"
+      ],
+      "correct": 3,
+      "explanation": "`image-uri` is **a path on the Pentaho Server or a web address**, and Pentaho 11 ships no Keycloak logo, so the path must point at an image that exists. `/pentaho-style/images/` is served from `tomcat/webapps/pentaho-style/images`. `client-name` is the button's label, not its image.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: OpenID Connect with Keycloak — Enable OAuth and Register the Pentaho Client"
+    },
+    {
+      "id": "auth-m3-q13",
+      "module": "OpenID Connect with Keycloak",
+      "bloom": "Evaluate",
+      "scenario": "For a hand-over, an administrator disables the lab's `keycloak.` registration by putting `#` in front of each line, adds the client's `meridian.` registration, then copies the file and replaces `meridian.client-secret` with `<placeholder>`.",
+      "prompt": "What is wrong with the hand-over copy?",
+      "options": [
+        "The commented-out `#keycloak.client-secret=` line still carries the old encrypted secret",
+        "Nothing: commented lines are ignored by Pentaho, so they are safe to hand over",
+        "The `meridian.` prefix must be `keycloak.` for the button to appear",
+        "`<placeholder>` is not a valid value, so the copy cannot be used as a template"
+      ],
+      "correct": 0,
+      "explanation": "A `#` stops Pentaho reading a line, but the **text is still in the file**, encrypted secret included, and `encr.sh` encryption is an obfuscation with a key built into Pentaho, not protection. **Delete** registrations you no longer use, and search the copy for `secret` and `password` before it leaves the server.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Capstone Project — Capstone: Single Sign-On for a Client"
+    },
+    {
+      "id": "auth-m5-q10",
+      "module": "Kerberos and IWA",
+      "bloom": "Analyze",
+      "scenario": "The domain issues tickets for `HTTP/pentaho.pentaho.lab`, but the Pentaho Server cannot decrypt them. `klist -k -e` shows a single key in the keytab: `arcfour-hmac`.",
+      "prompt": "What should the administrator do?",
+      "options": [
+        "Turn on `allow_weak_crypto` in the server's krb5.conf, so Java accepts RC4",
+        "Give the service account AES encryption types, set a new password, and export the keytab again",
+        "Export the keytab again without changing the account",
+        "Register a second SPN for the RC4 key"
+      ],
+      "correct": 1,
+      "explanation": "`arcfour-hmac` is **RC4**, which **Java 21 refuses** for Kerberos by default. The domain exports only the encryption types the account supports: set **`msDS-SupportedEncryptionTypes` to 24** (AES-128 and AES-256; on Windows, the account's AES option), set a new password so the AES keys are generated, then export again. Re-enabling weak crypto weakens every Kerberos exchange on the server.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Configure IWA Prerequisites"
+    },
+    {
+      "id": "auth-m5-q11",
+      "module": "Kerberos and IWA",
+      "bloom": "Apply",
+      "scenario": "To test a new keytab, an administrator runs `sudo kinit -k -t /etc/pentaho/pentaho.keytab HTTP/pentaho.pentaho.lab` and gets `Client not found in Kerberos database`.",
+      "prompt": "What is the right way to test the keytab?",
+      "options": [
+        "Add the SPN as a second user principal name, so `kinit -k` works",
+        "Restart the Pentaho Server and read `pentaho.log`",
+        "`kinit` as a user, then `kvno -k /etc/pentaho/pentaho.keytab HTTP/pentaho.pentaho.lab`, which must say `keytab entry valid`",
+        "Run `klist -k`: if it lists the principal, the keytab works"
+      ],
+      "correct": 2,
+      "explanation": "`kinit` **signs in**, and an SPN is a **service name, not a sign-in name**, so the domain answers that it has no such client. The server never signs in with the keytab: it only **decrypts the tickets browsers bring**. `kvno -k` gets such a ticket as a user and decrypts it with the keytab, which tests exactly that. `klist -k` only lists keys; it does not prove they match the domain's.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Configure IWA Prerequisites"
+    },
+    {
+      "id": "auth-m5-q12",
+      "module": "Kerberos and IWA",
+      "bloom": "Analyze",
+      "scenario": "On Ubuntu 24.04, `klist` shows suzy's ticket in `/tmp/krb5cc_1000`, `network.negotiate-auth.trusted-uris` is `.pentaho.lab`, and `curl --negotiate` signs in silently. Firefox, a snap, still shows the login page.",
+      "prompt": "What is the cause?",
+      "options": [
+        "Firefox needs the keytab as well as the ticket",
+        "The SPN must name Firefox's own address",
+        "Firefox only sends Negotiate over `https`",
+        "The snap has a private `/tmp`, so Firefox cannot see the ticket: keep tickets in the home folder with `default_ccache_name`"
+      ],
+      "correct": 3,
+      "explanation": "A snap application sees its **own `/tmp`**, so the ticket cache at `/tmp/krb5cc_<uid>` is invisible to it, and Firefox has no ticket to send. Setting `default_ccache_name = FILE:/home/%{username}/krb5cc` in `/etc/krb5.conf` keeps tickets where the snap can read them. `curl` is not a snap, which is why it works. Browsers never need the keytab; that is the server's key.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Configure IWA Prerequisites"
+    },
+    {
+      "id": "auth-m5-q13",
+      "module": "Kerberos and IWA",
+      "bloom": "Apply",
+      "scenario": "To diagnose a failing SPNEGO sign-in, an administrator wants the JDK's own Kerberos trace. The server is started by systemd through `start-pentaho.sh`, and `tomcat/bin/setenv.sh` does not exist.",
+      "prompt": "Where should the trace options go?",
+      "options": [
+        "Create `tomcat/bin/setenv.sh` adding `-Dsun.security.krb5.debug=true` to `CATALINA_OPTS`, and read `catalina.out`",
+        "In `log4j2.xml`, as a logger named `sun.security.krb5`",
+        "In `/etc/krb5.conf`, as `debug = true` under `[libdefaults]`",
+        "In `security.properties`, as `kerberos.debug=true`"
+      ],
+      "correct": 0,
+      "explanation": "Tomcat reads **`tomcat/bin/setenv.sh`** at every start, after `start-pentaho.sh` has set its own options, so a line appending to **`CATALINA_OPTS`** adds the JDK's trace; it goes to **`catalina.out`**. The JDK's trace is switched by a Java system property, not by log4j or krb5.conf. Turn it off again when you are done.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Troubleshooting IWA Login Failures"
+    },
+    {
+      "id": "auth-m5-q14",
+      "module": "Kerberos and IWA",
+      "bloom": "Understand",
+      "scenario": "Suzy has always signed in on the login form as `suzy`. After silent sign-in is switched on, she opens the User Console with her Kerberos ticket.",
+      "prompt": "Which name does Pentaho give her, and what follows from it?",
+      "options": [
+        "`suzy`, because Pentaho strips the realm from every principal",
+        "`suzy@PENTAHO.LAB`, the name in her ticket, so she has a separate home folder from the `suzy` of the login form",
+        "`PENTAHO\\suzy`, the Windows domain form",
+        "Her display name, `Suzy`, from Active Directory"
+      ],
+      "correct": 1,
+      "explanation": "A ticket carries the **full principal**, and Pentaho keeps it as the user's name: **`suzy@PENTAHO.LAB`**. The two-form user search lets the directory find her either way, but to Pentaho they are **two names**, with a home folder each. On a customer's server, pick one form and use it everywhere.",
+      "source": "Administrator - Integrating Authentication Mechanisms Specialty: Kerberos and IWA — Enable Kerberos SPNEGO Silent Login"
+    }
+  ]
+}

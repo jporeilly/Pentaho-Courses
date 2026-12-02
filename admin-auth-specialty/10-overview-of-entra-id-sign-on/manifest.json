@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Entra ID Sign-On",
+  "description": "",
+  "order": 10,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

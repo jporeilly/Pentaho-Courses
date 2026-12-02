@@ -1,0 +1,31 @@
+{
+  "title": "Enable Kerberos SPNEGO Silent Login",
+  "description": "",
+  "order": 15,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "spnego-jar",
+      "kind": "file-exists",
+      "label": "The Spring Security Kerberos libraries are in the webapp",
+      "path": "/opt/pentaho/server/pentaho-server/tomcat/webapps/pentaho/WEB-INF/lib/spring-security-kerberos-web-2.2.0.jar"
+    },
+    {
+      "id": "spnego-entry",
+      "kind": "file-contains",
+      "label": "Browsers get the Negotiate challenge",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-spring-security.xml",
+      "text": "value-ref=\"spnegoEntryPoint\""
+    },
+    {
+      "id": "spnego-principal",
+      "kind": "file-contains",
+      "label": "The user search finds a Kerberos principal",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-security-ldap.properties",
+      "text": "userPrincipalName\\={0}"
+    }
+  ]
+}

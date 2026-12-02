@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1000" height="720" fill="#ffffff"/>
+<rect x="16" y="16" width="300" height="596" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v32h-300z" fill="#1d4ed8"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">Browser</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">on a domain-joined PC, user suzy</text>
+<line x1="166" y1="72" x2="166" y2="600" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="350" y="16" width="300" height="596" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5"/>
+<path d="M350 28a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v32h-300z" fill="#475569"/>
+<g transform="translate(363 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></g>
+<text x="390" y="36" font-size="14" font-weight="700" fill="#ffffff">Domain controller</text>
+<text x="390" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the KDC, and Active Directory</text>
+<line x1="500" y1="72" x2="500" y2="600" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="684" y="16" width="300" height="596" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M684 28a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v32h-300z" fill="#6d28d9"/>
+<g transform="translate(697 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="724" y="36" font-size="14" font-weight="700" fill="#ffffff">Pentaho Server</text>
+<text x="724" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">pentaho.pentaho.lab, with the keytab</text>
+<line x1="834" y1="72" x2="834" y2="600" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M500 100L169 100" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M166 160L831 160" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M834 204L169 204" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M166 256L497 256" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M500 312L169 312" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M166 368L831 368" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M834 486L503 486" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M500 532L831 532" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M834 582L169 582" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="190.05" y="80" width="288.9" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="334.5" y="98" text-anchor="middle" font-size="12" fill="#334155">1  earlier, at domain sign-in (lab: kinit):</text>
+<text x="334.5" y="113" text-anchor="middle" font-size="12" fill="#334155">a ticket-granting ticket (TGT)</text>
+<rect x="610.75" y="147.5" width="112.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="667" y="165.5" text-anchor="middle" font-size="12" fill="#334155">2  GET /pentaho</text>
+<rect x="547.75" y="191.5" width="238.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="667" y="209.5" text-anchor="middle" font-size="12" fill="#334155">3  401, WWW-Authenticate: Negotiate</text>
+<rect x="243.75" y="236" width="175.5" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="331.5" y="254" text-anchor="middle" font-size="12" fill="#334155">4  a service ticket for</text>
+<text x="331.5" y="269" text-anchor="middle" font-size="12" fill="#334155">HTTP/pentaho.pentaho.lab?</text>
+<rect x="234.15" y="292" width="200.7" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="334.5" y="310" text-anchor="middle" font-size="12" fill="#334155">5  the ticket, encrypted with</text>
+<text x="334.5" y="325" text-anchor="middle" font-size="12" fill="#334155">pentaho-http's key</text>
+<rect x="560.35" y="348" width="213.29999999999998" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="667" y="366" text-anchor="middle" font-size="12" fill="#334155">6  GET /pentaho, Authorization:</text>
+<text x="667" y="381" text-anchor="middle" font-size="12" fill="#334155">Negotiate &lt;ticket&gt;</text>
+<rect x="730.5" y="408" width="207" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="834" y="426" text-anchor="middle" font-size="12" fill="#334155">7  decrypt it with the keytab:</text>
+<text x="834" y="441" text-anchor="middle" font-size="12" fill="#334155">the user is suzy@PENTAHO.LAB</text>
+<rect x="590.2" y="466" width="156.6" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="668.5" y="484" text-anchor="middle" font-size="12" fill="#334155">8  LDAP: suzy's groups</text>
+<text x="668.5" y="499" text-anchor="middle" font-size="12" fill="#334155">in Active Directory</text>
+<rect x="625" y="519.5" width="81" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="665.5" y="537.5" text-anchor="middle" font-size="12" fill="#334155">Power User</text>
+<rect x="572.95" y="569.5" width="188.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="667" y="587.5" text-anchor="middle" font-size="12" fill="#334155">9  signed in: no login page</text>
+<rect x="16" y="632" width="968" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="48" cy="667" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(36 655) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></g>
+<text x="78" y="664" font-size="14" font-weight="700" fill="#78350f">10  Fallback: no ticket, or a site the browser does not trust</text>
+<text x="78" y="682" font-size="12" fill="#78350f">the browser cannot answer the Negotiate challenge, so the normal login page appears instead</text>
+</svg>

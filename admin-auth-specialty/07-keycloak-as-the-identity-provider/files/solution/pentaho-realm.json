@@ -1,0 +1,86 @@
+{
+  "realm": "pentaho",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "pentaho-server",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/pentaho/login/oauth2/code/keycloak"
+      ],
+      "webOrigins": [
+        "http://localhost:8080"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:8080/pentaho*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "email": "admin@pentaho.lab",
+      "firstName": "Admin",
+      "lastName": "Pentaho"
+    },
+    {
+      "username": "suzy",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "email": "suzy@pentaho.lab",
+      "firstName": "Suzy",
+      "lastName": "Pentaho"
+    },
+    {
+      "username": "pat",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "email": "pat@pentaho.lab",
+      "firstName": "Pat",
+      "lastName": "Pentaho"
+    },
+    {
+      "username": "tiffany",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "email": "tiffany@pentaho.lab",
+      "firstName": "Tiffany",
+      "lastName": "Pentaho"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="620" viewBox="0 0 1060 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1060" height="620" fill="#ffffff"/>
+<rect x="16" y="16" width="200" height="588" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h176a12 12 0 0 1 12 12v32h-200z" fill="#1d4ed8"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">Browser</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the login form</text>
+<line x1="116" y1="72" x2="116" y2="592" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="236" y="16" width="240" height="588" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M236 28a12 12 0 0 1 12-12h216a12 12 0 0 1 12 12v32h-240z" fill="#6d28d9"/>
+<g transform="translate(249 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="276" y="36" font-size="14" font-weight="700" fill="#ffffff">Pentaho Server</text>
+<text x="276" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the LDAP provider</text>
+<line x1="356" y1="72" x2="356" y2="592" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="496" y="16" width="240" height="588" rx="12" fill="#f0fdf4" stroke="#dcfce7" stroke-width="1.5"/>
+<path d="M496 28a12 12 0 0 1 12-12h216a12 12 0 0 1 12 12v32h-240z" fill="#15803d"/>
+<g transform="translate(509 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></g>
+<text x="536" y="36" font-size="14" font-weight="700" fill="#ffffff">Directory</text>
+<text x="536" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">OpenLDAP, dc=pentaho,dc=local</text>
+<line x1="616" y1="72" x2="616" y2="592" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="756" y="16" width="288" height="588" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5"/>
+<path d="M756 28a12 12 0 0 1 12-12h264a12 12 0 0 1 12 12v32h-288z" fill="#475569"/>
+<g transform="translate(769 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a1 1 0 0 1-1-1V2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8z"/><path d="M20 8v12a2 2 0 0 1-2 2h-4.182"/><path d="m3.305 19.53.923-.382"/><path d="M4 10.592V4a2 2 0 0 1 2-2h8"/><path d="m4.228 16.852-.924-.383"/><path d="m5.852 15.228-.383-.923"/><path d="m5.852 20.772-.383.924"/><path d="m8.148 15.228.383-.923"/><path d="m8.53 21.696-.382-.924"/><path d="m9.773 16.852.922-.383"/><path d="m9.773 19.148.922.383"/><circle cx="7" cy="18" r="3"/></g>
+<text x="796" y="36" font-size="14" font-weight="700" fill="#ffffff">The settings behind it</text>
+<text x="796" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">applicationContext-security-ldap.properties</text>
+<path d="M116 96L353 96" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M356 148L613 148" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M356 206L613 206" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M616 246L359 246" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M356 306L613 306" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M616 352L359 352" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M356 404L613 404" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M616 444L359 444" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M356 564L119 564" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<circle cx="780" cy="148" r="11" fill="#475569"/><text x="780" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<text x="800" y="136" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">contextSource.providerUrl</text>
+<text x="800" y="152" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">contextSource.userDn</text>
+<text x="800" y="168" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">contextSource.password</text>
+<circle cx="780" cy="222" r="11" fill="#475569"/><text x="780" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<text x="800" y="210" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">userSearch.searchBase</text>
+<text x="800" y="226" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">userSearch.searchFilter</text>
+<text x="800" y="242" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">  = (uid={0})</text>
+<circle cx="780" cy="326" r="11" fill="#475569"/><text x="780" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<text x="800" y="322" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">no setting: the directory</text>
+<text x="800" y="338" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">checks the password</text>
+<circle cx="780" cy="420" r="11" fill="#475569"/><text x="780" y="424" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<text x="800" y="408" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">populator.groupSearchBase</text>
+<text x="800" y="424" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">populator.groupSearchFilter</text>
+<text x="800" y="440" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">  = (member={0})</text>
+<circle cx="780" cy="506" r="11" fill="#475569"/><text x="780" y="510" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<text x="800" y="494" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">populator.groupRoleAttribute</text>
+<text x="800" y="510" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">  = cn</text>
+<text x="800" y="526" font-size="12" font-family="Consolas, Menlo, monospace" fill="#0f172a">adminRole, adminUser</text>
+<rect x="165.65" y="83.5" width="137.7" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="234.5" y="101.5" text-anchor="middle" font-size="12" fill="#334155">suzy + her password</text>
+<rect x="381" y="135.5" width="207" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="484.5" y="153.5" text-anchor="middle" font-size="12" fill="#334155">1  bind as the service account</text>
+<rect x="418.8" y="193.5" width="131.39999999999998" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="484.5" y="211.5" text-anchor="middle" font-size="12" fill="#334155">2  search for suzy</text>
+<rect x="412.35" y="233.5" width="150.29999999999998" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="487.5" y="251.5" text-anchor="middle" font-size="12" fill="#334155">uid=suzy,ou=users,...</text>
+<rect x="390.45" y="286" width="188.1" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="484.5" y="304" text-anchor="middle" font-size="12" fill="#334155">3  bind as uid=suzy,...</text>
+<text x="484.5" y="319" text-anchor="middle" font-size="12" fill="#334155">with the password she typed</text>
+<rect x="387.15" y="339.5" width="200.7" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="487.5" y="357.5" text-anchor="middle" font-size="12" fill="#334155">bind succeeds: password right</text>
+<rect x="399.9" y="391.5" width="169.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="484.5" y="409.5" text-anchor="middle" font-size="12" fill="#334155">4  search for her groups</text>
+<rect x="434.4" y="431.5" width="106.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="487.5" y="449.5" text-anchor="middle" font-size="12" fill="#334155">cn: Power User</text>
+<rect x="290.3" y="486" width="131.39999999999998" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="356" y="504" text-anchor="middle" font-size="12" fill="#334155">5  each group's cn</text>
+<text x="356" y="519" text-anchor="middle" font-size="12" fill="#334155">becomes a role</text>
+<rect x="171.8" y="544" width="131.39999999999998" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="237.5" y="562" text-anchor="middle" font-size="12" fill="#334155">signed in as suzy,</text>
+<text x="237.5" y="577" text-anchor="middle" font-size="12" fill="#334155">role Power User</text>
+</svg>

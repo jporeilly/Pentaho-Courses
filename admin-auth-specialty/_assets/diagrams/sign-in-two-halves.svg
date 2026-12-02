@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="336" viewBox="0 0 1000 336" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1000" height="336" fill="#ffffff"/>
+<rect x="16" y="16" width="468" height="304" rx="12" fill="#fffbeb" stroke="#fef3c7" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h444a12 12 0 0 1 12 12v32h-468z" fill="#b45309"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">1. Who is this?</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the authentication mechanism</text>
+<rect x="516" y="16" width="468" height="304" rx="12" fill="#f0fdf4" stroke="#dcfce7" stroke-width="1.5"/>
+<path d="M516 28a12 12 0 0 1 12-12h444a12 12 0 0 1 12 12v32h-468z" fill="#15803d"/>
+<g transform="translate(529 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></g>
+<text x="556" y="36" font-size="14" font-weight="700" fill="#ffffff">2. What may they do?</text>
+<text x="556" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the security provider</text>
+<path d="M246 108C266.5 108 266.5 192 287 192" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M246 192C266.5 192 266.5 192 287 192" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M246 276C266.5 276 266.5 192 287 192" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M468 192C498.5 192 498.5 144 529 144" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M728 144L785 144" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="32" y="72" width="214" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="108" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(50 96) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></g>
+<text x="92" y="91" font-size="14" font-weight="700" fill="#78350f">Login form</text>
+<text x="92" y="108" font-size="12" fill="#78350f">Pentaho checks the</text>
+<text x="92" y="123" font-size="12" fill="#78350f">password itself</text>
+<rect x="32" y="156" width="214" height="72" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="192" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(50 180) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="92" y="175" font-size="14" font-weight="700" fill="#134e4a">OpenID Connect</text>
+<text x="92" y="192" font-size="12" fill="#134e4a">Keycloak or Entra ID</text>
+<text x="92" y="207" font-size="12" fill="#134e4a">checks it</text>
+<rect x="32" y="240" width="214" height="72" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="276" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(50 264) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></g>
+<text x="92" y="259" font-size="14" font-weight="700" fill="#0f172a">Kerberos ticket</text>
+<text x="92" y="276" font-size="12" fill="#0f172a">the Windows domain</text>
+<text x="92" y="291" font-size="12" fill="#0f172a">checks it</text>
+<rect x="290" y="156" width="178" height="72" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="320" cy="192" r="19" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<g transform="translate(308 180) scale(1)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="350" y="182.5" font-size="14" font-weight="700" fill="#0f172a">A username</text>
+<text x="350" y="199.5" font-size="12" fill="#0f172a">for example suzy</text>
+<rect x="532" y="108" width="196" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="562" cy="144" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(550 132) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></g>
+<text x="592" y="127" font-size="14" font-weight="700" fill="#14532d">Security provider</text>
+<text x="592" y="144" font-size="12" fill="#14532d">Jackrabbit, or LDAP</text>
+<text x="592" y="159" font-size="12" fill="#14532d">(OpenLDAP or AD)</text>
+<rect x="788" y="108" width="180" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="818" cy="144" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(806 132) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="848" y="127" font-size="14" font-weight="700" fill="#3b0764">Pentaho Server</text>
+<text x="848" y="144" font-size="12" fill="#3b0764">signs suzy in with</text>
+<text x="848" y="159" font-size="12" fill="#3b0764">her roles</text>
+<rect x="467.45" y="155.5" width="62.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="498.5" y="173.5" text-anchor="middle" font-size="12" fill="#334155">look up</text>
+<rect x="731.75" y="131.5" width="49.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="756.5" y="149.5" text-anchor="middle" font-size="12" fill="#334155">roles</text>
+<rect x="532" y="228" width="436" height="72" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="564" cy="264" r="19" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<g transform="translate(552 252) scale(1)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></g>
+<text x="594" y="261" font-size="14" font-weight="700" fill="#0f172a">Roles never come from the identity provider</text>
+<text x="594" y="279" font-size="12" fill="#0f172a">so the same username must exist in the security provider</text>
+</svg>

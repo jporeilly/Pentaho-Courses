@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1120" height="520" fill="#ffffff"/>
+<rect x="16" y="16" width="344" height="456" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h320a12 12 0 0 1 12 12v32h-344z" fill="#6d28d9"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">filterChainProxy</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the last chain, pattern="/**"</text>
+<rect x="388" y="16" width="344" height="456" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M388 28a12 12 0 0 1 12-12h320a12 12 0 0 1 12 12v32h-344z" fill="#6d28d9"/>
+<g transform="translate(401 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="428" y="36" font-size="14" font-weight="700" fill="#ffffff">authenticationManager</text>
+<text x="428" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">one more provider in its list</text>
+<rect x="760" y="16" width="344" height="456" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M760 28a12 12 0 0 1 12-12h320a12 12 0 0 1 12 12v32h-344z" fill="#6d28d9"/>
+<g transform="translate(773 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H2"/><path d="M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z"/><path d="M11 4H8a2 2 0 0 0-2 2v14"/><path d="M14 12h.01"/><path d="M22 20h-3"/></g>
+<text x="800" y="36" font-size="14" font-weight="700" fill="#ffffff">When nobody is signed in</text>
+<text x="800" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the entry point a browser page meets</text>
+<path d="M188 184L188 223" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M188 314L188 353" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M343 140L402 140" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M560 184L560 223" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M932 184L932 223" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="33" y="96" width="310" height="88" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="63" cy="140" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(51 128) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></g>
+<text x="93" y="123" font-size="14" font-weight="700" fill="#78350f">SPNEGO filter  (new)</text>
+<text x="93" y="140" font-size="12" fill="#78350f">spnegoAuthenticationProcessingFilter</text>
+<text x="93" y="155" font-size="12" fill="#78350f">reads Authorization: Negotiate</text>
+<rect x="33" y="226" width="310" height="88" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="63" cy="270" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(51 258) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></g>
+<text x="93" y="253" font-size="14" font-weight="700" fill="#3b0764">Form login</text>
+<text x="93" y="270" font-size="12" fill="#3b0764">authenticationProcessingFilter</text>
+<text x="93" y="285" font-size="12" fill="#3b0764">the login page, as before</text>
+<rect x="33" y="356" width="310" height="88" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="63" cy="400" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(51 388) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
+<text x="93" y="383" font-size="14" font-weight="700" fill="#3b0764">Basic authentication</text>
+<text x="93" y="400" font-size="12" fill="#3b0764">basicProcessingFilter</text>
+<text x="93" y="415" font-size="12" fill="#3b0764">API calls and tools, as before</text>
+<rect x="109.7" y="191" width="156.6" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="188" y="209" text-anchor="middle" font-size="12" fill="#334155">no ticket: next filter</text>
+<rect x="405" y="96" width="310" height="88" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="435" cy="140" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(423 128) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="465" y="123" font-size="14" font-weight="700" fill="#78350f">Kerberos provider  (new)</text>
+<text x="465" y="140" font-size="12" fill="#78350f">kerberosServiceAuthentication</text>
+<text x="465" y="155" font-size="12" fill="#78350f">Provider</text>
+<rect x="405" y="226" width="310" height="88" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="435" cy="270" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(423 258) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M4 12v6"/><path d="M4 14h2"/><path d="M9.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4"/><circle cx="4" cy="20" r="2"/></g>
+<text x="465" y="253" font-size="14" font-weight="700" fill="#0f172a">Ticket validator</text>
+<text x="465" y="270" font-size="12" fill="#0f172a">SunJaasKerberosTicketValidator</text>
+<text x="465" y="285" font-size="12" fill="#0f172a">keytab /etc/pentaho/pentaho.keytab</text>
+<rect x="405" y="356" width="310" height="88" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="435" cy="400" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(423 388) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></g>
+<text x="465" y="383" font-size="14" font-weight="700" fill="#14532d">User lookup: the roles</text>
+<text x="465" y="400" font-size="12" fill="#14532d">UserDetailsService: the LDAP</text>
+<text x="465" y="415" font-size="12" fill="#14532d">provider, on Active Directory</text>
+<rect x="346.1" y="103.5" width="55.8" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="374" y="121.5" text-anchor="middle" font-size="12" fill="#334155">ticket</text>
+<rect x="519.5" y="191" width="81" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="560" y="209" text-anchor="middle" font-size="12" fill="#334155">1  decrypt</text>
+<path d="M715 160C735 160 735 400 718 400" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="640.8" y="323.5" width="68.4" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="675" y="341.5" text-anchor="middle" font-size="12" fill="#334155">2  roles</text>
+<rect x="777" y="96" width="310" height="88" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="807" cy="140" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(795 128) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H2"/><path d="M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z"/><path d="M11 4H8a2 2 0 0 0-2 2v14"/><path d="M14 12h.01"/><path d="M22 20h-3"/></g>
+<text x="837" y="123" font-size="14" font-weight="700" fill="#3b0764">Browser page requests</text>
+<text x="837" y="140" font-size="12" fill="#3b0764">userNavigationAwareAuthentication</text>
+<text x="837" y="155" font-size="12" fill="#3b0764">EntryPoint, first entry</text>
+<rect x="777" y="226" width="310" height="88" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="807" cy="270" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(795 258) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></g>
+<text x="837" y="253" font-size="14" font-weight="700" fill="#78350f">spnegoEntryPoint  (new)</text>
+<text x="837" y="270" font-size="12" fill="#78350f">401 + WWW-Authenticate: Negotiate,</text>
+<text x="837" y="285" font-size="12" fill="#78350f">with the /Login page in the body</text>
+<rect x="777" y="356" width="310" height="88" rx="10" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="807" cy="400" r="19" fill="#ffffff" stroke="#a8a29e" stroke-width="1.2"/>
+<g transform="translate(795 388) scale(1)" fill="none" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
+<text x="837" y="383" font-size="14" font-weight="700" fill="#78716c">Every other request</text>
+<text x="837" y="400" font-size="12" fill="#78716c">API calls and the design tools</text>
+<text x="837" y="415" font-size="12" fill="#78716c">still get Basic authentication</text>
+<rect x="894.65" y="191" width="74.69999999999999" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="932" y="209" text-anchor="middle" font-size="12" fill="#334155">value-ref</text>
+<text x="16" y="500" font-size="12" fill="#64748b">Amber marks what the workshop adds. The classes come from spring-security-kerberos 2.2.0 (core and web), in WEB-INF/lib; the OAuth filters stay where they are.</text>
+</svg>

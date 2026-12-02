@@ -1,0 +1,17 @@
+{
+  "title": "Keycloak as the Identity Provider",
+  "description": "",
+  "order": 7,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "kc-realm",
+      "kind": "http-ok",
+      "label": "Keycloak's pentaho realm publishes its discovery document",
+      "url": "http://localhost:8180/realms/pentaho/.well-known/openid-configuration"
+    }
+  ]
+}

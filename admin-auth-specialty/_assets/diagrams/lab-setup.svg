@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="940" height="540" fill="#ffffff"/>
+<rect x="16" y="16" width="220" height="508" rx="12" fill="#fffbeb" stroke="#fef3c7" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h196a12 12 0 0 1 12 12v32h-220z" fill="#b45309"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">You</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the lab browser</text>
+<rect x="260" y="16" width="664" height="508" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M260 28a12 12 0 0 1 12-12h640a12 12 0 0 1 12 12v32h-664z" fill="#6d28d9"/>
+<g transform="translate(273 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="300" y="36" font-size="14" font-weight="700" fill="#ffffff">One Ubuntu lab server</text>
+<text x="300" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">localhost is always this machine</text>
+<path d="M224 246L273 246" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M526 136L661 136" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M526 246L661 246" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M526 356L661 356" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M526 466L661 466" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="28" y="196" width="196" height="100" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="58" cy="246" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(46 234) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="88" y="229" font-size="14" font-weight="700" fill="#78350f">Firefox</text>
+<text x="88" y="246" font-size="12" fill="#78350f">User Console,</text>
+<text x="88" y="261" font-size="12" fill="#78350f">admin consoles</text>
+<rect x="276" y="86" width="250" height="430" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="306" cy="301" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(294 289) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="336" y="269" font-size="14" font-weight="700" fill="#3b0764">Pentaho Server 11</text>
+<text x="336" y="286" font-size="12" fill="#3b0764">localhost:8080/pentaho</text>
+<text x="336" y="301" font-size="12" fill="#3b0764">pentaho.pentaho.lab:8080</text>
+<text x="336" y="316" font-size="12" fill="#3b0764">from the Kerberos module</text>
+<text x="336" y="331" font-size="12" fill="#3b0764">systemd: pentaho-server</text>
+<rect x="664" y="86" width="244" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="694" cy="136" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(682 124) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></g>
+<text x="724" y="119" font-size="14" font-weight="700" fill="#14532d">OpenLDAP</text>
+<text x="724" y="136" font-size="12" fill="#14532d">ldap://localhost:389</text>
+<text x="724" y="151" font-size="12" fill="#14532d">dc=pentaho,dc=local</text>
+<rect x="664" y="196" width="244" height="100" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="694" cy="246" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(682 234) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="724" y="229" font-size="14" font-weight="700" fill="#134e4a">Keycloak</text>
+<text x="724" y="246" font-size="12" fill="#134e4a">localhost:8180</text>
+<text x="724" y="261" font-size="12" fill="#134e4a">realm pentaho</text>
+<rect x="664" y="306" width="244" height="100" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="694" cy="356" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(682 344) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="724" y="339" font-size="14" font-weight="700" fill="#134e4a">Entra ID simulator</text>
+<text x="724" y="356" font-size="12" fill="#134e4a">localhost:8280</text>
+<text x="724" y="371" font-size="12" fill="#134e4a">pentahoacademylab tenant</text>
+<rect x="664" y="416" width="244" height="100" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="694" cy="466" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(682 454) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></g>
+<text x="724" y="449" font-size="14" font-weight="700" fill="#0f172a">Domain controller dc1</text>
+<text x="724" y="466" font-size="12" fill="#0f172a">10.89.10.10, PENTAHO.LAB</text>
+<text x="724" y="481" font-size="12" fill="#0f172a">a Podman container</text>
+<rect x="571.9" y="123.5" width="43.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="593.5" y="141.5" text-anchor="middle" font-size="12" fill="#334155">LDAP</text>
+<rect x="571.9" y="233.5" width="43.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="593.5" y="251.5" text-anchor="middle" font-size="12" fill="#334155">OIDC</text>
+<rect x="571.9" y="343.5" width="43.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="593.5" y="361.5" text-anchor="middle" font-size="12" fill="#334155">OIDC</text>
+<rect x="540.4" y="453.5" width="106.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="593.5" y="471.5" text-anchor="middle" font-size="12" fill="#334155">LDAP, Kerberos</text>
+</svg>

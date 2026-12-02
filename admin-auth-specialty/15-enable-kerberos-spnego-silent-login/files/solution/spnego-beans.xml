@@ -1,0 +1,57 @@
+<!--
+  SPNEGO for the Pentaho Server, as the Enable Kerberos SPNEGO Silent Login workshop
+  adds it to pentaho-solutions/system/applicationContext-spring-security.xml.
+  This is a set of fragments to compare with your file, not a file to copy in whole.
+  Needs spring-security-kerberos-core and -web 2.2.0 in tomcat/webapps/pentaho/WEB-INF/lib.
+-->
+
+<!-- 1. Below the authenticationManager bean: the three Kerberos beans -->
+
+<!-- Checks a Kerberos ticket from the browser, then loads the user's roles from the security provider. -->
+<bean id="kerberosServiceAuthenticationProvider"
+      class="org.springframework.security.kerberos.authentication.KerberosServiceAuthenticationProvider">
+  <!-- Decrypts and validates the ticket with the Pentaho Server's own key. -->
+  <property name="ticketValidator">
+    <bean class="org.springframework.security.kerberos.authentication.sun.SunJaasKerberosTicketValidator">
+      <!-- The service principal the browser asked a ticket for. -->
+      <property name="servicePrincipal" value="HTTP/pentaho.pentaho.lab@PENTAHO.LAB" />
+      <!-- The keytab that holds that principal's key. -->
+      <property name="keyTabLocation" value="file:/etc/pentaho/pentaho.keytab" />
+    </bean>
+  </property>
+  <!-- Pentaho's user lookup: the roles come from LDAP or Active Directory. -->
+  <property name="userDetailsService" ref="UserDetailsService" />
+</bean>
+
+<!-- Reads the Negotiate header a browser sends, and hands its ticket to the authentication manager. -->
+<bean id="spnegoAuthenticationProcessingFilter"
+      class="org.springframework.security.kerberos.web.authentication.SpnegoAuthenticationProcessingFilter">
+  <property name="authenticationManager" ref="authenticationManager" />
+</bean>
+
+<!-- Answers a request without a session with a Negotiate challenge; a browser without a ticket goes to /Login instead. -->
+<bean id="spnegoEntryPoint"
+      class="org.springframework.security.kerberos.web.authentication.SpnegoEntryPoint">
+  <constructor-arg value="/Login" />
+</bean>
+
+<!-- 2. In the authenticationManager bean's list: one new line, just above anonymousAuthenticationProvider.
+        Keep every provider Pentaho 11 already lists there, including the OAuth one. -->
+
+      <ref bean="kerberosServiceAuthenticationProvider" />
+
+<!-- 3. In the filterChainProxy bean, the last chain (pattern="/**"): one new filter name in the
+        filters list, just before authenticationProcessingFilter. Keep the OAuth filters
+        (pentahoOidcLogoutFilter, oauthLoginAuthenticationFilter, oauthAuthorizationRequestRedirectFilter)
+        where they are. The part of the list around the change reads:
+
+                           ...
+                           spnegoAuthenticationProcessingFilter,
+                           authenticationProcessingFilter,
+                           basicProcessingFilter,
+                           ...
+-->
+
+<!-- 4. In the userNavigationAwareAuthenticationEntryPoint bean: browsers get the Negotiate challenge -->
+
+<entry key-ref="userNavigationRequestMatcher" value-ref="spnegoEntryPoint" />

@@ -1,0 +1,63 @@
+# The lab's OpenLDAP directory for Pentaho: four users and four groups.
+# Load it with:
+#   ldapadd -x -H ldap://localhost -D "cn=admin,dc=pentaho,dc=local" -W -f pentaho-directory.ldif
+
+# Folder for the users.
+dn: ou=users,dc=pentaho,dc=local
+objectClass: organizationalUnit
+ou: users
+
+# Folder for the groups.
+dn: ou=groups,dc=pentaho,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+# The four users, named like Pentaho's default accounts. uid is the name they sign in with.
+dn: uid=admin,ou=users,dc=pentaho,dc=local
+objectClass: inetOrgPerson
+uid: admin
+cn: Pentaho Administrator
+sn: Administrator
+userPassword: password
+
+dn: uid=suzy,ou=users,dc=pentaho,dc=local
+objectClass: inetOrgPerson
+uid: suzy
+cn: Suzy
+sn: Suzy
+userPassword: password
+
+dn: uid=pat,ou=users,dc=pentaho,dc=local
+objectClass: inetOrgPerson
+uid: pat
+cn: Pat
+sn: Pat
+userPassword: password
+
+dn: uid=tiffany,ou=users,dc=pentaho,dc=local
+objectClass: inetOrgPerson
+uid: tiffany
+cn: Tiffany
+sn: Tiffany
+userPassword: password
+
+# The groups, named after Pentaho's roles. cn becomes the role name; member lists each user's DN.
+dn: cn=Pentaho Admins,ou=groups,dc=pentaho,dc=local
+objectClass: groupOfNames
+cn: Pentaho Admins
+member: uid=admin,ou=users,dc=pentaho,dc=local
+
+dn: cn=Power User,ou=groups,dc=pentaho,dc=local
+objectClass: groupOfNames
+cn: Power User
+member: uid=suzy,ou=users,dc=pentaho,dc=local
+
+dn: cn=Business Analyst,ou=groups,dc=pentaho,dc=local
+objectClass: groupOfNames
+cn: Business Analyst
+member: uid=pat,ou=users,dc=pentaho,dc=local
+
+dn: cn=Report Author,ou=groups,dc=pentaho,dc=local
+objectClass: groupOfNames
+cn: Report Author
+member: uid=tiffany,ou=users,dc=pentaho,dc=local

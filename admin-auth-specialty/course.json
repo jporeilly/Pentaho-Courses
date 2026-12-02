@@ -1,0 +1,129 @@
+{
+  "id": "admin-auth-specialty",
+  "title": "Administrator - Integrating Authentication Mechanisms Specialty",
+  "description": "Sign-on for Pentaho 11 beyond the login page: the out-of-the-box LDAP and Active Directory providers, OpenID Connect with Keycloak and Microsoft Entra ID, and Kerberos/IWA silent login for domain-joined users.",
+  "version": "0.1.0",
+  "kind": "workshop",
+  "mode": "sequential",
+  "install": {
+    "code": "AUTH"
+  },
+  "theme": {
+    "accent": "#1d5fbf"
+  },
+  "launchers": {
+    "puc": {
+      "label": "Pentaho User Console",
+      "action": "Log into",
+      "url": "http://localhost:8080/pentaho"
+    },
+    "keycloak": {
+      "label": "Keycloak Admin Console",
+      "action": "Log into",
+      "url": "http://localhost:8180/admin"
+    }
+  },
+  "assistant": {
+    "ollamaURL": "http://localhost:11434",
+    "models": {
+      "cpu": "llama3.2:3b",
+      "gpu": "gemma4:12b"
+    },
+    "ladder": [
+      "gemma4:12b",
+      "qwen2.5:7b"
+    ],
+    "mcpURL": "https://docs.pentaho.com/~gitbook/mcp",
+    "subject": "Pentaho 11 authentication: the LDAP and Active Directory providers, OpenID Connect / OAuth 2.0 sign-on with Keycloak and Microsoft Entra ID, and Kerberos/IWA silent login",
+    "suggestions": [
+      "How does Pentaho 11 match an OIDC user to Pentaho roles?",
+      "What is the redirect URI Keycloak needs for the Pentaho client?",
+      "What is the difference between the LDAP and Active Directory providers?"
+    ]
+  },
+  "level": {
+    "number": 2,
+    "name": "Specialty"
+  },
+  "certification": {
+    "badge": "Certified Solution Architect",
+    "path": {
+      "title": "Certified Solution Architect Learning Path",
+      "steps": [
+        {
+          "title": "DI Developer",
+          "courseId": "developer-di-practitioner"
+        },
+        {
+          "title": "Pentaho Installation",
+          "courseId": "architect-install-certified"
+        },
+        {
+          "title": "Containers",
+          "courseId": "architect-con-specialty"
+        },
+        {
+          "title": "High Availability",
+          "courseId": "architect-ha-specialty"
+        },
+        {
+          "title": "Enterprise Security",
+          "courseId": "admin-auth-specialty"
+        },
+        {
+          "title": "Certified Solution Architect",
+          "certified": true
+        }
+      ]
+    }
+  },
+  "completionCertificate": {
+    "requires": {
+      "labChecks": [
+        "17-capstone-single-sign-on-for-a-client"
+      ]
+    },
+    "title": "Pentaho Administrator - Integrating Authentication Mechanisms - Specialty Level",
+    "topics": [
+      "LDAP and Active Directory security providers",
+      "Nested Active Directory groups",
+      "OpenID Connect with Keycloak",
+      "OpenID Connect with Microsoft Entra ID",
+      "Kerberos and SPNEGO silent sign-in",
+      "Troubleshooting sign-on"
+    ],
+    "capstone": "Completed a capstone project: single sign-on for a client, with Kerberos for office staff, Keycloak for contractors and every role from nested Active Directory groups.",
+    "validYears": 2,
+    "signatory": {
+      "name": "Jason Allaway",
+      "title": "President Pentaho - A Leo Software Group Company"
+    },
+    "watermark": "PENTAHO"
+  },
+  "moduleSummaries": [
+    {
+      "title": "Getting Started",
+      "summary": "How to get the most out of this guide, and the authentication options Pentaho 11 offers - where each one fits, and where SAML and CAS now stand."
+    },
+    {
+      "title": "Directory Sign-On: LDAP and Active Directory",
+      "summary": "Pentaho's two out-of-the-box directory providers: point the Pentaho Server at an OpenLDAP directory, then at a simulated Active Directory domain, with users and roles coming from the directory."
+    },
+    {
+      "title": "OpenID Connect with Keycloak",
+      "summary": "The single sign-on Pentaho 11 ships out of the box, worked end to end against a Keycloak realm in the lab: the authorization code flow, the Pentaho client, and signed-in users matched to Jackrabbit or LDAP roles."
+    },
+    {
+      "title": "OpenID Connect with Microsoft Entra ID",
+      "summary": "The same flow against the cloud identity provider most customers run, enabled alongside Keycloak; Okta and other OIDC providers are configured the same way."
+    },
+    {
+      "title": "Kerberos and IWA",
+      "summary": "Integrated Windows Authentication: Kerberos/SPNEGO silent login for domain-joined users, and how to troubleshoot it."
+    },
+    {
+      "title": "Capstone Project",
+      "summary": "Single sign-on for a client end to end: an identity provider, role matching, and silent login where the scenario needs it."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Entra ID as a Second Provider",
+  "description": "",
+  "order": 12,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": []
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Match OIDC Users to Jackrabbit or LDAP Roles",
+  "description": "",
+  "order": 9,
+  "kind": "workshop",
+  "stepCount": 3,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": []
+}

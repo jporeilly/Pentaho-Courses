@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="750" viewBox="0 0 1000 750" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1000" height="750" fill="#ffffff"/>
+<rect x="16" y="16" width="300" height="610" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v32h-300z" fill="#1d4ed8"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">Browser</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the user at the User Console</text>
+<line x1="166" y1="72" x2="166" y2="614" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="350" y="16" width="300" height="610" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M350 28a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v32h-300z" fill="#6d28d9"/>
+<g transform="translate(363 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="390" y="36" font-size="14" font-weight="700" fill="#ffffff">Pentaho Server</text>
+<text x="390" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the OAuth client, registration keycloak</text>
+<line x1="500" y1="72" x2="500" y2="614" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="684" y="16" width="300" height="610" rx="12" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="1.5"/>
+<path d="M684 28a12 12 0 0 1 12-12h276a12 12 0 0 1 12 12v32h-300z" fill="#0f766e"/>
+<g transform="translate(697 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="724" y="36" font-size="14" font-weight="700" fill="#ffffff">Keycloak</text>
+<text x="724" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the identity provider, realm pentaho</text>
+<line x1="834" y1="72" x2="834" y2="614" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="480" y="336" width="374" height="168" rx="10" fill="#ffffff" fill-opacity="0.7" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="667" y="496" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f766e">back channel: server to server, the browser never sees it</text>
+<path d="M166 96L497 96" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M500 140L169 140" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M166 184L831 184" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M834 236L169 236" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M166 284L497 284" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M500 368L831 368" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M834 414L503 414" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M500 456L831 456" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M500 598L169 598" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M524 550L524 647" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="275.25" y="83.5" width="112.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="331.5" y="101.5" text-anchor="middle" font-size="12" fill="#334155">1  GET /pentaho</text>
+<rect x="227.85000000000002" y="127.5" width="213.29999999999998" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="334.5" y="145.5" text-anchor="middle" font-size="12" fill="#334155">2  302 to the authorization-uri</text>
+<rect x="544.6" y="164" width="244.79999999999998" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="667" y="182" text-anchor="middle" font-size="12" fill="#334155">3  suzy signs in on Keycloak's page:</text>
+<text x="667" y="197" text-anchor="middle" font-size="12" fill="#334155">the password goes only here</text>
+<rect x="519.4" y="223.5" width="295.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="667" y="241.5" text-anchor="middle" font-size="12" fill="#334155">4  302 back to the redirect-uri, with a code</text>
+<rect x="205.95" y="264" width="251.1" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="331.5" y="282" text-anchor="middle" font-size="12" fill="#334155">the browser follows it: GET /pentaho/</text>
+<text x="331.5" y="297" text-anchor="middle" font-size="12" fill="#334155">login/oauth2/code/keycloak?code=...</text>
+<rect x="549.4" y="348" width="232.2" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="665.5" y="366" text-anchor="middle" font-size="12" fill="#334155">5  POST the code + client-id</text>
+<text x="665.5" y="381" text-anchor="middle" font-size="12" fill="#334155">and client-secret to the token-uri</text>
+<rect x="624.85" y="401.5" width="87.3" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="668.5" y="419.5" text-anchor="middle" font-size="12" fill="#334155">6  ID token</text>
+<rect x="549.4" y="436" width="232.2" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="665.5" y="454" text-anchor="middle" font-size="12" fill="#334155">7  fetch the jwk-set-uri keys, and</text>
+<text x="665.5" y="469" text-anchor="middle" font-size="12" fill="#334155">check the ID token's signature</text>
+<rect x="377.6" y="508" width="244.79999999999998" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="500" y="526" text-anchor="middle" font-size="12" fill="#334155">8  username = the preferred_username</text>
+<text x="500" y="541" text-anchor="middle" font-size="12" fill="#334155">claim (user-name-attribute-name)</text>
+<rect x="208.95" y="585.5" width="251.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="334.5" y="603.5" text-anchor="middle" font-size="12" fill="#334155">10  signed in: the User Console opens</text>
+<rect x="16" y="650" width="968" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="48" cy="685" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(36 673) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 13a3 3 0 1 0-6 0"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/></g>
+<text x="78" y="682" font-size="14" font-weight="700" fill="#14532d">Security provider: Jackrabbit or LDAP (provider= in security.properties)</text>
+<text x="78" y="700" font-size="12" fill="#14532d">gives suzy her roles: an identity provider proves who she is, never what she may do</text>
+<rect x="540.6" y="555.5" width="118.8" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="600" y="573.5" text-anchor="middle" font-size="12" fill="#334155">9  suzy's roles?</text>
+</svg>

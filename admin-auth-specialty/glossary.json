@@ -1,0 +1,4 @@
+{
+  "Pentaho": "Replace this example term. Wrap the word in <dfn>Pentaho</dfn> anywhere in a guide.md to show this definition on hover.",
+  "transformation": "A data flow you design in PDI (Spoon): steps connected by hops that read, transform, and write data."
+}

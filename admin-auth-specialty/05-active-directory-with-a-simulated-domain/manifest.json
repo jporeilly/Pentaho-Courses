@@ -1,0 +1,18 @@
+{
+  "title": "Active Directory with a Simulated Domain",
+  "description": "",
+  "order": 5,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 20,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "ad-openldap-kept",
+      "kind": "file-contains",
+      "label": "The OpenLDAP settings are kept for later",
+      "path": "/opt/pentaho/server/pentaho-server/pentaho-solutions/system/applicationContext-security-ldap.properties.openldap",
+      "text": "dc\\=pentaho,dc\\=local"
+    }
+  ]
+}

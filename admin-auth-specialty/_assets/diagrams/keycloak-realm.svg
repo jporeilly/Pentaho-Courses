@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1000" height="430" fill="#ffffff"/>
+<rect x="16" y="16" width="400" height="398" rx="12" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h376a12 12 0 0 1 12 12v32h-400z" fill="#0f766e"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">Keycloak: realm pentaho</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">localhost:8180; not the master realm</text>
+<rect x="584" y="16" width="400" height="398" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M584 28a12 12 0 0 1 12-12h376a12 12 0 0 1 12 12v32h-400z" fill="#6d28d9"/>
+<g transform="translate(597 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a1 1 0 0 1-1-1V2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8z"/><path d="M20 8v12a2 2 0 0 1-2 2h-4.182"/><path d="m3.305 19.53.923-.382"/><path d="M4 10.592V4a2 2 0 0 1 2-2h8"/><path d="m4.228 16.852-.924-.383"/><path d="m5.852 15.228-.383-.923"/><path d="m5.852 20.772-.383.924"/><path d="m8.148 15.228.383-.923"/><path d="m8.53 21.696-.382-.924"/><path d="m9.773 16.852.922-.383"/><path d="m9.773 19.148.922.383"/><circle cx="7" cy="18" r="3"/></g>
+<text x="624" y="36" font-size="14" font-weight="700" fill="#ffffff">Pentaho Server</text>
+<text x="624" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">oauth-keycloak.properties, next workshop</text>
+<path d="M400 136L597 136" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M400 246L597 246" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M400 356L597 356" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="32" y="86" width="368" height="100" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="136" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(50 124) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="92" y="119" font-size="14" font-weight="700" fill="#134e4a">Client pentaho-server</text>
+<text x="92" y="136" font-size="12" fill="#134e4a">represents the Pentaho Server;</text>
+<text x="92" y="151" font-size="12" fill="#134e4a">its secret is on Credentials</text>
+<rect x="32" y="196" width="368" height="100" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="246" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(50 234) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g>
+<text x="92" y="229" font-size="14" font-weight="700" fill="#78350f">Users</text>
+<text x="92" y="246" font-size="12" fill="#78350f">admin, suzy, pat, tiffany</text>
+<text x="92" y="261" font-size="12" fill="#78350f">names match Pentaho accounts</text>
+<rect x="32" y="306" width="368" height="100" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="356" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(50 344) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>
+<text x="92" y="339" font-size="14" font-weight="700" fill="#134e4a">Discovery document</text>
+<text x="92" y="356" font-size="12" fill="#134e4a">.well-known/openid-configuration</text>
+<text x="92" y="371" font-size="12" fill="#134e4a">lists every endpoint</text>
+<rect x="600" y="86" width="368" height="100" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="630" cy="136" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(618 124) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M4 12v6"/><path d="M4 14h2"/><path d="M9.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4"/><circle cx="4" cy="20" r="2"/></g>
+<text x="660" y="119" font-size="14" font-weight="700" fill="#3b0764">Who the server is</text>
+<text x="660" y="136" font-size="12" fill="#3b0764">client ID and client secret</text>
+<text x="660" y="151" font-size="12" fill="#3b0764">(secret encrypted for Pentaho)</text>
+<rect x="600" y="196" width="368" height="100" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="630" cy="246" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(618 234) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="660" y="229" font-size="14" font-weight="700" fill="#3b0764">Who the user is</text>
+<text x="660" y="246" font-size="12" fill="#3b0764">preferred_username becomes</text>
+<text x="660" y="261" font-size="12" fill="#3b0764">the Pentaho username</text>
+<rect x="600" y="306" width="368" height="100" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="630" cy="356" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(618 344) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20H2"/><path d="M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z"/><path d="M11 4H8a2 2 0 0 0-2 2v14"/><path d="M14 12h.01"/><path d="M22 20h-3"/></g>
+<text x="660" y="339" font-size="14" font-weight="700" fill="#3b0764">Where to go</text>
+<text x="660" y="356" font-size="12" fill="#3b0764">authorization, token, keys,</text>
+<text x="660" y="371" font-size="12" fill="#3b0764">user info and logout endpoints</text>
+<rect x="458" y="116" width="81" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="498.5" y="134" text-anchor="middle" font-size="12" fill="#334155">client ID,</text>
+<text x="498.5" y="149" text-anchor="middle" font-size="12" fill="#334155">secret</text>
+<rect x="464.3" y="233.5" width="68.4" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="498.5" y="251.5" text-anchor="middle" font-size="12" fill="#334155">username</text>
+<rect x="464.3" y="336" width="68.4" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="498.5" y="354" text-anchor="middle" font-size="12" fill="#334155">endpoint</text>
+<text x="498.5" y="369" text-anchor="middle" font-size="12" fill="#334155">URLs</text>
+</svg>
