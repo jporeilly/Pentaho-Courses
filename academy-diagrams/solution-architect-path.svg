@@ -34,7 +34,7 @@
 <g transform="translate(88 467) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></g>
 <text x="130" y="462" font-size="14" font-weight="700" fill="#134e4a">4 · High Availability</text>
 <text x="130" y="479" font-size="12" fill="#134e4a">HAProxy, Keepalived and a Carte cluster</text>
-<text x="130" y="494" font-size="12" fill="#134e4a">6 lessons · ~4h 5m</text>
+<text x="130" y="494" font-size="12" fill="#134e4a">6 lessons · ~4h 25m</text>
 <rect x="70" y="574" width="420" height="70" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="100" cy="609" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
 <g transform="translate(88 597) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
