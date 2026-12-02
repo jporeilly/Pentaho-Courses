@@ -77,8 +77,8 @@ entra.authorization-uri=http://localhost:8280/ef97b478-01fc-42f0-ae9d-cd9ef02626
 entra.jwk-set-uri=http://localhost:8280/ef97b478-01fc-42f0-ae9d-cd9ef026261c/jwks
 # Where Pentaho reads the user's details (userinfo_endpoint).
 entra.user-info-uri=http://localhost:8280/ef97b478-01fc-42f0-ae9d-cd9ef026261c/userinfo
-# Logo on the button. Empty in the lab; a real Entra ID registration can show the Microsoft logo.
-entra.image-uri=
+# Icon on the button: the Entra ID icon, which the lab's simulator serves.
+entra.image-uri=http://localhost:8280/static/entra-id.png
 # The OAuth flow Pentaho uses. Always authorization_code.
 entra.authorization-grant-type=authorization_code
 # Token claim that becomes the Pentaho username: the UPN. The shipped sample's name is the display name, which is not unique.
@@ -125,7 +125,7 @@ sudo systemctl start pentaho-server
 
 <div align="center">
 <figure>
-<img src="../_assets/images/auth-12-buttons.png" alt="The Pentaho User Console login page with two buttons, Sign-in with Keycloak and Sign-in with Entra ID, above the username and password fields" width="800">
+<img src="../_assets/images/auth-12-buttons.png" alt="The Pentaho User Console login page with two buttons, Sign-in with Keycloak and Sign-in with Entra ID with the Entra ID icon, above the username and password fields" width="800">
 <figcaption>One button for each registration</figcaption>
 </figure>
 </div>
@@ -147,7 +147,7 @@ Pentaho made one button for each registration it read at startup.
 
 <div align="center">
 <figure>
-<img src="../_assets/images/auth-12-signin.png" alt="The Entra ID simulator's Sign in page for the Pentaho Academy lab tenant, with suzy@pentahoacademylab.onmicrosoft.com entered as the user principal name" width="800">
+<img src="../_assets/images/auth-12-signin.png" alt="The Entra ID simulator's Sign in page, with the Entra ID icon, for the Pentaho Academy lab tenant, with suzy@pentahoacademylab.onmicrosoft.com entered as the user principal name" width="800">
 <figcaption>The lab tenant's sign-in page</figcaption>
 </figure>
 </div>

@@ -147,6 +147,15 @@ put_sim() {
     install -m 644 "$tmp" "$ENTRA_SIM_DIR/$1"; rm -f "$tmp"
     CHANGED+="entra-sim "
 }
+# put_sim_b64 <file>: the same for a binary file, given as base64 on stdin.
+put_sim_b64() {
+    local tmp; tmp=$(mktemp)
+    base64 -d > "$tmp"
+    mkdir -p "$ENTRA_SIM_DIR/$(dirname "$1")"
+    if cmp -s "$tmp" "$ENTRA_SIM_DIR/$1"; then rm -f "$tmp"; return; fi
+    install -m 644 "$tmp" "$ENTRA_SIM_DIR/$1"; rm -f "$tmp"
+    CHANGED+="entra-sim "
+}
 put pentaho-lab.network <<EOF
 # The lab's container network: the domain controller has a fixed address on it.
 [Network]
@@ -205,6 +214,7 @@ put_sim config.json <<EOF
   "interactiveLogin": true,
   "httpServer": "NettyWrapper",
   "loginPagePath": "/sim/login.html",
+  "staticAssetsPath": "/sim/static",
   "tokenCallbacks": [
     {
       "issuerId": "$ENTRA_TENANT_ID",
@@ -236,7 +246,8 @@ put_sim login.html <<EOF
 <style>
   body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f2efe6; color: #1f2a2e; }
   .card { width: 380px; margin: 10vh auto 0; background: #fffdf7; border: 1px solid #d9d2bf; border-radius: 6px; padding: 36px 40px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-  .tag { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #0f766e; font-weight: 600; }
+  .tag { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #0f766e; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .tag img { width: 32px; height: 32px; }
   h1 { font-size: 22px; font-weight: 600; margin: 6px 0 4px; }
   .tenant { font-size: 13px; color: #5b6468; margin-bottom: 20px; }
   label { display: block; font-size: 13px; margin: 14px 0 4px; }
@@ -248,7 +259,7 @@ put_sim login.html <<EOF
 </head>
 <body>
 <form class="card" method="post">
-  <div class="tag">Entra ID simulator</div>
+  <div class="tag"><img src="/static/entra-id.png" alt="">Entra ID simulator</div>
   <h1>Sign in</h1>
   <div class="tenant">Pentaho Academy lab tenant, $ENTRA_TENANT_DOMAIN</div>
   <label for="username">User principal name</label>
@@ -260,6 +271,110 @@ put_sim login.html <<EOF
 </form>
 </body>
 </html>
+EOF
+# The Microsoft Entra ID icon, for the sign-in page and Pentaho's Entra ID
+# button; served at http://localhost:8280/static/entra-id.png.
+put_sim_b64 static/entra-id.png <<'EOF'
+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
+RU5ErkJggg==
 EOF
 put entra-sim.container <<EOF
 # The course's Microsoft Entra ID simulator (setup-auth-lab.sh)
