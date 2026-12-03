@@ -15,7 +15,7 @@
 <circle cx="100" cy="55" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
 <g transform="translate(88 43) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g>
 <text x="130" y="38" font-size="14" font-weight="700" fill="#1e3a8a">1 · DI Developer</text>
-<text x="130" y="55" font-size="12" fill="#1e3a8a">The same course as Level 1 — Practitioner</text>
+<text x="130" y="55" font-size="12" fill="#1e3a8a">The same course as PDI Developer Practitioner</text>
 <text x="130" y="70" font-size="12" fill="#1e3a8a">53 lessons · ~14h 35m</text>
 <rect x="70" y="150" width="420" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="100" cy="185" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
