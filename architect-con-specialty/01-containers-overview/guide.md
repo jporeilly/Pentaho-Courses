@@ -67,12 +67,12 @@ database on a volume that outlives it.
 <div align="center">
 <figure>
 <img src="../_assets/images/con-course-path.png" alt="The course path: one Pentaho Server image, built with Podman from the licensed archive, runs with Podman Compose against PostgreSQL and Vault, then on K3s from manifests, then from a Helm chart" width="800">
-<figcaption>One image, three ways to run it</figcaption>
+<figcaption>One server, three ways to run it</figcaption>
 </figure>
 </div>
 
-You build the Pentaho Server image once, from the licensed archive, and
-run it three ways: with Podman Compose against PostgreSQL and Vault, on
+You build the Pentaho Server from the licensed archive and run it three
+ways: with Podman Compose against PostgreSQL and Vault, on
 K3s from plain manifests, and on K3s again from a Helm chart. Running
 the server as a cluster, on virtual machines, is a course of its own:
 Solution Architect - High Availability Specialty.

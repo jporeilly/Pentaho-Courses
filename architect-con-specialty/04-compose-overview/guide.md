@@ -26,8 +26,8 @@ waits for its health check, and then starts the server.
 
 ## What Podman does differently
 
-Three things about this stack are Podman's own, and each workshop
-shows one of them at work:
+Three things about this stack are Podman's own, and the workshops
+show each of them at work:
 
 - **`depends_on` becomes `--requires`.** Podman starts every container a
   service requires whenever that service starts, so a finished one-off

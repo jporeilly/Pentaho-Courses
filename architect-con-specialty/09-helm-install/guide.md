@@ -36,7 +36,17 @@
    ```bash
    CONTENT=~/.local/share/com.pentaho.content-manager/content
    cp -r "$CONTENT/09-helm-install/files/helm-chart" ~/helm-chart
+   ls ~/helm-chart
    ```
+
+> **Success:** Checkpoint: `~/helm-chart` holds the chart folder `pentaho`, `install-helm.sh`, `uninstall-helm.sh` and three guides.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-copy.png" alt="Terminal: the chart's folder copied to the home folder, and ls ~/helm-chart listing the pentaho chart, install-helm.sh and the chart's documents" width="800">
+<figcaption>The chart in your home folder</figcaption>
+</figure>
+</div>
 
 2. Check Helm with the chart's own script, in check-only mode:
 
@@ -49,7 +59,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/con-09-check.png" alt="Terminal: the chart copied to ~/helm-chart, then install-helm.sh --check reports Helm is already installed, its version and location, and Helm version is 3.x or higher" width="800">
+<img src="../_assets/images/con-09-check.png" alt="Terminal: install-helm.sh --check reports Helm is already installed, its version and location, and Helm version is 3.x or higher" width="800">
 <figcaption>Helm, checked by the chart's own script</figcaption>
 </figure>
 </div>
@@ -91,7 +101,7 @@
    helm template pentaho ./pentaho | grep "^kind:" | sort | uniq -c
    ```
 
-> **Success:** Checkpoint: 10 objects. `values.yaml` turns the Pentaho Server's two storage claims off (`pentaho.persistence.data.enabled` and `solutions.enabled` are `false`), so only PostgreSQL gets one.
+> **Success:** Checkpoint: 10 objects. `values.yaml` turns the Pentaho Server's two storage claims off (`pentaho.persistence.data.enabled` and `pentaho.persistence.solutions.enabled` are `false`), so only PostgreSQL gets one.
 >
 > | Kind                    | Count |
 > | ----------------------- | ----- |
@@ -139,6 +149,15 @@
    helm list
    ```
 
+> **Success:** Checkpoint: one release, `pentaho`, namespace `default`, revision `1`, status `deployed`, chart `pentaho-1.0.0`, app version `11.0.0.3-312`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-helm-list.png" alt="Terminal: helm list shows the release pentaho in the namespace default, revision 1, deployed, chart pentaho-1.0.0, app version 11.0.0.3-312" width="800">
+<figcaption>One release</figcaption>
+</figure>
+</div>
+
 > **Under the hood:**
 >
 > #### The release lives in one namespace, its objects in another
@@ -155,12 +174,12 @@
    kubectl get pods -n pentaho -w
    ```
 
-> **Success:** Checkpoint: `helm list` showed one release, `pentaho`, namespace `default`, revision `1`, status `deployed`, chart `pentaho-1.0.0`, app version `11.0.0.3-312`. The two pods, `postgres-...` and `pentaho-server-...`, are both `1/1` and `Running`.
+> **Success:** Checkpoint: the two pods, `postgres-...` and `pentaho-server-...`, are both `1/1` and `Running`.
 
 <div align="center">
 <figure>
-<img src="../_assets/images/con-09-list.png" alt="Terminal: helm list shows the release pentaho in the namespace default, revision 1, deployed, chart pentaho-1.0.0, app version 11.0.0.3-312; kubectl get pods lists postgres and pentaho-server, both 1/1 and Running" width="800">
-<figcaption>The release, and its two pods</figcaption>
+<img src="../_assets/images/con-09-list.png" alt="Terminal: kubectl get pods -n pentaho lists postgres and pentaho-server, both 1/1 and Running" width="800">
+<figcaption>The release's two pods</figcaption>
 </figure>
 </div>
 
@@ -300,13 +319,7 @@
    kubectl get deployment pentaho-server -n pentaho -o jsonpath='{.spec.template.spec.containers[0].resources.limits.memory}{"\n"}'
    ```
 
-> **Under the hood:**
->
-> #### A rollback is a new revision
->
-> `helm rollback pentaho 1` doesn't delete revision 2. It takes the manifests stored with revision 1, applies them, and records the result as revision 3. Each revision is its own Secret in `default`, so the history only grows, up to Helm's limit on kept revisions, and you can roll back the rollback.
->
-> **Why it matters:** the history is an audit trail of every change to the release, and any recorded revision can be restored with one command.
+> **Success:** Checkpoint: the limit is back to `6Gi`, and the history has three revisions; the third is `deployed`, with the description `Rollback to 1`.
 
 <div align="center">
 <figure>
@@ -315,13 +328,21 @@
 </figure>
 </div>
 
+> **Under the hood:**
+>
+> #### A rollback is a new revision
+>
+> `helm rollback pentaho 1` doesn't delete revision 2. It takes the manifests stored with revision 1, applies them, and records the result as revision 3. Each revision is its own Secret in `default`, so the history only grows, up to Helm's limit on kept revisions, and you can roll back the rollback.
+>
+> **Why it matters:** the history is an audit trail of every change to the release, and any recorded revision can be restored with one command.
+
 8. List the Secrets that hold the release's revisions:
 
    ```bash
    kubectl get secrets -n default -l owner=helm,name=pentaho
    ```
 
-> **Success:** Checkpoint: the limit is back to `6Gi`, and the history has three revisions; the third is `deployed`, with the description `Rollback to 1`. The Secrets are `sh.helm.release.v1.pentaho.v1`, `.v2` and `.v3`.
+> **Success:** Checkpoint: the Secrets are `sh.helm.release.v1.pentaho.v1`, `.v2` and `.v3`.
 
 <div align="center">
 <figure>
@@ -414,13 +435,13 @@ The pod asks for `localhost/pentaho/pentaho-server:11.0.0.3-312`, from `pentaho.
 <details>
 <summary>helm uninstall says the release is not found</summary>
 
-The release is in another namespace than the one you named. `helm list -A` shows where it is; uninstall it with that namespace, for example `helm uninstall pentaho -n default`.
+The release is in a different namespace from the one you named. `helm list -A` shows where it is; uninstall it with that namespace, for example `helm uninstall pentaho -n default`.
 
 </details>
 
 ## Lab Files
 
-Click a file to download. For `.ktr` and `.kjb` files, **Open in Pentaho Data Integration** launches Pentaho Data Integration with the file loaded. If Pentaho Data Integration is already running, the path is copied to your clipboard — switch to Pentaho Data Integration and press `Ctrl+O`, `Ctrl+V`, `Enter`.
+Click a file to download.
 
 The chart's metadata, its values and the templates this workshop discusses:
 

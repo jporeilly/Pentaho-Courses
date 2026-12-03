@@ -10,11 +10,11 @@
 >
 > * Learn how the guide works: steps, copy buttons, the assistant
 > * Meet the lab: one Ubuntu machine with Podman, K3s and Helm
-> * Check it with the live panel, or set it up on your own machine with one script
+> * Set up the lab with one script, then check it with the live panel
 >
 > **Prerequisites:** the Linux command line (`bash`, `sudo`, a text editor), and what a container image and a container are
 >
-> **Estimated Time:** 5 minutes on a lab VM; 15 minutes to set up your own machine
+> **Estimated time:** 15 minutes
 
 ## Meet your lab guide
 
@@ -41,7 +41,7 @@ starts in the first workshop.)
 ## Copy code with one click
 
 Every code block has a **copy button** — hover over the block and select
-it, then paste into your terminal. Try it:
+the button, then paste into your terminal. Try it:
 
 ```bash
 podman --version
@@ -52,7 +52,7 @@ podman --version
 The workshops run on your lab machine, an **Ubuntu 24.04 LTS** machine
 with this guide on it. You work in a terminal there: open one with
 `Ctrl+Alt+T`. Every workshop copies its project from the guide to your
-home folder with one command, then works on it there.
+home folder with `cp`, then works on it there.
 
 The machine has what the workshops use:
 
@@ -60,6 +60,19 @@ The machine has what the workshops use:
 * **K3s**, a single-node Kubernetes, with `kubectl` set up for your user. The K3s and Helm workshops deploy to it.
 * **Helm 3**, for the Helm workshop.
 * **The Pentaho Server archive**, `pentaho-server-ee-11.0.0.3-312.zip`, in `~/Downloads`: the image build stages it.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-lab-machine.png" alt="The lab machine: an Ubuntu 24.04 machine with this guide, a terminal, a browser and the archive in Downloads; rootless Podman with its image store and podman-compose; K3s with containerd, kubectl and Helm; the image crosses from Podman to containerd through podman save piped into sudo k3s ctr images import; setup-con-lab.sh installs and checks all of it once" width="800">
+<figcaption>One machine, two container runtimes</figcaption>
+</figure>
+</div>
+
+Read the diagram from the top: you work in the terminal, and the
+commands you run there drive two separate runtimes. Podman, as your own
+user, builds the image and runs the Compose stack. K3s keeps its own
+image store, containerd, so the K3s workshop copies the image across
+before it deploys.
 
 ## Set up the lab
 
@@ -77,7 +90,7 @@ from the folder you saved it in:
 sudo bash setup-con-lab.sh
 ```
 
-> **Success:** Checkpoint: the script ends with `The lab is ready.` and a line each for Podman, K3s, kubectl, Helm and the archive.
+> **Success:** Checkpoint: the script ends with `The lab is ready.` and a line each for Podman, podman-compose, K3s, kubectl, Helm and the archive.
 
 <div align="center">
 <figure>
@@ -181,8 +194,8 @@ works even when the machine is offline.
 
 Each section starts with an **overview page** (<span data-icon="page"></span> — background reading,
 no checkboxes) followed by **hands-on workshops** (<span data-icon="workshop"></span> — tracked steps).
-The image you build in the first workshop runs in every later one: with
-Podman Compose, then on K3s, then from a Helm chart. Head to the first
+The first workshop builds the Pentaho Server image; the later ones run
+the same server with Podman Compose, then on K3s, then from a Helm chart. Head to the first
 section whenever you're ready.
 
 ## The exam
@@ -192,7 +205,7 @@ checks what you have picked up: 30 questions drawn from a pool of 35,
 on the image, Compose, K3s and Helm. It is
 open-book — take your time, browse any section to refresh your memory,
 or ask the assistant. Your answers are saved as you go, so leaving the
-page to look something up is fine, and the explanations show afterwards
+page to look something up is fine, and the explanations show afterward
 so you can learn from anything you missed. The pass mark is **80%**.
 
 ## Troubleshooting <!-- no-step -->
@@ -201,7 +214,7 @@ so you can learn from anything you missed. The pass mark is **80%**.
 
 <summary>"/usr/bin/env: 'bash\r': No such file or directory"</summary>
 
-A script reached the host with Windows line endings, from a copy of the
+A script reached your lab machine with Windows line endings, from a copy of the
 course made before it pinned them to LF. Each workshop's troubleshooting
 gives the `sed -i 's/\r$//'` line for its own scripts.
 
@@ -227,8 +240,8 @@ grep KUBECONFIG ~/.bashrc
 
 Check what is free with `free -g`. Each workshop stops its stack before
 the next one starts: if an earlier one still runs, stop it. `podman ps`
-lists the Compose and smoke-test containers, `kubectl get pods -A` what
-runs in K3s.
+lists the Compose and smoke-test containers, and `kubectl get pods -A` lists
+what runs in K3s.
 
 </details>
 

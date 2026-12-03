@@ -37,29 +37,73 @@
    ```bash
    CONTENT=~/.local/share/com.pentaho.content-manager/content
    cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL" ~/Pentaho-Server-PostgreSQL
+   ls ~/Pentaho-Server-PostgreSQL
    ```
+
+> **Success:** Checkpoint: `~/Pentaho-Server-PostgreSQL` holds `compose.yaml`, `deploy.sh`, `image`, `scripts`, `softwareOverride`, `db_init_postgres`, `postgres-config`, `vault` and the project's guides.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-copy.png" alt="Terminal: the Compose project copied to the home folder, and ls listing compose.yaml, deploy.sh, image, scripts, softwareOverride, db_init_postgres and the project's other files" width="800">
+<figcaption>The Compose project in your home folder</figcaption>
+</figure>
+</div>
 
 2. Go to the project and make its scripts executable. The `vault-init` container runs `scripts/vault-init.sh` straight from the folder you mount.
 
    ```bash
    cd ~/Pentaho-Server-PostgreSQL
    chmod +x deploy.sh scripts/*.sh image/entrypoint/docker-entrypoint.sh
+   ls -l deploy.sh scripts/ image/entrypoint/
    ```
+
+> **Success:** Checkpoint: `deploy.sh`, the scripts in `scripts/` and `docker-entrypoint.sh` show `-rwxrwxr-x`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-chmod.png" alt="Terminal: chmod +x on deploy.sh, the scripts and the entrypoint, then ls -l showing them with the x permission bits" width="800">
+<figcaption>The scripts made executable</figcaption>
+</figure>
+</div>
 
 3. Stage the archive you used in the image build. The project expects it in `image/stagedArtifacts/`, a folder it doesn't ship.
 
    ```bash
    mkdir -p image/stagedArtifacts
    cp ~/pentaho-image/stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip image/stagedArtifacts/
+   ls -lh image/stagedArtifacts/
    ```
+
+> **Success:** Checkpoint: `image/stagedArtifacts/` lists `pentaho-server-ee-11.0.0.3-312.zip`, at `1.1G`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-stage.png" alt="Terminal: the archive copied into image/stagedArtifacts, and ls -lh listing pentaho-server-ee-11.0.0.3-312.zip at 1.1G" width="800">
+<figcaption>The archive staged for the Compose build</figcaption>
+</figure>
+</div>
 
 4. Create `.env` from the template:
 
    ```bash
    cp .env.template .env
+   ls -a
    ```
 
-5. Open `.env` in a text editor and check these values. Keep them as they are.
+> **Success:** Checkpoint: `ls -a` lists `.env` next to `.env.template`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-env.png" alt="Terminal: cp .env.template .env, then ls -a listing .env next to .env.template and the project's files" width="800">
+<figcaption>The stack's settings file</figcaption>
+</figure>
+</div>
+
+5. Open `.env` in a text editor, such as `nano`, and check these values. Keep them as they are, and close the editor (`Ctrl+X` in `nano`).
+
+   ```bash
+   nano .env
+   ```
 
 | Setting                                 | Value                                         | Used for                                                                 |
 | --------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
@@ -78,20 +122,27 @@
 
 `PENTAHO_MIN_MEMORY` and `PENTAHO_MAX_MEMORY` reach the container as environment variables, but the server's start doesn't use them: the image's command, the archive's `start-pentaho.sh`, sets `-Xms2048m -Xmx6144m` itself.
 
-6. Create the secret file the compose file reads for the PostgreSQL superuser. Keep the value `password`: it must match `POSTGRES_PASSWORD` in `.env`, and the repository scripts need it (see the panel in part 3).
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-env-nano.png" alt="nano with the Compose project's .env open: PENTAHO_VERSION, the image name and tag, and the PostgreSQL settings, with their comments" width="800">
+<figcaption>The stack's settings in nano</figcaption>
+</figure>
+</div>
+
+6. Create the secret file the compose file reads for the PostgreSQL superuser, and list its folder. Keep the value `password`: it must match `POSTGRES_PASSWORD` in `.env`, and the repository scripts need it (see the panel in part 3).
 
    ```bash
    mkdir -p secrets
    echo "password" > secrets/postgres_password.txt
-   ls image/stagedArtifacts secrets
+   ls secrets
    ```
 
-> **Success:** Checkpoint: `image/stagedArtifacts` lists `pentaho-server-ee-11.0.0.3-312.zip`, and `secrets` lists `postgres_password.txt`.
+> **Success:** Checkpoint: `secrets` lists `postgres_password.txt`.
 
 <div align="center">
 <figure>
-<img src="../_assets/images/con-05-prepare.png" alt="Terminal: the project copied to ~/Pentaho-Server-PostgreSQL, its scripts made executable, the archive staged in image/stagedArtifacts, .env created from the template and the secret file written; ls lists pentaho-server-ee-11.0.0.3-312.zip and postgres_password.txt" width="800">
-<figcaption>The project prepared: archive, .env and secret</figcaption>
+<img src="../_assets/images/con-05-prepare.png" alt="Terminal: mkdir -p secrets, the password written to secrets/postgres_password.txt, and ls secrets listing postgres_password.txt" width="800">
+<figcaption>The PostgreSQL superuser's secret file</figcaption>
 </figure>
 </div>
 
@@ -141,6 +192,8 @@ The output includes each `podman` command that `podman compose` runs. When the s
    podman logs pentaho-vault-init
    ```
 
+> **Success:** Checkpoint: the log ends with `Vault Initialization Complete!`, with the root token, role ID and secret ID shown masked. The log holds every run of the job, and the second, started with the server, also shows `{"errors":["path is already in use at approle/"]}`: AppRole was enabled by the first run, Vault refuses to enable it twice, and the job carries on.
+
 <div align="center">
 <figure>
 <img src="../_assets/images/con-05-vault-init.png" alt="Terminal: the end of the vault-init job's log: the secret stored, the AppRole pentaho created, and Vault Initialization Complete! with the root token, role ID and secret ID masked" width="800">
@@ -164,7 +217,7 @@ The output includes each `podman` command that `podman compose` runs. When the s
    podman ps -a --format "{{.Names}}  {{.Status}}"
    ```
 
-> **Success:** Checkpoint: `pentaho-vault`, `pentaho-postgres` and `pentaho-server` are `Up` and, once their health checks pass, `(healthy)`. `pentaho-vault-init` has `Exited (0)`: its log ended with `Vault Initialization Complete!`, with the root token, role ID and secret ID shown masked. The log holds every run of the job, and the second, started with the server, also shows `{"errors":["path is already in use at approle/"]}`: AppRole was enabled by the first run, Vault refuses to enable it twice, and the job carries on.
+> **Success:** Checkpoint: `pentaho-vault`, `pentaho-postgres` and `pentaho-server` are `Up` and, once their health checks pass, `(healthy)`. `pentaho-vault-init` has `Exited (0)`.
 
 <div align="center">
 <figure>
@@ -238,6 +291,8 @@ The output includes each `podman` command that `podman compose` runs. When the s
    podman logs pentaho-postgres 2>&1 | grep -E "running /docker-entrypoint-initdb.d/|init process complete"
    ```
 
+> **Success:** Checkpoint: one `running /docker-entrypoint-initdb.d/` line per script, `1_create_jcr_postgresql.sql` to `5_pentaho_mart_postgresql.sql`, and `PostgreSQL init process complete; ready for start up.`
+
 <div align="center">
 <figure>
 <img src="../_assets/images/con-05-initdb.png" alt="Terminal: grep finds a running /docker-entrypoint-initdb.d line for each of the five scripts, then PostgreSQL init process complete; ready for start up." width="800">
@@ -262,6 +317,8 @@ The output includes each `podman` command that `podman compose` runs. When the s
    podman exec pentaho-server ls -ld /home/pentaho/.kettle /home/pentaho/.pentaho
    ```
 
+> **Success:** Checkpoint: on the host, both `config` folders belong to a number such as `104999`; in the container, to `pentaho`.
+
 <div align="center">
 <figure>
 <img src="../_assets/images/con-05-owners.png" alt="Terminal: on the host, ls -ldn shows config/.kettle and config/.pentaho owned by the number 104999; in the container, ls -ld shows /home/pentaho/.kettle and /home/pentaho/.pentaho owned by pentaho" width="800">
@@ -279,7 +336,14 @@ The output includes each `podman` command that `podman compose` runs. When the s
 
 6. Open `http://localhost:8090/pentaho` in a browser and sign in as `admin` with the password `password`.
 
-> **Success:** Checkpoint: `grep` found one `running /docker-entrypoint-initdb.d/` line per script, `1_create_jcr_postgresql.sql` to `5_pentaho_mart_postgresql.sql`, and `PostgreSQL init process complete; ready for start up.` On the host, both `config` folders belong to a number such as `104999`; in the container, to `pentaho`. After you sign in, the Pentaho User Console opens on **Licenses**, as in the image workshop, until you add a license with **+**.
+> **Success:** Checkpoint: after you sign in, the console opens on **Licenses**, as in the image workshop, until you add a license with **+**.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-signed-in.png" alt="The Pentaho User Console at localhost:8090 after admin signs in: the Licenses page with Missing or expired license and an empty license table" width="800">
+<figcaption>Signed in to the Compose stack's server</figcaption>
+</figure>
+</div>
 
 ### 4. Stop and Start
 
@@ -296,7 +360,7 @@ The output includes each `podman` command that `podman compose` runs. When the s
    podman volume ls --format "{{.Name}}"
    ```
 
-> **Success:** Checkpoint: `podman ps` lists none of the four containers, and the volume list still has four names ending `_vault_data`, `_pentaho_postgres_data`, `_pentaho_solutions` and `_pentaho_data`.
+> **Success:** Checkpoint: `podman compose down` removed all four containers, and the volume list still has four names ending `_vault_data`, `_pentaho_postgres_data`, `_pentaho_solutions` and `_pentaho_data`.
 
 <div align="center">
 <figure>
@@ -312,6 +376,15 @@ The output includes each `podman` command that `podman compose` runs. When the s
    ```bash
    podman compose up -d
    ```
+
+> **Success:** Checkpoint: `podman compose up -d` starts the four containers again and prints their IDs, with no build.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-up.png" alt="Terminal: podman compose up -d prints podman-compose's version lines, then the IDs of the four containers it starts again, with no build" width="800">
+<figcaption>The stack started again</figcaption>
+</figure>
+</div>
 
 3. Check what PostgreSQL and the Vault job did this time:
 
@@ -335,7 +408,7 @@ The output includes each `podman` command that `podman compose` runs. When the s
 
 <div align="center">
 <figure>
-<img src="../_assets/images/con-05-login-again.png" alt="Terminal: the server logged Server startup in again, and the session API answers 200 and admin for the admin user: the repository kept the users" width="800">
+<img src="../_assets/images/con-05-signed-in-again.png" alt="The Pentaho User Console at localhost:8090 after the stack came back: admin signs in and the Licenses page opens, as before the restart" width="800">
 <figcaption>admin signs in after down and up</figcaption>
 </figure>
 </div>
@@ -358,9 +431,25 @@ The output includes each `podman` command that `podman compose` runs. When the s
 ## Troubleshooting <!-- no-step -->
 
 <details>
+<summary>Starting the workshop again: rm says "Permission denied", and cp puts the project inside the old one</summary>
+
+The server's `config` folders belong to the container's `pentaho` user, which rootless Podman maps to a number such as `104999` on the host, so your own `rm -rf` can't delete them. Then `cp -r` copies the project into the folder that is left, as `~/Pentaho-Server-PostgreSQL/Pentaho-Server-PostgreSQL`. Stop the stack, delete the folder through the same mapping, and copy the project again:
+
+```bash
+cd ~/Pentaho-Server-PostgreSQL
+podman compose down -v
+cd ~
+podman unshare rm -rf ~/Pentaho-Server-PostgreSQL
+```
+
+`down -v` also deletes the volumes, so the next deployment builds the repository and Vault from scratch.
+
+</details>
+
+<details>
 <summary>"/usr/bin/env: 'bash\r': No such file or directory"</summary>
 
-The scripts reached the host with Windows line endings, from a copy of the course made before it pinned them to LF. Convert them and run the script again:
+The scripts reached your lab machine with Windows line endings, from a copy of the course made before it pinned them to LF. Convert them and run the script again:
 
 ```bash
 cd ~/Pentaho-Server-PostgreSQL
@@ -399,7 +488,7 @@ Find what holds it, for example `ss -tuln | grep 5432`. Stop it, or change `POST
 
 ## Lab Files
 
-Click a file to download. For `.ktr` and `.kjb` files, **Open in Pentaho Data Integration** launches Pentaho Data Integration with the file loaded. If Pentaho Data Integration is already running, the path is copied to your clipboard — switch to Pentaho Data Integration and press `Ctrl+O`, `Ctrl+V`, `Enter`.
+Click a file to download.
 
 The deployment, its configuration template and its script:
 

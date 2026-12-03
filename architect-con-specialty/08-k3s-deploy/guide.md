@@ -4,7 +4,7 @@
 >
 > #### Workshop - Deploy to K3s
 >
-> Run the same Pentaho Server image on K3s. `deploy.sh` imports the image into the cluster, then applies the manifests in order: a namespace, a secret, two ConfigMaps, persistent volume claims, PostgreSQL, the Pentaho Server and an ingress. You reach the server through a port-forward, then remove everything with `destroy.sh`.
+> Run the same Pentaho Server image on K3s. `deploy.sh` imports the image into the cluster, then applies the manifests in order: a namespace, a Secret, two ConfigMaps, persistent volume claims, PostgreSQL, the Pentaho Server and an ingress. You reach the server through a port-forward, then remove everything with `destroy.sh`.
 >
 > **What you'll do**
 >
@@ -56,6 +56,15 @@
    ./build.sh
    ```
 
+> **Success:** Checkpoint: the build ends with `All done!`, after its next steps.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-08-rebuild.png" alt="Terminal: the end of ./build.sh in the image-build project: its next steps, to load the image into K3s, push it, deploy it and monitor the pods, then All done!" width="800">
+<figcaption>The image rebuilt from the image-build project</figcaption>
+</figure>
+</div>
+
 > **Under the hood:**
 >
 > #### Two Containerfiles, one tag
@@ -70,12 +79,12 @@
    podman run --rm --entrypoint ls pentaho/pentaho-server:11.0.0.3-312 /docker-entrypoint-init
    ```
 
-> **Success:** Checkpoint: the build ended with `All done!`, and `ls` lists `2_repository` and `4_others`.
+> **Success:** Checkpoint: `ls` lists `2_repository` and `4_others`.
 
 <div align="center">
 <figure>
-<img src="../_assets/images/con-08-baked.png" alt="Terminal: the end of ./build.sh, Image built successfully and All done!, then podman run lists 2_repository and 4_others in /docker-entrypoint-init" width="800">
-<figcaption>The K3s build, with its configuration baked in</figcaption>
+<img src="../_assets/images/con-08-baked.png" alt="Terminal: podman run lists 2_repository and 4_others in /docker-entrypoint-init: the configuration baked into the image" width="800">
+<figcaption>The configuration baked in</figcaption>
 </figure>
 </div>
 
@@ -84,16 +93,36 @@
    ```bash
    CONTENT=~/.local/share/com.pentaho.content-manager/content
    cp -r "$CONTENT/08-k3s-deploy/files" ~/Pentaho-K3s-PostgreSQL
+   ls ~/Pentaho-K3s-PostgreSQL
    ```
+
+> **Success:** Checkpoint: `~/Pentaho-K3s-PostgreSQL` holds `deploy.sh`, `destroy.sh`, `manifests`, `scripts`, `db_init_postgres`, a `Makefile` and two guides.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-08-copy.png" alt="Terminal: the K3s project copied to the home folder, and ls listing deploy.sh, destroy.sh, manifests, scripts and the project's documents" width="800">
+<figcaption>The K3s project in your home folder</figcaption>
+</figure>
+</div>
 
 5. Go to the project and make its scripts executable:
 
    ```bash
    cd ~/Pentaho-K3s-PostgreSQL
    chmod +x deploy.sh destroy.sh scripts/*.sh
+   ls -l deploy.sh destroy.sh scripts/
    ```
 
-6. Create the secret manifest. Both Deployments read the PostgreSQL password from the key `postgres-password` of the secret `postgres-secrets`, and `deploy.sh` applies `manifests/secrets/secrets.yaml`, which the project leaves for you to create. The command writes the file without touching the cluster.
+> **Success:** Checkpoint: `deploy.sh`, `destroy.sh` and the scripts in `scripts/` show `-rwxrwxr-x`; the `README.md` there stays `-rw-rw-r--`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-08-chmod.png" alt="Terminal: chmod +x on deploy.sh, destroy.sh and the scripts, then ls -l showing them with the x permission bits" width="800">
+<figcaption>The scripts made executable</figcaption>
+</figure>
+</div>
+
+6. Create the secret manifest. Both Deployments read the PostgreSQL password from the key `postgres-password` of the Secret `postgres-secrets`, and `deploy.sh` applies `manifests/secrets/secrets.yaml`, which the project leaves for you to create. The command writes the file without touching the cluster.
 
    ```bash
    mkdir -p manifests/secrets
@@ -164,6 +193,13 @@
 > The `pentaho-server` pod first runs the init container `wait-for-postgres`, a `docker.io/library/busybox:1.36` that loops on `nc -z postgres 5432`. Then the server container starts with three HTTP probes on `/pentaho/Login`. The startup probe begins after 60 seconds and allows 30 failures, 10 seconds apart; until it succeeds, Kubernetes runs neither of the others. The readiness probe keeps the pod out of the `pentaho-server` Service until the page answers, and the liveness probe restarts the container if it stops answering five times in a row.
 >
 > **Why it matters:** the server needs minutes to start. Without the startup probe, a liveness probe sized for a running server would kill it halfway through its first start, again and again.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-08-watch.png" alt="Terminal: kubectl get pods -n pentaho -w as the pods start: postgres Running 1/1, and pentaho-server moving from Init:0/1 to PodInitializing and Running 0/1" width="800">
+<figcaption>The pods starting</figcaption>
+</figure>
+</div>
 
 4. When `pentaho-server` shows `1/1` under `READY`, press `Ctrl+C` to stop watching. The deployment script puts this at 3 to 5 minutes.
 
@@ -272,6 +308,13 @@
    kubectl port-forward -n pentaho svc/pentaho-server 8080:8080
    ```
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-08-forward.png" alt="Terminal: kubectl port-forward prints Forwarding from 127.0.0.1:8080 -&gt; 8080 and Forwarding from [::1]:8080 -&gt; 8080, and keeps running" width="800">
+<figcaption>The port-forward, waiting for the browser</figcaption>
+</figure>
+</div>
+
 2. Open the Pentaho User Console with the button below, or at `http://localhost:8080/pentaho` in a browser on the lab machine, and sign in as `admin` with the password `password`.
 
 <button data-launch="puc">Start the Pentaho User Console</button>
@@ -316,7 +359,7 @@
 
 > **Danger:** the last line, `kubectl delete namespace pentaho`, deletes everything left in the namespace, including the repository database on `postgres-data-pvc`. `--keep-data` doesn't change that: it skips deleting the claims one by one, but the namespace still goes.
 
-5. Remove the deployment. When the script asks `Are you sure you want to continue? (y/N)`, press `y`.
+5. Remove the deployment. When the script asks `Are you sure you want to continue? (y/N)`, enter `y`.
 
    ```bash
    ./destroy.sh
@@ -352,7 +395,7 @@ A manifest of your own that names the image `pentaho/pentaho-server`, without `l
 <details>
 <summary>"/usr/bin/env: 'bash\r': No such file or directory"</summary>
 
-The scripts reached the host with Windows line endings, from a copy of the course made before it pinned them to LF. Convert them and run the script again:
+The scripts reached your lab machine with Windows line endings, from a copy of the course made before it pinned them to LF. Convert them and run the script again:
 
 ```bash
 cd ~/Pentaho-K3s-PostgreSQL
@@ -377,7 +420,7 @@ Read why: `kubectl describe pod -n pentaho -l app=pentaho-server` lists the prob
 
 ## Lab Files
 
-Click a file to download. For `.ktr` and `.kjb` files, **Open in Pentaho Data Integration** launches Pentaho Data Integration with the file loaded. If Pentaho Data Integration is already running, the path is copied to your clipboard — switch to Pentaho Data Integration and press `Ctrl+O`, `Ctrl+V`, `Enter`.
+Click a file to download.
 
 The scripts that deploy and remove the stack:
 

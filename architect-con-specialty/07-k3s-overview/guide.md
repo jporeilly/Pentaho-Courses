@@ -61,6 +61,7 @@ starts.
 ## Raw manifests, then Helm
 
 The K3s workshop applies these files one by one. The Helm workshop
-installs the same objects from the `pentaho` chart as one release,
+installs the same objects, less the server's two unused volume claims, from
+the `pentaho` chart as one release,
 with the settings in `values.yaml`, so a change is an upgrade you can
 roll back.

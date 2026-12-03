@@ -38,14 +38,34 @@
    CONTENT=~/.local/share/com.pentaho.content-manager/content
    cp -r "$CONTENT/03-image-build/files/pentaho-image" ~/pentaho-image
    cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL/db_init_postgres" ~/pentaho-image/
+   ls ~/pentaho-image
    ```
+
+> **Success:** Checkpoint: `~/pentaho-image` holds the project: `build.sh`, `Containerfile`, `entrypoint`, `softwareOverride`, `stagedArtifacts`, `test-compose.yml` and three guides, and the `db_init_postgres` folder the last command added.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-copy.png" alt="Terminal: the image-build project and the repository scripts copied to the home folder, and ls ~/pentaho-image listing the project's files and folders, db_init_postgres among them" width="800">
+<figcaption>The project in your home folder</figcaption>
+</figure>
+</div>
 
 2. Go to the project and make its scripts executable. The build copies the entrypoint scripts into the image with the permissions they have here.
 
    ```bash
    cd ~/pentaho-image
    chmod +x build.sh entrypoint/*.sh
+   ls -l build.sh entrypoint/
    ```
+
+> **Success:** Checkpoint: `build.sh` and the scripts in `entrypoint/`, `docker-entrypoint.sh` and `start-pentaho-docker.sh`, show `-rwxrwxr-x`: the `x` bits are set.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-chmod.png" alt="Terminal: chmod +x on build.sh and the entrypoint scripts, then ls -l showing them with the x permission bits" width="800">
+<figcaption>The scripts made executable</figcaption>
+</figure>
+</div>
 
 3. Copy the archive into `stagedArtifacts/`. The command assumes the archive is in `~/Downloads`; change the first path if you saved it elsewhere.
 
@@ -58,7 +78,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/con-03-stage.png" alt="Terminal: the project and the repository scripts copied to ~/pentaho-image, the scripts made executable, the archive copied into stagedArtifacts, and ls -lh listing README.md and pentaho-server-ee-11.0.0.3-312.zip at 1.1G" width="800">
+<img src="../_assets/images/con-03-stage.png" alt="Terminal: the archive copied into stagedArtifacts, and ls -lh listing README.md and pentaho-server-ee-11.0.0.3-312.zip at 1.1G" width="800">
 <figcaption>The archive staged for the build</figcaption>
 </figure>
 </div>
@@ -77,9 +97,23 @@ The project stages no PostgreSQL JDBC driver: the archive already carries one, `
 
    ```bash
    cp .env.example .env
+   ls -a
    ```
 
-2. Open `.env` in a text editor and check these values. Keep them as they are.
+> **Success:** Checkpoint: `ls -a` lists `.env` next to `.env.example`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-env.png" alt="Terminal: cp .env.example .env, then ls -a listing .env next to .env.example and the project's files" width="800">
+<figcaption>The build settings file</figcaption>
+</figure>
+</div>
+
+2. Open `.env` in a text editor, such as `nano`, and check these values. Keep them as they are, and close the editor (`Ctrl+X` in `nano`).
+
+   ```bash
+   nano .env
+   ```
 
 | Setting              | Value                                  | What it does                                                        |
 | -------------------- | -------------------------------------- | ------------------------------------------------------------------- |
@@ -97,6 +131,13 @@ The project stages no PostgreSQL JDBC driver: the archive already carries one, `
 The runtime settings in the file, such as `PENTAHO_MIN_MEMORY` and `TZ`, are not build arguments: `build.sh` only prints them.
 
 The base images are named in full, registry included. Podman on Ubuntu has no default registry to search, so a short name such as `debian:trixie-slim` only works for the few images Podman knows an alias for, and `postgres:15` fails with `short-name "postgres:15" did not resolve to an alias`. Every image this course pulls is written the long way.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-env-nano.png" alt="nano with .env open: the file's header, then the first build settings, PENTAHO_VERSION=11.0.0.3-312 and EDITION=ee, each under its comment" width="800">
+<figcaption>The build settings in nano</figcaption>
+</figure>
+</div>
 
 3. Preview the build without running it:
 
@@ -140,6 +181,15 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
    ./build.sh
    ```
 
+> **Success:** Checkpoint: the build prints its `Configuration:` summary from `.env`, checks its prerequisites and finds `stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip (1.1G)`, then Podman works through the two stages' `STEP` lines. It takes a few minutes.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-build-start.png" alt="Terminal: the first lines of ./build.sh: the Configuration summary read from .env, the runtime settings and actions, then Validating prerequisites, Podman found, and Found Pentaho package stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip (1.1G)" width="800">
+<figcaption>The build starting</figcaption>
+</figure>
+</div>
+
 > **Under the hood:**
 >
 > #### Two stages: the archive is unpacked in one image and run from another
@@ -168,6 +218,13 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
    ```
 
 > **Success:** Checkpoint: one image, tag `11.0.0.3-312`. Podman shows the repository as `localhost/pentaho/pentaho-server`: it prefixes `localhost/` to a name that has no registry.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-images.png" alt="Terminal: podman images lists one image, localhost/pentaho/pentaho-server, tag 11.0.0.3-312, with its ID, age and size" width="800">
+<figcaption>The image, with the localhost/ prefix</figcaption>
+</figure>
+</div>
 
 4. Read the user, entrypoint and command the image runs with:
 
@@ -251,6 +308,8 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
    curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/pentaho/Login
    ```
 
+> **Success:** Checkpoint: `200`.
+
 <div align="center">
 <figure>
 <img src="../_assets/images/con-03-curl.png" alt="Terminal: curl asks for the sign-in page on port 8080 and prints 200" width="800">
@@ -270,7 +329,7 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
 
 5. Open `http://localhost:8080/pentaho` in a browser and sign in as `admin` with the password `password`.
 
-> **Success:** Checkpoint: `curl` printed `200`. After you sign in, the Pentaho User Console (PUC) opens on **Licenses** with *Missing or expired license.*: the image runs unlicensed until a license is added. The sign-in itself is the proof: the server found `admin` in the repository it keeps in PostgreSQL.
+> **Success:** Checkpoint: after you sign in, the Pentaho User Console (PUC) opens on **Licenses** with the message *Missing or expired license*: the image runs unlicensed until a license is added. The sign-in itself is the proof: the server found `admin` in the repository it keeps in PostgreSQL.
 
 <div align="center">
 <figure>
@@ -281,10 +340,12 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
 
 To license a server, select **+** and enter your activation code or your licensing URL. This smoke test doesn't need one.
 
-6. Stop the test stack and delete its database volume. The Compose workshop uses port 5432 too.
+6. Stop the test stack and delete its database volume, then list the containers and the image. The Compose workshop uses port 5432 too.
 
    ```bash
    podman compose -f test-compose.yml down -v
+   podman ps
+   podman images pentaho/pentaho-server
    ```
 
 > **Success:** Checkpoint: `podman ps` lists neither `pentaho-k3s-server` nor `pentaho-k3s-postgresql`. The image stays: `podman images pentaho/pentaho-server` still lists it.
@@ -305,7 +366,7 @@ Podman gives the server 10 seconds to stop and then ends it, with the warning `S
 <details>
 <summary>"/usr/bin/env: 'bash\r': No such file or directory"</summary>
 
-The scripts reached the host with Windows line endings, from a copy of the course made before it pinned them to LF. Convert them and build again:
+The scripts reached your lab machine with Windows line endings, from a copy of the course made before it pinned them to LF. Convert them and build again:
 
 ```bash
 cd ~/pentaho-image
@@ -358,7 +419,7 @@ Each run of `postgres-init` leaves an unnamed volume behind, because the `postgr
 
 ## Lab Files
 
-Click a file to download. For `.ktr` and `.kjb` files, **Open in Pentaho Data Integration** launches Pentaho Data Integration with the file loaded. If Pentaho Data Integration is already running, the path is copied to your clipboard — switch to Pentaho Data Integration and press `Ctrl+O`, `Ctrl+V`, `Enter`.
+Click a file to download.
 
 The build script, its configuration template and the image definition:
 
