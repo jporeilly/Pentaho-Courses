@@ -28,7 +28,7 @@
 <g transform="translate(88 337) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/></g>
 <text x="130" y="332" font-size="14" font-weight="700" fill="#134e4a">3 · Containers</text>
 <text x="130" y="349" font-size="12" fill="#134e4a">Podman Compose, K3s and Helm</text>
-<text x="130" y="364" font-size="12" fill="#134e4a">10 lessons · ~4h 50m</text>
+<text x="130" y="364" font-size="12" fill="#134e4a">11 lessons · ~6h 50m</text>
 <rect x="70" y="444" width="420" height="70" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="100" cy="479" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
 <g transform="translate(88 467) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></g>
