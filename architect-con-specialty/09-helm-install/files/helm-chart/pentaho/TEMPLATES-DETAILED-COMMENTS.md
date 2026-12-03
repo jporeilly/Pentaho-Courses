@@ -1229,7 +1229,7 @@ spec:
 
           # === Image Configuration ===
           image: "{{ .Values.pentaho.image.repository }}:{{ .Values.pentaho.image.tag }}"
-          # Default: pentaho/pentaho-server:11.0.0.0-237
+          # Default: pentaho/pentaho-server:11.0.0.3-312
 
           imagePullPolicy: {{ .Values.pentaho.image.pullPolicy }}
 
@@ -1397,7 +1397,7 @@ Liveness Probe (t=300s, check every 30s)
 | Value | Default | Description |
 |-------|---------|-------------|
 | `pentaho.replicas` | `1` | Number of pods |
-| `pentaho.image.tag` | `11.0.0.0-237` | Pentaho version |
+| `pentaho.image.tag` | `11.0.0.3-312` | Pentaho version |
 | `pentaho.resources.limits.memory` | `6Gi` | Max memory |
 | `pentaho.probes.startup.failureThreshold` | `30` | Startup timeout (5 min) |
 
@@ -1683,4 +1683,4 @@ kubectl port-forward -n kube-system deployment/traefik 9000:9000
 
 **Last Updated**: 2026-02-16
 **Chart Version**: 1.0.0
-**Pentaho Version**: 11.0.0.0-237
+**Pentaho Version**: 11.0.0.3-312

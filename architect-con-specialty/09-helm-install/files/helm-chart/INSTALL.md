@@ -26,7 +26,7 @@ cd ../pentaho-image
 ./build.sh
 
 # Import to K3s
-sudo k3s ctr images import pentaho-server-11.0.0.0-237.tar
+sudo k3s ctr images import pentaho-server-11.0.0.3-312.tar
 
 # Verify
 sudo k3s ctr images ls | grep pentaho

@@ -21,7 +21,7 @@
 //     of one server": the K3s image has the passes baked in).
 //   - The 1.1 GB archive and unzip never reach the image you ship
 //     (02-image-overview; 03-image-build).
-//   - The tag is pentaho/pentaho-server:11.0.0.0-237, and the server runs
+//   - The tag is pentaho/pentaho-server:11.0.0.3-312, and the server runs
 //     as pentaho, not root (02-image-overview, "Two builds of one server"
 //     and "Two stages").
 //   - build.sh then runs two tests on the new image: Java answers, and the
@@ -68,7 +68,7 @@ d.arrow({ x1: iu.cx, y1: iu.b, x2: pk.cx, y2: pk.y - 3, vertical: true, label: [
 
 // Column 3: what stays behind in the first stage, and the image itself.
 const lb = d.box({ x: 704, y: ROW[0], w: 320, h: BH, role: 'off', iconName: 'trash-2', title: 'Left behind', lines: ['the 1.1 GB archive and unzip', 'never reach the image you ship'] });
-const im = d.box({ x: 704, y: ROW[1], w: 320, h: BH, role: 'result', iconName: 'package', title: 'The image', lines: ['pentaho/pentaho-server:11.0.0.0-237', 'runs as pentaho, not root'] });
+const im = d.box({ x: 704, y: ROW[1], w: 320, h: BH, role: 'result', iconName: 'package', title: 'The image', lines: ['pentaho/pentaho-server:11.0.0.3-312', 'runs as pentaho, not root'] });
 d.arrow({ x1: iu.r, y1: iu.cy, x2: lb.x - 3, y2: lb.cy, dashed: true });
 d.arrow({ x1: pk.r, y1: pk.cy, x2: im.x - 3, y2: im.cy });
 // The tests run on the image that came out of pack.

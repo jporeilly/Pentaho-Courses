@@ -318,7 +318,7 @@ app: pentaho-server
 pentaho:
   image:
     repository: localhost/pentaho/pentaho-server
-    tag: 11.0.0.0-237
+    tag: 11.0.0.3-312
   replicas: 1
   hostname: pentaho-server
   resources:

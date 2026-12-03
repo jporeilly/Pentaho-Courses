@@ -16,7 +16,7 @@ name: pentaho
 description: A Helm chart for deploying Pentaho Business Analytics Platform with PostgreSQL on Kubernetes
 type: application
 version: 1.0.0
-appVersion: "11.0.0.0-237"
+appVersion: "11.0.0.3-312"
 keywords:
   - pentaho
   - business-intelligence

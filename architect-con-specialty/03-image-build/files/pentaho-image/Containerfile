@@ -2,7 +2,7 @@
 # Pentaho Server 11 Container Image
 # =============================================================================
 #
-# Multi-stage Containerfile for Pentaho Server 11.0.0.0-237 Enterprise Edition
+# Multi-stage Containerfile for Pentaho Server 11.0.0.3-312 Enterprise Edition
 #
 # Base Image: docker.io/library/debian:trixie-slim (official Debian from Docker Hub)
 # Java: OpenJDK 21 JRE (headless)

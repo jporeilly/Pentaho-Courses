@@ -8,7 +8,7 @@ Place your Pentaho Server package and optional plugins in this directory before 
 
 **Enterprise Edition:**
 ```
-pentaho-server-ee-11.0.0.0-237.zip
+pentaho-server-ee-11.0.0.3-312.zip
 ```
 
 **Community Edition:**
@@ -28,7 +28,7 @@ The following plugins are automatically detected and installed if present:
 
 ### 1. Pentaho Analyzer (PAZ)
 ```
-paz-plugin-ee-11.0.0.0-237.zip
+paz-plugin-ee-11.0.0.3-312.zip
 ```
 
 **Description**: Interactive OLAP analysis and visualization
@@ -37,7 +37,7 @@ paz-plugin-ee-11.0.0.0-237.zip
 
 ### 2. Pentaho Interactive Reporting (PIR)
 ```
-pir-plugin-ee-11.0.0.0-237.zip
+pir-plugin-ee-11.0.0.3-312.zip
 ```
 
 **Description**: Pixel-perfect report designer
@@ -46,7 +46,7 @@ pir-plugin-ee-11.0.0.0-237.zip
 
 ### 3. Pentaho Dashboard Designer (PDD)
 ```
-pdd-plugin-ee-11.0.0.0-237.zip
+pdd-plugin-ee-11.0.0.3-312.zip
 ```
 
 **Description**: Dashboard creation and customization
@@ -60,10 +60,10 @@ After placing files, this directory should look like:
 ```
 stagedArtifacts/
 ├── README.md (this file)
-├── pentaho-server-ee-11.0.0.0-237.zip       # Required
-├── paz-plugin-ee-11.0.0.0-237.zip           # Optional
-├── pir-plugin-ee-11.0.0.0-237.zip           # Optional
-└── pdd-plugin-ee-11.0.0.0-237.zip           # Optional
+├── pentaho-server-ee-11.0.0.3-312.zip       # Required
+├── paz-plugin-ee-11.0.0.3-312.zip           # Optional
+├── pir-plugin-ee-11.0.0.3-312.zip           # Optional
+└── pdd-plugin-ee-11.0.0.3-312.zip           # Optional
 ```
 
 ## Verification
@@ -78,7 +78,7 @@ ls -lh pentaho-server-*.zip
 ls -lh *-plugin-*.zip 2>/dev/null || echo "No plugins found (optional)"
 
 # Verify file integrity (if checksums provided)
-sha256sum pentaho-server-ee-11.0.0.0-237.zip
+sha256sum pentaho-server-ee-11.0.0.3-312.zip
 ```
 
 ## Download Sources
@@ -99,10 +99,10 @@ Ensure all components match the same version:
 
 | Component | Version | Required |
 |-----------|---------|----------|
-| Pentaho Server | 11.0.0.0-237 | Yes |
-| PAZ Plugin | 11.0.0.0-237 | No |
-| PIR Plugin | 11.0.0.0-237 | No |
-| PDD Plugin | 11.0.0.0-237 | No |
+| Pentaho Server | 11.0.0.3-312 | Yes |
+| PAZ Plugin | 11.0.0.3-312 | No |
+| PIR Plugin | 11.0.0.3-312 | No |
+| PDD Plugin | 11.0.0.3-312 | No |
 
 **Mismatched versions may cause compatibility issues!**
 
@@ -113,7 +113,7 @@ The Containerfile uses these build arguments:
 ```dockerfile
 # Main package name pattern
 ARG PENTAHO_INSTALLER_NAME=pentaho-server-ee  # or pentaho-server-ce
-ARG PENTAHO_VERSION=11.0.0.0-237
+ARG PENTAHO_VERSION=11.0.0.3-312
 
 # Plugin patterns (auto-detected if files exist)
 ARG FILE_PAZ=paz-plugin-ee-${PENTAHO_VERSION}.zip
@@ -157,7 +157,7 @@ podman build \
 
 **Error:**
 ```
-File pentaho-server-ee-11.0.0.0-237.zip Not Found
+File pentaho-server-ee-11.0.0.3-312.zip Not Found
 ```
 
 **Solution:**
@@ -165,7 +165,7 @@ File pentaho-server-ee-11.0.0.0-237.zip Not Found
 2. Check filename matches exactly (case-sensitive)
 3. Ensure file is not corrupted:
    ```bash
-   unzip -t pentaho-server-ee-11.0.0.0-237.zip
+   unzip -t pentaho-server-ee-11.0.0.3-312.zip
    ```
 
 ### Issue: Wrong Version
@@ -188,10 +188,10 @@ ls -1 *.zip
 ```bash
 # Re-download file
 # Verify integrity
-unzip -t pentaho-server-ee-11.0.0.0-237.zip
+unzip -t pentaho-server-ee-11.0.0.3-312.zip
 
 # Check file size matches expected
-ls -lh pentaho-server-ee-11.0.0.0-237.zip
+ls -lh pentaho-server-ee-11.0.0.3-312.zip
 ```
 
 ## Additional Resources
@@ -207,5 +207,5 @@ ls -lh pentaho-server-ee-11.0.0.0-237.zip
 Once files are in place:
 ```bash
 cd ..
-podman build -t pentaho/pentaho-server:11.0.0.0-237 .
+podman build -t pentaho/pentaho-server:11.0.0.3-312 .
 ```

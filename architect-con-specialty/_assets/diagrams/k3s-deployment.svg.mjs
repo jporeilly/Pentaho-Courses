@@ -6,7 +6,7 @@
 //   - K3s runs containers with containerd, its own image store apart from
 //     Podman's. deploy.sh copies the image across with podman save piped
 //     into sudo k3s ctr images import; containerd keeps the name
-//     localhost/pentaho/pentaho-server:11.0.0.0-237, and the Deployment
+//     localhost/pentaho/pentaho-server:11.0.0.3-312, and the Deployment
 //     asks for exactly it with imagePullPolicy: IfNotPresent
 //     (07-k3s-overview, "The image"; 08-k3s-deploy, part 2).
 //   - local-path is the default storage class: a volume claim becomes a
@@ -45,7 +45,7 @@ const COL = [52, 380, 708];
 // Top band, on the host but outside K3s: the script that drives the
 // deployment, Podman's copy of the image, and a browser.
 const ds = d.box({ x: COL[0], y: 16, w: BW, h: BH, role: 'tool', iconName: 'terminal', title: 'deploy.sh', lines: ['imports the image, then', 'applies 1 to 7 in order'] });
-const pm = d.box({ x: COL[1], y: 16, w: BW, h: BH, role: 'tool', iconName: 'package', title: "Podman's image", lines: ['localhost/pentaho/', 'pentaho-server:11.0.0.0-237'] });
+const pm = d.box({ x: COL[1], y: 16, w: BW, h: BH, role: 'tool', iconName: 'package', title: "Podman's image", lines: ['localhost/pentaho/', 'pentaho-server:11.0.0.3-312'] });
 const br = d.box({ x: COL[2], y: 16, w: BW, h: BH, role: 'browser', iconName: 'app-window', title: 'Browser or curl', lines: ["the node's address,", 'port 80'] });
 
 // The K3s panel, and its three components the deployment relies on.

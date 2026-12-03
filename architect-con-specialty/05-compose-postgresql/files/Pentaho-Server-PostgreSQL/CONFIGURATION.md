@@ -8,7 +8,7 @@ All configuration is managed through the `.env` file.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PENTAHO_VERSION` | 11.0.0.0-237 | Pentaho package version |
+| `PENTAHO_VERSION` | 11.0.0.3-312 | Pentaho package version |
 | `PENTAHO_HTTP_PORT` | 8090 | HTTP port for web interface |
 | `PENTAHO_HTTPS_PORT` | 8443 | HTTPS port (requires SSL config) |
 | `PENTAHO_MIN_MEMORY` | 2048m | JVM minimum heap size |

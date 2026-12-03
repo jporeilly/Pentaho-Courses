@@ -25,7 +25,7 @@ NC := \033[0m
 
 # Configuration
 IMAGE_NAME := pentaho/pentaho-server
-IMAGE_TAG := 11.0.0.0-237
+IMAGE_TAG := 11.0.0.3-312
 NAMESPACE := pentaho
 SUDO_PASSWORD := password
 

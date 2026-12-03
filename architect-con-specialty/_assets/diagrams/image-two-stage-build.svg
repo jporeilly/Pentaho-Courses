@@ -75,7 +75,7 @@
 <circle cx="734" cy="246" r="19" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
 <g transform="translate(722 234) scale(1)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></g>
 <text x="764" y="229" font-size="14" font-weight="700" fill="#0f172a">The image</text>
-<text x="764" y="246" font-size="12" fill="#0f172a">pentaho/pentaho-server:11.0.0.0-237</text>
+<text x="764" y="246" font-size="12" fill="#0f172a">pentaho/pentaho-server:11.0.0.3-312</text>
 <text x="764" y="261" font-size="12" fill="#0f172a">runs as pentaho, not root</text>
 <rect x="858.3" y="360" width="131.39999999999998" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="924" y="378" text-anchor="middle" font-size="12" fill="#334155">a container starts</text>

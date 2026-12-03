@@ -22,7 +22,7 @@ Edit `.env` and customize these key settings:
 
 ```bash
 # Build Configuration
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 EDITION=ee                      # ee or ce
 INCLUDE_DEMO=1                  # 1=yes, 0=no
 
@@ -88,13 +88,13 @@ PUSH_TO_REGISTRY=true
 REGISTRY_URL=docker.io
 REGISTRY_USERNAME=your-username
 REGISTRY_PASSWORD=your-token
-IMAGE_TAG=your-username/pentaho-server:11.0.0.0-237
+IMAGE_TAG=your-username/pentaho-server:11.0.0.3-312
 
 # OR Private Harbor
 REGISTRY_URL=harbor.company.com
 REGISTRY_USERNAME=admin
 REGISTRY_PASSWORD=Harbor12345
-IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
 
 # Don't load into K3s (will pull from registry instead)
 LOAD_INTO_K3S=false
@@ -116,7 +116,7 @@ spec:
     spec:
       containers:
         - name: pentaho-server
-          image: harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+          image: harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
           imagePullPolicy: Always
 ```
 
@@ -213,7 +213,7 @@ REGISTRY_URL=harbor.company.com
 
 # Deploy from registry
 kubectl set image deployment/pentaho-server \
-    pentaho-server=harbor.company.com/pentaho/pentaho-server:11.0.0.0-237 \
+    pentaho-server=harbor.company.com/pentaho/pentaho-server:11.0.0.3-312 \
     -n pentaho
 ```
 
@@ -239,7 +239,7 @@ RUN_TESTS=true
 
 ```bash
 # Manually load
-podman save pentaho/pentaho-server:11.0.0.0-237 | sudo k3s ctr images import -
+podman save pentaho/pentaho-server:11.0.0.3-312 | sudo k3s ctr images import -
 
 # Or set in .env
 LOAD_INTO_K3S=true
@@ -303,7 +303,7 @@ Here's a complete example from scratch:
 cd pentaho-image
 
 # 2. Place Pentaho package
-cp ~/Downloads/pentaho-server-ee-11.0.0.0-237.zip stagedArtifacts/
+cp ~/Downloads/pentaho-server-ee-11.0.0.3-312.zip stagedArtifacts/
 
 # 3. Create configuration
 cp .env.example .env

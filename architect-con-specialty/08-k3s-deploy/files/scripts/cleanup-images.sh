@@ -433,7 +433,7 @@ if [[ "${PENTAHO_ONLY}" == "true" ]]; then
     echo "     cd pentaho-image && ./build.sh"
     echo ""
     echo "  2. Load into K3s:"
-    echo "     podman save pentaho/pentaho-server:11.0.0.0-237 | sudo k3s ctr images import -"
+    echo "     podman save pentaho/pentaho-server:11.0.0.3-312 | sudo k3s ctr images import -"
     echo ""
 fi
 

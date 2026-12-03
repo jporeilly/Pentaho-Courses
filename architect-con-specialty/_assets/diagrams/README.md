@@ -52,7 +52,7 @@ Keep one icon per thing across the diagrams:
 | `hammer` | the build, the `Containerfile` |
 | `package-open` | the `install_unpack` stage |
 | `layers` | the `pack` stage; a Kubernetes namespace |
-| `package` | an image (`pentaho/pentaho-server:11.0.0.0-237`) |
+| `package` | an image (`pentaho/pentaho-server:11.0.0.3-312`) |
 | `container` | containers, containerd, a container start |
 | `boxes` | K3s |
 | `ship-wheel` | Helm, and a `helm` command |

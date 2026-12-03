@@ -36,7 +36,7 @@ pentaho:
     # workshop: Podman names it localhost/..., and a bare pentaho/... would
     # make Kubernetes look on Docker Hub instead
     repository: localhost/pentaho/pentaho-server
-    tag: 11.0.0.0-237
+    tag: 11.0.0.3-312
     pullPolicy: IfNotPresent
     # For private registries, create imagePullSecret:
     # kubectl create secret docker-registry registry-credentials \

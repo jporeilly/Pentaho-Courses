@@ -83,7 +83,7 @@
         "`entrypoint/`"
       ],
       "correct": 1,
-      "explanation": "The build copies everything in **`stagedArtifacts/`** into its first stage. The file name is built from `EDITION` and `PENTAHO_VERSION` in `.env` and must match exactly: `pentaho-server-ee-11.0.0.0-237.zip`. The archive is licensed, so it never ships with the course.",
+      "explanation": "The build copies everything in **`stagedArtifacts/`** into its first stage. The file name is built from `EDITION` and `PENTAHO_VERSION` in `.env` and must match exactly: `pentaho-server-ee-11.0.0.3-312.zip`. The archive is licensed, so it never ships with the course.",
       "source": "Solution Architect - Containers Specialty: Build the Image — Build the Pentaho Image: Stage the Archive"
     },
     {
@@ -159,7 +159,7 @@
       "options": [
         "`./build.sh --dry-run`",
         "`podman build --no-cache .`",
-        "`podman image inspect pentaho/pentaho-server:11.0.0.0-237`",
+        "`podman image inspect pentaho/pentaho-server:11.0.0.3-312`",
         "`./build.sh` with `RUN_TESTS=false` in `.env`"
       ],
       "correct": 0,
@@ -179,7 +179,7 @@
         "Podman adds `localhost/` to an image name that has no registry"
       ],
       "correct": 3,
-      "explanation": "An image name without a registry is a local build, and **Podman prefixes `localhost/`** to it. The tag `pentaho/pentaho-server:11.0.0.0-237` still finds it. The prefix matters later: `podman save` passes it to K3s, so the K3s manifests ask for `localhost/pentaho/pentaho-server`.",
+      "explanation": "An image name without a registry is a local build, and **Podman prefixes `localhost/`** to it. The tag `pentaho/pentaho-server:11.0.0.3-312` still finds it. The prefix matters later: `podman save` passes it to K3s, so the K3s manifests ask for `localhost/pentaho/pentaho-server`.",
       "source": "Solution Architect - Containers Specialty: Build the Image — Build the Pentaho Image: Build the Image"
     },
     {
@@ -378,7 +378,7 @@
       "id": "con-m4-q1",
       "module": "Kubernetes (K3s)",
       "bloom": "Analyze",
-      "scenario": "`podman save pentaho/pentaho-server:11.0.0.0-237 | sudo k3s ctr images import -` stores the image as `localhost/pentaho/pentaho-server:11.0.0.0-237`. A Deployment names it `pentaho/pentaho-server:11.0.0.0-237`.",
+      "scenario": "`podman save pentaho/pentaho-server:11.0.0.3-312 | sudo k3s ctr images import -` stores the image as `localhost/pentaho/pentaho-server:11.0.0.3-312`. A Deployment names it `pentaho/pentaho-server:11.0.0.3-312`.",
       "prompt": "Why does the pod show `ErrImagePull`?",
       "options": [
         "The import put the image into Podman's store rather than containerd's",
@@ -387,7 +387,7 @@
         "`imagePullPolicy: IfNotPresent` forbids the use of locally imported images"
       ],
       "correct": 2,
-      "explanation": "Kubernetes adds **`docker.io/`** to a name with no registry, so the pod asks Docker Hub for an image that was never pushed. The manifests therefore name the image exactly as Podman did, `localhost/pentaho/pentaho-server:11.0.0.0-237`, and `IfNotPresent` uses the imported copy.",
+      "explanation": "Kubernetes adds **`docker.io/`** to a name with no registry, so the pod asks Docker Hub for an image that was never pushed. The manifests therefore name the image exactly as Podman did, `localhost/pentaho/pentaho-server:11.0.0.3-312`, and `IfNotPresent` uses the imported copy.",
       "source": "Solution Architect - Containers Specialty: Kubernetes (K3s) — Deploy to K3s: Deploy"
     },
     {

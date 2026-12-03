@@ -73,6 +73,6 @@ The K3s workshops deploy this image, with the `softwareOverride` passes
 baked in, because a pod has nothing mounted at `/docker-entrypoint-init`.
 The Compose workshop builds the same server from its own
 `Containerfile` without them, and mounts its own `softwareOverride` at
-start instead. Both tag their result `pentaho/pentaho-server:11.0.0.0-237`,
+start instead. Both tag their result `pentaho/pentaho-server:11.0.0.3-312`,
 so a tag names whichever was built last: the K3s workshop rebuilds this
 one before it deploys.

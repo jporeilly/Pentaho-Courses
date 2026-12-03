@@ -302,7 +302,7 @@ helm-chart/
 ## Version Info
 
 - Chart Version: 1.0.0
-- Pentaho Version: 11.0.0.0-237
+- Pentaho Version: 11.0.0.3-312
 - PostgreSQL Version: 15
 - Kubernetes: 1.19+
 - Helm: 3.0+

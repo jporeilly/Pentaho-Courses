@@ -1,6 +1,6 @@
 # Pentaho Server 11 Compose Deployment with Podman (PostgreSQL)
 
-Complete, standalone Podman Compose deployment for Pentaho Server 11.0.0.0-237 with PostgreSQL 15 repository on Ubuntu 24.04.
+Complete, standalone Podman Compose deployment for Pentaho Server 11.0.0.3-312 with PostgreSQL 15 repository on Ubuntu 24.04.
 
 ## Table of Contents
 
@@ -22,7 +22,7 @@ Complete, standalone Podman Compose deployment for Pentaho Server 11.0.0.0-237 w
 
 This project provides a production-ready Podman Compose deployment for:
 
-- **Pentaho Server 11.0.0.0-237** (Enterprise Edition)
+- **Pentaho Server 11.0.0.3-312** (Enterprise Edition)
 - **PostgreSQL 15** with Pentaho repository databases
 
 ### Key Features
@@ -64,7 +64,7 @@ This project provides a production-ready Podman Compose deployment for:
    ```
 
 3. **Pentaho Package**
-   - Obtain `pentaho-server-ee-11.0.0.0-237.zip` from Hitachi Vantara
+   - Obtain `pentaho-server-ee-11.0.0.3-312.zip` from Hitachi Vantara
    - Place in `image/stagedArtifacts/` directory
 
 ## Quick Start
@@ -73,7 +73,7 @@ This project provides a production-ready Podman Compose deployment for:
 
 ```bash
 # Place your Pentaho package in the staged artifacts directory
-cp /path/to/pentaho-server-ee-11.0.0.0-237.zip image/stagedArtifacts/
+cp /path/to/pentaho-server-ee-11.0.0.3-312.zip image/stagedArtifacts/
 ```
 
 ### 2. Configure Environment (Optional)
@@ -161,7 +161,7 @@ Edit `.env` file to customize:
 
 ```bash
 # Pentaho Version
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 
 # PostgreSQL Configuration
 POSTGRES_PASSWORD=password          # Change for production!
@@ -277,7 +277,7 @@ Create a `.ignore` file in any directory to skip processing during startup.
               ▼
 ┌─────────────────────────────────────────┐
 │  pentaho-server:8090                    │
-│  - Pentaho Server 11.0.0.0-237          │
+│  - Pentaho Server 11.0.0.3-312          │
 │  - Tomcat 9                             │
 │  - OpenJDK 21                           │
 │  - Resource Limits: 6GB RAM, 4 CPUs     │
@@ -777,7 +777,7 @@ Pentaho-Server-PostgreSQL/
 │   ├── entrypoint/              # Container entrypoint scripts
 │   │   └── docker-entrypoint.sh # Startup script (processes softwareOverride)
 │   └── stagedArtifacts/         # Pentaho installation packages
-│       └── pentaho-server-ee-11.0.0.0-237.zip
+│       └── pentaho-server-ee-11.0.0.3-312.zip
 │
 ├── db_init_postgres/            # PostgreSQL initialization scripts
 │   ├── 1_create_jcr_postgres.sql    # JackRabbit content repository
@@ -936,7 +936,7 @@ podman compose logs --tail=100 pentaho-server
 ---
 
 **Project Version**: 1.3.0
-**Pentaho Version**: 11.0.0.0-237
+**Pentaho Version**: 11.0.0.3-312
 **PostgreSQL Version**: 15
 **Last Updated**: 2026-01-16
 

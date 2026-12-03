@@ -17,7 +17,7 @@ needs:
 The cluster can't see the image Podman built. `deploy.sh` copies it
 across with `podman save` piped into `sudo k3s ctr images import`, and
 containerd keeps the name Podman gave it:
-`localhost/pentaho/pentaho-server:11.0.0.0-237`. The Deployment asks for
+`localhost/pentaho/pentaho-server:11.0.0.3-312`. The Deployment asks for
 exactly that name with `imagePullPolicy: IfNotPresent`, so Kubernetes
 uses the imported image and never looks for it on a registry.
 

@@ -1,7 +1,7 @@
 # =============================================================================
 # Pentaho Server Deployment
 # =============================================================================
-# Pentaho Server 11.0.0.0-237 Enterprise Edition
+# Pentaho Server 11.0.0.3-312 Enterprise Edition
 #
 # Pentaho Business Analytics Platform provides:
 #   - Interactive reporting and dashboards
@@ -96,12 +96,12 @@ spec:
         - name: pentaho-server
           # Pentaho Server container image
           # Options for image source:
-          #   - Local build: localhost/pentaho/pentaho-server:11.0.0.0-237, the
+          #   - Local build: localhost/pentaho/pentaho-server:11.0.0.3-312, the
           #     name Podman gives an image it built and the name `podman save`
           #     hands to `k3s ctr images import`. A bare pentaho/... would make
           #     Kubernetes look for docker.io/pentaho/... and never find it.
-          #   - Private registry: your-registry.com/pentaho/pentaho-server:11.0.0.0-237
-          image: localhost/pentaho/pentaho-server:11.0.0.0-237
+          #   - Private registry: your-registry.com/pentaho/pentaho-server:11.0.0.3-312
+          image: localhost/pentaho/pentaho-server:11.0.0.3-312
           imagePullPolicy: IfNotPresent  # Use cached image if available
 
           # Network ports exposed by the container

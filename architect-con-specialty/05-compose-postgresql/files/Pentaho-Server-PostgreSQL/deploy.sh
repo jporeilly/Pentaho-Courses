@@ -11,7 +11,7 @@
 # Prerequisites:
 #   - Podman 4.9+ (Ubuntu 24.04: sudo apt install podman podman-compose)
 #   - podman-compose, the provider behind `podman compose`
-#   - pentaho-server-ee-11.0.0.0-237.zip in image/stagedArtifacts/
+#   - pentaho-server-ee-11.0.0.3-312.zip in image/stagedArtifacts/
 #   - 10GB+ free disk space
 #   - Ports 8090, 5432 available
 #
@@ -98,12 +98,12 @@ fi
 echo -e "${GREEN}✓ Podman can run containers${NC}"
 
 # Check 4: Pentaho package exists
-PENTAHO_PKG="image/stagedArtifacts/pentaho-server-ee-11.0.0.0-237.zip"
+PENTAHO_PKG="image/stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip"
 if [ ! -f "$PENTAHO_PKG" ]; then
     echo -e "${RED}✗ Pentaho package not found: $PENTAHO_PKG${NC}"
     echo ""
     echo "  Please place the Pentaho package in: image/stagedArtifacts/"
-    echo "  Expected file: pentaho-server-ee-11.0.0.0-237.zip"
+    echo "  Expected file: pentaho-server-ee-11.0.0.3-312.zip"
     exit 1
 fi
 echo -e "${GREEN}✓ Pentaho package found${NC}"

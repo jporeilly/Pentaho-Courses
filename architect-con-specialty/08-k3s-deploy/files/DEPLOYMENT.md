@@ -3,7 +3,7 @@
 ## Status: ✅ DEPLOYMENT SUCCESSFUL
 
 **Date**: 2026-01-26
-**Pentaho Version**: 11.0.0.0-237
+**Pentaho Version**: 11.0.0.3-312
 **PostgreSQL Version**: 15
 **Kubernetes**: K3s
 
@@ -85,7 +85,7 @@ Then access: **http://pentaho.local/pentaho**
 ### Image Build Strategy
 ```
 Pentaho Base Image (3.3GB)
-├── Base installation from pentaho-server-ee-11.0.0.0-237.zip
+├── Base installation from pentaho-server-ee-11.0.0.3-312.zip
 ├── Java 21 runtime
 ├── Tomcat 10.1.48
 └── Configuration overlays (baked in):
@@ -106,7 +106,7 @@ Namespace: pentaho
 │   └── Init: SQL scripts from ConfigMap postgres-init-scripts
 │
 ├── Pentaho Server Deployment
-│   ├── Image: pentaho/pentaho-server:11.0.0.0-237
+│   ├── Image: pentaho/pentaho-server:11.0.0.3-312
 │   ├── Ports: 8080 (HTTP), 8443 (HTTPS)
 │   ├── Init Container: wait-for-postgres
 │   ├── Hostname: pentaho-server
@@ -355,7 +355,7 @@ Add initContainer to populate PVCs on first run:
 ```yaml
 initContainers:
   - name: init-pentaho-solutions
-    image: localhost/pentaho/pentaho-server:11.0.0.0-237
+    image: localhost/pentaho/pentaho-server:11.0.0.3-312
     command: ["/bin/sh", "-c"]
     args:
       - |

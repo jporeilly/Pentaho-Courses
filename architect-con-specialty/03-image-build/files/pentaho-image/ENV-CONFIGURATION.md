@@ -107,17 +107,17 @@ Controls what gets built into the container image.
 ### PENTAHO_VERSION
 
 **Type**: String
-**Default**: `11.0.0.0-237`
+**Default**: `11.0.0.3-312`
 **Required**: Yes
 
 Pentaho version number. Must match the ZIP filename in `stagedArtifacts/`.
 
 ```bash
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 ```
 
 **Important**: The ZIP file must be named:
-- EE: `pentaho-server-ee-11.0.0.0-237.zip`
+- EE: `pentaho-server-ee-11.0.0.3-312.zip`
 - CE: `pentaho-server-ce-11.0.0.0-237.zip`
 
 ### EDITION
@@ -169,20 +169,20 @@ INCLUDE_DEMO=0
 ### IMAGE_TAG
 
 **Type**: String
-**Default**: `pentaho/pentaho-server:11.0.0.0-237`
+**Default**: `pentaho/pentaho-server:11.0.0.3-312`
 **Required**: Yes
 
 container image tag. For registries, include the registry URL.
 
 ```bash
 # Local image
-IMAGE_TAG=pentaho/pentaho-server:11.0.0.0-237
+IMAGE_TAG=pentaho/pentaho-server:11.0.0.3-312
 
 # Docker Hub
-IMAGE_TAG=username/pentaho-server:11.0.0.0-237
+IMAGE_TAG=username/pentaho-server:11.0.0.3-312
 
 # Private Registry
-IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
 ```
 
 ### IMAGE_TAG_LATEST
@@ -198,7 +198,7 @@ IMAGE_TAG_LATEST=pentaho/pentaho-server:latest
 ```
 
 Creates two tags:
-- `pentaho/pentaho-server:11.0.0.0-237`
+- `pentaho/pentaho-server:11.0.0.3-312`
 - `pentaho/pentaho-server:latest`
 
 ### IMAGE_TAG_MAJOR
@@ -214,7 +214,7 @@ IMAGE_TAG_MAJOR=pentaho/pentaho-server:11
 ```
 
 Creates three tags:
-- `pentaho/pentaho-server:11.0.0.0-237` (specific)
+- `pentaho/pentaho-server:11.0.0.3-312` (specific)
 - `pentaho/pentaho-server:latest` (latest)
 - `pentaho/pentaho-server:11` (major version)
 
@@ -957,7 +957,7 @@ Useful for troubleshooting build failures.
 
 ```bash
 # .env for development
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 EDITION=ee
 INCLUDE_DEMO=1                    # Include samples
 IMAGE_TAG=pentaho/pentaho-server:dev
@@ -987,10 +987,10 @@ DEBUG=false
 
 ```bash
 # .env.production
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 EDITION=ee
 INCLUDE_DEMO=0                    # No demos
-IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
 IMAGE_TAG_LATEST=harbor.company.com/pentaho/pentaho-server:latest
 
 PENTAHO_MIN_MEMORY=4096m          # Production memory
@@ -1071,7 +1071,7 @@ NOTIFICATION_WEBHOOK_URL=${SLACK_WEBHOOK}
 3. **Separate Secrets**
    ```bash
    # Build-time config in .env
-   PENTAHO_VERSION=11.0.0.0-237
+   PENTAHO_VERSION=11.0.0.3-312
 
    # Runtime secrets in K8s Secrets
    kubectl create secret generic pentaho-secrets \
@@ -1116,7 +1116,7 @@ NOTIFICATION_WEBHOOK_URL=${SLACK_WEBHOOK}
 
 2. **Use Descriptive Tags**
    ```bash
-   IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.0-237-prod-us-east
+   IMAGE_TAG=harbor.company.com/pentaho/pentaho-server:11.0.0.3-312-prod-us-east
    ```
 
 3. **Version Your Configurations**
@@ -1170,7 +1170,7 @@ PENTAHO_DI_JAVA_OPTIONS="-Dfile.encoding=utf8 -Djava.awt.headless=true"
 
 ```bash
 # Error
-File not found: stagedArtifacts/pentaho-server-ee-11.0.0.0-237.zip
+File not found: stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip
 ```
 
 **Solutions**:
@@ -1253,10 +1253,10 @@ cat .env | grep -v "^#" | grep -v "^$"
 ### Minimal .env (Development)
 
 ```bash
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 EDITION=ee
 INCLUDE_DEMO=1
-IMAGE_TAG=pentaho/pentaho-server:11.0.0.0-237
+IMAGE_TAG=pentaho/pentaho-server:11.0.0.3-312
 PENTAHO_MIN_MEMORY=2048m
 PENTAHO_MAX_MEMORY=4096m
 TZ=America/New_York

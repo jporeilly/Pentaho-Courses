@@ -71,7 +71,7 @@ services:
 
   # Pentaho Server (using our built image)
   pentaho-server:
-    image: pentaho/pentaho-server:11.0.0.0-237
+    image: pentaho/pentaho-server:11.0.0.3-312
     container_name: pentaho-k3s-server
     hostname: pentaho-server
     depends_on:

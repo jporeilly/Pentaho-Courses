@@ -4,17 +4,17 @@
 >
 > #### Get Ready — Before You Start
 >
-> Welcome! This page shows you how to work with this guide and gets your Linux host ready for the workshops: Podman for the image and Compose workshops, K3s and Helm for the Kubernetes ones, and the licensed Pentaho Server archive the image build needs. Doing it now means no workshop stops for setup.
+> Welcome! This page shows you how to work with this guide and checks your lab machine for the workshops: Podman for the image and Compose workshops, K3s and Helm for the Kubernetes ones, and the licensed Pentaho Server archive the image build needs. Doing it now means no workshop stops for setup.
 >
 > **What you'll do:**
 >
 > * Learn how the guide works: steps, copy buttons, the assistant
-> * Set up the Ubuntu host: Podman with `podman-compose`, then K3s, `kubectl` and Helm
-> * Download the Pentaho Server archive, and check the host with one command block
+> * Meet the lab: one Ubuntu machine with Podman, K3s and Helm
+> * Check it with the live panel, or set it up on your own machine with one script
 >
 > **Prerequisites:** the Linux command line (`bash`, `sudo`, a text editor), and what a container image and a container are
 >
-> **Estimated Time:** 5 minutes on a lab VM; 30 minutes to set up your own host
+> **Estimated Time:** 5 minutes on a lab VM; 15 minutes to set up your own machine
 
 ## Meet your lab guide
 
@@ -47,213 +47,106 @@ it, then paste into your terminal. Try it:
 podman --version
 ```
 
-## Where the workshops run
+## The lab: one Ubuntu machine
 
-The guide runs on your desktop; the workshops run on an **Ubuntu 24.04
-LTS host**, in a terminal. That host is a Linux machine, a VM, or on
-Windows a WSL 2 distribution. Each workshop copies its project files
-from the guide to the host with one command, with a block for each
-case: the guide on the Linux host itself, or the guide on Windows with
-the host in WSL 2.
+The workshops run on your lab machine, an **Ubuntu 24.04 LTS** machine
+with this guide on it. You work in a terminal there: open one with
+`Ctrl+Alt+T`. Every workshop copies its project from the guide to your
+home folder with one command, then works on it there.
 
-## Set up your environment
+The machine has what the workshops use:
 
-### Do you need to set anything up?
+* **Podman**, with `podman-compose`, rootless: containers run as your own user, with no daemon. The image build and the Compose workshop use it.
+* **K3s**, a single-node Kubernetes, with `kubectl` set up for your user. The K3s and Helm workshops deploy to it.
+* **Helm 3**, for the Helm workshop.
+* **The Pentaho Server archive**, `pentaho-server-ee-11.0.0.3-312.zip`, in `~/Downloads`: the image build stages it.
 
-::::: tabs
+## Set up the lab
 
-### I'm using a lab VM
+A prepared lab VM has all of it already; skip to **Check your lab**.
 
-Nothing to install: the host is set up for you. Run the block in
-**Check your host** below to see it ready.
-
-If something looks wrong later, tell your instructor rather than
-reinstalling anything.
-
-### I'm installing on my own machine
-
-Everything here is a **one-off setup**, on the Ubuntu 24.04 host. Run
-the parts in order: each one ends with a check.
-
-:::: tabs
-
-### 1. The Linux host
-
-Choose where the host runs:
-
-::: tabs
-
-### Ubuntu machine or VM
-
-Any Ubuntu 24.04 LTS machine with `sudo`, at least 4 CPU cores, 16 GB of
-memory and 40 GB of free disk. Bring it up to date:
+On your own Ubuntu 24.04 machine, with 16 GB of memory, 4 cores and
+40 GB of free disk, run the course's setup script once. First download
+`pentaho-server-ee-11.0.0.3-312.zip` from the Pentaho Support Portal
+into your **Downloads** folder. Save
+[setup-con-lab.sh](./files/setup-con-lab.sh) from **Lab Files**, then,
+from the folder you saved it in:
 
 ```bash
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y curl unzip jq
+# Install Podman, K3s and Helm, and pull the workshop images. Takes 2 to 5 minutes.
+sudo bash setup-con-lab.sh
 ```
 
-### WSL 2 on Windows
+> **Success:** Checkpoint: the script ends with `The lab is ready.` and a line each for Podman, K3s, kubectl, Helm and the archive.
 
-1. In PowerShell, install an Ubuntu 24.04 distribution. The name keeps
-   it apart from any Ubuntu you already have:
+<div align="center">
+<figure>
+<img src="../_assets/images/con-00-setup.png" alt="Terminal: the end of setup-con-lab.sh: the images it pulled into Podman and into K3s, the archive in Downloads, then The lab is ready. with the Podman, podman-compose, K3s, kubectl, Helm and archive lines" width="800">
+<figcaption>The setup script's summary</figcaption>
+</figure>
+</div>
 
-   ```powershell
-   wsl --install Ubuntu-24.04 --name Ubuntu-Containers
-   ```
+Running it again is safe: it changes only what is missing. Then open a
+new terminal, so that it reads the `KUBECONFIG` line the script added
+to `~/.bashrc`.
 
-2. Give WSL enough memory. By default it takes half of the machine's;
-   the Pentaho Server and PostgreSQL need about 8 GB of it. Create or
-   edit `%UserProfile%\.wslconfig`:
-
-   ```ini
-   [wsl2]
-   memory=12GB
-   ```
-
-   Then restart WSL with `wsl --shutdown`.
-
-3. Open the distribution (**Ubuntu-Containers** in the Start menu, or
-   `wsl -d Ubuntu-Containers`), create your user when it asks, and check
-   that systemd runs: K3s and rootless Podman need it.
-
-   ```bash
-   cat /etc/wsl.conf
-   ps -p 1 -o comm=
-   ```
-
-   > **Success:** Checkpoint: `/etc/wsl.conf` has `systemd=true` under
-   > `[boot]`, and process 1 is `systemd`.
-
-4. Bring it up to date:
-
-   ```bash
-   sudo apt update && sudo apt upgrade -y
-   sudo apt install -y curl unzip jq
-   ```
-
-:::
-
-### 2. Podman
-
-**Podman** is this course's container engine: free for commercial use,
-no daemon, and rootless, so containers run as your own user.
-
-1. Install it with its Compose provider, from Ubuntu's own packages:
-
-   ```bash
-   sudo apt install -y podman podman-compose
-   ```
-
-2. Check the versions, and that Podman runs rootless:
-
-   ```bash
-   podman --version
-   podman compose version 2>&1 | tail -1
-   podman info --format '{{.Host.Security.Rootless}}'
-   ```
-
-> **Success:** Checkpoint: `podman version 4.9.3`, `podman-compose version 1.0.6` and `true`.
+> **Under the hood:**
+>
+> #### What the setup script prepares
+>
+> * **Podman and `podman-compose`** from Ubuntu's own packages. Rootless Podman maps the container's users to a range of subordinate user IDs; the script checks that your account has one in `/etc/subuid`, and turns on *lingering* for it, so your containers keep a runtime directory when no session is open.
+> * **K3s** from `get.k3s.io`, as a `systemd` service that starts at every boot. Its `kubectl` reads `/etc/rancher/k3s/k3s.yaml`, which only `root` can open, so the script gives you your own copy in `~/.kube/config` and sets `KUBECONFIG` in `~/.bashrc`. Helm reads the same variable.
+> * **Helm 3** from the Helm project's `get-helm-3` script, in `/usr/local/bin`.
+> * **The images the workshops pull**: `debian:trixie-slim`, `postgres:15` and `hashicorp/vault:1.15` into your Podman, and `postgres:15` and `busybox:1.36` into K3s's own container runtime, containerd. K3s doesn't use Podman's images: the K3s workshop copies the Pentaho image across itself.
+>
+> **Why it matters:** two container runtimes run side by side on this machine, each with its own images. Knowing which one a command talks to, `podman` or `kubectl`, is half of the troubleshooting in this course.
 
 Podman on Ubuntu searches no registry for a short image name:
 `postgres:15` fails with `short-name ... did not resolve`. Every image in
 this course is written in full, such as `docker.io/library/postgres:15`.
-You don't need `podman-docker`, the package that answers to the `docker`
-command: the projects call `podman` themselves.
 
-### 3. K3s, kubectl and Helm
+## Check your lab
 
-Needed from the Kubernetes workshops onward.
+This panel checks your lab machine live: Podman, K3s, `kubectl`, Helm,
+the workshop images and the archive.
 
-1. Install K3s, a single-node Kubernetes:
+* **<span class="pcm-c-ok">Green</span>** — the check passed.
+* **<span class="pcm-c-warn">Amber</span>** — usable, but worth a look; K3s that is still starting is amber too, and rechecked.
+* **<span class="pcm-c-danger">Red</span>** — it will block a workshop; the row tells you the fix.
 
-   ```bash
-   curl -sfL https://get.k3s.io | sh -
-   ```
+<div data-env-check="ubuntu-server"></div>
 
-2. Give your user its own copy of the cluster's configuration, and tell
-   `kubectl` to read it. The `kubectl` that K3s installs reads
-   `/etc/rancher/k3s/k3s.yaml`, which only `root` can open, unless
-   `KUBECONFIG` says otherwise; Helm reads the same variable.
+> **Success:** Checkpoint: no red rows.
 
-   ```bash
-   mkdir -p ~/.kube
-   sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
-   sudo chown $(id -u):$(id -g) ~/.kube/config
-   chmod 600 ~/.kube/config
-   echo 'export KUBECONFIG=~/.kube/config' >> ~/.bashrc
-   export KUBECONFIG=~/.kube/config
-   kubectl get nodes
-   ```
+### Check by hand <!-- no-step -->
 
-3. Install Helm 3:
-
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-   helm version
-   ```
-
-> **Success:** Checkpoint: one node, `Ready`, and a Helm version line beginning `version.BuildInfo{Version:"v3.`.
-
-K3s runs here with the host's swap left on, and sets up IP forwarding
-itself. On a single host there are no ports to open; the Traefik
-ingress answers on ports 80 and 443 of the host's own address.
-
-### 4. The Pentaho Server archive
-
-The image build stages one licensed file, which never ships with the
-course: `pentaho-server-ee-11.0.0.0-237.zip`, from the Pentaho Support
-Portal. Put it in `~/Downloads` on the host. On WSL 2, copy it across
-from your Windows downloads:
+The same in a terminal:
 
 ```bash
-mkdir -p ~/Downloads
-cp /mnt/c/Users/<you>/Downloads/pentaho-server-ee-11.0.0.0-237.zip ~/Downloads/
-ls -lh ~/Downloads/pentaho-server-ee-11.0.0.0-237.zip
+podman --version
+podman info --format '{{.Host.Security.Rootless}}'
+kubectl get nodes
+helm version --short
+ls -lh ~/Downloads/pentaho-server-ee-11.0.0.3-312.zip
 ```
 
-> **Success:** Checkpoint: the archive is listed, at `1.1G`.
+> **Success:** Checkpoint: `podman version 4.9.3`, `true`, one node `Ready`, a Helm version beginning `v3.`, and the archive at `1.1G`.
 
-It already carries the PostgreSQL JDBC driver, so there is nothing else
-to download. A license is optional: without one, the server runs and
-asks for a license after you sign in. Have your activation code or
-licensing URL ready if you want to add one.
-
-::::
-
-Nothing else is required.
-
-:::::
-
-## Check your host
-
-Run this block on the host at any time. Each line reports `OK` or what
-is missing:
-
-```bash
-ok() { printf '%-28s %s\n' "$1" "$2"; }
-command -v podman >/dev/null && ok "Podman" "OK $(podman --version | cut -d' ' -f3)" || ok "Podman" "MISSING: sudo apt install -y podman"
-command -v podman-compose >/dev/null && ok "podman-compose" "OK" || ok "podman-compose" "MISSING: sudo apt install -y podman-compose"
-[ "$(podman info --format '{{.Host.Security.Rootless}}' 2>/dev/null)" = "true" ] && ok "Rootless Podman" "OK" || ok "Rootless Podman" "NOT RUNNING: run podman info"
-command -v k3s >/dev/null && ok "K3s" "OK" || ok "K3s" "missing (needed from the K3s workshop)"
-kubectl get nodes 2>/dev/null | grep " Ready" >/dev/null && ok "kubectl to K3s" "OK" || ok "kubectl to K3s" "NO: export KUBECONFIG=~/.kube/config"
-command -v helm >/dev/null && ok "Helm" "OK" || ok "Helm" "missing (needed from the Helm workshop)"
-[ -f ~/Downloads/pentaho-server-ee-11.0.0.0-237.zip ] && ok "Pentaho Server archive" "OK" || ok "Pentaho Server archive" "MISSING in ~/Downloads"
-ok "Free disk in ~" "$(df -h ~ | awk 'NR==2{print $4}') (40G or more)"
-ok "Memory" "$(free -g | awk '/Mem/{print $2}') GB (12 or more)"
-```
-
-> **Success:** Checkpoint: every line says `OK`, and the disk and memory meet the figures in brackets. The K3s and Helm lines can wait until the Kubernetes workshops.
+<div align="center">
+<figure>
+<img src="../_assets/images/con-00-by-hand.png" alt="Terminal: podman version 4.9.3, rootless true, kubectl get nodes lists one node Ready with its K3s version, helm version v3, and the archive pentaho-server-ee-11.0.0.3-312.zip at 1.1G in Downloads" width="800">
+<figcaption>The lab machine, checked by hand</figcaption>
+</figure>
+</div>
 
 ## Where the files go
 
-Each workshop copies its project to your home folder on the host and
-works there:
+Each workshop copies its project to your home folder and works there:
 
 ```text
 ~
 ├── Downloads
-│   └── pentaho-server-ee-11.0.0.0-237.zip     the archive, from the Support Portal
+│   └── pentaho-server-ee-11.0.0.3-312.zip     the archive, from the Support Portal
 ├── pentaho-image                  Build the Pentaho Image: build.sh, Containerfile, test-compose.yml
 │   ├── stagedArtifacts            the archive, staged for the build
 │   └── db_init_postgres           the repository scripts the smoke test runs
@@ -274,11 +167,8 @@ it produces what the workshop describes.
 | PostgreSQL                     | `localhost:5432`                | The image smoke test and the Compose stack, one at a time |
 | HashiCorp Vault                | `http://localhost:8200`         | The Compose stack                                  |
 | K3s API                        | `6443`                          | `kubectl` and Helm talk to this                    |
-| Traefik ingress                | ports 80 and 443 of the host    | The K3s and Helm workshops                         |
-| Ollama — the Chat tab          | `127.0.0.1:11434`               | On your own machine                                |
-
-On a WSL 2 host, a browser on Windows reaches the host's ports at
-`localhost`.
+| Traefik ingress                | ports 80 and 443 of the lab machine | The K3s and Helm workshops                         |
+| Ollama — the Chat tab          | `127.0.0.1:11434`               | The guide's assistant                              |
 
 ## Ask the AI assistant
 
@@ -333,12 +223,26 @@ grep KUBECONFIG ~/.bashrc
 
 <details>
 
-<summary>WSL 2 runs out of memory, or the Pentaho Server is killed</summary>
+<summary>The Pentaho Server is killed, or the machine runs out of memory</summary>
 
-Check what the host has with `free -g`. Raise `memory=` in
-`%UserProfile%\.wslconfig`, run `wsl --shutdown` in PowerShell, and open
-the distribution again. Stop one stack before starting the next: each
-workshop says when.
+Check what is free with `free -g`. Each workshop stops its stack before
+the next one starts: if an earlier one still runs, stop it. `podman ps`
+lists the Compose and smoke-test containers, `kubectl get pods -A` what
+runs in K3s.
+
+</details>
+
+<details>
+
+<summary>kubectl get nodes says "connection refused", or the node is NotReady</summary>
+
+K3s is not running yet, or not at all. It starts at boot and takes a
+minute; check it, and start it if it is stopped:
+
+```bash
+systemctl status k3s --no-pager | head -5
+sudo systemctl start k3s
+```
 
 </details>
 
@@ -355,6 +259,12 @@ podman system migrate
 ```
 
 </details>
+
+## Lab Files
+
+The lab setup script, for your own Ubuntu 24.04 machine:
+
+[setup-con-lab.sh](./files/setup-con-lab.sh)
 
 ---
 

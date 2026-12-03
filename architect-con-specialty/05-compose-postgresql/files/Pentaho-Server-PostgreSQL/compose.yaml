@@ -115,9 +115,9 @@ services:
       context: ./image
       dockerfile: Containerfile
       args:
-        PENTAHO_VERSION: ${PENTAHO_VERSION:-11.0.0.0-237}
+        PENTAHO_VERSION: ${PENTAHO_VERSION:-11.0.0.3-312}
         PENTAHO_INSTALLER_NAME: pentaho-server-ee
-    image: ${PENTAHO_IMAGE_NAME:-pentaho/pentaho-server}:${PENTAHO_IMAGE_TAG:-11.0.0.0-237}
+    image: ${PENTAHO_IMAGE_NAME:-pentaho/pentaho-server}:${PENTAHO_IMAGE_TAG:-11.0.0.3-312}
     container_name: pentaho-server
     hostname: pentaho-server
     restart: unless-stopped

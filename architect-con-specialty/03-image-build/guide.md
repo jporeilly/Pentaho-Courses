@@ -8,16 +8,16 @@
 >
 > **What you'll do**
 >
-> * Copy the `pentaho-image` project to the Linux host and stage the Pentaho Server archive
+> * Copy the `pentaho-image` project to your home folder and stage the Pentaho Server archive
 > * Configure the build in `.env` and preview it with a dry run
-> * Build `pentaho/pentaho-server:11.0.0.0-237` and check what the image runs
+> * Build `pentaho/pentaho-server:11.0.0.3-312` and check what the image runs
 > * Smoke-test the image against PostgreSQL 15 with `test-compose.yml`
 > * Stop the test stack and free its ports
 >
 > **Prerequisites:**
 >
-> * The Linux host with Podman and `podman-compose` from [Before You Start](../00-before-you-start/guide.md)
-> * `pentaho-server-ee-11.0.0.0-237.zip`, downloaded from the Support Portal
+> * The lab machine with Podman and `podman-compose`, checked in [Before You Start](../00-before-you-start/guide.md)
+> * `pentaho-server-ee-11.0.0.3-312.zip` in `~/Downloads`
 > * About 10 GB of free disk space
 >
 > **Estimated time:** 45 minutes
@@ -32,45 +32,36 @@
 >
 > The build copies everything in `stagedArtifacts/` into its first stage and stops if the archive it expects isn't there. The archive is licensed, so it never ships with the course.
 
-1. Copy this lab's files to the Linux host. Run the block for where this guide runs. Both also copy the five repository scripts from the Compose workshop, which the smoke test needs.
+1. Copy this lab's files to your home folder. The last command also copies the five repository scripts from the Compose workshop, which the smoke test needs.
 
-::: tabs
+   ```bash
+   CONTENT=~/.local/share/com.pentaho.content-manager/content
+   cp -r "$CONTENT/03-image-build/files/pentaho-image" ~/pentaho-image
+   cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL/db_init_postgres" ~/pentaho-image/
+   ```
 
-### Guide on the Linux host
-
-```bash
-CONTENT=~/.local/share/com.pentaho.content-manager/content
-cp -r "$CONTENT/03-image-build/files/pentaho-image" ~/pentaho-image
-cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL/db_init_postgres" ~/pentaho-image/
-```
-
-### Guide on Windows, host in WSL 2
-
-```bash
-CONTENT="$(wslpath "$(cmd.exe /c 'echo %APPDATA%' 2>/dev/null | tr -d '\r')")/com.pentaho.content-manager/content"
-cp -r "$CONTENT/03-image-build/files/pentaho-image" ~/pentaho-image
-cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL/db_init_postgres" ~/pentaho-image/
-```
-
-:::
-
-On a separate Linux VM, copy the same two folders across with `scp` or a shared folder. Each file is also in **Lab Files** below.
-
-2. On the Linux host, go to the project and make its scripts executable. The build copies the entrypoint scripts into the image with the permissions they have here.
+2. Go to the project and make its scripts executable. The build copies the entrypoint scripts into the image with the permissions they have here.
 
    ```bash
    cd ~/pentaho-image
    chmod +x build.sh entrypoint/*.sh
    ```
 
-3. Copy the archive into `stagedArtifacts/`. The command assumes the archive is in `~/Downloads`; change the first path if you saved it elsewhere (on a WSL 2 host, your Windows downloads are under `/mnt/c/Users/`).
+3. Copy the archive into `stagedArtifacts/`. The command assumes the archive is in `~/Downloads`; change the first path if you saved it elsewhere.
 
    ```bash
-   cp ~/Downloads/pentaho-server-ee-11.0.0.0-237.zip stagedArtifacts/
+   cp ~/Downloads/pentaho-server-ee-11.0.0.3-312.zip stagedArtifacts/
    ls -lh stagedArtifacts/
    ```
 
-> **Success:** Checkpoint: `stagedArtifacts/` lists `README.md` and `pentaho-server-ee-11.0.0.0-237.zip`, at `1.1G`.
+> **Success:** Checkpoint: `stagedArtifacts/` lists `README.md` and `pentaho-server-ee-11.0.0.3-312.zip`, at `1.1G`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-stage.png" alt="Terminal: the project and the repository scripts copied to ~/pentaho-image, the scripts made executable, the archive copied into stagedArtifacts, and ls -lh listing README.md and pentaho-server-ee-11.0.0.3-312.zip at 1.1G" width="800">
+<figcaption>The archive staged for the build</figcaption>
+</figure>
+</div>
 
 The project stages no PostgreSQL JDBC driver: the archive already carries one, `pentaho-server/tomcat/lib/postgresql-42.5.6.jar`. A driver you add or replace goes in `softwareOverride/1_drivers/tomcat/lib/`, which this project doesn't have.
 
@@ -92,10 +83,10 @@ The project stages no PostgreSQL JDBC driver: the archive already carries one, `
 
 | Setting              | Value                                  | What it does                                                        |
 | -------------------- | -------------------------------------- | ------------------------------------------------------------------- |
-| `PENTAHO_VERSION`    | `11.0.0.0-237`                         | Must match the archive's file name                                  |
+| `PENTAHO_VERSION`    | `11.0.0.3-312`                         | Must match the archive's file name                                  |
 | `EDITION`            | `ee`                                   | Builds from `pentaho-server-ee-<version>.zip`                       |
 | `INCLUDE_DEMO`       | `0`                                    | Removes the sample content (`default-content`) from the image       |
-| `IMAGE_TAG`          | `pentaho/pentaho-server:11.0.0.0-237`  | The tag the K3s manifests and the Helm chart run                    |
+| `IMAGE_TAG`          | `pentaho/pentaho-server:11.0.0.3-312`  | The tag the K3s manifests and the Helm chart run                    |
 | `UNPACK_BUILD_IMAGE` | `docker.io/library/debian:trixie-slim` | Base image of the stage that unpacks the archive                    |
 | `PACK_BUILD_IMAGE`   | `docker.io/library/debian:trixie-slim` | Base image of the final image                                       |
 | `BUILD_PLATFORM`     | `linux/amd64`                          | Target platform                                                     |
@@ -117,16 +108,23 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
 >
 > ```text
 > podman build \
->   --build-arg PENTAHO_VERSION=11.0.0.0-237 \
+>   --build-arg PENTAHO_VERSION=11.0.0.3-312 \
 >   --build-arg PENTAHO_INSTALLER_NAME=pentaho-server-ee \
 >   --build-arg IS_DEMO=0 \
 >   --build-arg INSTALLATION_PATH=/opt/pentaho \
 >   --build-arg UNPACK_BUILD_IMAGE=docker.io/library/debian:trixie-slim \
 >   --build-arg PACK_BUILD_IMAGE=docker.io/library/debian:trixie-slim \
 >   --platform linux/amd64 \
->   -t pentaho/pentaho-server:11.0.0.0-237 \
+>   -t pentaho/pentaho-server:11.0.0.3-312 \
 >   .
 > ```
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-dry-run.png" alt="Terminal: ./build.sh --dry-run prints its configuration, then the podman build command it would run, with the build arguments PENTAHO_VERSION=11.0.0.3-312, pentaho-server-ee, IS_DEMO=0, the Debian trixie-slim base images, the platform linux/amd64 and the tag pentaho/pentaho-server:11.0.0.3-312" width="800">
+<figcaption>The dry run: the podman build command, not run</figcaption>
+</figure>
+</div>
 
 ### 3. Build the Image
 
@@ -154,7 +152,14 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
 
 2. When the prompt returns, scroll back through the output to the `Testing Image` section.
 
-> **Success:** Checkpoint: `Testing Image` runs `Test 1: Checking Java version...` and `Test 2: Verifying Pentaho installation...` and ends `All tests passed!`. The output then ends with `Build Complete!`, `Image built successfully: pentaho/pentaho-server:11.0.0.0-237` and `All done!`.
+> **Success:** Checkpoint: `Testing Image` runs `Test 1: Checking Java version...` and `Test 2: Verifying Pentaho installation...` and ends `All tests passed!`. The output then ends with `Build Complete!`, `Image built successfully: pentaho/pentaho-server:11.0.0.3-312` and `All done!`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-build.png" alt="Terminal: the end of ./build.sh: Testing Image runs Test 1, the Java version, and Test 2, the Pentaho installation, then All tests passed!, Build Complete!, Image built successfully: pentaho/pentaho-server:11.0.0.3-312 and All done!" width="800">
+<figcaption>The image built and tested</figcaption>
+</figure>
+</div>
 
 3. List the image:
 
@@ -162,15 +167,22 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
    podman images pentaho/pentaho-server
    ```
 
-> **Success:** Checkpoint: one image, tag `11.0.0.0-237`. Podman shows the repository as `localhost/pentaho/pentaho-server`: it prefixes `localhost/` to a name that has no registry.
+> **Success:** Checkpoint: one image, tag `11.0.0.3-312`. Podman shows the repository as `localhost/pentaho/pentaho-server`: it prefixes `localhost/` to a name that has no registry.
 
 4. Read the user, entrypoint and command the image runs with:
 
    ```bash
-   podman image inspect --format '{{.Config.User}} {{.Config.Entrypoint}} {{.Config.Cmd}}' pentaho/pentaho-server:11.0.0.0-237
+   podman image inspect --format '{{.Config.User}} {{.Config.Entrypoint}} {{.Config.Cmd}}' pentaho/pentaho-server:11.0.0.3-312
    ```
 
 > **Success:** Checkpoint: `pentaho [/docker-entrypoint.sh] [./start-pentaho.sh]`: the `USER`, `ENTRYPOINT` and `CMD` lines of the `Containerfile`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-inspect.png" alt="Terminal: podman images lists localhost/pentaho/pentaho-server with the tag 11.0.0.3-312, and podman image inspect prints pentaho [/docker-entrypoint.sh] [./start-pentaho.sh]" width="800">
+<figcaption>The image, and the user and commands it runs with</figcaption>
+</figure>
+</div>
 
 ### 4. Smoke-Test the Image
 
@@ -185,6 +197,13 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
    ```bash
    podman compose -f test-compose.yml up -d
    ```
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-up.png" alt="Terminal: the end of podman compose -f test-compose.yml up -d: the database job's script, then the podman run command that starts pentaho-k3s-server with --requires on the database and the job, and the new container's ID" width="800">
+<figcaption>The test stack starting</figcaption>
+</figure>
+</div>
 
 > **Under the hood:**
 >
@@ -202,7 +221,14 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
    podman compose -f test-compose.yml logs postgres-init
    ```
 
-> **Success:** Checkpoint: one `Executing:` line per script, from `1_create_jcr_postgresql.sql` to `5_pentaho_mart_postgresql.sql`, then `Database initialization complete!`. A later run of the job prints `The repository databases exist already: nothing to do.` instead.
+> **Success:** Checkpoint: one `Executing:` line per script, from `1_create_jcr_postgresql.sql` to `5_pentaho_mart_postgresql.sql`, then `Database initialization complete!`. The last line, `The repository databases exist already: nothing to do.`, is the job's second run: starting the server started it again, as the panel above explains.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-init-log.png" alt="Terminal: the log of postgres-init, filtered: an Executing line for each script from 1_create_jcr_postgresql.sql to 5_pentaho_mart_postgresql.sql, Database initialization complete!, then the second run's The repository databases exist already: nothing to do." width="800">
+<figcaption>The repository scripts, run once by the database job</figcaption>
+</figure>
+</div>
 
 3. Follow the server's log until Tomcat reports that it has started, then press `Ctrl+C` to stop following. The first start takes several minutes.
 
@@ -212,11 +238,25 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
 
 > **Success:** Checkpoint: near the top, `Processing configuration overlays from /docker-entrypoint-init...` and a `Copying` line each for `2_repository` and `4_others`; at the end, a line containing `Server startup in`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-server-log.png" alt="Terminal: the server's log, filtered to the lines the checkpoint names: Processing configuration overlays from /docker-entrypoint-init, a Copying line each for 2_repository and 4_others, and Server startup in" width="800">
+<figcaption>The overlay copied, then Tomcat started</figcaption>
+</figure>
+</div>
+
 4. Ask the server for its sign-in page:
 
    ```bash
    curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/pentaho/Login
    ```
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-curl.png" alt="Terminal: curl asks for the sign-in page on port 8080 and prints 200" width="800">
+<figcaption>The sign-in page answers</figcaption>
+</figure>
+</div>
 
 > **Under the hood:**
 >
@@ -228,7 +268,7 @@ The base images are named in full, registry included. Podman on Ubuntu has no de
 >
 > **Why it matters:** the image holds the server, and the overlay holds the site. The Compose workshop builds the same server without an overlay, mounts its own `softwareOverride` at `/docker-entrypoint-init` at start, and so connects it to a host named `repository` instead, with no change to the server files.
 
-5. Open `http://localhost:8080/pentaho` in a browser and sign in as `admin` with the password `password`. On a WSL 2 host, the Windows browser reaches the server at the same address.
+5. Open `http://localhost:8080/pentaho` in a browser and sign in as `admin` with the password `password`.
 
 > **Success:** Checkpoint: `curl` printed `200`. After you sign in, the Pentaho User Console (PUC) opens on **Licenses** with *Missing or expired license.*: the image runs unlicensed until a license is added. The sign-in itself is the proof: the server found `admin` in the repository it keeps in PostgreSQL.
 
@@ -248,6 +288,13 @@ To license a server, select **+** and enter your activation code or your licensi
    ```
 
 > **Success:** Checkpoint: `podman ps` lists neither `pentaho-k3s-server` nor `pentaho-k3s-postgresql`. The image stays: `podman images pentaho/pentaho-server` still lists it.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-03-down.png" alt="Terminal: podman compose down -v stops and removes the two containers and the volume, with the warning that SIGTERM failed to stop pentaho-k3s-server in 10 seconds; podman ps lists no container, and podman images still lists the image" width="800">
+<figcaption>The test stack gone, the image kept</figcaption>
+</figure>
+</div>
 
 Podman gives the server 10 seconds to stop and then ends it, with the warning `StopSignal SIGTERM failed to stop container pentaho-k3s-server in 10 seconds, resorting to SIGKILL`. That is expected: the image's start script runs as the container's first process and does not pass the stop signal on to Tomcat.
 
@@ -275,7 +322,7 @@ Podman on Ubuntu has no default registry to search, so an image you add must be 
 </details>
 
 <details>
-<summary>"Pentaho package not found: stagedArtifacts/pentaho-server-ee-11.0.0.0-237.zip"</summary>
+<summary>"Pentaho package not found: stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip"</summary>
 
 The archive is missing or named differently. The file name is built from `EDITION` and `PENTAHO_VERSION` in `.env`, and must match exactly.
 

@@ -32,7 +32,7 @@
 <g transform="translate(398 46) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></g>
 <text x="440" y="41" font-size="14" font-weight="700" fill="#1e3a8a">Podman's image</text>
 <text x="440" y="58" font-size="12" fill="#1e3a8a">localhost/pentaho/</text>
-<text x="440" y="73" font-size="12" fill="#1e3a8a">pentaho-server:11.0.0.0-237</text>
+<text x="440" y="73" font-size="12" fill="#1e3a8a">pentaho-server:11.0.0.3-312</text>
 <rect x="708" y="16" width="280" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="738" cy="58" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
 <g transform="translate(726 46) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></g>

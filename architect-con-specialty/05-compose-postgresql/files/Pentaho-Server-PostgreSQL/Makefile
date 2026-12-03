@@ -155,7 +155,7 @@ urls: ## Display service URLs and credentials
 	@echo ""
 
 version: ## Show Pentaho and PostgreSQL versions
-	@echo "$(BLUE)Pentaho Version:$(NC) $${PENTAHO_VERSION:-11.0.0.0-237}"
+	@echo "$(BLUE)Pentaho Version:$(NC) $${PENTAHO_VERSION:-11.0.0.3-312}"
 	@echo -n "$(BLUE)PostgreSQL Version:$(NC) "
 	@$(COMPOSE) exec postgres psql -U postgres -c "SELECT version();" 2>/dev/null | head -3 | tail -1 || echo "$(YELLOW)PostgreSQL not running$(NC)"
 

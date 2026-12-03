@@ -132,7 +132,7 @@ set +a
 # Set Defaults for Optional Variables
 # -----------------------------------------------------------------------------
 
-PENTAHO_VERSION=${PENTAHO_VERSION:-11.0.0.0-237}
+PENTAHO_VERSION=${PENTAHO_VERSION:-11.0.0.3-312}
 EDITION=${EDITION:-ee}
 INCLUDE_DEMO=${INCLUDE_DEMO:-0}
 IMAGE_TAG=${IMAGE_TAG:-pentaho/pentaho-server:${PENTAHO_VERSION}}

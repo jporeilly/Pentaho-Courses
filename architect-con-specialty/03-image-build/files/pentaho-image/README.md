@@ -24,7 +24,7 @@
 
 ## Introduction
 
-This directory contains a **production-ready container image build system** for Pentaho Business Analytics Server 11.0.0.0-237 (Enterprise Edition), designed specifically for K3s deployment.
+This directory contains a **production-ready container image build system** for Pentaho Business Analytics Server 11.0.0.3-312 (Enterprise Edition), designed specifically for K3s deployment.
 
 ### Why Build Your Own Image?
 
@@ -63,10 +63,10 @@ This directory contains a **production-ready container image build system** for 
 cd pentaho-image
 
 # Copy your Pentaho ZIP to stagedArtifacts/
-cp /path/to/pentaho-server-ee-11.0.0.0-237.zip stagedArtifacts/
+cp /path/to/pentaho-server-ee-11.0.0.3-312.zip stagedArtifacts/
 
 # Optional: Add plugins
-cp /path/to/paz-plugin-ee-11.0.0.0-237.zip stagedArtifacts/
+cp /path/to/paz-plugin-ee-11.0.0.3-312.zip stagedArtifacts/
 
 # Verify
 ls -lh stagedArtifacts/
@@ -94,12 +94,12 @@ chmod +x build.sh
 ./build.sh
 
 # Or with options
-./build.sh -v 11.0.0.0-237 -e ee
+./build.sh -v 11.0.0.3-312 -e ee
 ```
 
 **Option C: Direct Image Build**
 ```bash
-podman build -t pentaho/pentaho-server:11.0.0.0-237 .
+podman build -t pentaho/pentaho-server:11.0.0.3-312 .
 ```
 
 ### 3. Test the Image
@@ -109,7 +109,7 @@ podman build -t pentaho/pentaho-server:11.0.0.0-237 .
 podman run -d \
     --name pentaho-test \
     -p 8080:8080 \
-    pentaho/pentaho-server:11.0.0.0-237
+    pentaho/pentaho-server:11.0.0.3-312
 
 # Watch logs (startup takes 3-5 minutes)
 podman logs -f pentaho-test
@@ -122,10 +122,10 @@ podman logs -f pentaho-test
 
 ```bash
 # Option A: Load directly into K3s
-podman save pentaho/pentaho-server:11.0.0.0-237 | sudo k3s ctr images import -
+podman save pentaho/pentaho-server:11.0.0.3-312 | sudo k3s ctr images import -
 
 # Option B: Push to registry and update deployment
-podman tag pentaho/pentaho-server:11.0.0.0-237 registry.company.com/pentaho:11.0
+podman tag pentaho/pentaho-server:11.0.0.3-312 registry.company.com/pentaho:11.0
 podman push registry.company.com/pentaho:11.0
 
 kubectl set image deployment/pentaho-server \
@@ -147,10 +147,10 @@ pentaho-image/
 │   └── docker-entrypoint.sh       # Container startup script
 └── stagedArtifacts/
     ├── README.md                   # Instructions for placing files
-    ├── pentaho-server-ee-11.0.0.0-237.zip  (place here)
-    ├── paz-plugin-ee-11.0.0.0-237.zip      (optional)
-    ├── pir-plugin-ee-11.0.0.0-237.zip      (optional)
-    └── pdd-plugin-ee-11.0.0.0-237.zip      (optional)
+    ├── pentaho-server-ee-11.0.0.3-312.zip  (place here)
+    ├── paz-plugin-ee-11.0.0.3-312.zip      (optional)
+    ├── pir-plugin-ee-11.0.0.3-312.zip      (optional)
+    └── pdd-plugin-ee-11.0.0.3-312.zip      (optional)
 ```
 
 ---
@@ -297,7 +297,7 @@ Control the build process with these arguments:
 
 ```bash
 # Specify version
-podman build --build-arg PENTAHO_VERSION=11.0.0.0-237 -t pentaho-server:11.0 .
+podman build --build-arg PENTAHO_VERSION=11.0.0.3-312 -t pentaho-server:11.0 .
 
 # Include demo content
 podman build --build-arg IS_DEMO=1 -t pentaho-server:demo .
@@ -344,10 +344,10 @@ The `.env` file is organized into logical sections:
 
 #### 1. Build Configuration
 ```bash
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 EDITION=ee                      # ee or ce
 INCLUDE_DEMO=0                  # 0 or 1
-IMAGE_TAG=pentaho/pentaho-server:11.0.0.0-237
+IMAGE_TAG=pentaho/pentaho-server:11.0.0.3-312
 ```
 
 #### 2. Runtime Settings
@@ -387,7 +387,7 @@ K3S_DEPLOYMENT=pentaho-server   # Auto-update deployment
 
 **Development Environment:**
 ```bash
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 EDITION=ee
 INCLUDE_DEMO=1
 PENTAHO_MIN_MEMORY=1024m
@@ -399,7 +399,7 @@ RUN_TESTS=true
 
 **Production Environment:**
 ```bash
-PENTAHO_VERSION=11.0.0.0-237
+PENTAHO_VERSION=11.0.0.3-312
 EDITION=ee
 INCLUDE_DEMO=0
 PENTAHO_MIN_MEMORY=4096m
@@ -574,7 +574,7 @@ chmod +x build.sh
 ./build.sh
 
 # Enterprise Edition with specific version
-./build.sh -v 11.0.0.0-237 -e ee
+./build.sh -v 11.0.0.3-312 -e ee
 
 # Community Edition
 ./build.sh -e ce
@@ -605,25 +605,25 @@ For more control, use `podman build` directly:
 
 ```bash
 # Basic build
-podman build -t pentaho/pentaho-server:11.0.0.0-237 .
+podman build -t pentaho/pentaho-server:11.0.0.3-312 .
 
 # With specific version and metadata
 podman build \
-    --build-arg PENTAHO_VERSION=11.0.0.0-237 \
-    --label version=11.0.0.0-237 \
+    --build-arg PENTAHO_VERSION=11.0.0.3-312 \
+    --label version=11.0.0.3-312 \
     --label edition=ee \
     --label build-date=$(date -u +'%Y-%m-%dT%H:%M:%SZ') \
-    -t pentaho/pentaho-server:11.0.0.0-237 \
+    -t pentaho/pentaho-server:11.0.0.3-312 \
     .
 
 # Multi-platform build: Podman builds each platform into one manifest list
 # (cross-platform builds need qemu-user-static on the host)
 podman build \
     --platform linux/amd64,linux/arm64 \
-    --manifest pentaho/pentaho-server:11.0.0.0-237 \
+    --manifest pentaho/pentaho-server:11.0.0.3-312 \
     .
-podman manifest push pentaho/pentaho-server:11.0.0.0-237 \
-    docker://registry.example.com/pentaho/pentaho-server:11.0.0.0-237
+podman manifest push pentaho/pentaho-server:11.0.0.3-312 \
+    docker://registry.example.com/pentaho/pentaho-server:11.0.0.3-312
 ```
 
 ### Building for Different Editions
@@ -632,9 +632,9 @@ podman manifest push pentaho/pentaho-server:11.0.0.0-237 \
 
 ```bash
 podman build \
-    --build-arg PENTAHO_VERSION=11.0.0.0-237 \
+    --build-arg PENTAHO_VERSION=11.0.0.3-312 \
     --build-arg PENTAHO_INSTALLER_NAME=pentaho-server-ee \
-    -t pentaho/pentaho-server-ee:11.0.0.0-237 \
+    -t pentaho/pentaho-server-ee:11.0.0.3-312 \
     .
 ```
 
@@ -642,7 +642,7 @@ podman build \
 
 ```bash
 podman build \
-    --build-arg PENTAHO_VERSION=11.0.0.0-237 \
+    --build-arg PENTAHO_VERSION=11.0.0.3-312 \
     --build-arg PENTAHO_INSTALLER_NAME=pentaho-server-ce \
     -t pentaho/pentaho-server-ce:11.0.0.0-237 \
     .
@@ -653,8 +653,8 @@ podman build \
 ```bash
 podman build \
     --build-arg IS_DEMO=1 \
-    --build-arg PENTAHO_VERSION=11.0.0.0-237 \
-    -t pentaho/pentaho-server:11.0.0.0-237-demo \
+    --build-arg PENTAHO_VERSION=11.0.0.3-312 \
+    -t pentaho/pentaho-server:11.0.0.3-312-demo \
     .
 ```
 
@@ -679,12 +679,12 @@ The Containerfile automatically detects and installs optional Pentaho plugins pl
 cd stagedArtifacts/
 
 # Example: Add Analyzer plugin
-cp /path/to/paz-plugin-ee-11.0.0.0-237.zip .
+cp /path/to/paz-plugin-ee-11.0.0.3-312.zip .
 
 # Example: Add all three plugins
-cp /path/to/paz-plugin-ee-11.0.0.0-237.zip .
-cp /path/to/pir-plugin-ee-11.0.0.0-237.zip .
-cp /path/to/pdd-plugin-ee-11.0.0.0-237.zip .
+cp /path/to/paz-plugin-ee-11.0.0.3-312.zip .
+cp /path/to/pir-plugin-ee-11.0.0.3-312.zip .
+cp /path/to/pdd-plugin-ee-11.0.0.3-312.zip .
 
 # Verify
 ls -lh
@@ -700,10 +700,10 @@ ls -lh
 **Manual Installation** (if needed after build):
 ```bash
 # Copy plugin to running container
-podman cp paz-plugin-ee-11.0.0.0-237.zip pentaho-test:/tmp/
+podman cp paz-plugin-ee-11.0.0.3-312.zip pentaho-test:/tmp/
 
 # Extract in container
-podman exec pentaho-test bash -c "cd /tmp && unzip paz-plugin-ee-11.0.0.0-237.zip -d /opt/pentaho/pentaho-server/pentaho-solutions/system/"
+podman exec pentaho-test bash -c "cd /tmp && unzip paz-plugin-ee-11.0.0.3-312.zip -d /opt/pentaho/pentaho-server/pentaho-solutions/system/"
 
 # Restart container
 podman restart pentaho-test
@@ -722,7 +722,7 @@ podman run -d \
     -p 8080:8080 \
     -e PENTAHO_MIN_MEMORY=2048m \
     -e PENTAHO_MAX_MEMORY=4096m \
-    pentaho/pentaho-server:11.0.0.0-237
+    pentaho/pentaho-server:11.0.0.3-312
 
 # Follow logs (startup takes 3-5 minutes)
 podman logs -f pentaho-test
@@ -771,7 +771,7 @@ podman run -d \
     -e DB_HOST=postgres \
     -e DB_PORT=5432 \
     -e POSTGRES_PASSWORD=password \
-    pentaho/pentaho-server:11.0.0.0-237
+    pentaho/pentaho-server:11.0.0.3-312
 
 # Watch logs
 podman logs -f pentaho-test
@@ -819,14 +819,14 @@ podman exec pentaho-test curl -f http://localhost:8080/pentaho/Login
 
 ```bash
 # Load image into K3s
-podman save pentaho/pentaho-server:11.0.0.0-237 | sudo k3s ctr images import -
+podman save pentaho/pentaho-server:11.0.0.3-312 | sudo k3s ctr images import -
 
 # Verify image is loaded
 sudo k3s ctr images ls | grep pentaho
 
 # Update deployment
 kubectl set image deployment/pentaho-server \
-    pentaho-server=pentaho/pentaho-server:11.0.0.0-237 \
+    pentaho-server=pentaho/pentaho-server:11.0.0.3-312 \
     -n pentaho
 
 # Watch rollout
@@ -850,11 +850,11 @@ kubectl logs -f deployment/pentaho-server -n pentaho
 podman login
 
 # Tag image
-podman tag pentaho/pentaho-server:11.0.0.0-237 your-username/pentaho-server:11.0.0.0-237
-podman tag pentaho/pentaho-server:11.0.0.0-237 your-username/pentaho-server:latest
+podman tag pentaho/pentaho-server:11.0.0.3-312 your-username/pentaho-server:11.0.0.3-312
+podman tag pentaho/pentaho-server:11.0.0.3-312 your-username/pentaho-server:latest
 
 # Push
-podman push your-username/pentaho-server:11.0.0.0-237
+podman push your-username/pentaho-server:11.0.0.3-312
 podman push your-username/pentaho-server:latest
 ```
 
@@ -865,11 +865,11 @@ podman push your-username/pentaho-server:latest
 podman login harbor.company.com
 
 # Tag
-podman tag pentaho/pentaho-server:11.0.0.0-237 \
-    harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+podman tag pentaho/pentaho-server:11.0.0.3-312 \
+    harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
 
 # Push
-podman push harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+podman push harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
 ```
 
 ### AWS ECR
@@ -889,11 +889,11 @@ aws ecr create-repository \
     --region us-east-1
 
 # Tag
-podman tag pentaho/pentaho-server:11.0.0.0-237 \
-    123456789012.dkr.ecr.us-east-1.amazonaws.com/pentaho/pentaho-server:11.0.0.0-237
+podman tag pentaho/pentaho-server:11.0.0.3-312 \
+    123456789012.dkr.ecr.us-east-1.amazonaws.com/pentaho/pentaho-server:11.0.0.3-312
 
 # Push
-podman push 123456789012.dkr.ecr.us-east-1.amazonaws.com/pentaho/pentaho-server:11.0.0.0-237
+podman push 123456789012.dkr.ecr.us-east-1.amazonaws.com/pentaho/pentaho-server:11.0.0.3-312
 ```
 
 ### Google Container Registry (GCR)
@@ -903,11 +903,11 @@ podman push 123456789012.dkr.ecr.us-east-1.amazonaws.com/pentaho/pentaho-server:
 gcloud auth print-access-token | podman login -u oauth2accesstoken --password-stdin gcr.io
 
 # Tag
-podman tag pentaho/pentaho-server:11.0.0.0-237 \
-    gcr.io/your-project-id/pentaho-server:11.0.0.0-237
+podman tag pentaho/pentaho-server:11.0.0.3-312 \
+    gcr.io/your-project-id/pentaho-server:11.0.0.3-312
 
 # Push
-podman push gcr.io/your-project-id/pentaho-server:11.0.0.0-237
+podman push gcr.io/your-project-id/pentaho-server:11.0.0.3-312
 ```
 
 ---
@@ -925,15 +925,15 @@ spec:
       containers:
         - name: pentaho-server
           # Option 1: Local image loaded into K3s
-          image: pentaho/pentaho-server:11.0.0.0-237
+          image: pentaho/pentaho-server:11.0.0.3-312
           imagePullPolicy: IfNotPresent
 
           # Option 2: From Docker Hub
-          # image: your-username/pentaho-server:11.0.0.0-237
+          # image: your-username/pentaho-server:11.0.0.3-312
           # imagePullPolicy: Always
 
           # Option 3: From private registry
-          # image: harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+          # image: harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
           # imagePullPolicy: IfNotPresent
 ```
 
@@ -975,7 +975,7 @@ spec:
         - name: pentaho-registry-secret
       containers:
         - name: pentaho-server
-          image: harbor.company.com/pentaho/pentaho-server:11.0.0.0-237
+          image: harbor.company.com/pentaho/pentaho-server:11.0.0.3-312
           imagePullPolicy: IfNotPresent
 ```
 
@@ -985,7 +985,7 @@ spec:
 
 ```bash
 # Save image to tar file
-podman save pentaho/pentaho-server:11.0.0.0-237 -o pentaho-server.tar
+podman save pentaho/pentaho-server:11.0.0.3-312 -o pentaho-server.tar
 
 # Transfer to K3s node (if remote)
 scp pentaho-server.tar k3s-node:/tmp/
@@ -1008,7 +1008,7 @@ kubectl apply -f ../manifests/pentaho/deployment.yaml
 
 # Or update image directly
 kubectl set image deployment/pentaho-server \
-    pentaho-server=pentaho/pentaho-server:11.0.0.0-237 \
+    pentaho-server=pentaho/pentaho-server:11.0.0.3-312 \
     -n pentaho
 
 # Watch rollout
@@ -1082,14 +1082,14 @@ podman build \
     --layers \
     --cache-from registry.example.com/pentaho/cache \
     --cache-to registry.example.com/pentaho/cache \
-    -t pentaho/pentaho-server:11.0.0.0-237 \
+    -t pentaho/pentaho-server:11.0.0.3-312 \
     .
 
 # Use registry as cache
 podman build \
     --cache-from type=registry,ref=your-registry/pentaho-cache \
     --cache-to type=registry,ref=your-registry/pentaho-cache,mode=max \
-    -t pentaho/pentaho-server:11.0.0.0-237 \
+    -t pentaho/pentaho-server:11.0.0.3-312 \
     --push \
     .
 ```
@@ -1129,7 +1129,7 @@ resources:
 
 **Error:**
 ```
-Required file not found: stagedArtifacts/pentaho-server-ee-11.0.0.0-237.zip
+Required file not found: stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip
 ```
 
 **Solution:**
@@ -1138,8 +1138,8 @@ Required file not found: stagedArtifacts/pentaho-server-ee-11.0.0.0-237.zip
 ls -la stagedArtifacts/
 
 # Verify filename exactly matches
-# Should be: pentaho-server-ee-11.0.0.0-237.zip
-#         NOT: pentaho-server-11.0.0.0-237.zip
+# Should be: pentaho-server-ee-11.0.0.3-312.zip
+#         NOT: pentaho-server-11.0.0.3-312.zip
 
 # Check version number matches PENTAHO_VERSION build arg
 ```
@@ -1198,7 +1198,7 @@ podman logs pentaho-test
 # Start with shell
 podman run -it --rm \
     --entrypoint /bin/bash \
-    pentaho/pentaho-server:11.0.0.0-237
+    pentaho/pentaho-server:11.0.0.3-312
 
 # Inside container:
 java -version
@@ -1223,7 +1223,7 @@ podman run -d \
     -p 8080:8080 \
     -e PENTAHO_MIN_MEMORY=4096m \
     -e PENTAHO_MAX_MEMORY=6144m \
-    pentaho/pentaho-server:11.0.0.0-237
+    pentaho/pentaho-server:11.0.0.3-312
 
 # In K3s deployment:
 resources:
@@ -1362,18 +1362,18 @@ spec:
    image: pentaho-server:latest
 
    # Good: Specific version
-   image: pentaho-server:11.0.0.0-237
+   image: pentaho-server:11.0.0.3-312
    ```
 
 4. **Scan for Vulnerabilities**
    ```bash
    # Using Trivy: save the image and scan the archive
-   podman save -o /tmp/pentaho.tar pentaho/pentaho-server:11.0.0.0-237
+   podman save -o /tmp/pentaho.tar pentaho/pentaho-server:11.0.0.3-312
    podman run --rm -v /tmp/pentaho.tar:/pentaho.tar:ro \
        docker.io/aquasec/trivy:latest image --input /pentaho.tar
 
    # Using Snyk
-   snyk container test pentaho/pentaho-server:11.0.0.0-237
+   snyk container test pentaho/pentaho-server:11.0.0.3-312
    ```
 
 5. **Keep Base Image Updated**
@@ -1442,9 +1442,9 @@ spec:
 1. **Version All Images**
    ```bash
    # Tag with multiple versions
-   podman tag pentaho-server:11.0.0.0-237 pentaho-server:11.0.0
-   podman tag pentaho-server:11.0.0.0-237 pentaho-server:11.0
-   podman tag pentaho-server:11.0.0.0-237 pentaho-server:11
+   podman tag pentaho-server:11.0.0.3-312 pentaho-server:11.0.0
+   podman tag pentaho-server:11.0.0.3-312 pentaho-server:11.0
+   podman tag pentaho-server:11.0.0.3-312 pentaho-server:11
    ```
 
 2. **Document Changes**
@@ -1503,7 +1503,7 @@ jobs:
       - name: Download Pentaho package
         run: |
           # Download from secure location (artifact storage, S3, etc.)
-          # Example: aws s3 cp s3://pentaho-artifacts/pentaho-server-ee-11.0.0.0-237.zip pentaho-image/stagedArtifacts/
+          # Example: aws s3 cp s3://pentaho-artifacts/pentaho-server-ee-11.0.0.3-312.zip pentaho-image/stagedArtifacts/
 
       - name: Build image
         working-directory: pentaho-image
@@ -1549,7 +1549,7 @@ stages:
 
 variables:
   IMAGE_NAME: registry.gitlab.com/$CI_PROJECT_PATH/pentaho-server
-  PENTAHO_VERSION: "11.0.0.0-237"
+  PENTAHO_VERSION: "11.0.0.3-312"
 
 build:
   stage: build
@@ -1698,6 +1698,6 @@ You now have everything needed to build, test, and deploy a production-ready Pen
 
 **Document Version**: 2.0
 **Last Updated**: 2026-01-26
-**Tested With**: Pentaho 11.0.0.0-237, Podman 4.9.3 and podman-compose 1.0.6 on Ubuntu 24.04
+**Tested With**: Pentaho 11.0.0.3-312, Podman 4.9.3 and podman-compose 1.0.6 on Ubuntu 24.04
 
 **Ready to build?** Run: `./build.sh`

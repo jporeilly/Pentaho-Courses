@@ -32,27 +32,12 @@
 >
 > The project builds its own image from `image/` and mounts `softwareOverride/` into the server at start, so the server's configuration stays on the host instead of in the image.
 
-1. Copy this lab's project to the Linux host. Run the block for where this guide runs.
+1. Copy this lab's project to your home folder.
 
-::: tabs
-
-### Guide on the Linux host
-
-```bash
-CONTENT=~/.local/share/com.pentaho.content-manager/content
-cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL" ~/Pentaho-Server-PostgreSQL
-```
-
-### Guide on Windows, host in WSL 2
-
-```bash
-CONTENT="$(wslpath "$(cmd.exe /c 'echo %APPDATA%' 2>/dev/null | tr -d '\r')")/com.pentaho.content-manager/content"
-cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL" ~/Pentaho-Server-PostgreSQL
-```
-
-:::
-
-On a separate Linux VM, copy the folder across with `scp` or a shared folder. The main files are also in **Lab Files** below.
+   ```bash
+   CONTENT=~/.local/share/com.pentaho.content-manager/content
+   cp -r "$CONTENT/05-compose-postgresql/files/Pentaho-Server-PostgreSQL" ~/Pentaho-Server-PostgreSQL
+   ```
 
 2. Go to the project and make its scripts executable. The `vault-init` container runs `scripts/vault-init.sh` straight from the folder you mount.
 
@@ -65,7 +50,7 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 
    ```bash
    mkdir -p image/stagedArtifacts
-   cp ~/pentaho-image/stagedArtifacts/pentaho-server-ee-11.0.0.0-237.zip image/stagedArtifacts/
+   cp ~/pentaho-image/stagedArtifacts/pentaho-server-ee-11.0.0.3-312.zip image/stagedArtifacts/
    ```
 
 4. Create `.env` from the template:
@@ -78,9 +63,9 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 
 | Setting                                 | Value                                         | Used for                                                                 |
 | --------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
-| `PENTAHO_VERSION`                       | `11.0.0.0-237`                                | The build argument that names the archive                                |
+| `PENTAHO_VERSION`                       | `11.0.0.3-312`                                | The build argument that names the archive                                |
 | `PENTAHO_IMAGE_NAME`                    | `pentaho/pentaho-server`                      | The image the build tags                                                 |
-| `PENTAHO_IMAGE_TAG`                     | `11.0.0.0-237`                                | Its tag                                                                  |
+| `PENTAHO_IMAGE_TAG`                     | `11.0.0.3-312`                                | Its tag                                                                  |
 | `POSTGRES_PASSWORD`                     | `password`                                    | Stored in Vault by `vault-init`; used by `scripts/validate-deployment.sh` |
 | `POSTGRES_PORT`                         | `5432`                                        | Host port for PostgreSQL                                                 |
 | `PENTAHO_HTTP_PORT`                     | `8090`                                        | Host port for the server's 8080                                          |
@@ -101,7 +86,14 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ls image/stagedArtifacts secrets
    ```
 
-> **Success:** Checkpoint: `image/stagedArtifacts` lists `pentaho-server-ee-11.0.0.0-237.zip`, and `secrets` lists `postgres_password.txt`.
+> **Success:** Checkpoint: `image/stagedArtifacts` lists `pentaho-server-ee-11.0.0.3-312.zip`, and `secrets` lists `postgres_password.txt`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-prepare.png" alt="Terminal: the project copied to ~/Pentaho-Server-PostgreSQL, its scripts made executable, the archive staged in image/stagedArtifacts, .env created from the template and the secret file written; ls lists pentaho-server-ee-11.0.0.3-312.zip and postgres_password.txt" width="800">
+<figcaption>The project prepared: archive, .env and secret</figcaption>
+</figure>
+</div>
 
 ### 2. Deploy
 
@@ -119,6 +111,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 
 > **Success:** Checkpoint: the script ends with `Deployment Successful!`, the URL `http://localhost:8090/pentaho` and `Login: admin / password`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-deploy.png" alt="Terminal: the end of ./deploy.sh: PostgreSQL ready, the Pentaho Server started and ready, then Deployment Successful! with the URL http://localhost:8090/pentaho and Login: admin / password" width="800">
+<figcaption>The Compose deployment, done</figcaption>
+</figure>
+</div>
+
 The output includes each `podman` command that `podman compose` runs. When the script starts the server, `podman-compose` also tries to create PostgreSQL again and prints `Error: creating container storage: the container name "pentaho-postgres" is already in use`; it then starts the existing container, which is already running. `deploy.sh` watches the server's log for up to 300 seconds; if the server hasn't started by then, it says so above the summary. Either way, check the log yourself.
 
 2. Follow the server's log until Tomcat reports that it has started, then press `Ctrl+C` to stop following:
@@ -129,11 +128,25 @@ The output includes each `podman` command that `podman compose` runs. When the s
 
 > **Success:** Checkpoint: after the `Copying` lines, the `Pentaho Vault Integration` block reports `Vault is ready and unsealed`, `Successfully authenticated with Vault`, `Successfully fetched credentials from Vault` and `Vault integration complete!`. The log ends with a line containing `Server startup in`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-server-log.png" alt="Terminal: the server's log, filtered: the Copying lines, then the Pentaho Vault Integration block with Vault is ready and unsealed, Successfully authenticated with Vault, Successfully fetched credentials from Vault and Vault integration complete!, and at the end Server startup in" width="800">
+<figcaption>Vault first, then Tomcat</figcaption>
+</figure>
+</div>
+
 3. Read the log of the one-off Vault job:
 
    ```bash
    podman logs pentaho-vault-init
    ```
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-vault-init.png" alt="Terminal: the end of the vault-init job's log: the secret stored, the AppRole pentaho created, and Vault Initialization Complete! with the root token, role ID and secret ID masked" width="800">
+<figcaption>The one-off Vault job's log</figcaption>
+</figure>
+</div>
 
 > **Under the hood:**
 >
@@ -151,7 +164,14 @@ The output includes each `podman` command that `podman compose` runs. When the s
    podman ps -a --format "{{.Names}}  {{.Status}}"
    ```
 
-> **Success:** Checkpoint: `pentaho-vault`, `pentaho-postgres` and `pentaho-server` are `Up` and, once their health checks pass, `(healthy)`. `pentaho-vault-init` has `Exited (0)`: its log ended with `Vault Initialization Complete!`, with the root token, role ID and secret ID shown masked.
+> **Success:** Checkpoint: `pentaho-vault`, `pentaho-postgres` and `pentaho-server` are `Up` and, once their health checks pass, `(healthy)`. `pentaho-vault-init` has `Exited (0)`: its log ended with `Vault Initialization Complete!`, with the root token, role ID and secret ID shown masked. The log holds every run of the job, and the second, started with the server, also shows `{"errors":["path is already in use at approle/"]}`: AppRole was enabled by the first run, Vault refuses to enable it twice, and the job carries on.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-ps.png" alt="Terminal: podman ps -a lists pentaho-vault, pentaho-postgres and pentaho-server Up and healthy, and pentaho-vault-init Exited (0)" width="800">
+<figcaption>Three services up, the Vault job finished</figcaption>
+</figure>
+</div>
 
 ### 3. Check the Repository
 
@@ -175,6 +195,13 @@ The output includes each `podman` command that `podman compose` runs. When the s
 > | `jackrabbit` | `jcr_user`     | The JCR content repository       |
 > | `quartz`     | `pentaho_user` | The scheduler's job store        |
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-databases.png" alt="Terminal: psql \l in the PostgreSQL container lists six databases: hibernate owned by hibuser, jackrabbit owned by jcr_user, quartz owned by pentaho_user, and postgres, template0 and template1" width="800">
+<figcaption>The three repository databases and their owners</figcaption>
+</figure>
+</div>
+
 2. List the scheduler's tables:
 
    ```bash
@@ -182,6 +209,13 @@ The output includes each `podman` command that `podman compose` runs. When the s
    ```
 
 > **Success:** Checkpoint: 11 rows, all owned by `pentaho_user`, from `qrtz6_blob_triggers` to `qrtz6_triggers`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-quartz.png" alt="Terminal: psql \dt in the quartz database lists 11 tables owned by pentaho_user, from qrtz6_blob_triggers to qrtz6_triggers" width="800">
+<figcaption>The scheduler's tables</figcaption>
+</figure>
+</div>
 
 3. List the schemas of `hibernate`:
 
@@ -191,11 +225,25 @@ The output includes each `podman` command that `podman compose` runs. When the s
 
 > **Success:** Checkpoint: 3 rows: `pentaho_dilogs` and `pentaho_operations_mart`, owned by `hibuser`, and `public`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-schemas.png" alt="Terminal: psql \dn in the hibernate database lists pentaho_dilogs and pentaho_operations_mart owned by hibuser, and public" width="800">
+<figcaption>The two schemas in hibernate</figcaption>
+</figure>
+</div>
+
 4. Find where PostgreSQL ran the scripts:
 
    ```bash
-   podman logs pentaho-postgres 2>&1 | grep -E "initdb.d/|init process complete"
+   podman logs pentaho-postgres 2>&1 | grep -E "running /docker-entrypoint-initdb.d/|init process complete"
    ```
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-initdb.png" alt="Terminal: grep finds a running /docker-entrypoint-initdb.d line for each of the five scripts, then PostgreSQL init process complete; ready for start up." width="800">
+<figcaption>The scripts ran once, on the empty volume</figcaption>
+</figure>
+</div>
 
 > **Under the hood:**
 >
@@ -213,6 +261,13 @@ The output includes each `podman` command that `podman compose` runs. When the s
    ls -ldn config/.kettle config/.pentaho
    podman exec pentaho-server ls -ld /home/pentaho/.kettle /home/pentaho/.pentaho
    ```
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-owners.png" alt="Terminal: on the host, ls -ldn shows config/.kettle and config/.pentaho owned by the number 104999; in the container, ls -ld shows /home/pentaho/.kettle and /home/pentaho/.pentaho owned by pentaho" width="800">
+<figcaption>One folder, two owners: the host's ID and the container's user</figcaption>
+</figure>
+</div>
 
 > **Under the hood:**
 >
@@ -243,6 +298,13 @@ The output includes each `podman` command that `podman compose` runs. When the s
 
 > **Success:** Checkpoint: `podman ps` lists none of the four containers, and the volume list still has four names ending `_vault_data`, `_pentaho_postgres_data`, `_pentaho_solutions` and `_pentaho_data`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-down.png" alt="Terminal: podman compose down removes the containers, with the warning that SIGTERM failed to stop pentaho-server in 60 seconds; podman volume ls lists the four volumes ending _vault_data, _pentaho_postgres_data, _pentaho_solutions and _pentaho_data, and a few unnamed ones" width="800">
+<figcaption>The containers gone, the volumes kept</figcaption>
+</figure>
+</div>
+
 `down` takes about a minute and warns `StopSignal SIGTERM failed to stop container pentaho-server in 60 seconds, resorting to SIGKILL`: Podman waits the `stop_grace_period` that `compose.yaml` sets, but the image's start script doesn't pass the stop signal on to Tomcat. The volume list also shows a few long hexadecimal names: unnamed volumes that the Vault image declares. `podman volume prune` removes them once no container uses them.
 
 2. Start it again. The image already exists, so nothing is built.
@@ -260,15 +322,36 @@ The output includes each `podman` command that `podman compose` runs. When the s
 
 > **Success:** Checkpoint: PostgreSQL logged `PostgreSQL Database directory appears to contain a database; Skipping initialization`. The Vault job logged `>>> Vault already initialized`, then `>>> Unsealing Vault...`: Vault restarts sealed, and the job unseals it with the saved keys. A second run follows, started with the server, and finds `>>> Vault is already unsealed`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-up-again.png" alt="Terminal: podman compose up -d starts the stack again; PostgreSQL logged Skipping initialization, and the Vault job's lines show Vault already initialized, Unsealing Vault, and on the second run Vault is already unsealed" width="800">
+<figcaption>Started again: nothing to initialize</figcaption>
+</figure>
+</div>
+
 4. When `podman logs pentaho-server` shows `Server startup in` again, sign in at `http://localhost:8090/pentaho` as `admin`.
 
 > **Success:** Checkpoint: `admin` signs in again: the users are in the repository, which survived `down` and `up`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-login-again.png" alt="Terminal: the server logged Server startup in again, and the session API answers 200 and admin for the admin user: the repository kept the users" width="800">
+<figcaption>admin signs in after down and up</figcaption>
+</figure>
+</div>
 
 5. Stop the stack before the K3s workshop, to free the host's memory. The volumes stay.
 
    ```bash
    podman compose down
    ```
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-05-final-down.png" alt="Terminal: podman compose down stops the stack before the K3s workshop, and podman ps lists no container" width="800">
+<figcaption>The stack stopped, its volumes kept</figcaption>
+</figure>
+</div>
 
 ::::
 

@@ -106,7 +106,7 @@ When you run `helm install`, Helm performs these steps:
 │  │ │ Application Stack:                                  │ │    │
 │  │ │ • Tomcat 10.1.48 (Web Server)                      │ │    │
 │  │ │ • Java 21 (Runtime)                                │ │    │
-│  │ │ • Pentaho BA Platform 11.0.0.0-237                 │ │    │
+│  │ │ • Pentaho BA Platform 11.0.0.3-312                 │ │    │
 │  │ │   - Reports & Dashboards                           │ │    │
 │  │ │   - Data Integration (ETL)                         │ │    │
 │  │ │   - OLAP Analysis                                  │ │    │
@@ -394,11 +394,11 @@ cd /home/pentaho/Pentaho-K3s-PostgreSQL/pentaho-image
 ./build.sh
 
 # Import to K3s
-sudo k3s ctr images import pentaho-server-11.0.0.0-237.tar
+sudo k3s ctr images import pentaho-server-11.0.0.3-312.tar
 
 # Verify import
 sudo k3s ctr images ls | grep pentaho
-# Expected: pentaho/pentaho-server:11.0.0.0-237
+# Expected: pentaho/pentaho-server:11.0.0.3-312
 
 # Alternative: Build with automatic import
 ./build.sh --import
@@ -407,14 +407,14 @@ sudo k3s ctr images ls | grep pentaho
 For non-K3s clusters:
 ```bash
 # Push to registry
-podman tag pentaho/pentaho-server:11.0.0.0-237 registry.company.com/pentaho:11.0.0.0-237
-podman push registry.company.com/pentaho:11.0.0.0-237
+podman tag pentaho/pentaho-server:11.0.0.3-312 registry.company.com/pentaho:11.0.0.3-312
+podman push registry.company.com/pentaho:11.0.0.3-312
 
 # Update values.yaml
 pentaho:
   image:
     repository: registry.company.com/pentaho
-    tag: "11.0.0.0-237"
+    tag: "11.0.0.3-312"
 ```
 
 ### Step 2: Plan Your Configuration
@@ -868,7 +868,7 @@ Weight 0: Deployments
     │   │   ├─> Waits: until PostgreSQL ready
     │   │   └─> Duration: 0-60 seconds (waits for postgres)
     │   ├─> Container Creation: (10-30 seconds)
-    │   │   └─> Pulls pentaho/pentaho-server:11.0.0.0-237 (if not cached)
+    │   │   └─> Pulls pentaho/pentaho-server:11.0.0.3-312 (if not cached)
     │   ├─> Container Start: (60-180 seconds)
     │   │   ├─> Apply softwareOverride configs
     │   │   ├─> Start Tomcat
@@ -1759,7 +1759,7 @@ kubectl get pods -n pentaho
 **Diagnosis:**
 ```bash
 kubectl describe pod -l app=pentaho-server -n pentaho | grep -A 5 "Events:"
-# Error: Failed to pull image "pentaho/pentaho-server:11.0.0.0-237": rpc error...
+# Error: Failed to pull image "pentaho/pentaho-server:11.0.0.3-312": rpc error...
 ```
 
 **Solutions:**
@@ -1768,7 +1768,7 @@ For K3s:
 ```bash
 # Import image
 cd ../pentaho-image
-sudo k3s ctr images import pentaho-server-11.0.0.0-237.tar
+sudo k3s ctr images import pentaho-server-11.0.0.3-312.tar
 
 # Verify
 sudo k3s ctr images ls | grep pentaho

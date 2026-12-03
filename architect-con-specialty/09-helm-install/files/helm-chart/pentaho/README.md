@@ -5,7 +5,7 @@ A Helm chart for deploying Pentaho Business Analytics Platform with PostgreSQL o
 ## Overview
 
 This Helm chart deploys:
-- **Pentaho Server 11.0.0.0-237** - Business Intelligence and Analytics Platform
+- **Pentaho Server 11.0.0.3-312** - Business Intelligence and Analytics Platform
 - **PostgreSQL 15** - Database backend for Pentaho repositories
 - **Ingress** - HTTP/HTTPS routing via Traefik
 - **Persistent Storage** - Data persistence using PersistentVolumeClaims
@@ -44,7 +44,7 @@ Build or import the Pentaho container image to your cluster:
 # If using K3s
 cd ../pentaho-image
 ./build.sh
-sudo k3s ctr images import pentaho-server-11.0.0.0-237.tar
+sudo k3s ctr images import pentaho-server-11.0.0.3-312.tar
 
 # Or build with import
 ./build.sh --import
@@ -93,7 +93,7 @@ Then open: http://localhost:8080/pentaho
 | `global.timezone` | Timezone for all components | `America/New_York` |
 | `global.storageClass` | Storage class for PVCs | `local-path` |
 | `pentaho.image.repository` | Pentaho image repository | `localhost/pentaho/pentaho-server` |
-| `pentaho.image.tag` | Pentaho image tag | `11.0.0.0-237` |
+| `pentaho.image.tag` | Pentaho image tag | `11.0.0.3-312` |
 | `pentaho.replicas` | Number of Pentaho replicas | `1` |
 | `pentaho.resources.requests.memory` | Pentaho minimum memory | `2Gi` |
 | `pentaho.resources.limits.memory` | Pentaho maximum memory | `6Gi` |
@@ -188,7 +188,7 @@ pentaho:
   enabled: true
   image:
     repository: localhost/pentaho/pentaho-server
-    tag: 11.0.0.0-237
+    tag: 11.0.0.3-312
     pullPolicy: IfNotPresent
   replicas: 1
   hostname: pentaho-server
@@ -587,7 +587,7 @@ For issues and questions:
 
 ### Version 1.0.0
 - Initial release
-- Pentaho Server 11.0.0.0-237
+- Pentaho Server 11.0.0.3-312
 - PostgreSQL 15
 - Ingress support
 - Persistent storage

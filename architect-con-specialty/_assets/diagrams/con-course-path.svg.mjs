@@ -6,7 +6,7 @@ const d = new Diagram(1014, 404);
 const BW = 290, BH = 84, COL = [32, 362, 692];
 
 const img = d.panel({ x: 16, y: 16, w: 652, h: 156, role: 'engine', iconName: 'package', title: 'The image' });
-const z = d.box({ x: COL[0], y: 72, w: BW, h: BH, role: 'source', iconName: 'file-archive', title: 'Licensed archive', lines: ['pentaho-server-ee-11.0.0.0-237.zip'] });
+const z = d.box({ x: COL[0], y: 72, w: BW, h: BH, role: 'source', iconName: 'file-archive', title: 'Licensed archive', lines: ['pentaho-server-ee-11.0.0.3-312.zip'] });
 const b = d.box({ x: COL[1], y: 72, w: BW, h: BH, role: 'engine', iconName: 'hammer', title: 'Build the Pentaho Image', lines: ['podman build: pentaho/pentaho-server'] });
 d.arrow({ x1: z.r, y1: z.cy, x2: b.x - 3, y2: b.cy });
 

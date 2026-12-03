@@ -20,7 +20,7 @@
 #
 # Prerequisites:
 #   - K3s installed and running
-#   - Podman image built: pentaho/pentaho-server:11.0.0.0-237
+#   - Podman image built: pentaho/pentaho-server:11.0.0.3-312
 #   - kubectl configured to access K3s cluster
 #   - sudo access for K3s containerd operations
 #
@@ -45,7 +45,7 @@ MANIFESTS_DIR="${SCRIPT_DIR}/manifests"
 
 # Podman image details
 IMAGE_NAME="pentaho/pentaho-server"
-IMAGE_TAG="11.0.0.0-237"
+IMAGE_TAG="11.0.0.3-312"
 FULL_IMAGE="${IMAGE_NAME}:${IMAGE_TAG}"
 
 # Kubernetes namespace for Pentaho deployment

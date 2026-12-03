@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Deploy to K3s](../08-k3s-deploy/guide.md), finished with `destroy.sh`: the chart creates the same namespace and objects, and the image is still in K3s
-> * Helm 3, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Helm 3, as checked in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 45 minutes
 
@@ -31,27 +31,12 @@
 >
 > The chart in `helm-chart/pentaho` templates the same objects as the K3s manifests. `values.yaml` holds every setting the templates read, so a change is a value, not an edited manifest.
 
-1. Copy this lab's files to the Linux host. Run the block for where this guide runs.
+1. Copy this lab's files to your home folder.
 
-::: tabs
-
-### Guide on the Linux host
-
-```bash
-CONTENT=~/.local/share/com.pentaho.content-manager/content
-cp -r "$CONTENT/09-helm-install/files/helm-chart" ~/helm-chart
-```
-
-### Guide on Windows, host in WSL 2
-
-```bash
-CONTENT="$(wslpath "$(cmd.exe /c 'echo %APPDATA%' 2>/dev/null | tr -d '\r')")/com.pentaho.content-manager/content"
-cp -r "$CONTENT/09-helm-install/files/helm-chart" ~/helm-chart
-```
-
-:::
-
-On a separate Linux VM, copy the folder across with `scp` or a shared folder. The main files are also in **Lab Files** below.
+   ```bash
+   CONTENT=~/.local/share/com.pentaho.content-manager/content
+   cp -r "$CONTENT/09-helm-install/files/helm-chart" ~/helm-chart
+   ```
 
 2. Check Helm with the chart's own script, in check-only mode:
 
@@ -62,6 +47,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 
 > **Success:** Checkpoint: `✓ Helm is already installed`, its version and location, then `✓ Helm version is 3.x or higher (recommended)`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-check.png" alt="Terminal: the chart copied to ~/helm-chart, then install-helm.sh --check reports Helm is already installed, its version and location, and Helm version is 3.x or higher" width="800">
+<figcaption>Helm, checked by the chart's own script</figcaption>
+</figure>
+</div>
+
 3. Check that the image is still in K3s and that the K3s workshop's namespace is gone:
 
    ```bash
@@ -69,7 +61,14 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    kubectl get namespace pentaho
    ```
 
-> **Success:** Checkpoint: the image `localhost/pentaho/pentaho-server:11.0.0.0-237` is listed, the name the chart's `values.yaml` asks for, and `kubectl` reports `namespaces "pentaho" not found`.
+> **Success:** Checkpoint: the image `localhost/pentaho/pentaho-server:11.0.0.3-312` is listed, the name the chart's `values.yaml` asks for, and `kubectl` reports `namespaces "pentaho" not found`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-image-ns.png" alt="Terminal: k3s ctr lists localhost/pentaho/pentaho-server:11.0.0.3-312, and kubectl reports namespaces pentaho not found" width="800">
+<figcaption>The image is in K3s; the namespace is gone</figcaption>
+</figure>
+</div>
 
 4. Lint the chart:
 
@@ -78,6 +77,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ```
 
 > **Success:** Checkpoint: `1 chart(s) linted, 0 chart(s) failed`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-lint.png" alt="Terminal: helm lint pentaho ends with 1 chart(s) linted, 0 chart(s) failed" width="800">
+<figcaption>The chart passes lint</figcaption>
+</figure>
+</div>
 
 5. Render the chart without installing it, and count what it would create:
 
@@ -97,6 +103,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 > | `Secret`                | 1     |
 > | `Service`               | 2     |
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-template.png" alt="Terminal: helm template piped through grep, sort and uniq counts 10 objects: 2 ConfigMap, 2 Deployment, 1 Ingress, 1 Namespace, 1 PersistentVolumeClaim, 1 Secret and 2 Service" width="800">
+<figcaption>Ten objects, rendered but not installed</figcaption>
+</figure>
+</div>
+
 ### 2. Install
 
 > **Note:**
@@ -112,6 +125,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ```
 
 > **Success:** Checkpoint: `NAME: pentaho`, `NAMESPACE: default`, `STATUS: deployed`, `REVISION: 1`, then the chart's notes: `Thank you for installing pentaho version 1.0.0!`, `Your release is named: pentaho` and `Namespace: pentaho`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-install.png" alt="Terminal: helm install pentaho ./pentaho prints NAME: pentaho, NAMESPACE: default, STATUS: deployed, REVISION: 1, then the chart's notes: Thank you for installing pentaho version 1.0.0!, Your release is named: pentaho and Namespace: pentaho" width="800">
+<figcaption>Revision 1 installed</figcaption>
+</figure>
+</div>
 
 2. List the releases:
 
@@ -135,7 +155,14 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    kubectl get pods -n pentaho -w
    ```
 
-> **Success:** Checkpoint: `helm list` showed one release, `pentaho`, namespace `default`, revision `1`, status `deployed`, chart `pentaho-1.0.0`, app version `11.0.0.0-237`. The two pods, `postgres-...` and `pentaho-server-...`, are both `1/1` and `Running`.
+> **Success:** Checkpoint: `helm list` showed one release, `pentaho`, namespace `default`, revision `1`, status `deployed`, chart `pentaho-1.0.0`, app version `11.0.0.3-312`. The two pods, `postgres-...` and `pentaho-server-...`, are both `1/1` and `Running`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-list.png" alt="Terminal: helm list shows the release pentaho in the namespace default, revision 1, deployed, chart pentaho-1.0.0, app version 11.0.0.3-312; kubectl get pods lists postgres and pentaho-server, both 1/1 and Running" width="800">
+<figcaption>The release, and its two pods</figcaption>
+</figure>
+</div>
 
 4. Ask for the sign-in page through a port-forward in the background, as the chart's `INSTALL.md` does, then stop the port-forward:
 
@@ -147,6 +174,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ```
 
 > **Success:** Checkpoint: `200`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-curl.png" alt="Terminal: kubectl port-forward runs in the background and prints Forwarding from 127.0.0.1:8080, curl prints 200, and kill %1 stops the port-forward" width="800">
+<figcaption>The sign-in page through a background port-forward</figcaption>
+</figure>
+</div>
 
 ### 3. Upgrade and Roll Back
 
@@ -164,6 +198,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 
 > **Success:** Checkpoint: `6Gi`, from `pentaho.resources.limits.memory` in `values.yaml`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-limit.png" alt="Terminal: the jsonpath query prints the server container's memory limit, 6Gi" width="800">
+<figcaption>The memory limit from values.yaml</figcaption>
+</figure>
+</div>
+
 2. Upgrade the release with a new limit:
 
    ```bash
@@ -171,6 +212,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ```
 
 > **Success:** Checkpoint: `Release "pentaho" has been upgraded.`, `STATUS: deployed`, `REVISION: 2`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-upgrade.png" alt="Terminal: helm upgrade with --set pentaho.resources.limits.memory=8Gi prints Release pentaho has been upgraded. Happy Helming!, STATUS: deployed and REVISION: 2" width="800">
+<figcaption>Revision 2: a new memory limit</figcaption>
+</figure>
+</div>
 
 3. Watch the pods:
 
@@ -188,6 +236,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 >
 > **Why it matters:** read what a value renders into before you upgrade a production release: some values restart the server, and some change nothing until the next restart.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-pods-replaced.png" alt="Terminal: kubectl get pods -n pentaho as the pods change: the old pentaho-server pod terminating, a new one with a new name at 0/1, then 1/1 Running, while the postgres pod keeps its name" width="800">
+<figcaption>The server pod replaced; PostgreSQL untouched</figcaption>
+</figure>
+</div>
+
 4. When the new `pentaho-server` pod shows `1/1`, press `Ctrl+C`, and read the limit again:
 
    ```bash
@@ -195,6 +250,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ```
 
 > **Success:** Checkpoint: the `pentaho-server` pod was terminated and replaced by one with a new name, while the `postgres` pod kept its name and age. The limit is now `8Gi`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-limit-8gi.png" alt="Terminal: the jsonpath query now prints 8Gi" width="800">
+<figcaption>The new limit</figcaption>
+</figure>
+</div>
 
 5. Read the release history:
 
@@ -209,6 +271,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 > | 1          | `superseded` | `Install complete` |
 > | 2          | `deployed`   | `Upgrade complete` |
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-history.png" alt="Terminal: helm history pentaho lists revision 1 superseded, Install complete, and revision 2 deployed, Upgrade complete" width="800">
+<figcaption>Two revisions</figcaption>
+</figure>
+</div>
+
 6. Roll back to revision 1:
 
    ```bash
@@ -216,6 +285,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ```
 
 > **Success:** Checkpoint: `Rollback was a success! Happy Helming!` The `pentaho-server` pod is replaced again.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-rollback.png" alt="Terminal: helm rollback pentaho 1 prints Rollback was a success! Happy Helming!" width="800">
+<figcaption>Back to revision 1</figcaption>
+</figure>
+</div>
 
 7. Read the history and the limit again:
 
@@ -232,6 +308,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
 >
 > **Why it matters:** the history is an audit trail of every change to the release, and any recorded revision can be restored with one command.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-history3.png" alt="Terminal: helm history lists three revisions, the third deployed with the description Rollback to 1, and the memory limit is 6Gi again" width="800">
+<figcaption>Revision 3 restores revision 1</figcaption>
+</figure>
+</div>
+
 8. List the Secrets that hold the release's revisions:
 
    ```bash
@@ -239,6 +322,13 @@ On a separate Linux VM, copy the folder across with `scp` or a shared folder. Th
    ```
 
 > **Success:** Checkpoint: the limit is back to `6Gi`, and the history has three revisions; the third is `deployed`, with the description `Rollback to 1`. The Secrets are `sh.helm.release.v1.pentaho.v1`, `.v2` and `.v3`.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-secrets.png" alt="Terminal: kubectl get secrets in the namespace default lists sh.helm.release.v1.pentaho.v1, v2 and v3, of type helm.sh/release.v1" width="800">
+<figcaption>One Secret per revision</figcaption>
+</figure>
+</div>
 
 <div align="center">
 <figure>
@@ -263,6 +353,13 @@ Read the diagram one column at a time, top to bottom: the command, the revision 
    helm get manifest pentaho | grep "^kind:"
    ```
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-kinds.png" alt="Terminal: helm get manifest lists the kinds the release owns, among them the Namespace" width="800">
+<figcaption>What the release owns, the Namespace included</figcaption>
+</figure>
+</div>
+
 > **Danger:** the list includes the `Namespace`. Uninstalling deletes it, and with it the claim `postgres-data-pvc` and the repository database on it.
 
 2. Uninstall the release:
@@ -273,6 +370,13 @@ Read the diagram one column at a time, top to bottom: the command, the revision 
 
 > **Success:** Checkpoint: `release "pentaho" uninstalled`.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-uninstall.png" alt="Terminal: helm uninstall pentaho prints release pentaho uninstalled; kubectl get namespace pentaho shows it Terminating, and helm list shows no release" width="800">
+<figcaption>The release uninstalled</figcaption>
+</figure>
+</div>
+
 3. Check that the namespace is gone. It shows `Terminating` while Kubernetes deletes what is in it.
 
    ```bash
@@ -281,6 +385,13 @@ Read the diagram one column at a time, top to bottom: the command, the revision 
    ```
 
 > **Success:** Checkpoint: once it has finished terminating, `kubectl` reports `namespaces "pentaho" not found`, and `helm list` shows no release.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/con-09-gone.png" alt="Terminal: kubectl reports namespaces pentaho not found, and helm list shows only its header: no release" width="800">
+<figcaption>Nothing left</figcaption>
+</figure>
+</div>
 
 ::::
 
@@ -296,7 +407,7 @@ Objects from the K3s workshop, or from an earlier install, are still in the clus
 <details>
 <summary>The pentaho-server pod shows ErrImagePull or ImagePullBackOff</summary>
 
-The pod asks for `localhost/pentaho/pentaho-server:11.0.0.0-237`, from `pentaho.image.repository` in `values.yaml`, and containerd doesn't have it. Check with `sudo k3s ctr images ls -q | grep pentaho`, and import it as in the troubleshooting of [Deploy to K3s](../08-k3s-deploy/guide.md).
+The pod asks for `localhost/pentaho/pentaho-server:11.0.0.3-312`, from `pentaho.image.repository` in `values.yaml`, and containerd doesn't have it. Check with `sudo k3s ctr images ls -q | grep pentaho`, and import it as in the troubleshooting of [Deploy to K3s](../08-k3s-deploy/guide.md).
 
 </details>
 

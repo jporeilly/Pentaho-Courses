@@ -6,7 +6,7 @@ A production-ready Helm chart for deploying Pentaho Business Analytics Platform 
 
 This Helm chart provides a complete deployment solution for:
 
-- **Pentaho Server 11.0.0.0-237** - Business Intelligence and Analytics Platform
+- **Pentaho Server 11.0.0.3-312** - Business Intelligence and Analytics Platform
 - **PostgreSQL 15** - Database backend with automatic initialization
 - **Ingress Support** - HTTP/HTTPS routing via Traefik
 - **Persistent Storage** - Data persistence using PersistentVolumeClaims
@@ -227,7 +227,7 @@ helm install pentaho ./pentaho --dry-run --debug
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `global.namespace` | Namespace to deploy into | `pentaho` |
-| `pentaho.image.tag` | Pentaho image tag | `11.0.0.0-237` |
+| `pentaho.image.tag` | Pentaho image tag | `11.0.0.3-312` |
 | `pentaho.replicas` | Number of replicas | `1` |
 | `pentaho.jvm.maxMemory` | JVM max heap | `4096m` |
 | `pentaho.resources.limits.memory` | Container memory limit | `6Gi` |
@@ -361,7 +361,7 @@ This Helm chart is provided as-is under the MIT License.
 ## Version
 
 - **Chart Version**: 1.0.0
-- **App Version**: 11.0.0.0-237 (Pentaho Server)
+- **App Version**: 11.0.0.3-312 (Pentaho Server)
 - **PostgreSQL**: 15
 - **Kubernetes**: 1.19+
 - **Helm**: 3.0+
@@ -371,7 +371,7 @@ This Helm chart is provided as-is under the MIT License.
 ### Version 1.0.0 (2026-02-16)
 
 Initial release with:
-- Pentaho Server 11.0.0.0-237 deployment
+- Pentaho Server 11.0.0.3-312 deployment
 - PostgreSQL 15 with automatic initialization
 - Ingress support with Traefik
 - Configurable resources and JVM settings
