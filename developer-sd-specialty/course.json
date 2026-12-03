@@ -13,7 +13,7 @@
   },
   "title": "Developer - SD Specialty",
   "description": "Real-time streaming data integration with Pentaho Data Integration. Consume and process unbounded event streams over MQTT, AMQP, and Apache Kafka — IoT sensor telemetry, message-queue pipelines, and real-time user-activity streams using Pentaho Data Integration's parent/child streaming pattern.",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "kind": "workshop",
   "platform": "windows11",
   "level": {
@@ -107,7 +107,7 @@
     "capstone": "Completed a capstone project: a plant-floor alert feed that subscribes to three machines over MQTT with one wildcard, archives every reading, publishes alerts to a keyed Kafka topic and loads them into MySQL exactly once.",
     "validYears": 2,
     "signatory": {
-      "name": "Jason Allaway",
+      "name": "Cameron Fortier",
       "title": "President Pentaho - A Leo Software Group Company"
     },
     "watermark": "PENTAHO",
