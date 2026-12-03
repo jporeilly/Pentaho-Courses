@@ -109,13 +109,13 @@
 </figure>
 </div>
 
-Use these values, not the example in the guide's section 6.3: the master's file takes the first, and each slave's file takes both.
+Use these values, not the example in the guide's section 6.3: the master's file takes the first, and each slave's file the second, in both its places.
 
 > **Under the hood:**
 >
 > #### Two encodings, for two readers
 >
-> `-carte` gives Jetty's `OBF:` form. A Carte server reads the `<password>` of its own `<slaveserver>` into its web server's user list, and Jetty decodes `OBF:` there: that is the password callers must send. The `<masters>` entry in a slave's file is different: it is the password the slave itself sends when it registers with the master, and Pentaho Data Integration decodes only its own `Encrypted ` form (`-kettle`), or plain text. Given the `OBF:` string, a slave sends it as it is, the master answers `401 Unauthorized`, and the slave stops. The guide's section 6.5 puts `OBF:` in both places.
+> `-carte` gives Jetty's `OBF:` form. A Carte server reads the `<password>` of its own `<slaveserver>` into its web server's user list, and decodes `OBF:` or `Encrypted ` there: either way, callers send the plain password. A slave's file is also read by Pentaho Data Integration, which decodes only its own `Encrypted ` form (`-kettle`), or plain text. The `<masters>` entry is the password the slave sends when it registers: given the `OBF:` string, it sends it as it is, the master answers `401 Unauthorized`, and the slave stops. The slave's own `<password>` goes to the master at registration too, and the master uses it for its 30-second checks of the slave: given `OBF:`, those checks fail, and the master marks the slave inactive. The guide's section 6.5 puts `OBF:` in both places; a slave needs `Encrypted ` in both.
 >
 > **Why it matters:** both forms are only encodings: anyone with `encr.sh` reverses them. They keep the password from being read over a shoulder, not from someone who can read the file, so the files stay readable by `pentaho` only.
 
@@ -137,7 +137,7 @@ Use these values, not the example in the guide's section 6.3: the master's file 
    </slave_config>
    ```
 
-3. On `carte-slave-01`, create `/opt/pentaho/design-tools/data-integration/carte-slave-config.xml` the same way, with the guide's slave configuration (section 6.5) and one change: the master's password, under `<masters>`, in the `Encrypted ` form:
+3. On `carte-slave-01`, create `/opt/pentaho/design-tools/data-integration/carte-slave-config.xml` the same way, with the guide's slave configuration (section 6.5) and one change: both passwords, the master's under `<masters>` and the slave's own, in the `Encrypted ` form:
 
    ```xml
    <slave_config>
@@ -157,7 +157,7 @@ Use these values, not the example in the guide's section 6.3: the master's file 
        <hostname>10.0.1.41</hostname>
        <port>9002</port>
        <username>cluster</username>
-       <password>OBF:1v8w1uh21z7k1ym71z7i1ugo1v9q</password>
+       <password>Encrypted 2be98afc86aa7f2e4cb1aa265cd86aac8</password>
        <master>N</master>
        <get_properties_from_master>CarteMaster</get_properties_from_master>
        <override_existing_properties>Y</override_existing_properties>
@@ -167,8 +167,8 @@ Use these values, not the example in the guide's section 6.3: the master's file 
 
 <div align="center">
 <figure>
-<img src="../_assets/images/ha-03-slave-config.png" alt="nano showing carte-slave-config.xml on carte-slave-01: under masters, CarteMaster on 10.0.1.40 port 9001 with user cluster and the password in the Encrypted form; report_to_masters Y; then the slave itself, CarteSlaveOne on 10.0.1.41 port 9002 with the OBF password" width="800">
-<figcaption>carte-slave-01's file: the master's password Encrypted, its own OBF</figcaption>
+<img src="../_assets/images/ha-03-slave-config.png" alt="nano showing carte-slave-config.xml on carte-slave-01: under masters, CarteMaster on 10.0.1.40 port 9001 with user cluster and the password in the Encrypted form; report_to_masters Y; then the slave itself, CarteSlaveOne on 10.0.1.41 port 9002, its password in the Encrypted form too" width="800">
+<figcaption>carte-slave-01's file: both passwords in the Encrypted form</figcaption>
 </figure>
 </div>
 
@@ -235,14 +235,14 @@ Read the diagram from the slaves up. Each slave registers with `CarteMaster` whe
 
    ```bash
    curl -s -u cluster:cluster "http://10.0.1.40:9001/kettle/status/?xml=Y" | grep statusdesc
-   curl -s -u cluster:cluster http://10.0.1.40:9001/kettle/getSlaves/ | grep "<name>"
+   curl -s -u cluster:cluster http://10.0.1.40:9001/kettle/getSlaves/ | grep -E "<name>|<active>"
    ```
 
-> **Success:** Checkpoint: `<statusdesc>Online</statusdesc>`, then a `<name>` line for each slave: `Dynamic slave [10.0.1.41:9002]` and `Dynamic slave [10.0.1.42:9002]`. The installation guide's `serverStatus` answers `404` in 11.0: the endpoint is `status`. The master names the slaves it learns by their address; `CarteSlaveOne` and `CarteSlaveTwo` are the names they give themselves, and the names you give them in Spoon.
+> **Success:** Checkpoint: `<statusdesc>Online</statusdesc>`, then a `<name>` line for each slave, `Dynamic slave [10.0.1.41:9002]` and `Dynamic slave [10.0.1.42:9002]`, each followed by `<active>Y</active>`. A slave still `<active>N</active>` after 30 seconds has its own password in the `OBF:` form: see the panel after step 1. The installation guide's `serverStatus` answers `404` in 11.0: the endpoint is `status`. The master names the slaves it learns by their address; `CarteSlaveOne` and `CarteSlaveTwo` are the names they give themselves, and the names you give them in Spoon.
 
 <div align="center">
 <figure>
-<img src="../_assets/images/ha-03-get-slaves.png" alt="Terminal on the lab machine: the master's status says statusdesc Online, and getSlaves lists Dynamic slave [10.0.1.41:9002] and Dynamic slave [10.0.1.42:9002]" width="800">
+<img src="../_assets/images/ha-03-get-slaves.png" alt="Terminal on the lab machine: the master's status says statusdesc Online, and getSlaves lists Dynamic slave [10.0.1.41:9002] and Dynamic slave [10.0.1.42:9002], both active Y" width="800">
 <figcaption>The master is online, and both slaves have registered</figcaption>
 </figure>
 </div>
@@ -406,6 +406,13 @@ Read the diagram from the bottom up. Each slave runs the clustered steps on its 
 <summary>getSlaves lists no slave</summary>
 
 Check each slave's log: `sudo journalctl -u carte -n 50`. `Unable to register to master slave server`, followed by a `NullPointerException`, means the master refused the slave: its `<masters>` entry must carry the master's user and its password in the `Encrypted ` form, or plain, not `OBF:` (part 2, step 1). A slave must also reach `10.0.1.40:9001`. Restart the slave after a fix: `sudo systemctl restart carte`.
+
+</details>
+
+<details>
+<summary>getSlaves shows a slave with active N</summary>
+
+The slave registered, but the master's checks of it fail. If the slave is running, its own `<password>` in `carte-slave-config.xml` is in the `OBF:` form: the master received it as it is, and sends it back unchanged. Put it in the `Encrypted ` form (part 2, step 1), restart the slave, and ask again after 30 seconds. A dynamic cluster schema uses only active slaves.
 
 </details>
 

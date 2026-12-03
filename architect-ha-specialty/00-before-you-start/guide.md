@@ -209,7 +209,9 @@ The course opens with an **overview page** (<span data-icon="page"></span> — b
 no checkboxes) followed by **hands-on workshops** (<span data-icon="workshop"></span> — tracked steps).
 The Pentaho cluster you build in the first workshop stands on its own;
 the Carte cluster is a second, separate one, and the Tray.io workshop
-drives it. The last page is reading: the same rules on Kubernetes.
+drives it. The Failure Scenarios workshop then breaks both clusters,
+six ways, and puts them back. The last page is reading: the same rules
+on Kubernetes.
 
 ## Lab Files
 

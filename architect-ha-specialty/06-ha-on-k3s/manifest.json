@@ -1,7 +1,7 @@
 {
   "title": "Adaptation: HA on K3s",
   "description": "",
-  "order": 5,
+  "order": 6,
   "kind": "page",
   "stepCount": 1,
   "hasVideo": false,
