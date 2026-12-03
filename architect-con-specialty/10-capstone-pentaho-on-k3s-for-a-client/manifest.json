@@ -1,0 +1,64 @@
+{
+  "title": "Capstone: Pentaho on K3s for a Client",
+  "description": "Capstone: Larkfield Retail's own Pentaho Server image, with a softwareOverride layer of theirs, run on K3s as one Helm release in its own namespace, sized, with its secret kept out of the hand-over, and handed over with a runbook.",
+  "order": 10,
+  "kind": "workshop",
+  "stepCount": 12,
+  "estimatedMinutes": 120,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "cap-layer",
+      "kind": "file-exists",
+      "label": "Larkfield's layer: 5_larkfield puts a page at /larkfield/",
+      "path": "~/pentaho-image/softwareOverride/5_larkfield/tomcat/webapps/larkfield/index.html"
+    },
+    {
+      "id": "cap-values-image",
+      "kind": "file-contains",
+      "label": "The hand-over's values run Larkfield's image",
+      "path": "~/capstone/handover/values-larkfield.yaml",
+      "text": "localhost/larkfield/pentaho-server"
+    },
+    {
+      "id": "cap-values-namespace",
+      "kind": "file-contains",
+      "label": "The hand-over's values put the release in the namespace larkfield",
+      "path": "~/capstone/handover/values-larkfield.yaml",
+      "text": "namespace: larkfield"
+    },
+    {
+      "id": "cap-values-limit",
+      "kind": "file-contains",
+      "label": "The hand-over's values set the 7Gi memory limit",
+      "path": "~/capstone/handover/values-larkfield.yaml",
+      "text": "7Gi"
+    },
+    {
+      "id": "cap-status",
+      "kind": "file-contains",
+      "label": "helm-status.txt shows the release deployed",
+      "path": "~/capstone/handover/helm-status.txt",
+      "text": "STATUS: deployed"
+    },
+    {
+      "id": "cap-runbook",
+      "kind": "file-contains",
+      "label": "The runbook gives the command that rolls the release back",
+      "path": "~/capstone/handover/runbook.md",
+      "text": "helm rollback larkfield"
+    },
+    {
+      "id": "cap-login",
+      "kind": "http-ok",
+      "label": "The server answers through the ingress: the sign-in page on port 80",
+      "url": "http://localhost/pentaho/Login"
+    },
+    {
+      "id": "cap-larkfield-page",
+      "kind": "http-ok",
+      "label": "Larkfield's image is the one running: /larkfield/ answers through the ingress",
+      "url": "http://localhost/larkfield/"
+    }
+  ]
+}

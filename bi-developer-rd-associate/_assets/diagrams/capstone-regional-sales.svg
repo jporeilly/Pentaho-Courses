@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="800" height="600" fill="#ffffff"/>
+<rect x="16" y="16" width="768" height="150" rx="12" fill="#eff6ff" stroke="#dbeafe" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#1d4ed8"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 18v-2"/><path d="M12 18v-4"/><path d="M16 18v-6"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">Report Designer: regional-sales-report.prpt</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">saved in capstone\solution</text>
+<rect x="16" y="206" width="768" height="150" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M16 218a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#6d28d9"/>
+<g transform="translate(29 216) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="56" y="226" font-size="14" font-weight="700" fill="#ffffff">Pentaho Server: the published report</text>
+<text x="56" y="242" font-size="11.5" fill="#ffffff" opacity="0.92">run from the User Console</text>
+<rect x="16" y="396" width="768" height="128" rx="12" fill="#f0fdfa" stroke="#ccfbf1" stroke-width="1.5"/>
+<path d="M16 408a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#0f766e"/>
+<g transform="translate(29 406) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></g>
+<text x="56" y="416" font-size="14" font-weight="700" fill="#ffffff">Mailpit: each manager's email</text>
+<text x="56" y="432" font-size="11.5" fill="#ffffff" opacity="0.92">attachments saved to capstone\out\burst</text>
+<path d="M264 111C272.5 111 272.5 111 281 111" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M516 111C524.5 111 524.5 111 533 111" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M400 166C400 184.5 400 184.5 400 203" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M588 340C588 366.5 588 366.5 588 393" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="32" y="72" width="232" height="78" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="111" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(50 99) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="92" y="94" font-size="14" font-weight="700" fill="#1e3a8a">Query</text>
+<text x="92" y="111" font-size="12" fill="#1e3a8a">JDBC on SampleData,</text>
+<text x="92" y="126" font-size="12" fill="#1e3a8a">three parameters</text>
+<rect x="284" y="72" width="232" height="78" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="314" cy="111" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(302 99) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="344" y="94" font-size="14" font-weight="700" fill="#1e3a8a">Groups</text>
+<text x="344" y="111" font-size="12" fill="#1e3a8a">territory, then product</text>
+<text x="344" y="126" font-size="12" fill="#1e3a8a">line; totals, highlight</text>
+<rect x="536" y="72" width="232" height="78" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="566" cy="111" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(554 99) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g>
+<text x="596" y="94" font-size="14" font-weight="700" fill="#1e3a8a">Chart, sub-report</text>
+<text x="596" y="111" font-size="12" fill="#1e3a8a">a bar chart and</text>
+<text x="596" y="126" font-size="12" fill="#1e3a8a">the top products</text>
+<rect x="32" y="262" width="360" height="78" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="301" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(50 289) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></g>
+<text x="92" y="284" font-size="14" font-weight="700" fill="#3b0764">One run, your choice of values</text>
+<text x="92" y="301" font-size="12" fill="#3b0764">exported as</text>
+<text x="92" y="316" font-size="12" fill="#3b0764">capstone\out\regional-sales-report.pdf</text>
+<rect x="408" y="262" width="360" height="78" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="438" cy="301" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(426 289) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></g>
+<text x="468" y="284" font-size="14" font-weight="700" fill="#3b0764">Three schedules, one per manager</text>
+<text x="468" y="301" font-size="12" fill="#3b0764">a PDF with that manager's territories</text>
+<text x="468" y="316" font-size="12" fill="#3b0764">in TERRITORY, emailed</text>
+<rect x="368.95" y="172" width="62.1" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="400" y="190" text-anchor="middle" font-size="12" fill="#334155">publish</text>
+<rect x="32" y="452" width="232" height="58" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="481" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(50 469) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
+<text x="92" y="471.5" font-size="14" font-weight="700" fill="#134e4a">APAC.pdf</text>
+<text x="92" y="488.5" font-size="12" fill="#134e4a">APAC and Japan</text>
+<rect x="284" y="452" width="232" height="58" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="314" cy="481" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(302 469) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
+<text x="344" y="471.5" font-size="14" font-weight="700" fill="#134e4a">EMEA.pdf</text>
+<text x="344" y="488.5" font-size="12" fill="#134e4a">EMEA</text>
+<rect x="536" y="452" width="232" height="58" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="566" cy="481" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+<g transform="translate(554 469) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
+<text x="596" y="471.5" font-size="14" font-weight="700" fill="#134e4a">NA.pdf</text>
+<text x="596" y="488.5" font-size="12" fill="#134e4a">NA</text>
+<rect x="563.25" y="354" width="49.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="588" y="372" text-anchor="middle" font-size="12" fill="#334155">burst</text>
+<rect x="16" y="540" width="768" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="48" cy="566" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(36 554) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></g>
+<text x="78" y="563" font-size="14" font-weight="700" fill="#14532d">Five files, five checks</text>
+<text x="78" y="581" font-size="12" fill="#14532d">the .prpt, regional-sales-report.pdf, and APAC.pdf, EMEA.pdf, NA.pdf</text>
+</svg>

@@ -165,7 +165,9 @@ Each workshop copies its project to your home folder and works there:
 │   └── db_init_postgres           the repository scripts the smoke test runs
 ├── Pentaho-Server-PostgreSQL      Pentaho Server + PostgreSQL: compose.yaml, deploy.sh, Vault
 ├── Pentaho-K3s-PostgreSQL         Deploy to K3s: deploy.sh, destroy.sh, manifests/
-└── helm-chart                     Install via Helm: the pentaho chart
+├── helm-chart                     Install via Helm: the pentaho chart
+└── capstone                       the Capstone Project: your secrets file
+    └── handover                   what you hand the client
 ```
 
 Each project is also the workshop's solution: run as the workshop says,
@@ -195,7 +197,9 @@ works even when the machine is offline.
 Each section starts with an **overview page** (<span data-icon="page"></span> — background reading,
 no checkboxes) followed by **hands-on workshops** (<span data-icon="workshop"></span> — tracked steps).
 The first workshop builds the Pentaho Server image; the later ones run
-the same server with Podman Compose, then on K3s, then from a Helm chart. Head to the first
+the same server with Podman Compose, then on K3s, then from a Helm chart.
+The **Capstone Project** at the end puts it all together for a client,
+and its checks decide your course accreditation. Head to the first
 section whenever you're ready.
 
 ## The exam
@@ -207,6 +211,8 @@ open-book — take your time, browse any section to refresh your memory,
 or ask the assistant. Your answers are saved as you go, so leaving the
 page to look something up is fine, and the explanations show afterward
 so you can learn from anything you missed. The pass mark is **80%**.
+Your course accreditation needs both: a passed exam, and the capstone's
+checks all green.
 
 ## Troubleshooting <!-- no-step -->
 

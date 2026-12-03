@@ -416,6 +416,8 @@ Read the diagram one column at a time, top to bottom: the command, the revision 
 
 ::::
 
+> **Tip:** Next, the [Capstone Project](../10-capstone-pentaho-on-k3s-for-a-client/guide.md) starts from here: keep `~/pentaho-image` and `~/helm-chart` as they are.
+
 ## Troubleshooting <!-- no-step -->
 
 <details>

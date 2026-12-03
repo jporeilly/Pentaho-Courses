@@ -27,3 +27,7 @@
 ## Helm
 
 * [Install via Helm](09-helm-install/guide.md)
+
+## Capstone Project
+
+* [Capstone: Pentaho on K3s for a Client](10-capstone-pentaho-on-k3s-for-a-client/guide.md)

@@ -63,6 +63,20 @@ The sample data's customers sit in four territories, `APAC`, `EMEA`,
 `Japan` and `NA`, and 22 customers have no territory. Their 2,996 order
 lines run from 2003 to 2005.
 
+The picture shows what you are building, from the query to each
+manager's emailed copy.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/capstone-regional-sales.png" alt="In Report Designer, regional-sales-report.prpt, saved in capstone\solution, runs a JDBC query on SampleData with three parameters, YEAR, PRODUCTLINE and TERRITORY, groups by territory, then product line, with totals and a highlight, and adds a bar chart and a sub-report of the top products; it is published to the Pentaho Server and run from the User Console: one run with your choice of values is exported as capstone\out\regional-sales-report.pdf, and three schedules, one per manager, each email a PDF with that manager's territories in TERRITORY; the burst arrives in Mailpit, where each manager's attachment is saved to capstone\out\burst as APAC.pdf for APAC and Japan, EMEA.pdf and NA.pdf; the five files, the .prpt, regional-sales-report.pdf, APAC.pdf, EMEA.pdf and NA.pdf, are the five checks" width="800">
+<figcaption>The Regional Sales Report: from one query to three managers' inboxes</figcaption>
+</figure>
+</div>
+
+Read it from the top: you build one report, and the server runs it
+once for each manager. Every file at the bottom is one of the five
+checks.
+
 ---
 
 ## Required behavior
