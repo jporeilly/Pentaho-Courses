@@ -16,7 +16,7 @@
 <circle cx="350" cy="183" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
 <g transform="translate(338 171) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g>
 <text x="380" y="173.5" font-size="14" font-weight="700" fill="#78350f">Who are you?</text>
-<text x="380" y="190.5" font-size="12" fill="#78350f">Student, academic or non-profit?</text>
+<text x="380" y="190.5" font-size="12" fill="#78350f">At a university or college?</text>
 <rect x="20" y="292" width="280" height="140" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="50" cy="362" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
 <g transform="translate(38 350) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g>
@@ -29,7 +29,7 @@
 <rect x="320" y="292" width="280" height="140" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="350" cy="362" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
 <g transform="translate(338 350) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></g>
-<text x="380" y="322.5" font-size="14" font-weight="700" fill="#14532d">Developer Edition</text>
+<text x="380" y="322.5" font-size="14" font-weight="700" fill="#14532d">Pentaho Data Integration</text>
 <text x="380" y="339.5" font-size="12" fill="#14532d">~15 minutes, once approved</text>
 <text x="380" y="354.5" font-size="12" fill="#14532d">✓ PDI on Windows or macOS</text>
 <text x="380" y="369.5" font-size="12" fill="#14532d">✓ your own data, no time limit</text>
