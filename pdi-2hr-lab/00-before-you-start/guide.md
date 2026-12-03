@@ -12,7 +12,7 @@
 > does it in advance.
 >
 > **What you'll do:**
-> * Confirm Pentaho Data Integration (Developer Edition) starts.
+> * Confirm Pentaho Data Integration starts.
 > * Check the sample MySQL database is up and running.
 > * Check the working folder: *C:\Workshop\pdi-2hr*
 >
@@ -82,7 +82,7 @@ Leave it open — Workshop: Your First Win.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788267733090.png" alt="Welcome Screen" width="800">
-<figcaption>Pentaho Developers Edition</figcaption>
+<figcaption>Pentaho Data Integration</figcaption>
 </figure>
 </div>
 

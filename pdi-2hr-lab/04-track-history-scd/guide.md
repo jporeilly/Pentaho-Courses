@@ -303,7 +303,7 @@ report today's and they're in the North East — both correct.
 <summary>Connection test fails: driver not found</summary>
 
 Download the MySQL Connector/J jar and drop it into
-`data-integration\lib\`, then restart Pentaho Data Integration. Developer Edition doesn't
+`data-integration\lib\`, then restart Pentaho Data Integration. It doesn't
 bundle every vendor's driver for licensing reasons — one jar, once.
 
 </details>

@@ -20,8 +20,8 @@
 
 ## What you built today, honestly assessed
 
-What you have: real transformations, running on —
-Developer Edition, not a demo build. What you don't yet have is
+What you have: real transformations, running on
+Pentaho Data Integration, not a demo build. What you don't yet have is
 everything *around* a 2am run, that's Enterprise:
 
 * **Orchestration** — jobs that sequence transformations, retry on

@@ -84,7 +84,7 @@ sudo k3s ctr images ls -q | grep larkfield
 
 ### 4. Larkfield's release *(Install via Helm)*
 
-Write Larkfield's settings in `~/capstone/handover/values-larkfield.yaml`, and the superuser password in `~/capstone/secrets-larkfield.yaml`, outside the hand-over. Install the release `larkfield` from `~/helm-chart` with both files.
+Write Larkfield's settings in `~/capstone/handover/values-larkfield.yaml`, and the superuser password in `~/capstone/secrets-larkfield.yaml`, outside the hand-over: `mkdir -p ~/capstone/handover` makes both folders. Install the release `larkfield` from the chart folder, `~/helm-chart/pentaho`, with both files.
 
 **Done when** `helm list` shows `larkfield` as `deployed`, `kubectl get pods -n larkfield` shows `postgres` and `pentaho-server` both `1/1`, and the server container's memory limit reads `7Gi`:
 
@@ -141,7 +141,7 @@ K3s
     └── runbook.md                 from the template
 ```
 
-The course's checks read `~/pentaho-image` and `~/capstone/handover`, and ask the two pages through the ingress, before your course accreditation is issued. Create the folder with `mkdir -p ~/capstone/handover` before you start.
+The course's checks read `~/pentaho-image` and `~/capstone/handover`, and ask the two pages through the ingress, before your course accreditation is issued.
 
 ---
 
@@ -157,6 +157,7 @@ The course's checks read `~/pentaho-image` and `~/capstone/handover`, and ask th
 - **The ingress routes by path.** The chart's second ingress rule has no `host`, so `localhost` on port 80 reaches the release, as the node's address did in Deploy to K3s, but only for the paths it lists. Traefik's own `404 page not found` means no rule matched; Tomcat's 404 page means the request reached the server. `curl` from inside the pod, `kubectl exec -n larkfield deploy/pentaho-server -- curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/larkfield/`, tells the two apart.
 - **A list in a values file replaces the chart's list whole.** Helm merges maps key by key, but a list such as `ingress.rules` comes from one file only: restate every rule you want to keep.
 - **An upgrade replaces only what changed.** A new ingress path changes the Ingress and leaves the server pod running; a new limit or image replaces the pod.
+- **The runbook's backup runs inside the pod.** The repository is the `jackrabbit`, `quartz` and `hibernate` databases in the `postgres` pod. `kubectl exec` runs PostgreSQL's own dump tool there, and its output, redirected on your side, lands in a file on the node.
 - **Before you hand over, search for the secret itself.** `grep -rn` your password in `~/capstone/handover` must find nothing. The admin sign-in the chart's notes print is the server's shipped default, not your secret.
 
 ---
@@ -181,7 +182,7 @@ The capstone ships no solution: the image, the release and the runbook are yours
 > - `~/capstone/handover/runbook.md`, with the command that rolls the release back, `helm rollback larkfield`
 > - `http://localhost/pentaho/Login` and `http://localhost/larkfield/`, answering through the ingress when the checks run, so leave the release running
 
-A correct build gives these results. Check each one yourself before you ask for your course accreditation: each stage's **Done when** has the commands ready to copy.
+A correct build gives these results. Check each one yourself before you ask for your course accreditation: each stage's **Done when** has the commands ready to copy. Then select **Run checks**, below, to run the eight checks on this machine.
 
 | Check | Expected result |
 | ----- | --------------- |
