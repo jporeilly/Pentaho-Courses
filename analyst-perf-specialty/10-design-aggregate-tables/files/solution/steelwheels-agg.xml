@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  steelwheels-agg.xml - the SlowSales cube of steelwheels-slow.xml with the two
+  aggregate tables build_aggregates.sql creates declared under its fact table:
+    PERF_AGG_TERR_LINE_YEAR      by name (AggName), every column mapped
+    AGG_CUST_QTR_ORDERFACT_BIG   by pattern (AggPattern), keeping the
+                                 CUSTOMERNUMBER foreign key
+  Mondrian uses them only when mondrian.rolap.aggregates.Use and
+  mondrian.rolap.aggregates.Read are true in mondrian.properties.
+
+  Import it over SteelWheelsSlow in the User Console: Manage Data Sources,
+  the cog wheel, Import Analysis..., with the SampleDataMySQL data source.
+-->
+<Schema name="SteelWheelsSlow">
+  <Cube name="SlowSales" visible="true" cache="true" enabled="true">
+    <Table name="ORDERFACT_BIG">
+      <AggName name="PERF_AGG_TERR_LINE_YEAR">
+        <AggFactCount column="FACT_COUNT"/>
+        <AggMeasure name="[Measures].[Sales]" column="TOTALPRICE"/>
+        <AggMeasure name="[Measures].[Quantity]" column="QUANTITYORDERED"/>
+        <AggLevel name="[Markets].[Territory]" column="TERRITORY"/>
+        <AggLevel name="[Product].[Line]" column="PRODUCTLINE"/>
+        <AggLevel name="[Time].[Years]" column="YEAR_ID"/>
+      </AggName>
+      <AggPattern pattern="AGG_.*_ORDERFACT_BIG">
+        <AggFactCount column="FACT_COUNT"/>
+        <AggForeignKey factColumn="CUSTOMERNUMBER" aggColumn="CUSTOMERNUMBER"/>
+        <AggMeasure name="[Measures].[Sales]" column="TOTALPRICE"/>
+        <AggMeasure name="[Measures].[Quantity]" column="QUANTITYORDERED"/>
+        <AggLevel name="[Time].[Years]" column="YEAR_ID"/>
+        <AggLevel name="[Time].[Quarters]" column="QTR_NAME"/>
+      </AggPattern>
+    </Table>
+    <Dimension name="Markets" foreignKey="CUSTOMERNUMBER">
+      <Hierarchy hasAll="true" allMemberName="All Markets" primaryKey="CUSTOMERNUMBER">
+        <Table name="CUSTOMER_W_TER"/>
+        <Level name="Territory" column="TERRITORY" type="String" uniqueMembers="true"/>
+        <Level name="Country" column="COUNTRY" type="String" uniqueMembers="false"/>
+        <Level name="State Province" column="STATE" type="String" uniqueMembers="true"/>
+        <Level name="City" column="CITY" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Customers" foreignKey="CUSTOMERNUMBER">
+      <Hierarchy hasAll="true" allMemberName="All Customers" primaryKey="CUSTOMERNUMBER">
+        <Table name="CUSTOMER_W_TER"/>
+        <Level name="Customer" column="CUSTOMERNAME" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Product" foreignKey="PRODUCTCODE">
+      <Hierarchy hasAll="true" allMemberName="All Products" primaryKey="PRODUCTCODE">
+        <Table name="PRODUCTS"/>
+        <Level name="Line" column="PRODUCTLINE" type="String" uniqueMembers="false"/>
+        <Level name="Vendor" column="PRODUCTVENDOR" type="String" uniqueMembers="false"/>
+        <Level name="Product" column="PRODUCTNAME" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Time" type="TimeDimension" foreignKey="TIME_ID">
+      <Hierarchy hasAll="true" allMemberName="All Years" primaryKey="TIME_ID">
+        <Table name="DIM_TIME"/>
+        <Level name="Years" column="YEAR_ID" type="Integer" uniqueMembers="true" levelType="TimeYears"/>
+        <Level name="Quarters" column="QTR_NAME" ordinalColumn="QTR_ID" type="String" uniqueMembers="false" levelType="TimeQuarters"/>
+        <Level name="Months" column="MONTH_NAME" ordinalColumn="MONTH_ID" type="String" uniqueMembers="false" levelType="TimeMonths"/>
+      </Hierarchy>
+    </Dimension>
+    <Dimension name="Order Status">
+      <Hierarchy hasAll="true" allMemberName="All Status Types">
+        <Level name="Type" column="STATUS" type="String" uniqueMembers="true"/>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Quantity" column="QUANTITYORDERED" aggregator="sum" formatString="#,###"/>
+    <Measure name="Sales" column="TOTALPRICE" aggregator="sum" formatString="#,###"/>
+  </Cube>
+</Schema>

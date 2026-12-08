@@ -1,0 +1,124 @@
+{
+  "id": "analyst-perf-specialty",
+  "title": "Analyst - Analytics Performance Specialty",
+  "description": "Make the analytics layer fast at scale: find slow queries with Mondrian SQL and MDX logging, tune and prime the Mondrian cache, design aggregate tables and indexes, and prove the gain on a slow cube.",
+  "version": "0.2.1",
+  "kind": "workshop",
+  "mode": "sequential",
+  "theme": {
+    "accent": "#2e7d32"
+  },
+  "launchers": {
+    "puc": {
+      "label": "Pentaho User Console",
+      "action": "Log into",
+      "url": "http://localhost:8080/pentaho"
+    }
+  },
+  "assistant": {
+    "ollamaURL": "http://localhost:11434",
+    "models": {
+      "cpu": "llama3.2:3b",
+      "gpu": "gemma4:12b"
+    },
+    "ladder": [
+      "gemma4:12b",
+      "qwen2.5:7b"
+    ],
+    "mcpURL": "https://docs.pentaho.com/~gitbook/mcp",
+    "subject": "Pentaho analytics performance (Mondrian logging, caching, aggregate tables, star schema indexing and slow Analyzer reports)"
+  },
+  "level": {
+    "number": 2,
+    "name": "Specialty"
+  },
+  "certification": {
+    "badge": "Certified Solution Analyst",
+    "path": {
+      "title": "Certified Solution Analyst Learning Path",
+      "steps": [
+        {
+          "title": "BA Analyst",
+          "courseId": "analyst-ba-practitioner"
+        },
+        {
+          "title": "Metadata Editor",
+          "courseId": "bi-developer-me-associate"
+        },
+        {
+          "title": "Schema Workbench",
+          "courseId": "bi-developer-sw-associate"
+        },
+        {
+          "title": "Report Designer",
+          "courseId": "bi-developer-rd-associate"
+        },
+        {
+          "title": "CTools",
+          "courseId": "bi-developer-ct-associate"
+        },
+        {
+          "title": "Embedded Analytics",
+          "courseId": "analyst-embed-specialty"
+        },
+        {
+          "title": "Analytics Performance",
+          "courseId": "analyst-perf-specialty"
+        },
+        {
+          "title": "Certified Solution Analyst",
+          "certified": true
+        }
+      ]
+    }
+  },
+  "install": {
+    "code": "PERF",
+    "getReady": true,
+    "workshop": true
+  },
+  "completionCertificate": {
+    "title": "Pentaho Analyst - Analytics Performance - Specialty Level",
+    "topics": [
+      "Mondrian SQL and MDX logging",
+      "Profiling slow Analyzer reports",
+      "The Mondrian cache: sizing, flushing and priming",
+      "Aggregate tables",
+      "Indexing the star schema for Mondrian"
+    ],
+    "capstone": "Completed a capstone project: profiled a slow cube, made it fast with aggregate tables and indexes without changing a figure, kept it fast after a data load, and proved the gain with before and after timings.",
+    "validYears": 2,
+    "signatory": {
+      "name": "Cameron Fortier",
+      "title": "President Pentaho - A Leo Software Group Company"
+    },
+    "watermark": "PENTAHO",
+    "requires": {
+      "labChecks": [
+        "12-capstone-make-a-slow-cube-fast"
+      ]
+    }
+  },
+  "moduleSummaries": [
+    {
+      "title": "Getting Started",
+      "summary": "How to get the most out of this guide, and where the time goes when an Analyzer report is slow."
+    },
+    {
+      "title": "Finding Slow Queries",
+      "summary": "Turn on Mondrian's SQL and MDX logging and profile a slow Analyzer report down to the query that costs the most."
+    },
+    {
+      "title": "Caching",
+      "summary": "How the Mondrian cache works, how to size and tune it, and how to flush and prime it after a data load."
+    },
+    {
+      "title": "Aggregates and the Database",
+      "summary": "Design aggregate tables for the queries users actually run, and index the star schema for Mondrian's SQL."
+    },
+    {
+      "title": "Capstone Project",
+      "summary": "Take a slow cube, find what makes it slow, and make it fast - with the before and after timings to prove it."
+    }
+  ]
+}

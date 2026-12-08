@@ -1,0 +1,64 @@
+<!--
+  mondrian-logging-log4j2.xml - the Mondrian logging this course switches on
+  in the Pentaho Server's log4j2.xml:
+    /opt/pentaho/server/pentaho-server/tomcat/webapps/pentaho/WEB-INF/classes/log4j2.xml
+
+  This is not a complete log4j2.xml. Pentaho Server 11 ships every part below
+  inside comments, under the headings "Special Log File specifically for
+  Mondrian" (in <Appenders>) and "Mondrian Log Levels" (in <Loggers>): the
+  workshop removes the comment markers around them. This file is what those
+  two places look like afterwards. Stop the server first, and back the file
+  up.
+
+  The MONDRIAN appender and the general "mondrian" logger stay switched off:
+  that logger writes every step Mondrian takes, and buries the SQL. The logs
+  land in /opt/pentaho/server/pentaho-server/logs, beside pentaho.log.
+-->
+
+<!-- 1. Inside <Appenders>: the shipped block, uncommented -->
+<RollingFile name="MONDRIAN" fileName="/opt/pentaho/server/pentaho-server/logs/mondrian.log" filePattern="/opt/pentaho/server/pentaho-server/logs/mondrian.log.%i">
+    <PatternLayout>
+        <Pattern>%d %-5p [%c] %m%n</Pattern>
+    </PatternLayout>
+    <Policies>
+        <SizeBasedTriggeringPolicy size="10 MB" />
+    </Policies>
+    <DefaultRolloverStrategy max="1" />
+</RollingFile>
+<RollingFile name="MDXLOG" fileName="/opt/pentaho/server/pentaho-server/logs/mondrian_mdx.log" filePattern="/opt/pentaho/server/pentaho-server/logs/mondrian_mdx.log.%i">
+    <PatternLayout>
+        <Pattern>%d %-5p [%c] %m%n</Pattern>
+    </PatternLayout>
+    <Policies>
+        <SizeBasedTriggeringPolicy size="10 MB" />
+    </Policies>
+    <DefaultRolloverStrategy max="1" />
+</RollingFile>
+<RollingFile name="SQLLOG" fileName="/opt/pentaho/server/pentaho-server/logs/mondrian_sql.log" filePattern="/opt/pentaho/server/pentaho-server/logs/mondrian_sql.log.%i">
+    <PatternLayout>
+        <Pattern>%d %-5p [%c] %m%n</Pattern>
+    </PatternLayout>
+    <Policies>
+        <SizeBasedTriggeringPolicy size="10 MB" />
+    </Policies>
+    <DefaultRolloverStrategy max="1" />
+</RollingFile>
+
+<!-- 2. Inside <Loggers>: the shipped block, uncommented, without the
+     general "mondrian" logger -->
+<!-- Every MDX statement Mondrian runs, with its execution time. -->
+<Logger name="mondrian.mdx" level="DEBUG" additivity="false">
+    <appender-ref ref="MDXLOG"/>
+</Logger>
+<!-- Every SQL statement Mondrian sends, with its execution time and row count. -->
+<Logger name="mondrian.sql" level="DEBUG" additivity="false">
+    <appender-ref ref="SQLLOG"/>
+</Logger>
+
+<!-- Optional, used in Design Aggregate Tables: which aggregate tables
+     Mondrian recognized when it loaded each schema. Very verbose; switch it
+     back off when you are done.
+<Logger name="mondrian.rolap.aggmatcher" level="DEBUG" additivity="false">
+    <appender-ref ref="SQLLOG"/>
+</Logger>
+-->

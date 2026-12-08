@@ -1,0 +1,10 @@
+{
+  "title": "Mondrian SQL and MDX Logging",
+  "description": "Add SQL and MDX logs to the Pentaho Server's log4j2.xml with the mondrian.sql and mondrian.mdx loggers, and read an Analyzer report's MDX and SQL.",
+  "order": 4,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 25,
+  "hasVideo": false,
+  "checks": []
+}

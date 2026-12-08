@@ -1,0 +1,3 @@
+run,lab,report,cache,total_ms,slowest_sql_ms,slowest_sql_rows,reads_table,notes
+1,05,Slow-Sales-by-Line,cold,,,,ORDERFACT_BIG,baseline
+2,05,Slow-Sales-by-Line,warm,,,,,

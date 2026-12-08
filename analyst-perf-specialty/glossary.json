@@ -1,0 +1,7 @@
+{
+  "segment": "A block of cells Mondrian loads with one SQL statement and keeps in its cache: one or more measures over a set of level values, such as Sales and Quantity by territory, product line and year.",
+  "aggregate table": "A table holding the fact table grouped to a coarser grain, which Mondrian reads instead of the fact table for queries at or above that grain.",
+  "fact count": "The column of an aggregate table that says how many fact rows each of its rows summarizes.",
+  "cold run": "A report run with Mondrian's cache cleared, so every cell comes from the database.",
+  "warm run": "A report run that Mondrian answers from its cache, with no new SQL for the cells."
+}

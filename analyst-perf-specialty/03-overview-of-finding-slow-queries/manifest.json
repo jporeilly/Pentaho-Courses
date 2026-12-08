@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Finding Slow Queries",
+  "description": "Analyzer's log and Mondrian's MDX and SQL logs: the log4j2 loggers, how to read a SQL log entry, and the patterns that point at a fix.",
+  "order": 3,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

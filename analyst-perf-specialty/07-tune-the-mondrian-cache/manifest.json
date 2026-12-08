@@ -1,0 +1,10 @@
+{
+  "title": "Tune the Mondrian Cache",
+  "description": "Watch an in-memory rollup, measure the slow cube with the segment cache off, and set mondrian.properties for a large fact table.",
+  "order": 7,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 30,
+  "hasVideo": false,
+  "checks": []
+}

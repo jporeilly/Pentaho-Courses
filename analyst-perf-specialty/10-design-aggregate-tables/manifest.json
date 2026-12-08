@@ -1,0 +1,10 @@
+{
+  "title": "Design Aggregate Tables",
+  "description": "Build a collapsed aggregate and one that keeps a foreign key, declare them with AggName and AggPattern, and prove from the SQL log which table each query reads.",
+  "order": 10,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 45,
+  "hasVideo": false,
+  "checks": []
+}

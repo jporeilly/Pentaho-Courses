@@ -1,0 +1,682 @@
+{
+  "title": "Specialty Exam",
+  "description": "30 questions drawn at random from a pool of 42, covering Mondrian logging and report profiling, the Mondrian cache, aggregate tables, and star schema indexes. Pass mark is 80%. Open-book — browse any module to refresh your memory or ask the AI assistant for help. Your answers are saved as you go, so leaving the page to look something up is fine. Explanations show after submission so you can learn from any answers you missed.",
+  "passMark": 80,
+  "questionsPerAttempt": 30,
+  "shuffle": true,
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbzsCLkWA07Nr7qQCwibn6_RiyhYi33xzeq529mlYhf3xYZPAxKOntIN-Wd1qjv4M4c/exec",
+  "questions": [
+    {
+      "id": "perf-m1-q1",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "An administrator changes a cache setting in mondrian.properties on a running Pentaho Server and saves the file. Cold and warm runs of the same Analyzer report then behave exactly as they did before the edit.",
+      "prompt": "What explains the result?",
+      "options": [
+        "Analyzer keeps its own copy of the file until the browser session ends",
+        "The setting applies only to cubes whose schema is imported again afterward",
+        "The server reads mondrian.properties only at start-up, so it needs a restart",
+        "Mondrian reloads the file only after its member cache is cleared by hand"
+      ],
+      "correct": 2,
+      "explanation": "The Pentaho Server reads `mondrian.properties` (and `log4j2.xml`) **only when it starts**, so an edit to the running server has no effect until the server is restarted.\n\nThe safe rhythm for any such file is **stop, back up, edit, start, check**: a copy beside the file makes a change that stops the server from starting one copy away from undone.",
+      "source": "Analyst - Analytics Performance Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "perf-m1-q2",
+      "module": "Getting Started",
+      "bloom": "Analyze",
+      "scenario": "A consultant times an Analyzer report once with an empty Mondrian cache, then builds an aggregate table. After the change the consultant runs the report twice without clearing the cache and records the second run, which is far faster.",
+      "prompt": "Why does this comparison not prove that the aggregate table helped?",
+      "options": [
+        "The second run was answered from the cache, so it is not compared like for like",
+        "An aggregate table is used only after the report is reopened in view mode",
+        "Timings are valid only when taken in browser developer tools, not in Analyzer",
+        "The first run after a schema change always reads the aggregate tables twice"
+      ],
+      "correct": 0,
+      "explanation": "A **warm run** is answered from Mondrian's cache, so the database does no work and the aggregate table is never exercised. Comparing it with a **cold run** measures the cache, not the change.\n\nA fair before and after clears the cache before each run, takes the middle of three runs, and changes one thing at a time.",
+      "source": "Analyst - Analytics Performance Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "perf-m1-q3",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "An Analyzer report on a fact table of several hundred thousand rows takes as long when filtered to one territory as it does with no filter. The SQL log shows a few long-running statements against the fact table.",
+      "prompt": "Which change targets this cause most directly?",
+      "options": [
+        "Raise the Mondrian cache limits in mondrian.properties and restart the server",
+        "Turn on native evaluation so Mondrian pushes the crossjoin to the database",
+        "Move the territory level to the columns so fewer cells render in the browser",
+        "Add indexes on the fact table foreign keys used to join the dimension tables"
+      ],
+      "correct": 3,
+      "explanation": "A filtered query that takes as long as an unfiltered one is the mark of **missing indexes on the fact table's foreign keys**: without them the database scans the whole fact table whatever the filter selects.\n\nLong SQL statements mean the time is **query time**, spent in the database, and its fixes are in the data structure: indexes and aggregate tables.",
+      "source": "Analyst - Analytics Performance Specialty: Getting Started — Where Analytics Time Goes"
+    },
+    {
+      "id": "perf-m1-q4",
+      "module": "Getting Started",
+      "bloom": "Analyze",
+      "scenario": "A report crossjoins customers with products on its rows. The SQL log shows every statement finishing in well under a second, but the result appears many seconds after the last statement.",
+      "prompt": "Where is the time going, and what kind of fix fits it?",
+      "options": [
+        "Database query time, fixed by an aggregate table at the customer and product grain",
+        "Execution time in Mondrian, fixed by native evaluation or a lower-cardinality layout",
+        "Browser rendering time, fixed by switching the report from a table to a chart view",
+        "Schema load time, fixed by restarting the server so the cube is loaded once again"
+      ],
+      "correct": 1,
+      "explanation": "Short SQL followed by a long gap before the result is high **execution time**: Mondrian is working with the data after it arrives, here evaluating a large crossjoin in memory.\n\nIts fixes are **native evaluation**, set in `mondrian.properties`, which lets the database do the crossjoin, and a report designed with low-cardinality fields first.",
+      "source": "Analyst - Analytics Performance Specialty: Getting Started — Where Analytics Time Goes"
+    },
+    {
+      "id": "perf-m1-q5",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "The same Analyzer report runs against a 3,000-row fact table and against a 600,000-row copy of it that shares the same dimensions and cube design. The Mondrian cache is empty before each run.",
+      "prompt": "Which stage of the request accounts for the difference in time?",
+      "options": [
+        "Analyzer writing the MDX query, which grows with the number of fact rows",
+        "Mondrian parsing the MDX, which resolves every fact row as a member",
+        "The database running a GROUP BY over the fact table for each missing segment",
+        "Analyzer rendering the table, which draws one element for each fact row"
+      ],
+      "correct": 2,
+      "explanation": "Analyzer writes MDX, Mondrian turns it into SQL, and only the SQL reaches the database. Both reports send **the same MDX and the same SQL**; only the database's work changes.\n\nThe **GROUP BY over the fact table** is the one stage that grows with the number of fact rows, which is why most slow reports are slow in the database.",
+      "source": "Analyst - Analytics Performance Specialty: Getting Started — Where Analytics Time Goes"
+    },
+    {
+      "id": "perf-m1-q6",
+      "module": "Getting Started",
+      "bloom": "Evaluate",
+      "scenario": "After one aggregate table and two indexes, a slow summary report now meets its agreed response-time target on cold runs. A colleague proposes three more aggregate tables and several more indexes to make it faster still.",
+      "prompt": "What is the best judgment on the proposal?",
+      "options": [
+        "Stop tuning, since each extra aggregate and index adds work to the nightly load",
+        "Accept it, since extra aggregate tables cost nothing once Mondrian has found them",
+        "Accept it, since more indexes speed up both the reports and the nightly load",
+        "Defer it, since Mondrian ignores aggregate tables beyond the first one in a cube"
+      ],
+      "correct": 0,
+      "explanation": "Tuning stops when the report **meets its target**, not when the ideas run out.\n\nEvery aggregate table is one more table the **nightly load** has to rebuild, and every index slows that load down, so changes beyond the target add cost with no requirement behind them.",
+      "source": "Analyst - Analytics Performance Specialty: Getting Started — Where Analytics Time Goes"
+    },
+    {
+      "id": "perf-m2-q1",
+      "module": "Finding Slow Queries",
+      "bloom": "Apply",
+      "scenario": "An analyst reports that one Analyzer report is slow on a busy Pentaho Server. The administrator wants a first measurement of the report before changing any server configuration.",
+      "prompt": "Which log should the administrator open first?",
+      "options": [
+        "Mondrian's SQL log, which records every statement with its execution time",
+        "Analyzer's own log for the report, opened from its Administration menu",
+        "The pentaho.log file, which records the total time of every report run",
+        "Mondrian's MDX log, which the server writes from the moment it starts"
+      ],
+      "correct": 1,
+      "explanation": "**Analyzer's log** needs no setup: an administrator opens it from the report with More actions and options > Administration > Log. It covers the one report on screen and shows how long the whole request took and how that time splits between running the MDX and rendering.\n\nThe **Mondrian logs** cover every query on the server and stay silent until their loggers are switched on in `log4j2.xml`, so they are the next step once the report's time is known and the SQL is needed.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Overview of Finding Slow Queries"
+    },
+    {
+      "id": "perf-m2-q2",
+      "module": "Finding Slow Queries",
+      "bloom": "Understand",
+      "scenario": "An administrator on a fresh Pentaho Server 11 install runs several Analyzer reports and then looks in the server's logs folder. There is no mondrian_sql.log file beside pentaho.log.",
+      "prompt": "Why does the server write no Mondrian SQL log?",
+      "options": [
+        "Mondrian logs SQL only when the cube in the schema sets a logging attribute",
+        "Mondrian logs SQL only while a report is open in Analyzer's edit mode",
+        "The SQLLOG appender and the mondrian.sql logger ship inside a comment",
+        "Mondrian logs SQL only to the MONDRIAN appender, which writes mondrian.log"
+      ],
+      "correct": 2,
+      "explanation": "Mondrian writes through **log4j2**, and a logger writes nothing until `log4j2.xml` gives it a level and an appender. Pentaho Server 11 ships the `SQLLOG` appender and the `mondrian.sql` logger in that file, but **switched off inside a comment**, so the debug-level SQL messages are dropped.\n\nRemoving the comment markers sends `mondrian.sql` at debug to `SQLLOG`, which writes `mondrian_sql.log` in the server's logs folder after a restart.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Overview of Finding Slow Queries"
+    },
+    {
+      "id": "perf-m2-q3",
+      "module": "Finding Slow Queries",
+      "bloom": "Analyze",
+      "scenario": "Mondrian's SQL log for a slow report shows a Segment.load statement over a large fact table. Its exec time is 4,120 ms, its exec+fetch time is 4,131 ms, and it returns 36 rows.",
+      "prompt": "Which fix does this log entry point to?",
+      "options": [
+        "An aggregate table that holds those totals ready-made for the statement",
+        "A larger JDBC fetch size, since most of the time goes on fetching rows",
+        "A higher result limit, since Mondrian cut the statement's rows short",
+        "A tighter report filter, since the statement returns too many rows"
+      ],
+      "correct": 0,
+      "explanation": "The `exec` time runs until the database starts returning rows, so it is the database's own work; `exec+fetch` adds the time to the last row. Here almost all the time is in `exec`, and only a few dozen rows come back.\n\n```text\nDEBUG [mondrian.sql] 22: , exec 4120 ms\nDEBUG [mondrian.sql] 22: , exec+fetch 4131 ms, 36 rows\n```\n\nA **long exec with few rows** is the signature of a summary query that reads every fact row to return a handful of totals. An **aggregate table** holds those totals already, so Mondrian can answer the statement without reading the fact table.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Overview of Finding Slow Queries"
+    },
+    {
+      "id": "perf-m2-q4",
+      "module": "Finding Slow Queries",
+      "bloom": "Apply",
+      "scenario": "A report with a contains filter on customer name is slow. The Mondrian log holds a warning from mondrian.rolap.RolapUtil that it was unable to use native SQL evaluation for NonEmptyCrossJoin.",
+      "prompt": "Which change is most likely to let the database do the work?",
+      "options": [
+        "Raise the mondrian.sql logger to trace so that the crossjoin is logged",
+        "Add an aggregate table that holds the fact rows for every customer",
+        "Move the customer level from the rows of the report to its columns",
+        "Replace the contains filter with an includes filter on chosen members"
+      ],
+      "correct": 3,
+      "explanation": "The warning means the **non-empty crossjoin** could not be turned into SQL, so Mondrian evaluates it in memory instead of letting the database find the non-empty combinations.\n\nA **contains filter** is a common cause, because it cannot be expressed as native SQL. An **includes filter** on specific members, or a more selective filter, lets Mondrian evaluate the crossjoin natively in the database.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Overview of Finding Slow Queries"
+    },
+    {
+      "id": "perf-m2-q5",
+      "module": "Finding Slow Queries",
+      "bloom": "Analyze",
+      "scenario": "Before any cell of a report loads, Mondrian's SQL log shows a member statement that reads one dimension table with no join and no filter. It returns 48,000 rows.",
+      "prompt": "What is the most likely cause in the report's design?",
+      "options": [
+        "A cold cell cache, emptied when the last data load finished",
+        "A high-cardinality level placed on the rows of the report",
+        "A missing index on the fact table's foreign key column",
+        "A contains filter that forced the crossjoin into memory"
+      ],
+      "correct": 1,
+      "explanation": "A member statement with **no join and no filter** reads a whole dimension, and tens of thousands of members before any cell loads mean the report asked for every member of a large level.\n\nThat is the mark of a **high-cardinality level** on the rows. The fix is in the report design: a less detailed level, or a filter that narrows the members before Mondrian reads them.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Overview of Finding Slow Queries"
+    },
+    {
+      "id": "perf-m2-q6",
+      "module": "Finding Slow Queries",
+      "bloom": "Understand",
+      "scenario": "An administrator switches on the mondrian.sql logger at debug with its own appender. The SQL statements must stay out of pentaho.log so that the server's own messages are not buried.",
+      "prompt": "Which attribute on the Logger entry keeps the statements out of pentaho.log?",
+      "options": [
+        "`level` set to `INFO`, which keeps debug entries out of other files",
+        "`append` set to `false`, which starts a new log file on every restart",
+        "`additivity` set to `false`, which stops entries reaching the parent",
+        "`immediateFlush` set to `false`, which buffers entries in memory"
+      ],
+      "correct": 2,
+      "explanation": "In log4j2 a logger is **additive** by default: its entries go to its own appender and also to its parent's appenders, which here include the one that writes pentaho.log. Setting **`additivity=\"false\"`** stops them at the logger's own appender.\n\n```xml\n<Logger name=\"mondrian.sql\" level=\"DEBUG\" additivity=\"false\">\n    <appender-ref ref=\"SQLLOG\"/>\n</Logger>\n```",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Mondrian SQL and MDX Logging"
+    },
+    {
+      "id": "perf-m2-q7",
+      "module": "Finding Slow Queries",
+      "bloom": "Analyze",
+      "scenario": "The fact table behind a cube has grown tenfold since last quarter, while its dimension tables are almost unchanged. An administrator compares Mondrian's SQL log for the same cold report before and after the growth.",
+      "prompt": "Which statements are expected to account for most of the added time?",
+      "options": [
+        "The Segment.load statements that aggregate the measures over the facts",
+        "The member statements that read each level from its dimension table",
+        "The statements that read the schema's XML from the repository",
+        "The MDX statements that Mondrian passes to the database with the SQL"
+      ],
+      "correct": 0,
+      "explanation": "Mondrian answers one MDX query with two kinds of SQL. **Member statements** read the members of each level from the dimension tables, so they track the size of the dimensions. **Segment.load statements** fetch the cells: a `GROUP BY` over the fact table that returns one row per combination of members.\n\nOnly the Segment.load statements read the fact table, so they are the ones that grow with it, and the ones that aggregate tables and indexes target.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Mondrian SQL and MDX Logging"
+    },
+    {
+      "id": "perf-m2-q8",
+      "module": "Finding Slow Queries",
+      "bloom": "Apply",
+      "scenario": "After switching on the Mondrian SQL and MDX logs, an administrator opens a report that a colleague ran a few minutes earlier. The MDX log gains the query, but the SQL log gains no statements.",
+      "prompt": "What should the administrator do to capture the report's SQL?",
+      "options": [
+        "Raise the mondrian.mdx logger to trace so the MDX log also holds the SQL",
+        "Delete mondrian_sql.log so that the server creates a new file for it",
+        "Set the mondrian.sql logger to info so that cached statements are kept",
+        "Clear the Mondrian cache, then run the report again from the start"
+      ],
+      "correct": 3,
+      "explanation": "Mondrian keeps the cells it has loaded in its **cell cache** and shares them between users. The colleague's run filled that cache, so the report was answered from memory and Mondrian sent no SQL to log.\n\n**Clearing the cache**, for example with Analyzer's Administration > Clear Cache, throws those cells away, so the next run must send its statements to the database and the SQL log records them.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Mondrian SQL and MDX Logging"
+    },
+    {
+      "id": "perf-m2-q9",
+      "module": "Finding Slow Queries",
+      "bloom": "Evaluate",
+      "scenario": "An administrator plans to add indexes to speed up a slow report and must show the gain to the customer. Other users run the same report throughout the day.",
+      "prompt": "Which measurement gives the fairest before and after comparison?",
+      "options": [
+        "Time the report warm, after a colleague has run it, before and after",
+        "Time the first run after the change against the fastest run before it",
+        "Clear the cache and time the report cold, both before and after",
+        "Average every run of the day, cold and warm together, before and after"
+      ],
+      "correct": 2,
+      "explanation": "A warm run is answered from Mondrian's cache and sends no SQL, so it hides any change to the database. A **cold run**, after the cache is cleared, sends every statement to the database, which is what an index can speed up.\n\nThe cold run is also what the first user sees after a restart or a data load. Measuring it the same way **before and after** the change is the only fair basis for the comparison.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Profile a Slow Analyzer Report"
+    },
+    {
+      "id": "perf-m2-q10",
+      "module": "Finding Slow Queries",
+      "bloom": "Apply",
+      "scenario": "Analyzer's log for a slow report shows a total time of 9 seconds. Its RUN_REPORT lines show that 8.5 seconds of that was ExecutedMondrian.",
+      "prompt": "Where should the administrator look next to find the cause?",
+      "options": [
+        "The browser's developer tools, to see which part of rendering is slow",
+        "Mondrian's SQL log, to see which statements took the time of the query",
+        "The report's XML, to see which formatting rules slow down the rendering",
+        "The catalina.out file, to see which servlet held the request the longest"
+      ],
+      "correct": 1,
+      "explanation": "**ExecutedMondrian** is the time Mondrian spent on the query, so almost all of this report's time is in the query, not in rendering.\n\nMondrian's time is spent mostly in the SQL it sends. **Mondrian's SQL log** records each statement with its execution time and row count, so ranking it by time finds the one statement that costs the most.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Profile a Slow Analyzer Report"
+    },
+    {
+      "id": "perf-m2-q11",
+      "module": "Finding Slow Queries",
+      "bloom": "Apply",
+      "scenario": "Analyzer's log for a report holds no SQL statements. Its ExecutionInfo line reads cellCacheHitCount=240 and cellCacheMissCount=0.",
+      "prompt": "What does this log tell the administrator about the run?",
+      "options": [
+        "The SQL logger was off, so the statements Mondrian sent were not recorded",
+        "Every cell came from an aggregate table, so the fact table was not read",
+        "The report returned no rows, so Mondrian had no cells to load at all",
+        "Every cell came from Mondrian's cache, so this was a warm run of the report"
+      ],
+      "correct": 3,
+      "explanation": "A **cell cache hit** is a cell Mondrian already held in memory; a miss is one it had to load from the database. With every cell a hit and no misses, Mondrian sent no SQL at all.\n\nThis is a **warm run**. Its time shows what the cache is worth, but it says nothing about how fast the database answers, which only a cold run measures.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Profile a Slow Analyzer Report"
+    },
+    {
+      "id": "perf-m2-q12",
+      "module": "Finding Slow Queries",
+      "bloom": "Analyze",
+      "scenario": "A cold report has two levels on its rows and years on its columns. Second in Mondrian's SQL log by time is a SqlTupleReader statement that joins the fact table to the dimensions and returns one row per combination of members.",
+      "prompt": "What is Mondrian doing with this statement?",
+      "options": [
+        "Evaluating the non-empty crossjoin natively, finding combinations with rows",
+        "Loading the measure values for the cells that the report shows on screen",
+        "Reading the members of each level from its dimension table into the cache",
+        "Checking which aggregate tables match the report before it loads any cells"
+      ],
+      "correct": 0,
+      "explanation": "A report with several levels on an axis shows only the member combinations that have data, which is a **non-empty crossjoin**. When Mondrian can evaluate it **natively**, it sends a SqlTupleReader statement that asks the fact table which combinations have any rows at all.\n\nBecause it reads the fact table, this statement grows with the facts, just as the Segment.load that then fetches the measure values does.",
+      "source": "Analyst - Analytics Performance Specialty: Finding Slow Queries — Profile a Slow Analyzer Report"
+    },
+    {
+      "id": "perf-m3-q1",
+      "module": "Caching",
+      "bloom": "Understand",
+      "scenario": "An analyst notices that a Sales by territory and year report is slow for the first user each morning and fast for everyone after that. The database log shows a query on the fact table only for the first run.",
+      "prompt": "Which Mondrian cache explains why the later runs never reach the fact table?",
+      "options": [
+        "The schema cache, which holds each parsed and validated schema file",
+        "The member cache, which holds the members read from each dimension level",
+        "The segment cache, which holds blocks of measure cells over level values",
+        "The expression cache, which holds calculated member results in a query"
+      ],
+      "correct": 2,
+      "explanation": "The **segment cache** holds segments: blocks of cells for a set of measures over a set of level values, such as Sales by territory and year. A segment loaded for one user's report answers every later report that needs the same cells, for any user with the same access.\n\nBecause the cells are already in memory, Mondrian skips the `Segment.load` query against the fact table. The schema and member caches save reading the schema and the dimension tables, not the fact table.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Overview of Mondrian Caching"
+    },
+    {
+      "id": "perf-m3-q2",
+      "module": "Caching",
+      "bloom": "Apply",
+      "scenario": "A three-node Pentaho cluster has an external segment cache configured and the local segment cache enabled. A user on node two runs a query that needs a segment node two does not hold, which node one loaded with SQL earlier.",
+      "prompt": "Where does node two get the segment from?",
+      "options": [
+        "From the external segment cache, copied into its query cache with no SQL",
+        "From the local cache of node one, which Mondrian reads over the network",
+        "From the database with a new Segment.load, as nodes never share segments",
+        "From the schema cache, which keeps every segment loaded on any node"
+      ],
+      "correct": 0,
+      "explanation": "For each segment a query needs, Mondrian looks in the local cache first, then in the **external segment cache** when one is configured, and only then writes SQL. A segment found in the external cache is copied into the query cache.\n\nWhen node one loaded the segment with SQL, it also sent it to the external cache, which exists precisely so that other Mondrian nodes can reuse it.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Overview of Mondrian Caching"
+    },
+    {
+      "id": "perf-m3-q3",
+      "module": "Caching",
+      "bloom": "Analyze",
+      "scenario": "On a busy Pentaho Server with many large cubes and many users, warm runs of a report are no faster than cold runs, and the times grow run after run. The segment cache is enabled and nothing flushes it.",
+      "prompt": "What is the most likely cause of this behavior?",
+      "options": [
+        "The expression cache is disabled, so every cell is loaded again with SQL",
+        "The Java heap is too small, so the JVM reclaims the weakly held segments",
+        "The member cache is full, so Mondrian bypasses the segment cache entirely",
+        "The result limit is too low, so Mondrian discards each segment after use"
+      ],
+      "correct": 1,
+      "explanation": "After answering a query, Mondrian keeps only a **weak reference** to each segment in the local cache. A weak reference lets the Java virtual machine reclaim the memory when it needs it, so cached segments survive only while the server has heap to spare.\n\nA **heap that is too small** for the working set therefore shows as warm runs no faster than cold ones, times that grow, and garbage-collection pauses in `pentaho.log`. The heap is set with `-Xmx` in the server's start script.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Overview of Mondrian Caching"
+    },
+    {
+      "id": "perf-m3-q4",
+      "module": "Caching",
+      "bloom": "Analyze",
+      "scenario": "A two-node Pentaho cluster serves Analyzer reports. After the nightly load, an administrator flushes the Mondrian cache on node one only, and some users still see figures from before the load.",
+      "prompt": "Why do those users still see the old figures?",
+      "options": [
+        "A flush clears only the members, so the cells survive until a restart",
+        "The flush waits for the next scheduled report before it takes effect",
+        "Flushes are not passed between Mondrian nodes, so node two kept its cache",
+        "Node two reloaded the old segments from node one after the flush ran"
+      ],
+      "correct": 2,
+      "explanation": "Mondrian does **not propagate flushes** between the nodes of a cluster. Each node keeps its own cache and must be flushed on its own.\n\nUsers routed to node two are answered from the segments it loaded before the load, because Mondrian never checks whether the database has changed. The flush call has to be made on every node.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Overview of Mondrian Caching"
+    },
+    {
+      "id": "perf-m3-q5",
+      "module": "Caching",
+      "bloom": "Apply",
+      "scenario": "A data load finishes at 05:00 and is followed by a full flush of the Mondrian cache. The first sales managers open the most used Analyzer report at 08:00 and wait for a cold run.",
+      "prompt": "How can the administrator spare those first users the cold run?",
+      "options": [
+        "Skip the flush on weekdays, so the cache keeps the cells of the day before",
+        "Raise the Java heap, so the cold run reads the fact table more quickly",
+        "Turn off in-memory rollup, so the first report loads only the cells it needs",
+        "Schedule the report to run right after the flush, so its cells are cached"
+      ],
+      "correct": 3,
+      "explanation": "A flush makes the next run of every report cold. **Priming** moves that cold run to a time when nobody waits for it: a scheduled run of the report right after the load and flush loads its segments, so the first user opens it at warm speed with current figures.\n\nPrime the reports most people open first. Their segments, rolled up in memory, also answer many coarser views, although a report with a different layout or filters needs different segments.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Flush and Prime the Cache"
+    },
+    {
+      "id": "perf-m3-q6",
+      "module": "Caching",
+      "bloom": "Analyze",
+      "scenario": "An analyst primes the cache with a Sales by quarter report that is filtered to the first three quarters of each year. Users then open a Sales by year report, and Mondrian sends new SQL to the fact table.",
+      "prompt": "Why could Mondrian not roll the cached quarters up into years?",
+      "options": [
+        "In-memory rollup works only from coarser segments down to finer ones",
+        "The cached segment did not cover every child quarter of each year",
+        "A filtered report bypasses the segment cache and is never cached",
+        "In-memory rollup applies only to calculated members, not to measures"
+      ],
+      "correct": 1,
+      "explanation": "With `mondrian.rolap.EnableInMemoryRollup` on, Mondrian can answer a coarser query by summing finer segments it already holds, such as years from quarters. It does so only when the finer segment **covers every child** of each coarser cell.\n\nA year is the sum of its four quarters. With the fourth quarter missing from the cache, Mondrian cannot compute the year total in memory and loads it with SQL.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Tune the Mondrian Cache"
+    },
+    {
+      "id": "perf-m3-q7",
+      "module": "Caching",
+      "bloom": "Apply",
+      "scenario": "A performance engineer wants every run of an Analyzer report to read the fact table, so that each timing measures the database and its SQL rather than the cache.",
+      "prompt": "Which change to mondrian.properties achieves this?",
+      "options": [
+        "`mondrian.rolap.EnableInMemoryRollup=false`, then a server restart",
+        "`mondrian.expCache.enable=false`, then a server restart",
+        "`mondrian.rolap.star.disableCaching=true`, then a server restart",
+        "`mondrian.rolap.queryTimeout=0`, then a server restart"
+      ],
+      "correct": 2,
+      "explanation": "Setting **`disableCaching`** to `true` turns the segment cache off, so every query goes to the database and every run is a cold run. It is meant for testing only and must be set back to `false` afterwards.\n\nThe Pentaho Server reads `mondrian.properties` only when it starts, so the change takes effect after a restart.\n\n```properties\nmondrian.rolap.star.disableCaching=true\n```",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Tune the Mondrian Cache"
+    },
+    {
+      "id": "perf-m3-q8",
+      "module": "Caching",
+      "bloom": "Understand",
+      "scenario": "An administrator of a large cube sets `mondrian.result.limit` and `mondrian.rolap.iterationLimit` to 5,000,000 and `mondrian.rolap.queryTimeout` to 300 seconds.",
+      "prompt": "How do these limits help keep the segment cache useful?",
+      "options": [
+        "They reserve a fixed share of the heap for the cached segments of large cubes",
+        "They make Mondrian flush the whole cache whenever a query exceeds a limit",
+        "They make each segment larger, so fewer Segment.load queries are needed",
+        "They stop one runaway query from filling the heap and pushing segments out"
+      ],
+      "correct": 3,
+      "explanation": "The **query limits** cap the largest result and in-memory iteration Mondrian accepts, and cancel a query whose SQL runs too long. One runaway query therefore cannot hold the server for minutes or fill the heap.\n\nThat protects the cache: cached segments are held by weak references, and a heap filled by one huge query would push them out, sending later reports back to the database.\n\n```properties\nmondrian.result.limit=5000000\nmondrian.rolap.iterationLimit=5000000\nmondrian.rolap.queryTimeout=300\n```",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Tune the Mondrian Cache"
+    },
+    {
+      "id": "perf-m3-q9",
+      "module": "Caching",
+      "bloom": "Analyze",
+      "scenario": "On a large cube, a report that crossjoins two big dimensions shows a long Mondrian execution time, but only short SQL statements appear in the SQL log.",
+      "prompt": "Which setting addresses this pattern?",
+      "options": [
+        "`mondrian.native.crossjoin.enable=true`, so the crossjoin runs in SQL",
+        "`mondrian.rolap.maxConstraints=1000`, so fewer statements are sent",
+        "`mondrian.expCache.enable=true`, so the crossjoin is cached per query",
+        "`mondrian.rolap.star.disableCaching=true`, so the crossjoin reads fresh data"
+      ],
+      "correct": 0,
+      "explanation": "A crossjoin evaluated in memory is the usual cause of high execution time with short SQL on a large cube. **Native evaluation** lets Mondrian turn the crossjoin into SQL, so the database returns only the combinations that have data instead of Mondrian building every combination in memory.\n\nMoving the work back to the database also lets indexes and aggregate tables help it.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Tune the Mondrian Cache"
+    },
+    {
+      "id": "perf-m3-q10",
+      "module": "Caching",
+      "bloom": "Evaluate",
+      "scenario": "A team applies the recommended mondrian.properties values for large data warehouses. Warm runs of a slow report are now fast, but its cold run, a full read of a large fact table, is about as slow as before.",
+      "prompt": "What is the best next step to make the cold run faster?",
+      "options": [
+        "Add aggregate tables and indexes so the cold query reads far fewer rows",
+        "Raise the result limit further so the cold query can return sooner",
+        "Turn off the segment cache so cold and warm runs take the same time",
+        "Raise the IN list limit so the cold query sends fewer SQL statements"
+      ],
+      "correct": 0,
+      "explanation": "The cache properties protect the server and keep the cache working, but they do not change what a cold run costs: it is still a **full read of the fact table**.\n\nMaking the cold run fast is the job of **aggregate tables and indexes**, which let the database answer the query from far fewer rows.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Tune the Mondrian Cache"
+    },
+    {
+      "id": "perf-m3-q11",
+      "module": "Caching",
+      "bloom": "Apply",
+      "scenario": "A nightly load job appends late orders to the fact table behind a cube. The next morning, Analyzer reports still show the totals from before the load, and the SQL log shows no Segment.load statements.",
+      "prompt": "What should the load job do as its last step?",
+      "options": [
+        "Run ANALYZE TABLE on the fact table so that Mondrian detects changed rows",
+        "Call the Mondrian schema cache refresh endpoint over HTTP to flush it",
+        "Set a short query timeout so the cached segments expire after the load",
+        "Restart MySQL so the Mondrian connection pool sees the newly loaded rows"
+      ],
+      "correct": 1,
+      "explanation": "Mondrian **never checks whether the database has changed**. After a load, the cached segments still hold the old cells, and users see them until the cache is flushed.\n\nA load process cannot select a menu, but it can call the REST endpoint behind the User Console's **Tools > Refresh > Mondrian Schema Cache** as its last step, from a PDI Shell entry, a cron job or a script, with an administrator's sign-in.\n\n```text\nGET /pentaho/api/system/refresh/mondrianSchemaCache\n```",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Flush and Prime the Cache"
+    },
+    {
+      "id": "perf-m3-q12",
+      "module": "Caching",
+      "bloom": "Evaluate",
+      "scenario": "A Pentaho Server hosts 20 cubes. A Java load process updates only one cube's 2005 sales each night, and the full flush that follows makes every user's next report slow on every cube.",
+      "prompt": "Which approach best limits the cost of keeping that cube current?",
+      "options": [
+        "Refresh the Mondrian schema cache from the User Console after each load",
+        "Restart the Pentaho Server after each load so every cache starts empty",
+        "Turn off the segment cache so that the reports always read the database",
+        "Flush only the changed region of cells with Mondrian's CacheControl API"
+      ],
+      "correct": 3,
+      "explanation": "Mondrian's **CacheControl API** is a Java interface that flushes a chosen **region** of cells, such as one cube's 2005 cells, or chosen members, while everything else stays cached.\n\nA load process written in Java knows which rows it changed, so it can flush only that region. Users of the other cubes keep warm reports, and only the data that changed is loaded again.",
+      "source": "Analyst - Analytics Performance Specialty: Caching — Flush and Prime the Cache"
+    },
+    {
+      "id": "perf-m4-q1",
+      "module": "Aggregates and the Database",
+      "bloom": "Understand",
+      "scenario": "An aggregate table holds `TERRITORY`, `YEAR_ID`, the summed sales, and a fact count, grouped from the sales fact table. It has no column for the product dimension and no customer foreign key.",
+      "prompt": "Which query can Mondrian answer from this aggregate table?",
+      "options": [
+        "Sales by country and year, through a join to the customer dimension",
+        "Sales by territory for one product line, summed for each year",
+        "Sales by territory and year, with no filter on the product dimension",
+        "Sales by territory and quarter, split out of the yearly rows"
+      ],
+      "correct": 2,
+      "explanation": "Territory and year are **collapsed** levels: the aggregate holds each level's own column, so it answers that level and the levels above it with no join, and nothing below it. Country and quarter sit below the collapsed levels, and with no customer foreign key there is no join to reach them.\n\nThe product dimension is **lost**: the table has no column for it, so it answers only the dimension's All member, with no filter or breakdown on product.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Overview of Aggregates and the Database"
+    },
+    {
+      "id": "perf-m4-q2",
+      "module": "Aggregates and the Database",
+      "bloom": "Apply",
+      "scenario": "An administrator has declared two aggregate tables in a cube's schema. In `mondrian.properties`, `mondrian.rolap.aggregates.Read` is `true` and `mondrian.rolap.aggregates.Use` is `false`.",
+      "prompt": "What does Mondrian do with the aggregate tables after the server restarts?",
+      "options": [
+        "It finds and checks them at schema load, and every query still reads the fact table",
+        "It refuses to load the schema until both properties have the same value set",
+        "It sends summary queries to them, and sends drill queries to the fact table",
+        "It uses them only after the Mondrian schema cache has been refreshed by hand"
+      ],
+      "correct": 0,
+      "explanation": "The two properties do different jobs. **`Read`** makes Mondrian look for aggregate tables and check their mappings when it loads a schema; **`Use`** lets it send queries to them. With `Use` off, the tables are recognized but never queried, so every segment is still loaded from the fact table.\n\n```properties\nmondrian.rolap.aggregates.Use=true\nmondrian.rolap.aggregates.Read=true\n```\n\nBoth must be `true` before any query reads an aggregate.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Overview of Aggregates and the Database"
+    },
+    {
+      "id": "perf-m4-q3",
+      "module": "Aggregates and the Database",
+      "bloom": "Apply",
+      "scenario": "A nightly ETL writes one aggregate table per month, such as `AGG_2026_01_SALES_FACT` and `AGG_2026_02_SALES_FACT`, all with the same columns. It also leaves a half-built work table, `AGG_TMP_SALES_FACT`, whose name matches the same pattern.",
+      "prompt": "How should the schema declare these tables?",
+      "options": [
+        "An AggPattern for the monthly tables, and an AggName for the work table with no measures",
+        "An AggPattern for the monthly tables, and an AggExclude naming the work table",
+        "Two AggPattern elements, the second one matching only the work table by name",
+        "An AggPattern for the monthly tables, with the Read property set to false"
+      ],
+      "correct": 1,
+      "explanation": "An **AggPattern** declares a family of tables that share one mapping, matched by a regular expression, which suits a new table every month. An **AggExclude** tells Mondrian to skip a table that a pattern or the naming convention would otherwise match, so the half-built work table is never chosen.\n\n```xml\n<Table name=\"SALES_FACT\">\n  <AggExclude name=\"AGG_TMP_SALES_FACT\"/>\n  <AggPattern pattern=\"AGG_.*_SALES_FACT\">\n    <AggFactCount column=\"FACT_COUNT\"/>\n    ...\n  </AggPattern>\n</Table>\n```",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Overview of Aggregates and the Database"
+    },
+    {
+      "id": "perf-m4-q4",
+      "module": "Aggregates and the Database",
+      "bloom": "Evaluate",
+      "scenario": "The Mondrian SQL log of a slow dashboard shows one `Segment.load` statement on every open, grouped by territory, product line, and year over a fact table of 60 million rows. A colleague proposes generating an aggregate for every combination of levels in the cube, so that any query finds one.",
+      "prompt": "Which plan is the better use of aggregate tables here?",
+      "options": [
+        "Build every combination now, since Mondrian picks the smallest fitting aggregate anyway",
+        "Build one aggregate at the customer and day grain, so that it answers every report",
+        "Build the aggregates once and leave them, since Mondrian detects a stale aggregate",
+        "Build one aggregate at the grain of that statement, then measure the dashboard again"
+      ],
+      "correct": 3,
+      "explanation": "Few, **targeted aggregates** beat many speculative ones. The `GROUP BY` columns of the slow, common statement are the grain the aggregate needs, and measuring again shows whether it paid off.\n\nEvery aggregate has a **maintenance cost**: the load process must rebuild it whenever the fact table changes, and Mondrian cannot tell a stale aggregate from a fresh one. A table for every combination multiplies that cost for queries nobody runs.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Overview of Aggregates and the Database"
+    },
+    {
+      "id": "perf-m4-q5",
+      "module": "Aggregates and the Database",
+      "bloom": "Apply",
+      "scenario": "Users open a sales report by territory and year, and most of them then drill from territory to country, city, and customer. The aggregate for this report must answer those drills too, with year collapsed and product not needed.",
+      "prompt": "How should the aggregate table treat the customer geography dimension?",
+      "options": [
+        "Keep the fact table's customer foreign key, and join to the customer dimension",
+        "Collapse the dimension at its territory column, and roll down to each customer",
+        "Lose the dimension entirely, and keep only the fact count for those drills",
+        "Copy every customer attribute into the aggregate as a separate measure column"
+      ],
+      "correct": 0,
+      "explanation": "A **kept foreign key** stores the fact table's key column in the aggregate instead of a level's own column. Mondrian joins it to the dimension table, so the one aggregate answers every level of that dimension, at the price of a join.\n\n```xml\n<AggPattern pattern=\"AGG_.*_SALES_FACT\">\n  <AggFactCount column=\"FACT_COUNT\"/>\n  <AggForeignKey factColumn=\"CUSTOMERNUMBER\" aggColumn=\"CUSTOMERNUMBER\"/>\n  <AggMeasure name=\"[Measures].[Sales]\" column=\"TOTALPRICE\"/>\n  <AggLevel name=\"[Time].[Years]\" column=\"YEAR_ID\"/>\n</AggPattern>\n```",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Design Aggregate Tables"
+    },
+    {
+      "id": "perf-m4-q6",
+      "module": "Aggregates and the Database",
+      "bloom": "Analyze",
+      "scenario": "A cube on `SALES_FACT` has two aggregates. `AGG_REGION_CAT_YEAR` collapses region, product category, and year. `AGG_STORE_MONTH` keeps the `STORE_ID` foreign key, collapses year and month, and loses product.",
+      "prompt": "Which table does Mondrian read for sales by store city and year?",
+      "options": [
+        "`AGG_REGION_CAT_YEAR`, rolled down from each region to its store cities",
+        "`SALES_FACT`, because neither aggregate collapsed the store city level",
+        "`AGG_STORE_MONTH`, joined to the store dimension table on `STORE_ID`",
+        "`AGG_REGION_CAT_YEAR` and `AGG_STORE_MONTH`, joined in one SQL statement"
+      ],
+      "correct": 2,
+      "explanation": "For each segment, Mondrian lists the levels and measures it needs and picks the **smallest aggregate that has all of them**. `AGG_REGION_CAT_YEAR` stops at region, so it cannot reach city. `AGG_STORE_MONTH` keeps the store **foreign key**, which joins to the store dimension table for every level of that dimension, and it has year collapsed, so it fits.\n\nThe product dimension it lost does not matter, because the query does not filter or break down on product.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Design Aggregate Tables"
+    },
+    {
+      "id": "perf-m4-q7",
+      "module": "Aggregates and the Database",
+      "bloom": "Understand",
+      "scenario": "A developer adds an AggName declaration to a cube and mistypes one AggLevel column, so it names a column the aggregate table does not have. Aggregates are switched on in `mondrian.properties`.",
+      "prompt": "What happens when the schema is imported and loaded?",
+      "options": [
+        "The schema loads, and that level shows empty cells in every report on the cube",
+        "The schema loads, and Mondrian reads the fact table for that one level only",
+        "The schema loads, and Mondrian treats the missing column as a lost dimension",
+        "The schema fails to load, and the server log names the table and the column"
+      ],
+      "correct": 3,
+      "explanation": "When it loads a schema with aggregates read, Mondrian **matches each aggregate table and checks its mapping**: the fact count, every measure, and every level or foreign key must name a real column. A mapping that fails the check stops the schema from loading, and the message in `pentaho.log` names the table and the column.\n\nA typing mistake in an aggregate declaration therefore shows at import time, never as wrong figures in a report.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Design Aggregate Tables"
+    },
+    {
+      "id": "perf-m4-q8",
+      "module": "Aggregates and the Database",
+      "bloom": "Apply",
+      "scenario": "A modeler builds an aggregate that collapses the Time dimension at Quarters, so that each row holds one quarter. The time hierarchy runs Years, then Quarters, then Months.",
+      "prompt": "Which column must the aggregate also hold for Mondrian to accept the mapping?",
+      "options": [
+        "The month column, mapped with an AggLevel for the Months level",
+        "The year column, mapped with an AggLevel for the Years level",
+        "The time foreign key, mapped with an AggForeignKey on the fact table",
+        "A quarter count, mapped with an AggMeasure beside the fact count"
+      ],
+      "correct": 1,
+      "explanation": "A **collapsed level** needs its **parent levels** in the aggregate too, because a quarter on its own does not say which year it belongs to. Mondrian checks this when it loads the schema, so a Quarters level without Years fails the mapping check.\n\n```xml\n<AggLevel name=\"[Time].[Years]\" column=\"YEAR_ID\"/>\n<AggLevel name=\"[Time].[Quarters]\" column=\"QTR_NAME\"/>\n```",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Design Aggregate Tables"
+    },
+    {
+      "id": "perf-m4-q9",
+      "module": "Aggregates and the Database",
+      "bloom": "Analyze",
+      "scenario": "An Analyzer report filters a fact table of 50 million rows to one year and one product line and returns a few dozen customers. Its cold run takes as long as the same report with no filters, and no aggregate table can answer it. The dimension tables have primary keys, and the fact table has no index besides its own primary key.",
+      "prompt": "What explains why the filters do not shorten the run?",
+      "options": [
+        "The database must scan every fact row to find the rows joined to the filtered members",
+        "Mondrian loads every fact row and then applies the filters in its own memory",
+        "The filters are on dimension tables, so MySQL cannot put them in the WHERE clause",
+        "The fact table's primary key makes MySQL read every row in key order first"
+      ],
+      "correct": 0,
+      "explanation": "The filters are on the dimension tables, but the rows to sum are in the fact table. To go from a time key or a product code to the fact rows that carry it, the database needs an **index on the fact table's foreign key**. Without one, its only way is a **full table scan**, testing every fact row.\n\nA full scan costs the same whether the filter keeps every row or almost none, which is why the filtered report is no faster than the unfiltered one.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Indexes and the Star Schema"
+    },
+    {
+      "id": "perf-m4-q10",
+      "module": "Aggregates and the Database",
+      "bloom": "Apply",
+      "scenario": "MySQL's `EXPLAIN FORMAT=TREE` plan for a Mondrian query filtered on one year shows `Table scan on f` for the fact table. The time, product, and customer dimensions are each reached through an index lookup.",
+      "prompt": "Which index lets MySQL reach the filtered fact rows without that scan?",
+      "options": [
+        "An index on the time dimension's primary key column, `TIME_ID`",
+        "An index on the fact table's sales amount column, `TOTALPRICE`",
+        "An index on the customer dimension's `TERRITORY` and `COUNTRY`",
+        "An index on the fact table's time foreign key column, `TIME_ID`"
+      ],
+      "correct": 3,
+      "explanation": "An index on the **fact table's foreign key** is a sorted list of time keys, each pointing at its fact rows. With it, MySQL can start from the matching rows of the time dimension and read only the fact rows that carry those keys, so the plan turns the scan into an **index lookup**.\n\n```text\n-> Index lookup on t using IDX_YEAR (YEAR_ID=2005)\n   -> Index lookup on f using IDX_FACT_TIME (TIME_ID=t.TIME_ID)\n```\n\nThe dimension's primary key serves only the other side of the join.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Indexes and the Star Schema"
+    },
+    {
+      "id": "perf-m4-q11",
+      "module": "Aggregates and the Database",
+      "bloom": "Analyze",
+      "scenario": "After the fact table's foreign keys are indexed, a report filtered to one product line becomes much faster. A report filtered to a year that holds about 90% of the fact rows still shows a full table scan of the fact table in its plan.",
+      "prompt": "What is the most likely reason the optimizer still scans the fact table?",
+      "options": [
+        "The new indexes are ignored until the Mondrian schema cache has been refreshed",
+        "MySQL uses an index for a join only when the query has no GROUP BY clause",
+        "Looking up most of the rows one by one costs more than reading all of them in order",
+        "An index on a foreign key serves the joins, but never a filter on a dimension level"
+      ],
+      "correct": 2,
+      "explanation": "An index pays off when the filter keeps a **small share of the rows**. When it keeps most of them, the optimizer compares the cost of many single-row lookups with one sequential read and chooses the **full scan**, because reading every row in order is cheaper.\n\nHow much an index saves therefore depends on the filter: the fewer rows it keeps, the more it saves.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Indexes and the Star Schema"
+    },
+    {
+      "id": "perf-m4-q12",
+      "module": "Aggregates and the Database",
+      "bloom": "Evaluate",
+      "scenario": "A nightly job inserts several million rows into a fact table that has an index on each of its foreign keys, and the load now overruns its window. The daytime Analyzer reports depend on those indexes.",
+      "prompt": "Which approach best keeps both the load and the reports fast?",
+      "options": [
+        "Drop the fact indexes for good, and rely on the Mondrian cache for daytime reports",
+        "Drop the fact indexes before the load, recreate them after it, and update statistics",
+        "Add an index on every fact column, so that the load can insert rows in sorted order",
+        "Replace the fact indexes with aggregates, since aggregates also answer detail drills"
+      ],
+      "correct": 1,
+      "explanation": "Every row inserted into an indexed table **updates every index** on it, so a large load pays for each index row by row. Dropping the fact table's indexes, loading, and creating them again builds each index once, in bulk.\n\nUpdating the **table statistics** after the load lets the optimizer know the recreated indexes are worth using, so the daytime reports keep their index lookups.",
+      "source": "Analyst - Analytics Performance Specialty: Aggregates and the Database — Indexes and the Star Schema"
+    }
+  ]
+}

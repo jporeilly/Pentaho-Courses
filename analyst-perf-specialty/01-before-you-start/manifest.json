@@ -1,0 +1,10 @@
+{
+  "title": "Before You Start",
+  "description": "The lab machine, the MySQL sample data, DBeaver, and the slow cube the course builds, how to edit server files safely, and how to measure a report fairly.",
+  "order": 1,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

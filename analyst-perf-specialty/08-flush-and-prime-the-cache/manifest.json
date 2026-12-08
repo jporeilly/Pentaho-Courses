@@ -1,0 +1,10 @@
+{
+  "title": "Flush and Prime the Cache",
+  "description": "Change the data under a warm cache, flush it from the User Console and from a script, and prime it with a scheduled report.",
+  "order": 8,
+  "kind": "workshop",
+  "stepCount": 7,
+  "estimatedMinutes": 35,
+  "hasVideo": false,
+  "checks": []
+}

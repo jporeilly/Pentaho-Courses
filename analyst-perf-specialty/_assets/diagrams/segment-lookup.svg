@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1176" height="536" viewBox="0 0 1176 536" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="1176" height="536" fill="#ffffff"/>
+<rect x="16" y="16" width="1144" height="400" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h1120a12 12 0 0 1 12 12v32h-1144z" fill="#475569"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">How a query finds a segment</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">for each segment the query needs, Mondrian looks in memory before it writes any SQL</text>
+<path d="M268 112L321 112" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M560 112L613 112" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M852 112L905 112" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M358 148C358 244 358 244 271 244" fill="none" stroke="#64748b" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M734 148L734 205" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M1026 148L1026 205" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M472 148L472 333" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M150 280L150 333" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M734 280L734 333" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M1026 280L1026 333" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M568 472L605 472" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M300 396L300 437" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="32" y="76" width="236" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="112" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(50 100) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></g>
+<text x="92" y="95" font-size="14" font-weight="700" fill="#3b0764">1  Parse the query</text>
+<text x="92" y="112" font-size="12" fill="#3b0764">work out which segments</text>
+<text x="92" y="127" font-size="12" fill="#3b0764">it needs</text>
+<rect x="324" y="76" width="236" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="354" cy="112" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(342 100) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v-2"/><path d="M12 18v-2"/><path d="M16 12v-2"/><path d="M16 18v-2"/><path d="M2 11h1.5"/><path d="M20 18v-2"/><path d="M20.5 11H22"/><path d="M4 18v-2"/><path d="M8 12v-2"/><path d="M8 18v-2"/><rect x="2" y="6" width="20" height="10" rx="2"/></g>
+<text x="384" y="95" font-size="14" font-weight="700" fill="#78350f">2  In the local cache?</text>
+<text x="384" y="112" font-size="12" fill="#78350f">looked in only if the</text>
+<text x="384" y="127" font-size="12" fill="#78350f">local cache is enabled</text>
+<rect x="616" y="76" width="236" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="646" cy="112" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(634 100) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="676" y="95" font-size="14" font-weight="700" fill="#78350f">3  In the external cache?</text>
+<text x="676" y="112" font-size="12" fill="#78350f">the external segment cache,</text>
+<text x="676" y="127" font-size="12" fill="#78350f">when one is configured</text>
+<rect x="908" y="76" width="236" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="938" cy="112" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(926 100) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="968" y="95" font-size="14" font-weight="700" fill="#14532d">4  Load it with SQL</text>
+<text x="968" y="112" font-size="12" fill="#14532d">Segment.load against</text>
+<text x="968" y="127" font-size="12" fill="#14532d">the fact table</text>
+<rect x="571.2" y="99.5" width="30.6" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="586.5" y="117.5" text-anchor="middle" font-size="12" fill="#334155">no</text>
+<rect x="863.2" y="99.5" width="30.6" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="878.5" y="117.5" text-anchor="middle" font-size="12" fill="#334155">no</text>
+<rect x="32" y="208" width="236" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="244" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(50 232) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></g>
+<text x="92" y="227" font-size="14" font-weight="700" fill="#3b0764">Roll up in memory</text>
+<text x="92" y="244" font-size="12" fill="#3b0764">a year from cached quarters,</text>
+<text x="92" y="259" font-size="12" fill="#3b0764">no new SQL</text>
+<rect x="616" y="208" width="236" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="646" cy="244" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(634 232) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g>
+<text x="676" y="234.5" font-size="14" font-weight="700" fill="#14532d">Copy it</text>
+<text x="676" y="251.5" font-size="12" fill="#14532d">into the query cache</text>
+<rect x="908" y="208" width="236" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="938" cy="244" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(926 232) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></g>
+<text x="968" y="227" font-size="14" font-weight="700" fill="#14532d">Into the query cache</text>
+<text x="968" y="244" font-size="12" fill="#14532d">then sent to the external</text>
+<text x="968" y="259" font-size="12" fill="#14532d">cache, for other nodes</text>
+<rect x="292" y="165.5" width="144" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="364" y="183.5" text-anchor="middle" font-size="12" fill="#334155">only finer ones held</text>
+<rect x="282.55" y="263.5" width="162.9" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="364" y="281.5" text-anchor="middle" font-size="12" fill="#334155">EnableInMemoryRollup on</text>
+<rect x="715.55" y="164" width="36.9" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="734" y="182" text-anchor="middle" font-size="12" fill="#334155">yes</text>
+<rect x="1004.4" y="164" width="43.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1026" y="182" text-anchor="middle" font-size="12" fill="#334155">rows</text>
+<rect x="32" y="336" width="1112" height="60" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="64" cy="366" r="19" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<g transform="translate(52 354) scale(1)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g>
+<text x="94" y="363" font-size="14" font-weight="700" fill="#0f172a">5  Answer the query</text>
+<text x="94" y="381" font-size="12" fill="#0f172a">from the segments now in the query cache, or rolled up in memory from finer ones</text>
+<rect x="453.55" y="165.5" width="36.9" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="472" y="183.5" text-anchor="middle" font-size="12" fill="#334155">yes</text>
+<rect x="32" y="440" width="536" height="64" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="64" cy="472" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(52 460) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"/><line x1="8" x2="8" y1="2" y2="5"/><line x1="2" x2="5" y1="8" y2="8"/><line x1="16" x2="16" y1="19" y2="22"/><line x1="19" x2="22" y1="16" y2="16"/></g>
+<text x="94" y="469" font-size="14" font-weight="700" fill="#0f172a">Then release it from the query cache</text>
+<text x="94" y="487" font-size="12" fill="#0f172a">local cache enabled: keep a weak reference there</text>
+<rect x="608" y="440" width="536" height="64" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="640" cy="472" r="19" fill="#ffffff" stroke="#b91c1c" stroke-width="1.2"/>
+<g transform="translate(628 460) scale(1)" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
+<text x="670" y="469" font-size="14" font-weight="700" fill="#7f1d1d">Short of heap? The JVM reclaims it</text>
+<text x="670" y="487" font-size="12" fill="#7f1d1d">the cache is forgotten: back to the database</text>
+</svg>

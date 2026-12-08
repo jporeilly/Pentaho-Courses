@@ -1,0 +1,10 @@
+{
+  "title": "Indexes and the Star Schema",
+  "description": "Read the plan of a detail query no aggregate answers, index the fact table's foreign keys and the dimensions' level columns, and measure the change.",
+  "order": 11,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 35,
+  "hasVideo": false,
+  "checks": []
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Capstone: Make a Slow Cube Fast",
+  "description": "Capstone: profile a new 898,800-row cube, make it fast with aggregates, indexes and a primed cache, and prove the gain with before and after timings.",
+  "order": 12,
+  "kind": "workshop",
+  "stepCount": 16,
+  "estimatedMinutes": 120,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "schema-aggregates",
+      "kind": "file-contains",
+      "label": "Your schema, steelwheels-review-fast.xml, with an aggregate table declared",
+      "path": "~/Workshop-PERF-Specialty/capstone/solution/steelwheels-review-fast.xml",
+      "text": "AggFactCount"
+    },
+    {
+      "id": "aggregates-sql",
+      "kind": "file-exists",
+      "label": "Your aggregate table SQL, aggregates.sql",
+      "path": "~/Workshop-PERF-Specialty/capstone/solution/aggregates.sql"
+    },
+    {
+      "id": "indexes-sql",
+      "kind": "file-exists",
+      "label": "Your index SQL, indexes.sql",
+      "path": "~/Workshop-PERF-Specialty/capstone/solution/indexes.sql"
+    },
+    {
+      "id": "timings",
+      "kind": "file-exists",
+      "label": "Your timings sheet, timings.csv",
+      "path": "~/Workshop-PERF-Specialty/capstone/solution/timings.csv"
+    },
+    {
+      "id": "readme",
+      "kind": "file-exists",
+      "label": "Your write-up, README.md",
+      "path": "~/Workshop-PERF-Specialty/capstone/solution/README.md"
+    },
+    {
+      "id": "slowest-before",
+      "kind": "file-exists",
+      "label": "The slowest statement of each report before your changes, slowest-before.txt",
+      "path": "~/Workshop-PERF-Specialty/capstone/out/slowest-before.txt"
+    },
+    {
+      "id": "slowest-after",
+      "kind": "file-exists",
+      "label": "The slowest statement of each report after your changes, slowest-after.txt",
+      "path": "~/Workshop-PERF-Specialty/capstone/out/slowest-after.txt"
+    }
+  ]
+}

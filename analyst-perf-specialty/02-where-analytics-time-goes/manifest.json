@@ -1,0 +1,10 @@
+{
+  "title": "Where Analytics Time Goes",
+  "description": "The path of an Analyzer request from MDX to SQL and back, query time versus execution time, the usual causes of a slow cube, and the tuning loop.",
+  "order": 2,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

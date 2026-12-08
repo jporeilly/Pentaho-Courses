@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Aggregates and the Database",
+  "description": "Collapsed, kept and lost dimensions, AggName, AggPattern and the naming convention, choosing aggregates from the SQL log, and indexing a star schema.",
+  "order": 9,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

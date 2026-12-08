@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Mondrian Caching",
+  "description": "What Mondrian caches, how a query uses the segment cache, the mondrian.properties settings that matter, and when and how to flush.",
+  "order": 6,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

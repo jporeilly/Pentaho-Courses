@@ -1,0 +1,10 @@
+{
+  "title": "Profile a Slow Analyzer Report",
+  "description": "Build a 599,200-row copy of the Steel Wheels fact table and a cube on it, then time an Analyzer report cold and warm and find its slowest SQL.",
+  "order": 5,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 35,
+  "hasVideo": false,
+  "checks": []
+}
