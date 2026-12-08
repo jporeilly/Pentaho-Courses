@@ -64,7 +64,7 @@ The kit runs a community build of MinIO, so the sign-in page is branded **SILO**
 <figcaption>The console sign-in page: SILO, a community build of MinIO</figcaption>
 </figure>
 </div>
-4. Select **Object Browser**, set **Bucket Name** to `streaming-lake`, leave **Versioning**, **Object Locking** and **Quota** off, and select **Create Bucket**.
+Select Create Bucket, set **Bucket Name** to `streaming-lake`, leave **Versioning**, **Object Locking** and **Quota** off, and select **Create Bucket**.
 
 <div align="center">
 <figure>
