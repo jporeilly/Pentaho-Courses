@@ -47,13 +47,16 @@ Set-Location C:\Workshop-SD-Specialty\05-kafka\10-kafka-lake
 pip install -r requirements.txt
 ```
 
-2. Start MinIO, if it is not running:
+1. Select **minIO** (it opens `http://localhost:9099` in your browser), and sign in:
 
-```powershell
-C:\minIO\run-podman-minio.ps1
-```
+<button data-launch="minio">Open minIO</button>
 
-3. Open the MinIO console at `http://127.0.0.1:9099` and sign in as `minioadmin` / `minioadmin`. The kit runs a community build of MinIO, so the sign-in page is branded **SILO**; after sign-in you are in MinIO's **Object Browser**.
+| | |
+| --- | --- |
+| Username | `minioadmin` |
+| Password | `minioadmin` |
+
+The kit runs a community build of MinIO, so the sign-in page is branded **SILO**; after sign-in you are in MinIO's **Object Browser**.
 
 <div align="center">
 <figure>
