@@ -56,23 +56,11 @@ This workshop's pipeline: `sensor.py` publishes to HiveMQ, the parent's **MQTT C
 >
 > HiveMQ runs here without a license file, as a trial limited to 25 connections, and accepts any MQTT client without a username or password. For production, apply a license, configure your own credentials, and remove the `hivemq-allow-all` extension.
 
-1. Start the brokers. In PowerShell, run:
+1. Select **Hive MQ** (it opens `http://localhost:1883` in your browser).
 
-```powershell
-C:\Streaming\run-podman-streaming.ps1
-```
+<button data-launch="emqx-dashboard">Open HiveMQ</button>
 
-It starts HiveMQ, EMQX, RabbitMQ and Kafka, and waits until each one answers its own clients. The first run downloads the images: give it a few minutes.
 
-> **Success:** Checkpoint: the script ends with `The brokers are up.` and lists HiveMQ on these ports:
->
-> | Port | What it is |
-> | --- | --- |
-> | `1883` | MQTT listener: what your transformations connect to |
-> | `9090` | HiveMQ Control Center (container port 8080) |
-> | `9081` | HiveMQ websocket listener (container port 8000) |
-
-If the script stops with `These containers already publish a port a broker needs`, an older broker from another workshop, such as a Mosquitto container on `1883`, still runs. Stop it with the `podman stop` command the script prints, and run the script again.
 
 2. Open `http://localhost:9090` in a browser, and sign in to the HiveMQ Control Center:
 
@@ -530,6 +518,17 @@ Read the diagram top to bottom. Messages 1 and 2 are the new `connect_mqtt`: the
 <summary>sensor.py prints "Failed to connect" or a connection refused error</summary>
 
 HiveMQ is not running, or something else holds port `1883`. Run `C:\Streaming\run-podman-streaming.ps1 -Status` to see which brokers run, and `C:\Streaming\run-podman-streaming.ps1 -Broker hivemq` to start HiveMQ. The script names any other container that holds the port.
+It starts HiveMQ, EMQX, RabbitMQ and Kafka, and waits until each one answers its own clients. The first run downloads the images: give it a few minutes.
+
+> **Success:** Checkpoint: the script ends with `The brokers are up.` and lists HiveMQ on these ports:
+>
+> | Port | What it is |
+> | --- | --- |
+> | `1883` | MQTT listener: what your transformations connect to |
+> | `9090` | HiveMQ Control Center (container port 8080) |
+> | `9081` | HiveMQ websocket listener (container port 8000) |
+
+If the script stops with `These containers already publish a port a broker needs`, an older broker from another workshop, such as a Mosquitto container on `1883`, still runs. Stop it with the `podman stop` command the script prints, and run the script again.
 
 </details>
 

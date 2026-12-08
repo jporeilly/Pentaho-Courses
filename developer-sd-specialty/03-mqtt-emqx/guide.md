@@ -22,7 +22,7 @@
 > * The parent/child pattern, from the Streaming Data [Overview](../01-overview/guide.md)
 > * The MQTT essentials (topics and QoS), from the MQTT [Overview](../02-mqtt/guide.md)
 >
-> **Estimated time:** 55 minutes
+> **Estimated time:** 30 minutes
 
 <div align="center">
 <figure>
@@ -50,7 +50,7 @@ This workshop's pipeline: the producer publishes each sensor reading to EMQX as 
 >
 > EMQX 6.3.3 runs here as one node under its **Community License**: free for any non-production use, and for a single-node production deployment that is not offered as a hosted service or embedded in a product you sell. A cluster of two or more nodes needs a commercial license.
 
-1. Select **Open EMQX Dashboard** (it opens `http://localhost:18083` in your browser), enter these, and select **Login**.
+1. Select **Open EMQX Dashboard** (it opens `http://localhost:18083` in your browser).
 
 <button data-launch="emqx-dashboard">Open EMQX Dashboard</button>
 
