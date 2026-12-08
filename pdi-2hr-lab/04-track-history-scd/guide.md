@@ -49,9 +49,10 @@ see exactly these rows in DBeaver in steps 3 and 4.
 :::: tabs
 
 ### 1. Connect to the database
-1. Select **File > New > Transformation** (`Ctrl+N`). Select **File > Save as** and save it as `load_dim_customer.ktr` in `C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history`.
-2. On the **Design** tab, open the **Input** folder and drag **JSON input** onto the canvas.
-   Double-click it, set **Step name** to `Read customers`, and configure it exactly as in the
+1. Select **File > New > Transformation** (`Ctrl+N`). 
+2. Select **File > Save as** and save it as `load_dim_customer.ktr` in `C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history`.
+3. On the **Design** tab, open the **Input** folder and drag **JSON input** onto the canvas.
+4. Double-click it, set **Step name** to `Read customers`, and configure it exactly as in the
    previous workshop (same three fields — copy/paste the step between
    transformations with `Ctrl+C`/`Ctrl+V` if you like), but pointed
    at **this lab's own copy** of the file:
@@ -71,7 +72,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
 </figure>
 </div>
 
-3. Open the **Fields** tab and fill the **Fields** grid, one row per field. **Path** uses
+5. Open the **Fields** tab and fill the **Fields** grid, one row per field. **Path** uses
    JSONPath, relative to the array of customer objects:
 
 | Name          | Path                       | Type   |
@@ -91,7 +92,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
 >
 > In Pentaho Data Integration, a **Database Connection** is a reusable configuration profile that defines how the tool communicates with an external database. It encapsulates essential metadata—such as the database type (MySQL, PostgreSQL, etc.), host address, port, and authentication credentials—using JDBC drivers to bridge the gap between Pentaho Data Integration and the data source. By defining a connection once in the repository, you can reuse it across any number of steps and transformations, ensuring consistency and letting you update connection details across your entire project in one place.
 
-4. Open the **View** tab (left panel), right-click **Database connections** and select **New**:
+6. Open the **View** tab (left panel), right-click **Database connections** and select **New**:
    - **Connection name:** `warehouse`
    - **Connection type:** MySQL
    - **Host name:** `localhost` · **Port:** `3306`
@@ -105,7 +106,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
 </figure>
 </div>
 
-5. Select **Test** — you should see *Connection ... is OK*.
+7. Select **Test** — you should see *Connection ... is OK*.
 
 <div align="center">
 <figure>
@@ -123,9 +124,10 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
 > **Dimension lookup/update** step is the standard Pentaho Data Integration solution for managing Slowly Changing Dimensions (SCD). While standard "Insert/Update" steps only overwrite existing data, this step can distinguish between different types of changes: it can perform a Type 1 update (overwriting a value) or a Type 2 update (creating a new record with a version number and updated date range). By handling technical metadata like surrogate keys and effective dates automatically, it replaces several manual steps with one specialized configuration.
 
 1. On the **Design** tab, open the **Data Warehouse** folder and drag **Dimension lookup/update** onto
-   the canvas. Create a hop from **Read customers** to **Dimension lookup/update**: hold `Shift` and
+   the canvas. 
+2. Create a hop from **Read customers** to **Dimension lookup/update**: hold `Shift` and
    drag from one step to the other.
-2. Double-click **Dimension lookup/update**:
+3. Double-click **Dimension lookup/update**:
 <div align="center">
 <figure>
 <img src="../_assets/images/1788777390992.png" alt="Dimension lookup/update dialog: Load dim_customer with Update the dimension selected, connection warehouse, target table dim_customer, key customer_id, technical key customer_tk, version field version, date range date_from to date_to" width="647">
@@ -144,7 +146,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
     with update type **Insert** (that's what makes changes create a new
     version instead of overwriting).
 
-3. Select **SQL** at the bottom. Pentaho Data Integration writes the `CREATE TABLE` (keys,
+4. Select **SQL** at the bottom. Pentaho Data Integration writes the `CREATE TABLE` (keys,
    version, date range, indexes) for you — select **Execute**, then
    close.
 <div align="center">
@@ -168,7 +170,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
 </figure>
 </div>
 
-4. Copy and paste the following to replace the existing script, then select **Execute**:
+5. Copy and paste the following to replace the existing script, then select **Execute**:
 
 ```sql
 DROP TABLE IF EXISTS dim_customer;

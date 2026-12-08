@@ -118,12 +118,13 @@ pipeline changes.
 </figure>
 </div>
 
-1. Select **File > New > Transformation** (`Ctrl+N`). Select **File > Save as** and save it as:
+1. Select **File > New > Transformation** (`Ctrl+N`). 
+2. Select **File > Save as** and save it as:
 
 ```text
 C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 ```
-2. On the **Design** tab, open the **Input** folder and drag **Text file input** onto the canvas. Double-click **Text file input**. Set **Step name** to `Read feed`. 
+3. On the **Design** tab, open the **Input** folder and drag **Text file input** onto the canvas. Double-click **Text file input**. Set **Step name** to `Read feed`. 
    - On the **Fields** tab, add three **String** fields by hand: `col_store`,
    `col_date`, `col_amount` (the feeds all share this column
    *order*, whatever the columns are called). 
@@ -140,7 +141,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 >
 > The **Select Values** step is used to standardize and clean the data stream. It allows you to rename fields, change data types (e.g., converting a String to a Number), and remove unnecessary columns. In a metadata injection workflow, this step is critical for ensuring that different source files—each with unique headers and formats—are transformed into a single, unified schema before they hit the core processing logic.
 
-3. On the **Design** tab, open the **Transform** folder and drag **Select values** onto the canvas.
+4. On the **Design** tab, open the **Transform** folder and drag **Select values** onto the canvas.
    Create a hop from **Read feed** to **Select values**: hold `Shift` and drag from one step to the other.
    Double-click **Select values**. Set **Step name** to `Standardize`. On the **Select & Alter** tab, rename
    `col_store → store`, `col_date → sale_date`,
@@ -156,7 +157,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 >
 > **Text file output** step is used to write processed data to a plain text file, supporting various formats such as CSV, tab-separated, or fixed-width. In this specific workflow, it serves as the final destination for the transformed data. Because the metadata injection process standardizes the differing fields from the North, South, and EU feeds into a single schema, this one output step can successfully capture data from all sources, providing a unified landing zone for your integrated records.
 
-4. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas.
+5. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas.
    Create a hop from **Standardize** to **Text file output**, then double-click **Text file output**.
    - **Filename:** `C:\Workshop\pdi-2hr\out\all_feeds`, extension `csv`.
 <div align="center">
@@ -175,7 +176,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-5. Save the transformation (`Ctrl+S`). This transformation can't run on its own — as it requires the injected metadata properties.
+6. Save the transformation (`Ctrl+S`). This transformation can't run on its own — as it requires the injected metadata properties.
 
 ### 2. The injector
 > **Note:**
@@ -189,7 +190,8 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-1. Select **File > New > Transformation** (`Ctrl+N`). Select **File > Save as** and save it as `mi_inject.ktr` in `C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files`.
+1. Select **File > New > Transformation** (`Ctrl+N`). 
+2. Select **File > Save as** and save it as `mi_inject.ktr` in `C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files`.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788854882672.png" alt="Get rows from result dialog File config: two String fields, filename and separator" width="420">
@@ -201,7 +203,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 >
 > The **Get rows from result** step acts as the bridge between your configuration source and the injection process. In a metadata injection workflow, it captures the rows (containing your file paths, delimiters, and field mappings) from a previous step or transformation and feeds them into the **Metadata Injection** step. This allows the system to dynamically "plug in" the specific requirements for each file at runtime, transforming a static template into a flexible, multi-format processor.
 
-2. On the **Design** tab, open the **Job** folder and drag **Get rows from result** onto the canvas. 
+3. On the **Design** tab, open the **Job** folder and drag **Get rows from result** onto the canvas. 
    - Double-click it and set **Step name** to `File config`. 
    - Add its two fields: `filename` and `separator`, both String. 
    When the driver job executes this transformation
@@ -218,12 +220,12 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 >
 > **Metadata Injection** decouples the transformation logic from the source configuration. Instead of hard-coding details like delimiters, field names, or file paths, you create a "template" pipeline that remains agnostic to the specific source. At runtime, the **injection step** pulls these configurations from a control file and "injects" them into the template, allowing a single pipeline to process multiple diverse files dynamically.
 
-3. On the **Design** tab, open the **Flow** folder and drag **ETL metadata injection** onto the canvas.
+4. On the **Design** tab, open the **Flow** folder and drag **ETL metadata injection** onto the canvas.
    Create a hop from **File config** to **ETL metadata injection**. 
    - Double-click it and browse to `mi_template.ktr` —
    the dialog shows every injectable property of every template
    step, as a tree.
-4. Wire two injections on the `Read feed` step: **FILENAME** ←
+5. Wire two injections on the `Read feed` step: **FILENAME** ←
    `File config` / `filename` (it's under the file *list*, so it
    accepts one entry per row), 
 <div align="center">
@@ -233,7 +235,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-5. and **SEPARATOR** ← `File config` / `separator`. Leave everything else alone.
+6. and **SEPARATOR** ← `File config` / `separator`. Leave everything else alone.
 
 <div align="center">
 <figure>
@@ -246,7 +248,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 >
 > If you accidentally select the wrong property, then highlight it and select **Cancel** to remove it.
 
-6. Save the transformation (`Ctrl+S`).
+7. Save the transformation (`Ctrl+S`).
 
 ### 3. The driver job
 > **Note:**
@@ -260,9 +262,10 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-1. Select **File > New > Job** (`Ctrl+Alt+N`). Select **File > Save as** and save it as `mi_driver.kjb` in
+1. Select **File > New > Job** (`Ctrl+Alt+N`). 
+2. Select **File > Save as** and save it as `mi_driver.kjb` in
    `C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files`.
-2. On the **Design** tab, open the **General** folder and drag **START**, then two **Transformation** entries, then
+3. On the **Design** tab, open the **General** folder and drag **START**, then two **Transformation** entries, then
    **Success** onto the canvas; hop them into a line.
 <div align="center">
 <figure>
@@ -271,9 +274,8 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-3. First transformation entry → `read_control.ktr`: **Text file input** reading
-   `control.csv` (fields `filename`, `separator`) hopped to **Copy
-   rows to result** (from *Job*).
+4. First transformation entry → `read_control.ktr`: **Text file input** reading
+   `control.csv` (fields `filename`, `separator`) hopped to **Copy rows to result** (from *Job*).
 <div align="center">
 <figure>
 <img src="../_assets/images/1788856780725.png" alt="Transformation job entry dialog for Inject per feed, Options tab: mi_inject.ktr with Execute every input row selected" width="736">
@@ -281,7 +283,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-4. Second transformation entry → `mi_inject.ktr`. Open its
+5. Second transformation entry → `mi_inject.ktr`. Open its
    **Options** tab and select **Execute every input row** — each
    control row becomes one execution, delivered to the injector's
    `Get rows from result` step.
@@ -320,7 +322,8 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 >
 > This architecture ensures that when a new data source is added, you no longer need to modify Pentaho Data Integration code; you update a row in your control file. This is the gold standard for scaling Pentaho Data Integration projects to handle high-volume, varied data feeds.
 
-1. Run the **job**: press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. In **Execution Results**, open the **Logging** tab: the injector executes three times, once per control row.
+1. Run the **job**: press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. 
+2. In **Execution Results**, open the **Logging** tab: the injector executes three times, once per control row.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788857063686.png" alt="Execution Results, Logging tab: the driver job's log showing Inject per feed dispatched three times, once each for stores_north.csv, stores_south.txt and partners_eu.csv" width="800">
@@ -328,8 +331,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-2. Open `all_feeds.csv`: **18 rows** — north, south, and EU feeds,
-   three shapes, one standard output.
+3. Open `all_feeds.csv`: **18 rows** — north, south, and EU feeds, three shapes, one standard output.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788857159836.png" alt="all_feeds.csv opened in a spreadsheet: eighteen rows of store, date and amount from all three feeds, with no header row" width="230">
@@ -339,10 +341,10 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 
 Now the punchline:
 
-3. Copy `stores_north.csv` to `stores_scotland.csv`, change the
+4. Copy `stores_north.csv` to `stores_scotland.csv`, change the
    store names, and **add one line to `control.csv`** with its path
    and separator.
-4. Run the job again: press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. Four feeds. You did not open a pipeline.
+5. Run the job again: press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. Four feeds. You did not open a pipeline.
 
 > **Under the hood:**
 >
