@@ -134,7 +134,14 @@ anything is written anywhere.
 
 ### 3. Preview the rejects
 
-1. Select **Close**.
+<div align="center">
+<figure>
+<img src="../_assets/images/first-win-preview.png" alt="Close-up of win_preview.ktr. Read yesterday's sales, a Text file input reading 40 orders from sales_20260101.csv, flows into Keys present?, a Filter rows step that checks customer_id IS NOT NULL AND product_id IS NOT NULL. The true branch ends at Valid rows, whose preview shows 37 rows. The false branch ends at Rejected rows, whose preview shows orders 10011, 10016 and 10036, each missing a key. Nothing is written to any file." width="800">
+<figcaption>win_preview: what each preview shows</figcaption>
+</figure>
+</div>
+
+1. Select **Close** the orphan window.
 2. Right-click **Rejected rows**, select **Preview**, then select **Quick Launch**.
 
 Three rows. Two are missing their `customer_id`, one its
@@ -142,6 +149,8 @@ Three rows. Two are missing their `customer_id`, one its
 all three. In a hand-coded pipeline this is a try/except and a log
 line you write yourself; here it's a visible branch in the flow you
 can inspect.
+
+3. Again **Close** the orphan window.
 
 > **Under the hood:**
 >
@@ -154,6 +163,13 @@ can inspect.
 > **Why it matters:** The question of "what do we do with the rejected data?" is no longer a piece of error-handling code buried deep inside a program. Instead, it becomes a visible path on the canvas—one that anyone can point to during a review and one you can preview independently, just as you just did.
 
 ### 4. Look inside a step
+
+<div align="center">
+<figure>
+<img src="../_assets/images/first-win-preview.png" alt="Close-up of win_preview.ktr. Read yesterday's sales, a Text file input reading 40 orders from sales_20260101.csv, flows into Keys present?, a Filter rows step that checks customer_id IS NOT NULL AND product_id IS NOT NULL. The true branch ends at Valid rows, whose preview shows 37 rows. The false branch ends at Rejected rows, whose preview shows orders 10011, 10016 and 10036, each missing a key. Nothing is written to any file." width="800">
+<figcaption>win_preview: what each preview shows</figcaption>
+</figure>
+</div>
 
 1. Double-click **Read yesterday's sales**. This is the entire
    configuration for parsing the file — delimiter, header, and on the
