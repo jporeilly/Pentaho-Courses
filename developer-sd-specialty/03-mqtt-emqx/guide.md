@@ -50,7 +50,9 @@ This workshop's pipeline: the producer publishes each sensor reading to EMQX as 
 >
 > EMQX 6.3.3 runs here as one node under its **Community License**: free for any non-production use, and for a single-node production deployment that is not offered as a hosted service or embedded in a product you sell. A cluster of two or more nodes needs a commercial license.
 
-1. Open `http://localhost:18083` in a browser, enter these, and select **Login**. The page says EMQX Enterprise; the Community License (next step) sets what this single node may do:
+1. Open `EMQX Dashboard` in a browser, enter these, and select **Login**. 
+
+[EMQX Dashboard](http://localhost:18083)
 
 | | |
 | --- | --- |

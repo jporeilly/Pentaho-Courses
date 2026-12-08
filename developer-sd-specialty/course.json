@@ -80,6 +80,10 @@
       "linux": "~/Pentaho/design-tools/data-integration/spoon.sh",
       "macos": "~/Pentaho/design-tools/data-integration/spoon.sh",
       "fileArg": "-file="
+    },
+    "emqx-dashboard": {
+      "label": "EMQX Dashboard",
+      "url": "http://localhost:18083"
     }
   },
   "install": {
