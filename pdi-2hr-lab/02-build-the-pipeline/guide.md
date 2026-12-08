@@ -52,10 +52,11 @@ Read the diagram by its numbers: they follow the order the steps below add each 
 
 ### 1. Create a new transformation
 
-Select **File > New > Transformation** (`Ctrl+N`). You get an
+1. Select **File > New > Transformation** (`Ctrl+N`). You get an
 empty canvas and, on the left, the **Design** palette — every
 capability of the engine, organized by category. Familiarize yourself with some of the steps.
-Select **File > Save as** and save it as: 
+
+2. Select **File > Save as** and save it as: 
 
 ```text
 C:\Workshop\pdi-2hr\02-see-it-work\02-build-the-pipeline\check_keys.ktr

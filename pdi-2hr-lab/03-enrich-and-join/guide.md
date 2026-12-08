@@ -50,9 +50,10 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\
 >
 > **JSON input** step is used to parse and "flatten" semi-structured JSON data into a standard row-based stream. By using **JSONPath** expressions, you can navigate nested objects and extract specific fields into individual columns. This step is essential for normalizing data early in the pipeline, allowing you to join JSON-based data with other sources (like CSVs or SQL tables) as if they were all in the same format..
 
-1. Select **File > Open** (`Ctrl+O`) and open your Lab 2 transformation, `C:\Workshop\pdi-2hr\02-see-it-work\02-build-the-pipeline\check_keys.ktr`. Select **File > Save as** and save it as `enrich_sales.ktr` in `C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join`.
-2. On the **Design** tab, open the **Input** folder and drag **JSON input** onto an empty part of the canvas.
-3. Double-click **JSON input**. Set **Step name** to `Read customers`. On the **File** tab, browse to:
+1. Select **File > Open** (`Ctrl+O`) and open your Lab 2 transformation, `C:\Workshop\pdi-2hr\02-see-it-work\02-build-the-pipeline\check_keys.ktr`. 
+2. Select **File > Save as** and save it as `enrich_sales.ktr` in `C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join`.
+3. On the **Design** tab, open the **Input** folder and drag **JSON input** onto an empty part of the canvas.
+4. Double-click **JSON input**. Set **Step name** to `Read customers`. On the **File** tab, browse to:
 
 ```text
 C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\customers.json
@@ -93,8 +94,9 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\customers.json
 
 ### 2. Read the product catalog
 
-1. On the **Design** tab, open the **Input** folder and drag another **Text file input** onto the canvas. Double-click it and set **Step name** to `Read products`.
-2. Point it at:
+1. On the **Design** tab, open the **Input** folder and drag another **Text file input** onto the canvas. 
+2. Double-click it and set **Step name** to `Read products`.
+3. Point it at:
 
 ```text
 C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\products.csv
@@ -106,7 +108,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\products.csv
 </figure>
 </div>
 
-3. Open the **Content** tab and set: 
+4. Open the **Content** tab and set: 
    -   **Separator:** comma
    -   **Header:** selected - Number of header lines 1
    -   **Format:** mixed
@@ -118,7 +120,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\products.csv
 </figure>
 </div>
 
-4. Open the **Fields** tab and select **Get Fields**.
+5. Open the **Fields** tab and select **Get Fields**.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788340033314.png" alt="Text file input dialog, Fields tab for Read products: id, name and category as String, cost as BigNumber" width="800">
@@ -138,8 +140,9 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\products.csv
 
 1. On the **Design** tab, open the **Lookup** folder and drag **Stream lookup** onto the canvas.
 2. Create a hop from **Valid rows** (your Lab 2 TRUE branch) to **Stream lookup**: hold `Shift` and
-   drag from one step to the other. Create a second hop from **Read customers** to **Stream lookup**.
-3. Double-click **Stream lookup**: 
+   drag from one step to the other. 
+3. Create a second hop from **Read customers** to **Stream lookup**.
+4. Double-click **Stream lookup**: 
    - set **Step name** to `+ customer`
    - set **Lookup step** to `Read customers` 
    - in *keys to look up*, match `customer_id` = `customer_id`
@@ -194,8 +197,8 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\products.csv
 > **Calculator** step is used to perform arithmetic and basic calculations on your data stream. In this lab, it provides an efficient way to compute the `margin` by subtracting cost from revenue. Because it uses native Java code rather than an interpreted script, it is significantly faster and more performant than the "Modified JavaScript Value" step for simple calculations..
 
 1. On the **Design** tab, open the **Transform** folder and drag **Calculator** onto the canvas.
-   Create a hop from **+ products** to **Calculator**.
-2. Double-click **Calculator**. Set **Step name** to `Compute margin` and add four calculations (each row can use an earlier row's result):
+2. Create a hop from **+ products** to **Calculator**.
+3. Double-click **Calculator**. Set **Step name** to `Compute margin` and add four calculations (each row can use an earlier row's result):
 <div align="center">
 <figure>
 <img src="../_assets/images/1788351746093.png" alt="Calculator dialog Compute margin: gross = unit_price × qty, net = gross − gross × discount_pct / 100, cost_total = cost × qty, margin = net − cost_total" width="692">
@@ -217,7 +220,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\products.csv
 > the **Formula** step accepts spreadsheet-style expressions like
 > `[net]-[cost]*[qty]`.
 
-3. Select **OK**. Select **Compute margin** on the canvas, press `F10` (**Action > Preview**),
+4. Select **OK**. Select **Compute margin** on the canvas, press `F10` (**Action > Preview**),
    and select **Quick Launch**: every sale now carries the customer,
    region code, product, category — and a margin figure that never
    existed in any source file. Select **Close**.
