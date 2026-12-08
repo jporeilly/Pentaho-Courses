@@ -40,14 +40,15 @@ C:\Workshop\pdi-2hr\04-see-it-scale\06-your-data\
 > other VFS locations) in the same Input steps — worth knowing when
 > you test this against your real systems after the session.
 
-1. Select **File > New > Transformation** (`Ctrl+N`). Select **File > Save as** and save it as `my_data.ktr` in `C:\Workshop\pdi-2hr\04-see-it-scale\06-your-data`.
-2. On the **Design** tab, open the **Input** folder and drag **Text file input** (or **JSON input** if that's what you have)
-   onto the canvas. Double-click it and browse to your file.
-3. On the **Content** tab, set **Separator** to match (comma, tab `\t`,
-   semicolon...). Select **Header** if there is one.
-4. Open the **Fields** tab and select **Get Fields**. Look at what came back: names, types,
+1. Select **File > New > Transformation** (`Ctrl+N`). 
+2. Select **File > Save as** and save it as `my_data.ktr` in `C:\Workshop\pdi-2hr\04-see-it-scale\06-your-data`.
+3. On the **Design** tab, open the **Input** folder and drag **Text file input** (or **JSON input** if that's what you have)
+   onto the canvas. 
+4. Double-click it and browse to your file.
+5. On the **Content** tab, set **Separator** to match (comma, tab `\t`, semicolon...). Select **Header** if there is one.
+6. Open the **Fields** tab and select **Get Fields**. Look at what came back: names, types,
    lengths — inferred from your data.
-5. Select **Preview rows**. There's your file, as a typed stream.
+7. Select **Preview rows**. There's your file, as a typed stream.
 
 Fix anything Get Fields guessed wrong — a date format here, a
 numeric column read as string there. This grid *is* the schema
