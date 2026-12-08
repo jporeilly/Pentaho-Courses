@@ -56,13 +56,9 @@ This workshop's pipeline: `sensor.py` publishes to HiveMQ, the parent's **MQTT C
 >
 > HiveMQ runs here without a license file, as a trial limited to 25 connections, and accepts any MQTT client without a username or password. For production, apply a license, configure your own credentials, and remove the `hivemq-allow-all` extension.
 
-1. Select **Hive MQ** (it opens `http://localhost:1883` in your browser).
+1. Select **Open HiveMQ Control Center** (it opens `http://localhost:9090` in your browser), and sign in:
 
-<button data-launch="emqx-dashboard">Open HiveMQ</button>
-
-
-
-2. Open `http://localhost:9090` in a browser, and sign in to the HiveMQ Control Center:
+<button data-launch="hivemq-control-center">Open HiveMQ Control Center</button>
 
 | | |
 | --- | --- |
@@ -76,7 +72,7 @@ This workshop's pipeline: `sensor.py` publishes to HiveMQ, the parent's **MQTT C
 </figure>
 </div>
 
-3. The first sign-in opens a **Welcome to Your HiveMQ Control Center** dialog. Select **Get Started**. Select the **X** on the orange **Security Warning** to close it: in this lab the default credentials stay as they are.
+2. The first sign-in opens a **Welcome to Your HiveMQ Control Center** dialog. Select **Get Started**. Select the **X** on the orange **Security Warning** to close it: in this lab the default credentials stay as they are.
 
 <div align="center">
 <figure>
@@ -85,7 +81,7 @@ This workshop's pipeline: `sensor.py` publishes to HiveMQ, the parent's **MQTT C
 </figure>
 </div>
 
-4. Under **CLUSTER** in the menu on the left, select **Overview**.
+3. Under **CLUSTER** in the menu on the left, select **Overview**.
 
 <div align="center">
 <figure>

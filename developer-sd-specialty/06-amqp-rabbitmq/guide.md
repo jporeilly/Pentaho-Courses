@@ -41,15 +41,9 @@ This workshop's pipeline: `sensor_tv_room.py` publishes to the `tv_room` queue, 
 >
 > RabbitMQ runs as a container under **Podman**. The course's Streaming kit, `C:\Streaming\run-podman-streaming.ps1`, starts it from one pinned image, RabbitMQ 4.4.1 with its management plugin, alongside the other brokers.
 
-1. Start the brokers. If you started them for an earlier lab, they are running already, and the script says so. In PowerShell, run:
+1. Select **Open HiveMQ Control Center** (it opens `http://localhost:9090` in your browser), and sign in:
 
-```powershell
-C:\Streaming\run-podman-streaming.ps1
-```
-
-> **Success:** Checkpoint: the script ends with `The brokers are up.` and lists RabbitMQ with AMQP on `amqp://localhost:5672` and its management UI on `http://localhost:15672`.
-
-2. Open `http://localhost:15672` in a browser and sign in:
+<button data-launch="rabbitmq">Open RabbitMQ</button>
 
 | | |
 | --- | --- |

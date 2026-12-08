@@ -84,6 +84,14 @@
     "emqx-dashboard": {
       "label": "EMQX Dashboard",
       "url": "http://localhost:18083"
+    },
+    "hivemq-control-center": {
+      "label": "HiveMQ Control Center",
+      "url": "http://localhost:9090"
+    },
+    "rabbitmq": {
+      "label": "RabbitMQ",
+      "url": "http://localhost:5672"
     }
   },
   "install": {
