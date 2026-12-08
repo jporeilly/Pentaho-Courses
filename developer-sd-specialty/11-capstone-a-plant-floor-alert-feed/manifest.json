@@ -4,7 +4,7 @@
   "order": 11,
   "kind": "workshop",
   "stepCount": 17,
-  "estimatedMinutes": 120,
+  "estimatedMinutes": 60,
   "hasVideo": false,
   "checks": [
     {

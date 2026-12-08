@@ -19,7 +19,7 @@
 > * The [Contracts, Rejects and Replay](../09-kafka-contracts/guide.md) workshop: this lab reads the same topic, `pdi-signups`, and its 60 events
 > * Kafka, and the MinIO kit's `pcm-minio`, from [Before You Start](../00-before-you-start/guide.md): `C:\minIO\run-podman-minio.ps1` starts MinIO
 >
-> **Estimated time:** 45 minutes
+> **Estimated time:** 30 minutes
 
 This workshop's pipeline: the lake writer is a new consumer group on `pdi-signups`. Each batch runs the child once, and the child writes one Avro file into the `streaming-lake` bucket. Two readers follow, one in Pentaho Data Integration and one without it:
 
