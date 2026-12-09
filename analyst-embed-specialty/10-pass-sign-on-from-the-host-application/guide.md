@@ -41,7 +41,7 @@ python3 serve.py
 
 <div align="center">
 <figure>
-<img src="../_assets/images/l10-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving the folder at http://localhost:8000/ (Ctrl+C to stop)" width="800">
+<img src="../_assets/images/l10-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving, the lab folder's path, then at http://localhost:8000/ (Ctrl+C to stop)" width="800">
 <figcaption>serve.py serving the lab's folder on port 8000</figcaption>
 </figure>
 </div>

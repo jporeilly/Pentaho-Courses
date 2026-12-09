@@ -37,11 +37,11 @@ cd ~/Workshop-EMB-Specialty/02-embedding-reports/05-output-formats-and-rendering
 python3 serve.py
 ```
 
-> **Success:** Checkpoint: the terminal prints `Serving the folder at http://localhost:8000/ (Ctrl+C to stop)`. If it says `Address already in use`, the last workshop's server is still running: stop it with **Ctrl+C** in its terminal.
+> **Success:** Checkpoint: `Serving /home/<you>/Workshop-EMB-Specialty/02-embedding-reports/05-output-formats-and-rendering at http://localhost:8000/  (Ctrl+C to stop)`. If it says `Address already in use`, the last workshop's server is still running: stop it with **Ctrl+C** in its terminal.
 
 <div align="center">
 <figure>
-<img src="../_assets/images/l05-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving the folder at http://localhost:8000/ (Ctrl+C to stop)" width="800">
+<img src="../_assets/images/l05-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving, the lab folder's path, then at http://localhost:8000/ (Ctrl+C to stop)" width="800">
 <figcaption>serve.py serving this lab's folder</figcaption>
 </figure>
 </div>
@@ -65,7 +65,7 @@ python3 serve.py
 | **HTML, paged** | Shows the first physical page only |
 | **PDF** | Shows Chrome's PDF viewer, with its own toolbar and page thumbnails |
 | **PNG, first page** | Shows the first page as a picture, at its own pixel size |
-| **Excel (XLSX)** | Downloads `embed-inventory.xlsx`; the frame goes blank |
+| **Excel (XLSX)** | Downloads `embed-inventory.xlsx`; the frame never shows the spreadsheet, only what is left of the last format |
 | **CSV** | Downloads `embed-inventory.csv`; the frame keeps what it showed before |
 
 <div align="center">
@@ -84,8 +84,8 @@ python3 serve.py
 
 <div align="center">
 <figure>
-<img src="../_assets/images/l05-frame-xlsx.png" alt="formats.html with Format set to Excel (XLSX): Chrome's download bubble shows embed-inventory.xlsx, 38.2 KB, Done, and the frame is blank" width="800">
-<figcaption>XLSX: a download, and an empty frame</figcaption>
+<img src="../_assets/images/l05-frame-xlsx.png" alt="formats.html with Format set to Excel (XLSX): Chrome's download bubble shows embed-inventory.xlsx, 38.2 KB, Done, and the frame holds only a broken-image icon left from the PNG" width="800">
+<figcaption>XLSX: a download, not a view</figcaption>
 </figure>
 </div>
 

@@ -53,7 +53,7 @@ Each stage names the module that taught it. The steps are yours to choose: the b
 
 ### 1. The portal shell *(Getting Started)*
 
-Copy `index.html`, `portal.css` and `serve.py` into `~/Workshop-EMB-Specialty/capstone/solution/` (create the folder if it is not there), and serve that folder at `http://localhost:8000` with `python3 serve.py`. Keep the portal's script in `index.html`: the accreditation checks read it there.
+The workshop folder already holds `index.html`, `portal.css`, `serve.py` and the decisions template in `~/Workshop-EMB-Specialty/capstone/solution/`; if it does not, copy them there from **Lab Files**. Serve that folder at `http://localhost:8000` with `python3 serve.py`. Keep the portal's script in `index.html`: the accreditation checks read it there.
 
 **Done when** `http://localhost:8000/` opens the Mobile Classics page with its three empty cards.
 
@@ -127,7 +127,7 @@ http://localhost:8000/                         ~/Workshop-EMB-Specialty/capstone
 
 ## Lab Files
 
-Copy these into `~/Workshop-EMB-Specialty/capstone/solution/` in stage 1. The portal page and its brand:
+These are already in `~/Workshop-EMB-Specialty/capstone/solution/`; copy them there if they are not. The portal page and its brand:
 
 [index.html](./files/index.html)
 
@@ -137,7 +137,7 @@ The static web server:
 
 [serve.py](./files/serve.py)
 
-Copy this to `capstone\solution\decisions.md` in stage 7, and fill it in:
+In stage 7, copy it to `decisions.md` in the same folder, and fill it in:
 
 [capstone-decisions-template.md](./files/capstone-decisions-template.md)
 

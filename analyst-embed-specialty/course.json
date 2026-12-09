@@ -2,7 +2,7 @@
   "id": "analyst-embed-specialty",
   "title": "Analyst - Embedded Analytics Specialty",
   "description": "Put Pentaho reports, Analyzer views and CTools dashboards inside another application: report URLs and parameters, embedded Analyzer and dashboards, sign-on passed from the host application, and styling that matches it.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "kind": "workshop",
   "mode": "sequential",
   "install": {

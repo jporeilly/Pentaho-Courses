@@ -296,7 +296,7 @@ python3 serve.py
 
 <div align="center">
 <figure>
-<img src="../_assets/images/l08-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving the folder at http://localhost:8000/ (Ctrl+C to stop)" width="800">
+<img src="../_assets/images/l08-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving, the lab folder's path, then at http://localhost:8000/ (Ctrl+C to stop)" width="800">
 <figcaption>serve.py serving the lab's folder on port 8000</figcaption>
 </figure>
 </div>
@@ -343,7 +343,22 @@ Replace the comment `<!-- TODO (part 4): load cde-embed.js from the Pentaho Serv
 </figure>
 </div>
 
-4. Save the file, and in Chrome, where `admin` is signed in, open `http://localhost:8000/dashboard.html` in a new tab.
+4. Save the file. Before the page's first visit, clear Chrome's cached files, which still hold CDF's libraries from before CORS was on. In Chrome, press **Ctrl+Shift+Delete**, set the time range to **All time**, tick **only Cached images and files**, and select **Delete from this device**. Leave **Cookies and other site data** clear: that keeps `admin` signed in.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/l08-clear-cache.png" alt="Chrome's Delete browsing data dialog with All time selected and only Cached images and files ticked; Browsing history, Cookies and other site data and Download history are clear, and the Delete from this device button is at the bottom right" width="512">
+<figcaption>Only the cached files go; the sign-in stays</figcaption>
+</figure>
+</div>
+
+> **Under the hood:**
+>
+> #### Why a copy from before CORS breaks the page
+>
+> CDF's libraries come back from the Pentaho Server with a cache lifetime of a month and no `Vary: Origin` header. Each time the User Console loaded them, Chrome kept a copy, and those copies were made before part 3, with no `Access-Control-Allow-Origin` in them. Chrome counts `localhost:8000` and `localhost:8080` as one site for its cache, so the host page is handed those same copies, finds no CORS header, and refuses them. Clearing the cache makes Chrome fetch each file again, and this time the server answers with the header. Copies fetched from now on carry it, so the User Console and the host page can share them.
+
+5. In Chrome, where `admin` is signed in, open `http://localhost:8000/dashboard.html` in a new tab.
 
 <div align="center">
 <figure>
@@ -356,7 +371,7 @@ Replace the comment `<!-- TODO (part 4): load cde-embed.js from the Pentaho Serv
 
 The broken image at the bottom right is the template's footer logo, which the template asks for from the host page's own server. The terminal shows `404` lines for it and for a language file; both are harmless.
 
-5. Press `F12`, open the **Elements** tab, and expand `<div id="salesDash">`.
+6. Press `F12`, open the **Elements** tab, and expand `<div id="salesDash">`.
 
 <div align="center">
 <figure>
@@ -450,13 +465,20 @@ The browser has no Pentaho session. `cde-embed.js` was answered with the login p
 
 No login prompt appears. Sign in to the User Console in another tab of the same Chrome window, then reload the host page.
 
+If the **Console** instead lists errors naming `Access-Control-Allow-Origin` for CDF's files, the session is fine and the cache is not: see the next entry.
+
 </details>
 
 <details>
 
 <summary>The status line says the dashboard did not load</summary>
 
-Open the **Console** tab (`F12`). A message naming `Access-Control-Allow-Origin` means the CORS setting did not take: check the two lines from part 3, the exact origin `http://localhost:8000` with no trailing `/`, and that you restarted the server. If the setting is right, Chrome may be holding answers it cached before CORS was on: reload with **Ctrl+Shift+R**, or clear cached images and files in Chrome's settings. A `404` for `embed-sales.wcdf` means the path in `dash!` does not match the file's place in the repository.
+Open the **Console** tab (`F12`). A message naming `Access-Control-Allow-Origin` has two causes:
+
+- **Chrome's cache**, the usual one when the setting is right: Chrome still holds copies of CDF's files from before CORS was on, without the header. Clear them as in part 4, step 4: **Ctrl+Shift+Delete**, **All time**, only **Cached images and files**, then reload the host page.
+- **The setting did not take**: check the two lines from part 3, the exact origin `http://localhost:8000` with no trailing `/`, and that you restarted the server. In a terminal, `curl -sI -H "Origin: http://localhost:8000" http://localhost:8080/pentaho/plugin/pentaho-cdf-dd/api/renderer/cde-embed.js | grep -i access-control-allow` prints the two `Access-Control-Allow-...` lines when it did.
+
+A `404` for `embed-sales.wcdf` means the path in `dash!` does not match the file's place in the repository.
 
 </details>
 

@@ -41,12 +41,12 @@ python3 serve.py
 
 <div align="center">
 <figure>
-<img src="../_assets/images/l11-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving the folder at http://localhost:8000/ (Ctrl+C to stop)" width="800">
+<img src="../_assets/images/l11-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving, the lab folder's path, then at http://localhost:8000/ (Ctrl+C to stop)" width="800">
 <figcaption>serve.py serving the lab's folder on port 8000</figcaption>
 </figure>
 </div>
 
-2. In Chrome, in a new tab beside the User Console, open `http://localhost:8000/styled.html`.
+2. In Chrome, go to the User Console tab and reload it. The restarts in [Pass Sign-On from the Host Application](../10-pass-sign-on-from-the-host-application/guide.md) ended its session: if the login page appears, sign in as `admin` again. Then, in a new tab beside it, open `http://localhost:8000/styled.html`.
 
 > **Success:** Checkpoint: one long, plain page: the text **Steel Wheels** and three links, the heading **Sales by territory** over the dashboard with its blue template header and footer, then the Analyzer view and the inventory report in two small iframes.
 
@@ -329,7 +329,10 @@ The same stylesheet reached the dashboard and could not reach the iframes: that 
 
 <summary>The dashboard card stays empty</summary>
 
-The browser has no Pentaho session, or the CORS setting from [Embed a CTools Dashboard](../08-embed-a-ctools-dashboard/guide.md) is not in place. Open the **Console** tab (`F12`): `require is not defined` means no session, so sign in to the User Console in another tab of the same Chrome window and reload; a message naming `Access-Control-Allow-Origin` means CORS. The two iframes can still show content either way, because a frame does not need CORS.
+Open the **Console** tab (`F12`).
+
+- `require is not defined`, and the two iframes showing `HTTP Status 401 – Unauthorized`: the browser has no Pentaho session, usually because the server restarted in [Pass Sign-On from the Host Application](../10-pass-sign-on-from-the-host-application/guide.md). Sign in to the User Console as `admin` in another tab of the same Chrome window, then reload.
+- A message naming `Access-Control-Allow-Origin`, with the iframes showing their content (a frame does not need CORS): Chrome is using cached copies of CDF's files from before CORS was on, or the CORS setting is not in place. See **The status line says the dashboard did not load** in the troubleshooting of [Embed a CTools Dashboard](../08-embed-a-ctools-dashboard/guide.md).
 
 </details>
 

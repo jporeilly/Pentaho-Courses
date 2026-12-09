@@ -68,7 +68,7 @@ The workshops sign in with two of the sample users:
 
 These are the stock sample sign-ins, and they are widely known. Change them on any server that other machines can reach.
 
-Google Chrome is your main tool after the editor. Open its developer tools with `F12`: the **Network** tab shows every request a host page makes to the Pentaho Server, with its headers and status, and the **Console** tab shows the error when a request is refused.
+Google Chrome is your main tool after the editor. The first time it opens, Chrome asks you to accept its terms: accept them, once. Open its developer tools with `F12`: the **Network** tab shows every request a host page makes to the Pentaho Server, with its headers and status, and the **Console** tab shows the error when a request is refused.
 
 ### 2. The Workshop Folder
 
@@ -127,7 +127,7 @@ python3 serve.py
 
 <div align="center">
 <figure>
-<img src="../_assets/images/l04-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving the folder at http://localhost:8000/ (Ctrl+C to stop)" width="800">
+<img src="../_assets/images/l04-serve-started.png" alt="A terminal in the lab's folder after python3 serve.py, printing Serving, the lab folder's path, then at http://localhost:8000/ (Ctrl+C to stop)" width="800">
 <figcaption>serve.py serving a lab folder on port 8000</figcaption>
 </figure>
 </div>

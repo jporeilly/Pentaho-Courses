@@ -20,7 +20,7 @@ and still be right, as long as every heading is argued.
 
 - Files and settings changed: the OpenID Connect registration and `security.properties`, as in the Integrating Authentication Mechanisms Specialty course.
 - `requestParameterAuthenticationEnabled`: `false`, the default.
-- Cross-origin settings: CORS on, for `https://portal.steelwheels.example` only, in `pentaho.xml` and the CDF, CDE and CDA `settings.xml` files, because the portal renders a CDE dashboard in its own page.
+- Cross-origin settings: CORS on, for `https://portal.steelwheels.example` only, in `pentaho.xml` (`cors-requests-allowed` and `cors-requests-allowed-domains`) only, because the portal renders a CDE dashboard in its own page.
 - Framing: the report and the Analyzer view are framed by the portal only. Set where the deployment adds its response headers (the reverse proxy in production).
 
 ## Users and roles
