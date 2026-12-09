@@ -1,0 +1,10 @@
+{
+  "title": "Metadata Security Constraints by Tenant",
+  "description": "One business model for every tenant: Metadata Security for the tenant roles and a role-based row constraint per tenant, published and tested.",
+  "order": 5,
+  "kind": "workshop",
+  "stepCount": 4,
+  "estimatedMinutes": 45,
+  "hasVideo": false,
+  "checks": []
+}

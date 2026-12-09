@@ -1,0 +1,17 @@
+id,user,what_to_open,expected
+T01,emea_analyst,Browse Files > Public > Tenants,Only the EMEA folder is listed
+T02,na_analyst,Browse Files > Public > Tenants,Only the NA folder is listed
+T03,apac_analyst,Browse Files > Public > Tenants,Only the APAC folder is listed
+T04,emea_analyst,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,One row: EMEA 5008224
+T05,na_analyst,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,One row: NA 3852061
+T06,apac_analyst,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,One row: APAC 1281706
+T07,emea_analyst,Interactive Report on Tenant Orders - Territory,One row: EMEA
+T08,na_analyst,Interactive Report on Tenant Orders - Territory,One row: NA
+T09,apac_analyst,Interactive Report on Tenant Orders - Territory,One row: APAC
+T10,no_tenant,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,No rows
+T11,two_tenants,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,No rows
+T12,two_tenants,Interactive Report on Tenant Orders - Territory,Two rows: EMEA and NA (constraints are joined with OR)
+T13,emea_analyst,Analyzer on SteelWheels: SteelWheelsSales - Territory by Sales,Refused: the unfiltered cube is closed to tenants
+T14,emea_analyst,Interactive Report on the Steel Wheels Orders model,Not in the data source list
+T15,na_analyst,The viewer URL of EMEA Sales by Territory in /public/Tenants/EMEA,Refused: no Read permission
+T16,admin,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,No rows: admin has no tenant role

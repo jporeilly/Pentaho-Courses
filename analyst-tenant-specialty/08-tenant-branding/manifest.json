@@ -1,0 +1,10 @@
+{
+  "title": "Tenant Branding",
+  "description": "A User Console theme per tenant: Ruby copied per tenant, a tenant style sheet, both themes.xml files, and each tenant's user in its theme.",
+  "order": 8,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 45,
+  "hasVideo": false,
+  "checks": []
+}

@@ -1,0 +1,4 @@
+tenant,role,users,folder,folder_permissions,operation_permissions
+EMEA,Tenant EMEA,emea_analyst,/public/Tenants/EMEA,Read;Write,Read Content;Create Content;Schedule Content
+NA,Tenant NA,na_analyst,/public/Tenants/NA,Read;Write,Read Content;Create Content;Schedule Content
+APAC,Tenant APAC,apac_analyst,/public/Tenants/APAC,Read;Write,Read Content;Create Content;Schedule Content

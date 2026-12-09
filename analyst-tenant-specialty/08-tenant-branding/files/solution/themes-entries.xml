@@ -1,0 +1,43 @@
+<!--
+  themes-entries.xml - the three tenant themes as the two themes.xml files
+  register them after the workshop, on Pentaho Server 11.0.0.3.
+
+  Each entry is a copy of that file's own <ruby> entry, renamed. If your
+  server's Ruby entry lists other files, keep them exactly as it has them,
+  in the same order, and add the tenant's line last.
+-->
+
+<!-- 1. pentaho-solutions/system/common-ui/themes.xml
+     display-name is what View > Themes lists. -->
+<tenantemea display-name="EMEA" system="true" responsive="true">
+  <file>../base.css</file>
+  <file>globalRuby.css</file>
+  <file>bootstrap/css/bootstrap-namespaced.css</file>
+  <file>tenant.css</file>
+</tenantemea>
+<tenantna display-name="NA" system="true" responsive="true">
+  <file>../base.css</file>
+  <file>globalRuby.css</file>
+  <file>bootstrap/css/bootstrap-namespaced.css</file>
+  <file>tenant.css</file>
+</tenantna>
+<tenantapac display-name="APAC" system="true" responsive="true">
+  <file>../base.css</file>
+  <file>globalRuby.css</file>
+  <file>bootstrap/css/bootstrap-namespaced.css</file>
+  <file>tenant.css</file>
+</tenantapac>
+
+<!-- 2. tomcat/webapps/pentaho/mantle/themes.xml
+     NO display-name here, like the <ruby> entry above them: with one,
+     the server files the mantle theme under the display name, and the
+     User Console never loads mantleTenantemea.css. -->
+<tenantemea>
+  <file>mantleTenantemea.css</file>
+</tenantemea>
+<tenantna>
+  <file>mantleTenantna.css</file>
+</tenantna>
+<tenantapac>
+  <file>mantleTenantapac.css</file>
+</tenantapac>

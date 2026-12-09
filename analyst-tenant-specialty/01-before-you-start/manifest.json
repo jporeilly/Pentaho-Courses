@@ -1,0 +1,10 @@
+{
+  "title": "Before You Start",
+  "description": "The lab machine, the three tenants, the tenant roles and test users, and how the server moves through the course.",
+  "order": 1,
+  "kind": "page",
+  "stepCount": 5,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

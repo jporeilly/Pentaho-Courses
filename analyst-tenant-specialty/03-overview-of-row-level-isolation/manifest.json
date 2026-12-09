@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Row-level Isolation",
+  "description": "Where a tenant filter must go, how a Dynamic Schema Processor and metadata constraints work, and how they differ at the edges.",
+  "order": 3,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

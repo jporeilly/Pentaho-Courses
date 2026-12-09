@@ -1,0 +1,682 @@
+{
+  "title": "Specialty Exam",
+  "description": "30 questions drawn at random from a pool of 42, covering the patterns for multi-tenancy, row-level isolation with a dynamic schema processor and metadata constraints, tenant folders, permissions and themes, and proving and governing the isolation. Pass mark is 80%. Open-book - browse any module to refresh your memory or ask the AI assistant for help. Your answers are saved as you go, so leaving the page to look something up is fine. Explanations show after submission so you can learn from any answers you missed.",
+  "passMark": 80,
+  "questionsPerAttempt": 30,
+  "shuffle": true,
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbzsCLkWA07Nr7qQCwibn6_RiyhYi33xzeq529mlYhf3xYZPAxKOntIN-Wd1qjv4M4c/exec",
+  "questions": [
+    {
+      "id": "mt-m1-q1",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "A platform filters every tenant's rows perfectly in its cubes and domains. All reports are saved in one folder that every signed-in user can read.",
+      "prompt": "Is each tenant isolated?",
+      "options": [
+        "No: without content isolation a tenant can open another tenant's reports",
+        "Yes: the row filters already keep every report to its reader's own rows",
+        "Yes, as long as each tenant also has its own User Console theme",
+        "No: a shared folder turns off the row filters of every report saved in it"
+      ],
+      "correct": 0,
+      "explanation": "The three kinds of multi-tenancy are **independent**: data, content and user interface. Perfect row filters still leave report titles, folders and saved content open, so a tenant is isolated **only when all three** are in place.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Getting Started — Multi-tenancy Patterns in Pentaho"
+    },
+    {
+      "id": "mt-m1-q2",
+      "module": "Getting Started",
+      "bloom": "Analyze",
+      "scenario": "The single sign-on filter puts each user's tenant ID on their session. A tenant analyst schedules a report to run every night.",
+      "prompt": "What tenant does the scheduled run have on its session?",
+      "options": [
+        "The tenant of the user who scheduled it, copied when the schedule was saved",
+        "The tenant set by the sign-on filter, which the scheduler runs before each job",
+        "None: the scheduler does not run the sign-on filter",
+        "The tenant named by the folder the report is saved in"
+      ],
+      "correct": 2,
+      "explanation": "A session variable set by single sign-on is **not set for scheduled content**, because the scheduler does not run the sign-on filter. A **session startup action** also runs for the scheduler's sessions; a **tenant role** needs neither.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Getting Started — Multi-tenancy Patterns in Pentaho"
+    },
+    {
+      "id": "mt-m1-q3",
+      "module": "Getting Started",
+      "bloom": "Evaluate",
+      "scenario": "Every tenant's rows are in one database, with a column that says whose each row is. The platform expects a new tenant every month.",
+      "prompt": "Which approach suits it, and what does a new tenant cost?",
+      "options": [
+        "A database per tenant: a new tenant adds a role and nothing else",
+        "Striping by the tenant column: a new tenant adds a role, not a model",
+        "Striping by the tenant column: a new tenant needs its own published cube",
+        "A database per tenant: a model change is then made once for all tenants"
+      ],
+      "correct": 1,
+      "explanation": "**Striping** keeps one connection and one model, filtered per user, so adding a tenant adds a role. A database per tenant gives physical isolation but costs a connection and a published model per tenant, and every model change is repeated for each.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Getting Started — Multi-tenancy Patterns in Pentaho"
+    },
+    {
+      "id": "mt-m1-q4",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "Each user of a cube has access rules of their own, so a processed schema per tenant would not be shared by anyone. The platform has Java developers.",
+      "prompt": "Which Mondrian pattern fits?",
+      "options": [
+        "A Dynamic Schema Processor, with one processed schema for each user",
+        "Mondrian roles with member grants, one role for each tenant",
+        "A role-based data constraint written on the cube's fact table",
+        "A delegate role that decides access per member at run time"
+      ],
+      "correct": 3,
+      "explanation": "A **delegate role** is a custom role class that decides access per member at run time on one shared schema: the pattern for users with rules of their own. A Dynamic Schema Processor pays off when **many users share each tenant's view**.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Getting Started — Multi-tenancy Patterns in Pentaho"
+    },
+    {
+      "id": "mt-m1-q5",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "The course's tenants are three of Steel Wheels' sales territories, served from one database.",
+      "prompt": "What tells one tenant's rows from another's?",
+      "options": [
+        "The CUSTOMERNUMBER column of the ORDERFACT table",
+        "A TENANT_ID column the course adds to every table",
+        "The TERRITORY column of the CUSTOMER_W_TER table",
+        "The COUNTRY column of the CUSTOMERS table"
+      ],
+      "correct": 2,
+      "explanation": "The tenant key is **`TERRITORY` in `CUSTOMER_W_TER`**: EMEA, NA and APAC are tenants, while Japan and the customers with no territory belong to no tenant. `ORDERFACT` has no territory column, only `CUSTOMERNUMBER`.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "mt-m1-q6",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "On the Ubuntu lab machine, the User Console stops answering after a workshop changed a server file.",
+      "prompt": "Where do you look first?",
+      "options": [
+        "At the end of pentaho.log in the server's logs folder",
+        "At the Metadata Editor's console, where server errors are copied",
+        "In Chrome's developer tools, on the Network tab of the sign-in page",
+        "At the HSQLDB sample database's own log in the workshop folder"
+      ],
+      "correct": 0,
+      "explanation": "Before You Start: when the User Console does not answer, or a cube shows no data, look at the end of **`/opt/pentaho/server/pentaho-server/logs/pentaho.log`** first, for example with `tail -n 3`.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "mt-m2-q1",
+      "module": "Row-level Isolation",
+      "bloom": "Analyze",
+      "scenario": "A tenant cube filters CUSTOMER_W_TER by the tenant, and ORDERFACT not at all. An EMEA analyst opens a report with Territory and its grand total.",
+      "prompt": "What do they see?",
+      "options": [
+        "EMEA on Territory, and only EMEA's sales in the grand total",
+        "Every territory on Territory, and EMEA's sales in the grand total",
+        "No rows at all, because the fact table carries no filter",
+        "EMEA on Territory, and every territory's sales in the grand total"
+      ],
+      "correct": 3,
+      "explanation": "A filter that only hides dimension members is **not isolation**: the All member and the grand total still add up every tenant's facts, **10,645,949.18** instead of EMEA's 5,008,224.32. The filter must be on the facts as well.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — Overview of Row-level Isolation"
+    },
+    {
+      "id": "mt-m2-q2",
+      "module": "Row-level Isolation",
+      "bloom": "Analyze",
+      "scenario": "A tenant cube filters ORDERFACT by the tenant, through a subquery, and leaves CUSTOMER_W_TER unfiltered.",
+      "prompt": "What still leaks to an EMEA analyst?",
+      "options": [
+        "Other tenants' sales, added into the grand total of every single report",
+        "Other tenants' territories and customers, in filter and prompt lists",
+        "Nothing: a filter on the fact table alone keeps a tenant isolated",
+        "Other tenants' orders, whenever the analyst drills through a cell"
+      ],
+      "correct": 1,
+      "explanation": "With only the fact table filtered, the **total is right** (5,008,224.32) but the other territories, countries and customers are **still offered in filter and prompt lists**. Only a filter on **both** tables isolates the tenant.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — Overview of Row-level Isolation"
+    },
+    {
+      "id": "mt-m2-q3",
+      "module": "Row-level Isolation",
+      "bloom": "Understand",
+      "scenario": "The tenant cube's filter on ORDERFACT keeps the orders whose customer is in the tenant's territory, using a subquery on CUSTOMER_W_TER.",
+      "prompt": "Why a subquery?",
+      "options": [
+        "Mondrian allows a plain SQL filter on dimension tables only",
+        "ORDERFACT has no territory column, only CUSTOMERNUMBER",
+        "The subquery lets Mondrian keep one cached schema per tenant",
+        "A direct filter on the fact table would hide the grand total"
+      ],
+      "correct": 1,
+      "explanation": "`ORDERFACT` holds **`CUSTOMERNUMBER`, not the territory**, so its filter selects the orders whose customer is in the tenant's territory. The metadata engine does the same work by joining `CUSTOMER_W_TER` into every query its constraint filters.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — Overview of Row-level Isolation"
+    },
+    {
+      "id": "mt-m2-q4",
+      "module": "Row-level Isolation",
+      "bloom": "Understand",
+      "scenario": "An analysis data source names TenantSchemaProcessor in its DynamicSchemaProcessor parameter.",
+      "prompt": "What does the class do?",
+      "options": [
+        "It rewrites every SQL query Mondrian sends to the database",
+        "It adds a Mondrian role with member grants at each sign-in",
+        "It removes other tenants' cells from each result before Analyzer shows it",
+        "It replaces %TENANT% in the schema text before Mondrian parses it"
+      ],
+      "correct": 3,
+      "explanation": "The processor **only edits text**: Mondrian hands it the schema, it replaces every `%TENANT%` with the user's code, and Mondrian parses the result as an ordinary schema. Each `<SQL>` filter in a `<Table>` is then added to the `WHERE` clause of every query on that table.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — A Dynamic Schema Processor per Tenant"
+    },
+    {
+      "id": "mt-m2-q5",
+      "module": "Row-level Isolation",
+      "bloom": "Apply",
+      "scenario": "A data source has DynamicSchemaProcessor set but no UseContentChecksum. After a restart, na_analyst runs a report first, then emea_analyst.",
+      "prompt": "What is the risk?",
+      "options": [
+        "Mondrian can cache NA's processed schema and serve it to EMEA",
+        "EMEA's reports fail until the checksum parameter is added",
+        "The processor runs on every query, so only speed suffers",
+        "None: Mondrian keys its schema pool by the user's role anyway"
+      ],
+      "correct": 0,
+      "explanation": "Without the checksum Mondrian can cache the **first processed schema** it builds and serve it to everyone, so the first tenant after a restart decides what every tenant sees. With **`UseContentChecksum=true`** each tenant's text gets its own cached schema.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — A Dynamic Schema Processor per Tenant"
+    },
+    {
+      "id": "mt-m2-q6",
+      "module": "Row-level Isolation",
+      "bloom": "Analyze",
+      "scenario": "A user holds the role Tenant EMEA. A session startup action has also put the session attribute tenant with the value NA on their session.",
+      "prompt": "Which code does TenantSchemaProcessor write into the filters?",
+      "options": [
+        "EMEA, because a tenant role always wins over the session",
+        "NO_TENANT, because the session and the role disagree",
+        "NA, because it reads the tenant session variable first",
+        "EMEA and NA, joined with OR as a domain's entries are"
+      ],
+      "correct": 2,
+      "explanation": "`resolveTenant` looks at the **`tenant` session attribute first**, then at the user's `Tenant ` roles. That order keeps the cube working on a platform that later adds single sign-on or a startup action.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — A Dynamic Schema Processor per Tenant"
+    },
+    {
+      "id": "mt-m2-q7",
+      "module": "Row-level Isolation",
+      "bloom": "Analyze",
+      "scenario": "Someone creates a role named Tenant EMEA' OR '1'='1 and gives it to a user, hoping to escape the cube's filter.",
+      "prompt": "What does the processor write between the filter's quotes?",
+      "options": [
+        "The role's text as typed, which closes the literal and opens the filter",
+        "NO_TENANT, because the processor rejects any role holding a quote",
+        "The role's text with each quote doubled, as SQL escaping requires",
+        "The role's letters and digits only, upper-cased, so no quote gets in"
+      ],
+      "correct": 3,
+      "explanation": "`clean` **keeps letters, digits and underscores only**, upper-cased, because the code ends up inside a SQL literal. This role becomes `EMEAOR11`, a code no row holds, so the user sees nothing.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — A Dynamic Schema Processor per Tenant"
+    },
+    {
+      "id": "mt-m2-q8",
+      "module": "Row-level Isolation",
+      "bloom": "Apply",
+      "scenario": "You have built tenant-dsp.jar on the Ubuntu lab machine.",
+      "prompt": "How do you make the Pentaho Server able to load it?",
+      "options": [
+        "Upload it in Manage Data Sources, together with the schema file",
+        "Copy it into pentaho-solutions/system and refresh the schema cache",
+        "Copy it into WEB-INF/lib while the server is stopped",
+        "Copy it into the Metadata Editor's lib folder and publish again"
+      ],
+      "correct": 2,
+      "explanation": "Mondrian loads the class by name from the web application's class path, so the jar goes in **`tomcat/webapps/pentaho/WEB-INF/lib`**: `sudo systemctl stop pentaho-server`, `cp`, then `sudo systemctl start pentaho-server`.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — A Dynamic Schema Processor per Tenant"
+    },
+    {
+      "id": "mt-m2-q9",
+      "module": "Row-level Isolation",
+      "bloom": "Analyze",
+      "scenario": "admin opens an Analyzer report on the SteelWheelsTenant data source and sees no rows. The tenant users see their own territories.",
+      "prompt": "What is going on?",
+      "options": [
+        "As designed: admin holds no tenant role, so NO_TENANT is in the filters",
+        "The import dropped the parameters, so the processor must be named again",
+        "admin needs a Tenant ALL role before it can read every territory",
+        "The Mondrian schema cache still holds the schema from before import"
+      ],
+      "correct": 0,
+      "explanation": "`admin` is **in no tenant**, so the processor writes `NO_TENANT`, a code no row has. The tenants seeing their rows proves the parameters are in place; `admin` reads every territory on the **unfiltered sample**, SteelWheels: SteelWheelsSales.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — A Dynamic Schema Processor per Tenant"
+    },
+    {
+      "id": "mt-m2-q10",
+      "module": "Row-level Isolation",
+      "bloom": "Apply",
+      "scenario": "In the TenantOrders model you add the three tenant entries and delete admin's TRUE() entry from Data Constraints.",
+      "prompt": "What does admin get from queries on the model?",
+      "options": [
+        "Every row, because administrators bypass data constraints",
+        "No rows, because a user matching no entry gets none",
+        "EMEA's rows, from the first entry in the constraint list",
+        "Every row, once the domain is published and refreshed"
+      ],
+      "correct": 1,
+      "explanation": "Role-based constraints have **no administrator bypass**: a user who matches no entry gets **no rows at all**. That is why `admin` keeps an entry, `TRUE()`, to see every row.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — Metadata Security Constraints by Tenant"
+    },
+    {
+      "id": "mt-m2-q11",
+      "module": "Row-level Isolation",
+      "bloom": "Understand",
+      "scenario": "An author sets a Data Constraints formula on the Customers business table instead of on the business model.",
+      "prompt": "What does it do to queries?",
+      "options": [
+        "It filters only the queries that use a Customers column",
+        "It filters every query on the model, as one on the model would",
+        "Nothing: constraints are read from the business model only",
+        "It makes the publish fail with a validation error"
+      ],
+      "correct": 2,
+      "explanation": "Data Constraints is a property of the **business model**; one set on a business table or column is **ignored**. The engine collects the matching entries from the model before it writes any SQL.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — Metadata Security Constraints by Tenant"
+    },
+    {
+      "id": "mt-m2-q12",
+      "module": "Row-level Isolation",
+      "bloom": "Apply",
+      "scenario": "You publish a changed TenantOrders domain from the Metadata Editor. emea_analyst's Interactive Report still behaves as before.",
+      "prompt": "What do you do in the User Console?",
+      "options": [
+        "Select Tools > Refresh > Mondrian Schema Cache",
+        "Select Tools > Refresh > Reporting Metadata",
+        "Restart the server so it reads the new domain file",
+        "Clear Chrome's cache and sign in as the user again"
+      ],
+      "correct": 1,
+      "explanation": "The server **caches published domains**. After a publish, **Tools > Refresh > Reporting Metadata** makes the reports use the new model; the Mondrian schema cache is the cube's equivalent.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Row-level Isolation — Metadata Security Constraints by Tenant"
+    },
+    {
+      "id": "mt-m3-q1",
+      "module": "Content and Access",
+      "bloom": "Understand",
+      "scenario": "A tenant folder under Public > Tenants still lists Authenticated with Read, as inherited from Public.",
+      "prompt": "Why must that entry go?",
+      "options": [
+        "Authenticated also carries Write, so tenants could save into it",
+        "Authenticated is the administrators' role, and it would hide the folder",
+        "The tenant role cannot be added while Authenticated is on the list",
+        "Every signed-in user holds Authenticated, so every tenant could read it"
+      ],
+      "correct": 3,
+      "explanation": "`Authenticated` is the **built-in role every signed-in user holds**, which is how **Public** is readable by all. A tenant folder must stop inheriting and **lose Authenticated** before its tenant role is added.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Overview of Content and Access"
+    },
+    {
+      "id": "mt-m3-q2",
+      "module": "Content and Access",
+      "bloom": "Analyze",
+      "scenario": "A tenant folder was left inheriting from Public. Months later a new role, Partners, is given Read on Public.",
+      "prompt": "What can Partners do?",
+      "options": [
+        "Read the tenant folder too, through inheritance",
+        "Nothing in it: entries added to Public never reach child folders",
+        "Nothing in it: the folder stops inheriting when Public changes",
+        "Read only the files saved in the folder after the change"
+      ],
+      "correct": 0,
+      "explanation": "An item that inherits takes the **nearest parent's ACL that does not**, so a later entry on Public reaches it. **Clearing inheritance** is what isolates a tenant folder; one that still inherits is one change away from being open to everyone.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Folders, Roles and Permissions per Tenant"
+    },
+    {
+      "id": "mt-m3-q3",
+      "module": "Content and Access",
+      "bloom": "Apply",
+      "scenario": "You are reviewing the operation permissions of the role Tenant EMEA.",
+      "prompt": "Which one would show emea_analyst every user's schedules, from every tenant?",
+      "options": [
+        "Execute Schedules",
+        "Schedule Content",
+        "Manage Data Sources",
+        "Read Content"
+      ],
+      "correct": 0,
+      "explanation": "**Execute Schedules** shows every user's schedules and crosses tenant lines. With **Publish Content**, **Manage Data Sources** and **Administer Security**, it stays with the platform owner; a tenant analyst holds Read, Create and Schedule Content.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Overview of Content and Access"
+    },
+    {
+      "id": "mt-m3-q4",
+      "module": "Content and Access",
+      "bloom": "Evaluate",
+      "scenario": "A tenant's lead analyst asks for Manage Data Sources so that they can add their own files to the platform.",
+      "prompt": "What should the platform owner do?",
+      "options": [
+        "Grant it: data sources are filtered per tenant just as folders are",
+        "Grant it, provided the tenant role keeps Read on its own folder only",
+        "Grant it: only Publish Content can reach the shared models",
+        "Refuse: it lets them edit the shared data sources' parameters"
+      ],
+      "correct": 3,
+      "explanation": "**Manage Data Sources** would let a tenant edit the **shared** data sources, including the processor's `DynamicSchemaProcessor` and `UseContentChecksum` parameters. A tenant role holding it is no longer isolated, whatever its folders say.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Overview of Content and Access"
+    },
+    {
+      "id": "mt-m3-q5",
+      "module": "Content and Access",
+      "bloom": "Apply",
+      "scenario": "You set hideUserHomeFolderOnCreate=true in system.properties and restart the server. The three tenant users already exist.",
+      "prompt": "What happens to their Home folders?",
+      "options": [
+        "They are hidden at restart, with every other Home folder",
+        "They are deleted, together with any content saved in them",
+        "They stay visible until you hide them by hand",
+        "They are hidden the next time each of the users signs in"
+      ],
+      "correct": 2,
+      "explanation": "The property hides the Home folder of **every user created afterwards**; users who already exist keep theirs, so the workshop hides the three tenant users' folders by hand. A hidden Home folder is hidden from **admin** too, until **View > Show Hidden Files**.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Folders, Roles and Permissions per Tenant"
+    },
+    {
+      "id": "mt-m3-q6",
+      "module": "Content and Access",
+      "bloom": "Analyze",
+      "scenario": "The workshop's folders are in place. emea_analyst opens Public > Tenants in Browse Files.",
+      "prompt": "What does the user see?",
+      "options": [
+        "All three folders, with NA and APAC shown as locked",
+        "One folder, EMEA; the NA and APAC folders are not listed",
+        "All three folders, with NA and APAC shown as empty",
+        "No folders, because Tenants is shared with Authenticated"
+      ],
+      "correct": 1,
+      "explanation": "The repository checks the ACL of each item, and an item the user cannot read is **left out of the listing, not shown locked**. `Tenants` still inherits from Public, so every user can open it and finds **one folder** inside.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Folders, Roles and Permissions per Tenant"
+    },
+    {
+      "id": "mt-m3-q7",
+      "module": "Content and Access",
+      "bloom": "Apply",
+      "scenario": "You are on the Share tab of Public > Tenants > NA.",
+      "prompt": "What makes the folder NA's alone?",
+      "options": [
+        "Add Tenant NA with Read and Write, and leave the folder's inheritance as it is",
+        "Clear inheritance, remove Authenticated, add Tenant NA with Read and Write",
+        "Remove Administrator, then add Tenant NA with every permission",
+        "Clear inheritance, and give Authenticated Read in place of Write"
+      ],
+      "correct": 1,
+      "explanation": "The checkpoint: **Inherits folder permissions** cleared, the tenant role with **Read and Write**, **Administrator** with all permissions, and **no Authenticated**. `expected-permissions.csv` lists the same entries.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Folders, Roles and Permissions per Tenant"
+    },
+    {
+      "id": "mt-m3-q8",
+      "module": "Content and Access",
+      "bloom": "Understand",
+      "scenario": "A User Console theme has a system-wide part and a part that belongs to the User Console alone.",
+      "prompt": "Where does the User Console's own part of a tenant theme live?",
+      "options": [
+        "tomcat/webapps/pentaho/mantle/themes/<theme>",
+        "pentaho-solutions/system/common-ui/resources/themes/<theme>",
+        "pentaho-solutions/system/pentaho.xml, under <default-theme>",
+        "~/Workshop-MT-Specialty/03-content-and-access/themes/<theme>"
+      ],
+      "correct": 0,
+      "explanation": "The **mantle** folder holds the User Console's own part; **common-ui** holds the part shared with Analyzer, Interactive Reports and Dashboard Designer. Each place has its own **`themes.xml`**, and `<default-theme>` in `pentaho.xml` names the default.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Overview of Content and Access"
+    },
+    {
+      "id": "mt-m3-q9",
+      "module": "Content and Access",
+      "bloom": "Analyze",
+      "scenario": "The mantle themes.xml entry for tenantna was written with display-name=\"NA\". The common-ui entry is correct, and the server has been restarted.",
+      "prompt": "What happens when the console opens in tenantna?",
+      "options": [
+        "View > Themes lists NA twice, once for each themes.xml",
+        "The server refuses to start until the attribute is removed",
+        "The theme is filed as NA, so mantleTenantna.css never loads",
+        "Nothing changes: a display-name in the mantle file is ignored"
+      ],
+      "correct": 2,
+      "explanation": "The server files a theme **under its display-name when it has one**. The console asks for its mantle files by the theme's name, `tenantna`, so the entry is filed where the console never looks: the page loads **without the mantle style sheet** and the header falls apart. Mantle entries carry no display-name.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Tenant Branding"
+    },
+    {
+      "id": "mt-m3-q10",
+      "module": "Content and Access",
+      "bloom": "Apply",
+      "scenario": "The common-ui entry for tenantemea is a copy of the Ruby entry with one more file, tenant.css.",
+      "prompt": "Where does tenant.css go in the entry, and why?",
+      "options": [
+        "First, so Ruby's files can build on top of its colors",
+        "Last, because the server loads only an entry's last file",
+        "Anywhere: the server sorts the files of an entry by name",
+        "Last, so its rules load after Ruby's and win"
+      ],
+      "correct": 3,
+      "explanation": "The `<file>` elements load **in order**, so `tenant.css` **last** gives Ruby with the tenant's colors on top. Its `#pucHeader` rule sets `background-color` and `border-top-color` with `!important`.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Tenant Branding"
+    },
+    {
+      "id": "mt-m3-q11",
+      "module": "Content and Access",
+      "bloom": "Apply",
+      "scenario": "You change the header color in a tenant's tenant.css on the server. Reloading the User Console shows the old color.",
+      "prompt": "What makes the change show?",
+      "options": [
+        "Select Tools > Refresh > Mondrian Schema Cache, then reload",
+        "Choose the theme again in View > Themes",
+        "Add the theme= parameter to the console's URL",
+        "Restart the server, then clear the browser's cache"
+      ],
+      "correct": 3,
+      "explanation": "The server reads the theme files **only at start-up**. A change to a `themes.xml` or a CSS file shows only **after a restart**, and **after the browser's cache is cleared**.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Tenant Branding"
+    },
+    {
+      "id": "mt-m3-q12",
+      "module": "Content and Access",
+      "bloom": "Analyze",
+      "scenario": "emea_analyst chose EMEA in View > Themes. They open the User Console from a link that ends in ?theme=tenantna.",
+      "prompt": "Which theme do they see?",
+      "options": [
+        "EMEA's, because the user's own choice wins",
+        "NA's, for that page only",
+        "Ruby, because the two choices disagree",
+        "NA's, which becomes their stored choice"
+      ],
+      "correct": 1,
+      "explanation": "The order is: a **`theme=` parameter** on the URL, for that page only; the `pentaho-user-theme` session variable; the user's **View > Themes** choice, stored on the server; and the default theme, Ruby.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Content and Access — Overview of Content and Access"
+    },
+    {
+      "id": "mt-m4-q1",
+      "module": "Testing and Governance",
+      "bloom": "Understand",
+      "scenario": "The test user no_tenant stands for someone who was never put in a tenant. It is given the role Portal Users.",
+      "prompt": "Why that role?",
+      "options": [
+        "So it can open Analyzer at all, with a role that is not a tenant",
+        "So the processor writes PORTAL into the cube's tenant filters instead",
+        "So the domain's constraints give it the sample data",
+        "So it can read every folder under Public > Tenants"
+      ],
+      "correct": 0,
+      "explanation": "`no_tenant` needs to be able to **open Analyzer** to test anything, so it gets **a role that is not a tenant**. With no `Tenant ` role, the processor writes `NO_TENANT` and the cube shows no rows (T10).",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Prove Isolation with Test Users"
+    },
+    {
+      "id": "mt-m4-q2",
+      "module": "Testing and Governance",
+      "bloom": "Analyze",
+      "scenario": "two_tenants holds Tenant EMEA and Tenant NA. Test T11 opens the tenant cube in Analyzer; T12 opens the Tenant Orders domain in Interactive Reports.",
+      "prompt": "What do the two show?",
+      "options": [
+        "EMEA and NA from the cube, and EMEA and NA from the domain",
+        "No rows from the cube, and no rows from the domain",
+        "No rows from the cube, and EMEA and NA from the domain",
+        "EMEA from the cube and the domain, the first role held"
+      ],
+      "correct": 2,
+      "explanation": "The processor returns **one tenant code or none**, so two tenant roles give `NO_TENANT` and an empty cube. The metadata engine **joins every matching entry with `OR`**, so the domain shows both. Each is the documented behavior of its mechanism.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Prove Isolation with Test Users"
+    },
+    {
+      "id": "mt-m4-q3",
+      "module": "Testing and Governance",
+      "bloom": "Analyze",
+      "scenario": "Test T13: emea_analyst opens the sample data source SteelWheels: SteelWheelsSales and sees all four territories with every tenant's sales.",
+      "prompt": "Why is the sample cube open to them?",
+      "options": [
+        "The processor is skipped for every data source that admin created",
+        "Folder ACLs do not reach analysis data sources at all",
+        "Its schema defines no Mondrian roles, so no security applies",
+        "UseContentChecksum is off on the sample data source"
+      ],
+      "correct": 2,
+      "explanation": "A schema that defines **no Mondrian roles** gets no security from Mondrian, so every user who can see the data source reads every row. That is a **leak**: record T13 as a fail and close it.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Prove Isolation with Test Users"
+    },
+    {
+      "id": "mt-m4-q4",
+      "module": "Testing and Governance",
+      "bloom": "Apply",
+      "scenario": "T13 has failed: the unfiltered sample cube is open to every tenant. admin must keep reading it.",
+      "prompt": "How does the workshop close it?",
+      "options": [
+        "Add %TENANT% filters to the sample schema, for EMEA's analysts alone",
+        "Take Read Content away from the three tenant roles",
+        "Move the sample report into the hidden Home folder of admin",
+        "Add an Administrator role to the sample schema and import it again"
+      ],
+      "correct": 3,
+      "explanation": "Once a schema defines a role, the server passes the user's Pentaho roles to Mondrian, and a user matching **none of the schema's roles is refused**. After **Edit...** with the new schema and a cache refresh, the sample is gone from `emea_analyst`'s list and `admin` still sees four territories.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Prove Isolation with Test Users"
+    },
+    {
+      "id": "mt-m4-q5",
+      "module": "Testing and Governance",
+      "bloom": "Understand",
+      "scenario": "After the sample schema gets an Administrator role, emea_analyst can no longer open it, but admin can.",
+      "prompt": "What refuses emea_analyst?",
+      "options": [
+        "Mondrian falls back to the tenant processor, which writes NO_TENANT",
+        "The role mapper finds no matching role and fails the connection",
+        "The Administrator role lists every other role as denied",
+        "The data source's ACL is copied from the schema's roles"
+      ],
+      "correct": 1,
+      "explanation": "The **One-to-One role mapper** in `pentahoObjects.spring.xml` hands Mondrian the user's Pentaho roles that the schema also defines. `emea_analyst` holds none, and with the default **`failOnEmptyRoleList`** the connection fails instead of falling back to no security.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Prove Isolation with Test Users"
+    },
+    {
+      "id": "mt-m4-q6",
+      "module": "Testing and Governance",
+      "bloom": "Evaluate",
+      "scenario": "Test T15: na_analyst opens the address of EMEA Sales by Territory. Chrome shows HTTP ERROR 500, and pentaho.log says Repository file [...] not found.",
+      "prompt": "How do you record T15?",
+      "options": [
+        "Pass: to a user without Read, the report does not exist",
+        "Fail: an error page means the platform is broken",
+        "Fail: the user should be told who owns the report",
+        "Pass, but only once pentaho.log no longer shows the error"
+      ],
+      "correct": 0,
+      "explanation": "A user without **Read** cannot tell the report exists: to them it is **not found**, so its address reveals nothing. The expected result is that NA cannot open EMEA's report, which holds: **T15 passes**.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Prove Isolation with Test Users"
+    },
+    {
+      "id": "mt-m4-q7",
+      "module": "Testing and Governance",
+      "bloom": "Evaluate",
+      "scenario": "A new tenant, Japan, is onboarded with the role Tenant Japan. Steel Wheels holds the territory as Japan, in mixed case.",
+      "prompt": "What does the tenant cube show Japan's users?",
+      "options": [
+        "No rows: the processor upper-cases the code to JAPAN",
+        "Japan's rows: the processor uses the code as it is typed",
+        "Every row: a code no tenant uses turns the filter off",
+        "Japan's rows, once the schema is imported again"
+      ],
+      "correct": 0,
+      "explanation": "`clean` **upper-cases** the code, so `Tenant Japan` and `Tenant JAPAN` both give `JAPAN`, which no row holds. Either fix the data or change `clean`, and **record the convention** in the platform's design notes.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Governing Shared Models"
+    },
+    {
+      "id": "mt-m4-q8",
+      "module": "Testing and Governance",
+      "bloom": "Apply",
+      "scenario": "A fourth tenant is joining the platform. The cube uses tenant-dsp.jar; the domain uses role-based constraints.",
+      "prompt": "What do the two models need?",
+      "options": [
+        "A new %TENANT% filter in the schema, then a re-import of the cube",
+        "A new domain constraint entry; the cube needs no change",
+        "A new build of tenant-dsp.jar that knows the fourth tenant's code",
+        "A new analysis data source for the tenant, and the same for the domain"
+      ],
+      "correct": 1,
+      "explanation": "The processor reads **any `Tenant <code>` role**, so the cube needs **no change**. Role-based constraints list the tenants by name, so the domain needs **a new entry**, then publish and **Tools > Refresh > Reporting Metadata**.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Governing Shared Models"
+    },
+    {
+      "id": "mt-m4-q9",
+      "module": "Testing and Governance",
+      "bloom": "Evaluate",
+      "scenario": "The test plan shows two_tenants seeing nothing in the cube and two tenants in the domain. The platform owner must pick one rule for both models.",
+      "prompt": "Which rule do most platforms choose, and why?",
+      "options": [
+        "Several tenants per user, because the domain already allows it",
+        "Several tenants per user, because the processor writes an IN list",
+        "One tenant per user, because a domain cannot join entries with OR",
+        "One tenant per user: a mistake shows less data, never more"
+      ],
+      "correct": 3,
+      "explanation": "The first rule **fails closed**: a mistake in user administration shows **less data, never more**. Keep T11 and T12 in the plan with the results the chosen rule gives.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Governing Shared Models"
+    },
+    {
+      "id": "mt-m4-q10",
+      "module": "Testing and Governance",
+      "bloom": "Apply",
+      "scenario": "You have just imported a corrected SteelWheelsTenant schema over the old one.",
+      "prompt": "What is the next step of change control?",
+      "options": [
+        "Rebuild tenant-dsp.jar so it matches the new schema text",
+        "Select Tools > Refresh > Reporting Metadata for the cube",
+        "Check its processor parameters with Edit...",
+        "Restart the server so that the processor is loaded again"
+      ],
+      "correct": 2,
+      "explanation": "Importing a schema again **replaces its data source's parameters**, so the processor silently stops running: Mondrian sends `'%TENANT%'` as it is, and every tenant's reports come back empty. Check `DynamicSchemaProcessor` and `UseContentChecksum` with **Edit...**, add them again if needed, then refresh the Mondrian schema cache and run the whole test plan.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Governing Shared Models"
+    },
+    {
+      "id": "mt-m4-q11",
+      "module": "Testing and Governance",
+      "bloom": "Understand",
+      "scenario": "The platform grows from three tenants to forty, all on the cube with UseContentChecksum.",
+      "prompt": "What grows with the number of tenants?",
+      "options": [
+        "One cached schema for each user who signs in to it",
+        "One cached schema per tenant, with its own caches",
+        "One pool of database connections for each tenant",
+        "Nothing: every tenant shares one cached schema"
+      ],
+      "correct": 1,
+      "explanation": "With `UseContentChecksum`, Mondrian keeps **one processed schema per tenant**, each with its own member and cell caches. That keeps tenants apart, and it is memory: for hundreds of small tenants, **measure first**.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Governing Shared Models"
+    },
+    {
+      "id": "mt-m4-q12",
+      "module": "Testing and Governance",
+      "bloom": "Evaluate",
+      "scenario": "New tenants arrive every week. Single sign-on already puts each user's tenant ID on the session, and it is not a role.",
+      "prompt": "Which way of filtering the domain fits best?",
+      "options": [
+        "Role-based constraints, with one entry added for every tenant",
+        "Metadata Security on the model, with one model for each tenant",
+        "A Global Constraint that compares the column with SESSION()",
+        "A Dynamic Schema Processor named on the domain's data source"
+      ],
+      "correct": 2,
+      "explanation": "A **Global Constraint** is one formula for everyone and can use a **session value**, so the domain needs **no change per tenant**. Role-based entries list the tenants by name and must be edited and published for each new one.",
+      "source": "Analyst - Multi-tenant Analytics Specialty: Testing and Governance — Governing Shared Models"
+    }
+  ]
+}

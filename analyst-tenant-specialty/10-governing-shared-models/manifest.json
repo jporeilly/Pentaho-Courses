@@ -1,0 +1,10 @@
+{
+  "title": "Governing Shared Models",
+  "description": "What is shared and per tenant, onboarding a tenant, one rule for both models, change control after every publish, and cost as tenants grow.",
+  "order": 10,
+  "kind": "page",
+  "stepCount": 5,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

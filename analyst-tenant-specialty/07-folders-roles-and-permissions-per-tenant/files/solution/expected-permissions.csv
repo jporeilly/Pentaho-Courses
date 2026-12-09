@@ -1,0 +1,8 @@
+folder,inherits_folder_permissions,role_or_user,read,write,delete,manage_permissions
+/public/Tenants,yes (from Public),Authenticated,yes,no,no,no
+/public/Tenants/EMEA,no,Administrator,yes,yes,yes,yes
+/public/Tenants/EMEA,no,Tenant EMEA,yes,yes,no,no
+/public/Tenants/NA,no,Administrator,yes,yes,yes,yes
+/public/Tenants/NA,no,Tenant NA,yes,yes,no,no
+/public/Tenants/APAC,no,Administrator,yes,yes,yes,yes
+/public/Tenants/APAC,no,Tenant APAC,yes,yes,no,no

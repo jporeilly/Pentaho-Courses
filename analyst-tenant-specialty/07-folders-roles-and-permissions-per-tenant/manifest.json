@@ -1,0 +1,10 @@
+{
+  "title": "Folders, Roles and Permissions per Tenant",
+  "description": "A folder per tenant that only its role can open and save into, tenant operation permissions, and hidden Home folders.",
+  "order": 7,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 40,
+  "hasVideo": false,
+  "checks": []
+}

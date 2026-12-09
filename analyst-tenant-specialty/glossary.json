@@ -1,0 +1,6 @@
+{
+  "tenant": "A customer or business unit that shares the platform with others but must see only its own data, content and look. In this course, a Steel Wheels territory.",
+  "Dynamic Schema Processor": "A Java class named on an analysis data source that Mondrian calls with the schema's text before parsing it, so the schema can be changed per user, for example to filter it by tenant.",
+  "striping": "Keeping several tenants' rows in shared tables, told apart by a tenant column, and filtering every query by it.",
+  "ACL": "Access control list: the users and roles that may use a repository file or folder, and the permissions each has."
+}

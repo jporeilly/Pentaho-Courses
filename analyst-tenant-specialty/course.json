@@ -1,0 +1,85 @@
+{
+  "id": "analyst-tenant-specialty",
+  "title": "Analyst - Multi-tenant Analytics Specialty",
+  "description": "Serve many customers or business units from one set of cubes and domains: row-level isolation with a dynamic schema processor and metadata security, content and access per tenant, tenant branding, and isolation proven with test users.",
+  "version": "0.2.0",
+  "kind": "workshop",
+  "mode": "sequential",
+  "install": {
+    "code": "MT",
+    "getReady": true,
+    "workshop": true
+  },
+  "theme": {
+    "accent": "#2e7d32"
+  },
+  "launchers": {
+    "puc": {
+      "label": "Pentaho User Console",
+      "action": "Log into",
+      "url": "http://localhost:8080/pentaho"
+    }
+  },
+  "assistant": {
+    "ollamaURL": "http://localhost:11434",
+    "models": {
+      "cpu": "llama3.2:3b",
+      "gpu": "gemma4:12b"
+    },
+    "ladder": [
+      "gemma4:12b",
+      "qwen2.5:7b"
+    ],
+    "mcpURL": "https://docs.pentaho.com/~gitbook/mcp",
+    "subject": "multi-tenant analytics on Pentaho (dynamic schema processors, metadata security constraints, per-tenant folders, roles and branding)"
+  },
+  "level": {
+    "number": 2,
+    "name": "Specialty"
+  },
+  "completionCertificate": {
+    "title": "Pentaho Analyst - Multi-tenant Analytics - Specialty Level",
+    "topics": [
+      "Multi-tenancy patterns in Pentaho",
+      "A dynamic schema processor per tenant",
+      "Metadata security constraints by tenant",
+      "Tenant folders, roles and permissions",
+      "A User Console look per tenant",
+      "Testing isolation and governing shared models"
+    ],
+    "capstone": "Completed a capstone project: three tenants on one Pentaho Server with shared cubes and domains, each seeing only its own rows, content and look, with the isolation proved by test users.",
+    "validYears": 2,
+    "signatory": {
+      "name": "Cameron Fortier",
+      "title": "President Pentaho - A Leo Software Group Company"
+    },
+    "watermark": "PENTAHO",
+    "requires": {
+      "labChecks": [
+        "11-capstone-three-tenants-one-platform"
+      ]
+    }
+  },
+  "moduleSummaries": [
+    {
+      "title": "Getting Started",
+      "summary": "How to get the most out of this guide, and the patterns Pentaho supports for serving more than one tenant."
+    },
+    {
+      "title": "Row-level Isolation",
+      "summary": "Give each tenant only its own rows: a dynamic schema processor for the cubes and metadata security constraints for the domains."
+    },
+    {
+      "title": "Content and Access",
+      "summary": "Folders, roles and permissions per tenant, and each tenant's own look in the User Console."
+    },
+    {
+      "title": "Testing and Governance",
+      "summary": "Prove the isolation with test users, and keep shared models in step as tenants are added."
+    },
+    {
+      "title": "Capstone Project",
+      "summary": "Three tenants on one platform: shared cubes and domains, each tenant seeing only its own rows, content and look."
+    }
+  ]
+}

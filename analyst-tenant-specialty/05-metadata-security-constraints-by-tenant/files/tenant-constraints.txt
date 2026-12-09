@@ -1,0 +1,17 @@
+Row-level security for the Tenant Orders business model
+Data Constraints > Role Based Constraints - one entry per tenant role, plus admin
+
+Role: Tenant EMEA - EMEA customers only
+[BT_CUSTOMER_W_TER_CUSTOMER_W_TER.BC_CUSTOMER_W_TER_TERRITORY] = "EMEA"
+
+Role: Tenant NA - NA customers only
+[BT_CUSTOMER_W_TER_CUSTOMER_W_TER.BC_CUSTOMER_W_TER_TERRITORY] = "NA"
+
+Role: Tenant APAC - APAC customers only
+[BT_CUSTOMER_W_TER_CUSTOMER_W_TER.BC_CUSTOMER_W_TER_TERRITORY] = "APAC"
+
+User: admin - every row
+TRUE()
+
+Metadata Security on the model (General > Metadata Security): the roles
+Tenant EMEA, Tenant NA and Tenant APAC, each with read access.

@@ -1,0 +1,10 @@
+{
+  "title": "A Dynamic Schema Processor per Tenant",
+  "description": "Build and install a Dynamic Schema Processor that writes the user's tenant into a shared Steel Wheels cube, and sign in as each tenant.",
+  "order": 4,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 60,
+  "hasVideo": false,
+  "checks": []
+}

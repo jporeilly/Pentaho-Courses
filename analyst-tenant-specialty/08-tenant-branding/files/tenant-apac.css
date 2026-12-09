@@ -1,0 +1,36 @@
+/* tenant-apac.css - the APAC tenant's branding, loaded after the Ruby theme's own
+   style sheets by the tenantapac theme. Only colors and a label change; the
+   layout stays Ruby's, so every User Console page still works. */
+
+/* The User Console header bar, in the tenant's color. */
+#pucHeader {
+  background-color: #2e7d32 !important;
+  border-top-color: #2e7d32 !important;
+}
+
+/* The tenant's name, shown at the right of the header. */
+#pucHeader::after {
+  content: "Steel Wheels Analytics - APAC";
+  float: right;
+  padding: 10px 16px;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* The perspective and user menus sit on the colored bar: make them white. */
+#pucPerspectives .custom-dropdown-label,
+#pucUserDropDown .custom-dropdown-label {
+  color: #ffffff !important;
+}
+
+#pucHeader .custom-dropdown-arrow {
+  filter: brightness(0) invert(1);
+}
+
+/* Buttons and selected tabs pick up the same color. */
+.pentaho-button:not(.disabled),
+.pentaho-tabWidget-selected {
+  background-color: #2e7d32 !important;
+  border-color: #2e7d32 !important;
+  color: #ffffff !important;
+}

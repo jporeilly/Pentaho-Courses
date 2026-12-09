@@ -1,0 +1,10 @@
+{
+  "title": "Prove Isolation with Test Users",
+  "description": "A 16-test isolation plan run as each tenant, edge-case users and admin; the sample cube's leak found and closed with a Mondrian role.",
+  "order": 9,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 45,
+  "hasVideo": false,
+  "checks": []
+}

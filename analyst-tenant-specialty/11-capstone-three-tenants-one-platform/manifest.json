@@ -1,0 +1,66 @@
+{
+  "title": "Capstone: Three Tenants, One Platform",
+  "description": "Capstone: a partner portal for three tenants on one Pentaho Server, with a shared cube and domain, partner folders, roles and themes, a test plan and the platform's rules.",
+  "order": 11,
+  "kind": "workshop",
+  "stepCount": 16,
+  "estimatedMinutes": 210,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "schema-filters",
+      "kind": "file-contains",
+      "label": "Your schema, PartnerSales.mondrian.xml, filters by %TENANT%",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/PartnerSales.mondrian.xml",
+      "text": "%TENANT%"
+    },
+    {
+      "id": "schema-cube",
+      "kind": "file-contains",
+      "label": "PartnerSales.mondrian.xml defines the cube PartnerSales",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/PartnerSales.mondrian.xml",
+      "text": "<Cube name=\"PartnerSales\""
+    },
+    {
+      "id": "domain-model",
+      "kind": "file-contains",
+      "label": "Your domain, PartnerOrders.xmi, has the model Partner Orders",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/PartnerOrders.xmi",
+      "text": "Partner Orders"
+    },
+    {
+      "id": "domain-constraints",
+      "kind": "file-contains",
+      "label": "PartnerOrders.xmi constrains rows by the Tenant roles",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/PartnerOrders.xmi",
+      "text": "Tenant APAC"
+    },
+    {
+      "id": "partner-folders",
+      "kind": "dir-not-empty",
+      "label": "The Partners folder, downloaded, holds the three partner folders",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/Partners",
+      "min": 3
+    },
+    {
+      "id": "themes",
+      "kind": "dir-not-empty",
+      "label": "Your three partner style sheets, in themes",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/themes",
+      "min": 3
+    },
+    {
+      "id": "test-plan",
+      "kind": "row-count",
+      "label": "Your test plan, isolation-results.csv, with at least 20 tests",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/isolation-results.csv",
+      "min": 21
+    },
+    {
+      "id": "readme",
+      "kind": "file-exists",
+      "label": "The platform's rules, README.md",
+      "path": "~/Workshop-MT-Specialty/capstone/solution/README.md"
+    }
+  ]
+}

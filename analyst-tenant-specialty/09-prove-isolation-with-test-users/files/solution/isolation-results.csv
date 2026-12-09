@@ -1,0 +1,17 @@
+id,user,what_to_open,expected,result,pass
+T01,emea_analyst,Browse Files > Public > Tenants,Only the EMEA folder is listed,Only the EMEA folder is listed,yes
+T02,na_analyst,Browse Files > Public > Tenants,Only the NA folder is listed,Only the NA folder is listed,yes
+T03,apac_analyst,Browse Files > Public > Tenants,Only the APAC folder is listed,Only the APAC folder is listed,yes
+T04,emea_analyst,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,One row: EMEA 5008224,One row: EMEA 5008224,yes
+T05,na_analyst,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,One row: NA 3852061,One row: NA 3852061,yes
+T06,apac_analyst,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,One row: APAC 1281706,One row: APAC 1281706,yes
+T07,emea_analyst,Interactive Report on Tenant Orders - Territory,One row: EMEA,One row: EMEA,yes
+T08,na_analyst,Interactive Report on Tenant Orders - Territory,One row: NA,One row: NA,yes
+T09,apac_analyst,Interactive Report on Tenant Orders - Territory,One row: APAC,One row: APAC,yes
+T10,no_tenant,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,No rows,No rows,yes
+T11,two_tenants,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,No rows,No rows,yes
+T12,two_tenants,Interactive Report on Tenant Orders - Territory,Two rows: EMEA and NA (constraints are joined with OR),Two rows: EMEA and NA,yes (by design; see Governing Shared Models)
+T13,emea_analyst,Analyzer on SteelWheels: SteelWheelsSales - Territory by Sales,Refused: the unfiltered cube is closed to tenants,Not in emea_analyst's list of analysis data sources after the Administrator role was added to the SteelWheels schema,yes
+T14,emea_analyst,Interactive Report on the Steel Wheels Orders model,Not in the data source list,Not in the data source list,yes
+T15,na_analyst,The viewer URL of EMEA Sales by Territory in /public/Tenants/EMEA,Refused: no Read permission,Refused: HTTP ERROR 500 and pentaho.log says Repository file not found,yes
+T16,admin,Analyzer on SteelWheelsTenant: TenantSales - Territory by Sales,No rows: admin has no tenant role,No rows,yes

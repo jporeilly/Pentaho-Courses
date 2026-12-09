@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Content and Access",
+  "description": "Folder permissions and inheritance, operation permissions, hidden Home folders, and how the User Console chooses a theme.",
+  "order": 6,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="628" viewBox="0 0 800 628" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="800" height="628" fill="#ffffff"/>
+<rect x="16" y="16" width="768" height="148" rx="12" fill="#fffbeb" stroke="#fef3c7" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#b45309"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">Three partners, one User Console</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">each partner: a manager who reads, an author who also saves, its own theme</text>
+<rect x="16" y="204" width="768" height="216" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M16 216a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#6d28d9"/>
+<g transform="translate(29 214) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="56" y="224" font-size="14" font-weight="700" fill="#ffffff">Pentaho Server: shared models, one folder per partner</text>
+<text x="56" y="240" font-size="11.5" fill="#ffffff" opacity="0.92">every partner user sees only its own territory</text>
+<path d="M148 148C148 174.5 148 174.5 148 201" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M400 148C400 174.5 400 174.5 400 201" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M652 148C652 174.5 652 174.5 652 201" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M260 420C260 436.5 260 436.5 260 453" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="32" y="72" width="232" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="110" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(50 98) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="92" y="93" font-size="14" font-weight="700" fill="#78350f">Partner EMEA</text>
+<text x="92" y="110" font-size="12" fill="#78350f">Tenant EMEA, EMEA Authors</text>
+<text x="92" y="125" font-size="12" fill="#78350f">theme partneremea</text>
+<rect x="284" y="72" width="232" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="314" cy="110" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(302 98) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="344" y="93" font-size="14" font-weight="700" fill="#78350f">Partner NA</text>
+<text x="344" y="110" font-size="12" fill="#78350f">Tenant NA, NA Authors</text>
+<text x="344" y="125" font-size="12" fill="#78350f">theme partnerna</text>
+<rect x="536" y="72" width="232" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="566" cy="110" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(554 98) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></g>
+<text x="596" y="93" font-size="14" font-weight="700" fill="#78350f">Partner APAC</text>
+<text x="596" y="110" font-size="12" fill="#78350f">Tenant APAC, APAC Authors</text>
+<text x="596" y="125" font-size="12" fill="#78350f">theme partnerapac</text>
+<rect x="32" y="260" width="360" height="76" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="298" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(50 286) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g>
+<text x="92" y="281" font-size="14" font-weight="700" fill="#3b0764">Cube PartnerSales</text>
+<text x="92" y="298" font-size="12" fill="#3b0764">tenant-dsp.jar adds a %TENANT%</text>
+<text x="92" y="313" font-size="12" fill="#3b0764">filter to every customer table</text>
+<rect x="408" y="260" width="360" height="76" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="438" cy="298" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(426 286) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/></g>
+<text x="468" y="281" font-size="14" font-weight="700" fill="#3b0764">Domain PartnerOrders</text>
+<text x="468" y="298" font-size="12" fill="#3b0764">one row constraint per partner,</text>
+<text x="468" y="313" font-size="12" fill="#3b0764">no Credit Limit for partners</text>
+<rect x="32" y="348" width="736" height="58" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="377" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(50 365) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></g>
+<text x="92" y="367.5" font-size="14" font-weight="700" fill="#3b0764">Public &gt; Partners &gt; EMEA | NA | APAC</text>
+<text x="92" y="384.5" font-size="12" fill="#3b0764">managers read, authors write, nobody else but admin; each holds its &lt;code&gt; Overview</text>
+<rect x="16" y="456" width="488" height="76" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="46" cy="494" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<g transform="translate(34 482) scale(1)" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
+<text x="76" y="477" font-size="14" font-weight="700" fill="#14532d">SampleData: Steel Wheels customers and orders</text>
+<text x="76" y="494" font-size="12" fill="#14532d">territories EMEA, NA, APAC; Japan and the</text>
+<text x="76" y="509" font-size="12" fill="#14532d">customers with no territory belong to no partner</text>
+<rect x="520" y="456" width="264" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="550" cy="494" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(538 482) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></g>
+<text x="580" y="477" font-size="14" font-weight="700" fill="#78350f">Edge cases</text>
+<text x="580" y="494" font-size="12" fill="#78350f">nobody: in no partner</text>
+<text x="580" y="509" font-size="12" fill="#78350f">both: in two partners</text>
+<rect x="210.05" y="424" width="99.89999999999999" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="260" y="442" text-anchor="middle" font-size="12" fill="#334155">SQL, filtered</text>
+<rect x="16" y="560" width="768" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="48" cy="588" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(36 576) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></g>
+<text x="78" y="585" font-size="14" font-weight="700" fill="#1e3a8a">~/Workshop-MT-Specialty/capstone/solution</text>
+<text x="78" y="603" font-size="12" fill="#1e3a8a">the schema, PartnerOrders.xmi, Partners/, themes/, isolation-results.csv (20+ tests), README.md</text>
+</svg>

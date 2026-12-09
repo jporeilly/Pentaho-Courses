@@ -1,0 +1,10 @@
+{
+  "title": "Multi-tenancy Patterns in Pentaho",
+  "description": "Data, content and UI multi-tenancy; tying a user to a tenant; separate or striped data; the patterns per model.",
+  "order": 2,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}
