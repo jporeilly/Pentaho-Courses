@@ -3,7 +3,7 @@
 // machine".
 //
 // Every fact comes from the course's own lessons:
-//   - 01-before-you-start: Firefox opens the Pentaho User Console at
+//   - 01-before-you-start: Google Chrome opens the Pentaho User Console at
 //     localhost:8080; the Pentaho Server runs as a systemd service
 //     (restarted with systemctl); DBeaver connects to MySQL sampledata as
 //     pentaho_admin on port 3306 ("Steel Wheels (MySQL)").
@@ -26,7 +26,7 @@ const d = new Diagram(800, 514);
 
 // --- The desktop: three tools ---------------------------------------------
 d.panel({ x: 16, y: 16, w: 768, h: 130, role: 'support', iconName: 'monitor', title: 'The Ubuntu desktop', sub: 'everything runs on this one machine' });
-const ff = d.box({ x: 32, y: 72, w: 260, h: 58, role: 'browser', iconName: 'globe', title: 'Firefox', lines: ['User Console and Analyzer'] });
+const ff = d.box({ x: 32, y: 72, w: 260, h: 58, role: 'browser', iconName: 'globe', title: 'Google Chrome', lines: ['User Console and Analyzer'] });
 const term = d.box({ x: 308, y: 72, w: 260, h: 58, role: 'tool', iconName: 'terminal', title: 'Terminal', lines: ['logs, properties, systemctl'] });
 const dbv = d.box({ x: 584, y: 72, w: 184, h: 58, role: 'tool', iconName: 'table', title: 'DBeaver', lines: ['SQL and plans'] });
 

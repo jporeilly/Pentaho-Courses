@@ -75,7 +75,7 @@ overlap:
 
 | Diagram | Page |
 | --- | --- |
-| `lab-machine` | Before You Start: the Ubuntu lab machine, its three tools (Firefox, the terminal, DBeaver), the Pentaho Server with Mondrian and its logs and settings, and MySQL sampledata on port 3306 |
+| `lab-machine` | Before You Start: the Ubuntu lab machine, its three tools (Google Chrome, the terminal, DBeaver), the Pentaho Server with Mondrian and its logs and settings, and MySQL sampledata on port 3306 |
 | `request-path` | Where Analytics Time Goes, section 1: the six stages of one request, the log that times each, and stage 4, the only one that grows with the fact table |
 | `log-mark-to-fix` | Overview of Finding Slow Queries, section 4: the six usual suspects of lesson 02, from the mark in the logs to the cause to the fix and its lesson |
 | `segment-lookup` | Overview of Mondrian Caching, section 2: how a query finds a segment, local cache, external cache, then `Segment.load`, with the in-memory rollup and the weak reference |

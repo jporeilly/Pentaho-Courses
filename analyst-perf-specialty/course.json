@@ -2,7 +2,7 @@
   "id": "analyst-perf-specialty",
   "title": "Analyst - Analytics Performance Specialty",
   "description": "Make the analytics layer fast at scale: find slow queries with Mondrian SQL and MDX logging, tune and prime the Mondrian cache, design aggregate tables and indexes, and prove the gain on a slow cube.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "kind": "workshop",
   "mode": "sequential",
   "theme": {

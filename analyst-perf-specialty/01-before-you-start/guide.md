@@ -15,12 +15,12 @@ How this course runs and what the lab gives you: an Ubuntu 24.04 machine with Pe
 
 <div align="center">
 <figure>
-<img src="../_assets/images/lab-machine.png" alt="The Ubuntu lab machine: Firefox runs the Pentaho User Console and Analyzer at localhost:8080; the Pentaho Server's Mondrian engine reads the Steel Wheels sample data in MySQL on port 3306 through the SampleDataMySQL data source and writes mondrian_sql.log and mondrian_mdx.log in the server's logs folder; DBeaver connects to the same MySQL sampledata database as pentaho_admin to build the course's tables and indexes; the terminal edits mondrian.properties and log4j2.xml and restarts the server with systemctl" width="800">
+<img src="../_assets/images/lab-machine.png" alt="The Ubuntu lab machine: Google Chrome runs the Pentaho User Console and Analyzer at localhost:8080; the Pentaho Server's Mondrian engine reads the Steel Wheels sample data in MySQL on port 3306 through the SampleDataMySQL data source and writes mondrian_sql.log and mondrian_mdx.log in the server's logs folder; DBeaver connects to the same MySQL sampledata database as pentaho_admin to build the course's tables and indexes; the terminal edits mondrian.properties and log4j2.xml and restarts the server with systemctl" width="800">
 <figcaption>The lab machine: one Ubuntu machine, three tools, one database</figcaption>
 </figure>
 </div>
 
-Everything the course touches is on the one machine. You work in three places: **Firefox**, for the User Console and Analyzer; **DBeaver**, for the SQL that builds and indexes the course's tables; and a **terminal**, for the server's files and logs. The Pentaho Server and DBeaver read the same MySQL database, so a table you build in DBeaver is there for the next Analyzer report.
+Everything the course touches is on the one machine. You work in three places: **Google Chrome**, for the User Console and Analyzer; **DBeaver**, for the SQL that builds and indexes the course's tables; and a **terminal**, for the server's files and logs. The Pentaho Server and DBeaver read the same MySQL database, so a table you build in DBeaver is there for the next Analyzer report.
 
 :::: tabs
 
@@ -30,7 +30,7 @@ Everything the course touches is on the one machine. You work in three places: *
 >
 > #### **The Lab Machine**
 >
-> Everything runs on one Ubuntu 24.04 machine: the Pentaho Server, the MySQL database that holds the sample data, DBeaver, and Firefox, where you use the User Console. `localhost` always means that machine.
+> Everything runs on one Ubuntu 24.04 machine: the Pentaho Server, the MySQL database that holds the sample data, DBeaver, and Google Chrome, where you use the User Console. `localhost` always means that machine.
 
 | What | Where |
 | ---- | ----- |
