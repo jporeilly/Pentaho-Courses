@@ -202,7 +202,7 @@
       "id": "mt-m2-q7",
       "module": "Row-level Isolation",
       "bloom": "Analyze",
-      "scenario": "Someone creates a role named Tenant EMEA' OR '1'='1 and gives it to a user, hoping to escape the cube's filter.",
+      "scenario": "Someone creates a role named `Tenant EMEA' OR '1'='1` and gives it to a user, hoping to escape the cube's filter.",
       "prompt": "What does the processor write between the filter's quotes?",
       "options": [
         "The role's text as typed, which closes the literal and opens the filter",
@@ -426,7 +426,7 @@
       "id": "mt-m3-q9",
       "module": "Content and Access",
       "bloom": "Analyze",
-      "scenario": "The mantle themes.xml entry for tenantna was written with display-name=\"NA\". The common-ui entry is correct, and the server has been restarted.",
+      "scenario": "The mantle themes.xml entry for tenantna was written with `display-name=\"NA\"`. The common-ui entry is correct, and the server has been restarted.",
       "prompt": "What happens when the console opens in tenantna?",
       "options": [
         "View > Themes lists NA twice, once for each themes.xml",
@@ -474,7 +474,7 @@
       "id": "mt-m3-q12",
       "module": "Content and Access",
       "bloom": "Analyze",
-      "scenario": "emea_analyst chose EMEA in View > Themes. They open the User Console from a link that ends in ?theme=tenantna.",
+      "scenario": "emea_analyst chose EMEA in View > Themes. They open the User Console from a link that ends in `?theme=tenantna`.",
       "prompt": "Which theme do they see?",
       "options": [
         "EMEA's, because the user's own choice wins",

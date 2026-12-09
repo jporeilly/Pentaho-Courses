@@ -2,7 +2,7 @@
   "id": "analyst-tenant-specialty",
   "title": "Analyst - Multi-tenant Analytics Specialty",
   "description": "Serve many customers or business units from one set of cubes and domains: row-level isolation with a dynamic schema processor and metadata security, content and access per tenant, tenant branding, and isolation proven with test users.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "kind": "workshop",
   "mode": "sequential",
   "install": {
