@@ -1,0 +1,10 @@
+{
+  "title": "Embed a CTools Dashboard",
+  "description": "Render a RequireJS CDE dashboard into a host page with cde-embed.js, and drive its parameter from the host.",
+  "order": 8,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 45,
+  "hasVideo": false,
+  "checks": []
+}

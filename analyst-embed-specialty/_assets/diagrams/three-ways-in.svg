@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="800" height="560" fill="#ffffff"/>
+<rect x="16" y="16" width="260" height="274" rx="12" fill="#fffbeb" stroke="#fef3c7" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h236a12 12 0 0 1 12 12v32h-260z" fill="#b45309"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">The browser</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">the host page, localhost:8000</text>
+<rect x="16" y="314" width="260" height="148" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5"/>
+<path d="M16 326a12 12 0 0 1 12-12h236a12 12 0 0 1 12 12v32h-260z" fill="#475569"/>
+<g transform="translate(29 324) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.852 14.772-.383.923"/><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923"/><path d="m13.148 9.228.383-.923"/><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544"/><path d="m14.772 10.852.923-.383"/><path d="m14.772 13.148.923.383"/><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5"/><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5"/><path d="M6 18h.01"/><path d="M6 6h.01"/><path d="m9.228 10.852-.923-.383"/><path d="m9.228 13.148-.923.383"/></g>
+<text x="56" y="334" font-size="14" font-weight="700" fill="#ffffff">The host application's server</text>
+<text x="56" y="350" font-size="11.5" fill="#ffffff" opacity="0.92">no browser, no user session</text>
+<rect x="524" y="16" width="260" height="446" rx="12" fill="#f5f3ff" stroke="#ede9fe" stroke-width="1.5"/>
+<path d="M524 28a12 12 0 0 1 12-12h236a12 12 0 0 1 12 12v32h-260z" fill="#6d28d9"/>
+<g transform="translate(537 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="564" y="36" font-size="14" font-weight="700" fill="#ffffff">Pentaho Server</text>
+<text x="564" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">http://localhost:8080/pentaho</text>
+<path d="M260 112L537 112" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M260 236L537 236" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M260 410L537 410" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="32" y="76" width="228" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="112" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(50 100) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></g>
+<text x="92" y="102.5" font-size="14" font-weight="700" fill="#78350f">An iframe</text>
+<text x="92" y="119.5" font-size="12" fill="#78350f">its src is a Pentaho URL</text>
+<rect x="32" y="200" width="228" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="236" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(50 224) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></g>
+<text x="92" y="219" font-size="14" font-weight="700" fill="#78350f">Into a &lt;div&gt;</text>
+<text x="92" y="236" font-size="12" fill="#78350f">cde-embed.js, then</text>
+<text x="92" y="251" font-size="12" fill="#78350f">require("dash!...")</text>
+<rect x="32" y="374" width="228" height="72" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="410" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(50 398) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.852 14.772-.383.923"/><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923"/><path d="m13.148 9.228.383-.923"/><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544"/><path d="m14.772 10.852.923-.383"/><path d="m14.772 13.148.923.383"/><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5"/><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5"/><path d="M6 18h.01"/><path d="M6 6h.01"/><path d="m9.228 10.852-.923-.383"/><path d="m9.228 13.148-.923.383"/></g>
+<text x="92" y="400.5" font-size="14" font-weight="700" fill="#0f172a">A server-side call</text>
+<text x="92" y="417.5" font-size="12" fill="#0f172a">passes the file on</text>
+<rect x="540" y="76" width="228" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="570" cy="112" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(558 100) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="600" y="102.5" font-size="14" font-weight="700" fill="#3b0764">A Pentaho page</text>
+<text x="600" y="119.5" font-size="12" fill="#3b0764">rendered inside the frame</text>
+<rect x="540" y="200" width="228" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="570" cy="236" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(558 224) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="600" y="219" font-size="14" font-weight="700" fill="#3b0764">A dashboard class</text>
+<text x="600" y="236" font-size="12" fill="#3b0764">from getDashboard, drawn</text>
+<text x="600" y="251" font-size="12" fill="#3b0764">by the host page</text>
+<rect x="540" y="374" width="228" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="570" cy="410" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(558 398) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="600" y="393" font-size="14" font-weight="700" fill="#3b0764">A file</text>
+<text x="600" y="410" font-size="12" fill="#3b0764">a PDF to download,</text>
+<text x="600" y="425" font-size="12" fill="#3b0764">a CSV to process</text>
+<rect x="339.1" y="83.5" width="118.8" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="398.5" y="101.5" text-anchor="middle" font-size="12" fill="#334155">GET in the frame</text>
+<rect x="337.3" y="121" width="125.4" height="22" rx="11" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+<text x="400" y="136" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">framing + cookies</text>
+<rect x="329.65" y="207.5" width="137.7" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="398.5" y="225.5" text-anchor="middle" font-size="12" fill="#334155">JavaScript requests</text>
+<rect x="346.6" y="245" width="106.8" height="22" rx="11" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+<text x="400" y="260" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">CORS + cookies</text>
+<rect x="313.9" y="381.5" width="169.2" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="398.5" y="399.5" text-anchor="middle" font-size="12" fill="#334155">GET from the host server</text>
+<rect x="343.5" y="419" width="113" height="22" rx="11" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1"/>
+<text x="400" y="434" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78716c">no browser rule</text>
+<rect x="16" y="482" width="768" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="48" cy="513" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(36 501) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.686 15A14.5 14.5 0 0 1 12 22a14.5 14.5 0 0 1 0-20 10 10 0 1 0 9.542 13"/><path d="M2 12h8.5"/><path d="M20 6V4a2 2 0 1 0-4 0v2"/><rect width="8" height="5" x="14" y="6" rx="1"/></g>
+<text x="78" y="510" font-size="14" font-weight="700" fill="#0f172a">Two origins: localhost:8000 and localhost:8080</text>
+<text x="78" y="528" font-size="12" fill="#0f172a">scheme, host and port: one machine, but the browser keeps the two apart</text>
+</svg>

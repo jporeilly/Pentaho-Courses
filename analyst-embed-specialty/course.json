@@ -1,0 +1,125 @@
+{
+  "id": "analyst-embed-specialty",
+  "title": "Analyst - Embedded Analytics Specialty",
+  "description": "Put Pentaho reports, Analyzer views and CTools dashboards inside another application: report URLs and parameters, embedded Analyzer and dashboards, sign-on passed from the host application, and styling that matches it.",
+  "version": "0.2.0",
+  "kind": "workshop",
+  "mode": "sequential",
+  "install": {
+    "code": "EMB",
+    "getReady": true,
+    "workshop": true
+  },
+  "theme": {
+    "accent": "#2e7d32"
+  },
+  "launchers": {
+    "puc": {
+      "label": "Pentaho User Console",
+      "action": "Log into",
+      "url": "http://localhost:8080/pentaho"
+    }
+  },
+  "assistant": {
+    "ollamaURL": "http://localhost:11434",
+    "models": {
+      "cpu": "llama3.2:3b",
+      "gpu": "gemma4:12b"
+    },
+    "ladder": [
+      "gemma4:12b",
+      "qwen2.5:7b"
+    ],
+    "mcpURL": "https://docs.pentaho.com/~gitbook/mcp",
+    "subject": "embedding Pentaho analytics in other applications (report and dashboard URLs, parameters, embedded Analyzer, CTools dashboards, sign-on and styling)"
+  },
+  "level": {
+    "number": 2,
+    "name": "Specialty"
+  },
+  "certification": {
+    "badge": "Certified Solution Analyst",
+    "path": {
+      "title": "Certified Solution Analyst Learning Path",
+      "steps": [
+        {
+          "title": "BA Analyst",
+          "courseId": "analyst-ba-practitioner"
+        },
+        {
+          "title": "Metadata Editor",
+          "courseId": "bi-developer-me-associate"
+        },
+        {
+          "title": "Schema Workbench",
+          "courseId": "bi-developer-sw-associate"
+        },
+        {
+          "title": "Report Designer",
+          "courseId": "bi-developer-rd-associate"
+        },
+        {
+          "title": "CTools",
+          "courseId": "bi-developer-ct-associate"
+        },
+        {
+          "title": "Embedded Analytics",
+          "courseId": "analyst-embed-specialty"
+        },
+        {
+          "title": "Analytics Performance",
+          "courseId": "analyst-perf-specialty"
+        },
+        {
+          "title": "Certified Solution Analyst",
+          "certified": true
+        }
+      ]
+    }
+  },
+  "completionCertificate": {
+    "title": "Pentaho Analyst - Embedded Analytics - Specialty Level",
+    "topics": [
+      "Ways to embed Pentaho 11 content",
+      "Reports by URL, with parameters and output formats",
+      "Embedded Analyzer views",
+      "CTools dashboards rendered into a host page",
+      "Single sign-on from the host application",
+      "Styling embedded content to match the host"
+    ],
+    "capstone": "Completed a capstone project: a customer portal page that embeds a parameterized report, an Analyzer view and a dashboard, driven from the portal, signed in once and styled to match.",
+    "validYears": 2,
+    "signatory": {
+      "name": "Cameron Fortier",
+      "title": "President Pentaho - A Leo Software Group Company"
+    },
+    "watermark": "PENTAHO",
+    "requires": {
+      "labChecks": [
+        "12-capstone-analytics-inside-a-customer-portal"
+      ]
+    }
+  },
+  "moduleSummaries": [
+    {
+      "title": "Getting Started",
+      "summary": "How to get the most out of this guide, and the ways Pentaho 11 content can be embedded in another application."
+    },
+    {
+      "title": "Embedding Reports",
+      "summary": "Run published reports by URL, pass their parameters from the host application, and choose the output format."
+    },
+    {
+      "title": "Embedding Analyzer and Dashboards",
+      "summary": "Place an Analyzer view and a CTools dashboard inside a host page, and drive them from it."
+    },
+    {
+      "title": "Sign-On and Styling",
+      "summary": "Sign the user in once, in the host application, and make embedded content look like part of it."
+    },
+    {
+      "title": "Capstone Project",
+      "summary": "Put a report, an Analyzer view and a dashboard inside a customer portal, signed in and styled to match."
+    }
+  ]
+}

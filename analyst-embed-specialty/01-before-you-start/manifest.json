@@ -1,0 +1,10 @@
+{
+  "title": "Before You Start",
+  "description": "The lab machine, the workshop folder, serving a host page with serve.py, and what this course builds on.",
+  "order": 1,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

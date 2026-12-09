@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+  signon.html - a host page for trying out how an embedded report gets
+  its signed-in user.
+
+  Panel 1 asks the Pentaho Server who it thinks the browser is.
+  Panel 2 embeds the inventory report from Embed a Report with Parameters.
+  Panel 3 is the INSECURE demonstration of URL parameter authentication:
+  it asks for a user name and password and puts them in the report's URL.
+  It works only while requestParameterAuthenticationEnabled=true, which
+  the workshop switches on for a few minutes and then off again. Nothing
+  is stored: the values exist only in the URL it builds.
+  Serve this folder with serve.py and open http://localhost:8000/signon.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Steel Wheels Portal - Sign-On</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f4; color: #1b1b1b; }
+    header { background: #2e7d32; color: #fff; padding: 12px 24px; font-size: 20px; }
+    main { padding: 16px 24px; display: grid; gap: 16px; }
+    section { background: #fff; border: 1px solid #c8d3c8; padding: 12px; }
+    h2 { font-size: 15px; margin: 0 0 8px; }
+    iframe { width: 100%; border: 1px solid #e0e6e0; }
+    #who { height: 60px; }
+    #report { height: 420px; }
+    .warn { color: #a12622; font-size: 13px; }
+    #url { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; color: #555; }
+  </style>
+</head>
+<body>
+  <header>Steel Wheels Portal - Sign-On</header>
+  <main>
+    <section>
+      <h2>1. Who does the Pentaho Server think you are?</h2>
+      <iframe id="who" title="Pentaho user name"></iframe>
+      <button id="refresh" type="button">Ask again</button>
+    </section>
+
+    <section>
+      <h2>2. The embedded report</h2>
+      <iframe id="report" title="Inventory report"></iframe>
+    </section>
+
+    <section>
+      <h2>3. URL parameter authentication (insecure, for the demonstration only)</h2>
+      <p class="warn">This puts a password in a URL, where browser history, proxies and server logs keep it. Never use it outside this lab.</p>
+      <button id="byUrl" type="button">Sign in by URL...</button>
+      <p id="url"></p>
+    </section>
+  </main>
+
+  <script>
+    const PENTAHO = "http://localhost:8080/pentaho";
+    const REPORT = PENTAHO + "/api/repos/" + encodeURIComponent(":public:Embed:embed-inventory.prpt") + "/generatedContent";
+    const REPORT_PARAMS = { product_var: "Classic Cars", country_var: "Australia", "output-target": "table/html;page-mode=stream" };
+
+    function ask() {
+      // Returns the user name of the session the browser's cookie belongs to.
+      document.getElementById("who").src = PENTAHO + "/api/session/userName?t=" + Date.now();
+    }
+
+    function showReport(extra) {
+      const query = new URLSearchParams(Object.assign({}, REPORT_PARAMS, extra || {}));
+      const url = REPORT + "?" + query.toString();
+      document.getElementById("report").src = url;
+      return url;
+    }
+
+    document.getElementById("refresh").addEventListener("click", ask);
+
+    document.getElementById("byUrl").addEventListener("click", function () {
+      const user = window.prompt("Pentaho user name", "suzy");
+      if (!user) return;
+      const secret = window.prompt("Password for " + user + " (it goes into the URL - that is the point of the demonstration)");
+      if (secret === null) return;
+      showReport({ userid: user, password: secret });
+      // Show the URL with the password masked; the iframe got the real one.
+      const masked = new URLSearchParams(Object.assign({}, REPORT_PARAMS, { userid: user, password: "*".repeat(8) }));
+      document.getElementById("url").textContent = REPORT + "?" + masked.toString();
+      setTimeout(ask, 1500);
+    });
+
+    ask();
+    showReport();
+  </script>
+</body>
+</html>

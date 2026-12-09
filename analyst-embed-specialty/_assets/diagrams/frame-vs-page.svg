@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="678" viewBox="0 0 800 678" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.12"/></filter></defs>
+<rect width="800" height="678" fill="#ffffff"/>
+<rect x="16" y="16" width="376" height="646" rx="12" fill="#fffbeb" stroke="#fef3c7" stroke-width="1.5"/>
+<path d="M16 28a12 12 0 0 1 12-12h352a12 12 0 0 1 12 12v32h-376z" fill="#b45309"/>
+<g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></g>
+<text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">In a frame</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">reports, Analyzer views, whole dashboards</text>
+<rect x="408" y="16" width="376" height="646" rx="12" fill="#fffbeb" stroke="#fef3c7" stroke-width="1.5"/>
+<path d="M408 28a12 12 0 0 1 12-12h352a12 12 0 0 1 12 12v32h-376z" fill="#b45309"/>
+<g transform="translate(421 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></g>
+<text x="448" y="36" font-size="14" font-weight="700" fill="#ffffff">Rendered into the page</text>
+<text x="448" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">a CDE dashboard with RequireJS Support</text>
+<path d="M122 146L122 173" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M596 146L596 173" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M596 246L596 273" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M596 346L596 373" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M596 446L596 473" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="32" y="76" width="344" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="111" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(50 99) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></g>
+<text x="92" y="101.5" font-size="14" font-weight="700" fill="#78350f">Host page, localhost:8000</text>
+<text x="92" y="118.5" font-size="12" fill="#78350f">&lt;iframe src="...the URL..."&gt;</text>
+<rect x="32" y="176" width="344" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="211" r="19" fill="#ffffff" stroke="#b91c1c" stroke-width="1.2"/>
+<g transform="translate(50 199) scale(1)" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 9v6"/><path d="M16 15v6"/><path d="M16 3v6"/><path d="M3 15h18"/><path d="M3 9h18"/><path d="M8 15v6"/><path d="M8 3v6"/></g>
+<text x="92" y="194" font-size="14" font-weight="700" fill="#7f1d1d">The frame's edge</text>
+<text x="92" y="211" font-size="12" fill="#7f1d1d">host CSS and JavaScript stop here:</text>
+<text x="92" y="226" font-size="12" fill="#7f1d1d">contentDocument is null</text>
+<rect x="32" y="276" width="344" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="311" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(50 299) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="92" y="301.5" font-size="14" font-weight="700" fill="#3b0764">A Pentaho page, from :8080</text>
+<text x="92" y="318.5" font-size="12" fill="#3b0764">its own styles, scripts and origin</text>
+<rect x="32" y="376" width="344" height="70" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="411" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(50 399) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="6" y2="6"/><line x1="22" x2="2" y1="18" y2="18"/><line x1="6" x2="6" y1="2" y2="22"/><line x1="18" x2="18" y1="2" y2="22"/></g>
+<text x="92" y="401.5" font-size="14" font-weight="700" fill="#0f172a">The host controls the frame</text>
+<text x="92" y="418.5" font-size="12" fill="#0f172a">its size, border, background, place</text>
+<rect x="165.75" y="148.5" width="112.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="222" y="166.5" text-anchor="middle" font-size="12" fill="#334155">host CSS and JS</text>
+<rect x="100.5" y="248.5" width="207" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="204" y="266.5" text-anchor="middle" font-size="12" fill="#334155">behind it: a separate document</text>
+<rect x="424" y="76" width="344" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="454" cy="111" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(442 99) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/></g>
+<text x="484" y="101.5" font-size="14" font-weight="700" fill="#1e3a8a">Host page loads cde-embed.js</text>
+<text x="484" y="118.5" font-size="12" fill="#1e3a8a">RequireJS set-up, from the server</text>
+<rect x="424" y="176" width="344" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="454" cy="211" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(442 199) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></g>
+<text x="484" y="201.5" font-size="14" font-weight="700" fill="#1e3a8a">require("dash!...")</text>
+<text x="484" y="218.5" font-size="12" fill="#1e3a8a">dash!/public/Embed/embed-sales.wcdf</text>
+<rect x="424" y="276" width="344" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="454" cy="311" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
+<g transform="translate(442 299) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
+<text x="484" y="301.5" font-size="14" font-weight="700" fill="#3b0764">getDashboard answers</text>
+<text x="484" y="318.5" font-size="12" fill="#3b0764">a RequireJS module: a class</text>
+<rect x="424" y="376" width="344" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="454" cy="411" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<g transform="translate(442 399) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></g>
+<text x="484" y="401.5" font-size="14" font-weight="700" fill="#1e3a8a">new SalesDash("salesDash")</text>
+<text x="484" y="418.5" font-size="12" fill="#1e3a8a">an instance bound to one element</text>
+<rect x="424" y="476" width="344" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="454" cy="511" r="19" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+<g transform="translate(442 499) scale(1)" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></g>
+<text x="484" y="501.5" font-size="14" font-weight="700" fill="#78350f">render() into the &lt;div&gt;</text>
+<text x="484" y="518.5" font-size="12" fill="#78350f">host CSS and JavaScript reach in</text>
+<rect x="32" y="576" width="344" height="70" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="62" cy="611" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(50 599) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a1 1 0 0 1-1-1V2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8z"/><path d="M20 8v12a2 2 0 0 1-2 2h-4.182"/><path d="m3.305 19.53.923-.382"/><path d="M4 10.592V4a2 2 0 0 1 2-2h8"/><path d="m4.228 16.852-.924-.383"/><path d="m5.852 15.228-.383-.923"/><path d="m5.852 20.772-.383.924"/><path d="m8.148 15.228.383-.923"/><path d="m8.53 21.696-.382-.924"/><path d="m9.773 16.852.922-.383"/><path d="m9.773 19.148.922.383"/><circle cx="7" cy="18" r="3"/></g>
+<text x="92" y="601.5" font-size="14" font-weight="700" fill="#0f172a">Server: framing allowed</text>
+<text x="92" y="618.5" font-size="12" fill="#0f172a">X-Frame-Options or frame-ancestors</text>
+<rect x="424" y="576" width="344" height="70" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="454" cy="611" r="19" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(442 599) scale(1)" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a1 1 0 0 1-1-1V2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8z"/><path d="M20 8v12a2 2 0 0 1-2 2h-4.182"/><path d="m3.305 19.53.923-.382"/><path d="M4 10.592V4a2 2 0 0 1 2-2h8"/><path d="m4.228 16.852-.924-.383"/><path d="m5.852 15.228-.383-.923"/><path d="m5.852 20.772-.383.924"/><path d="m8.148 15.228.383-.923"/><path d="m8.53 21.696-.382-.924"/><path d="m9.773 16.852.922-.383"/><path d="m9.773 19.148.922.383"/><circle cx="7" cy="18" r="3"/></g>
+<text x="484" y="594" font-size="14" font-weight="700" fill="#0f172a">Server: CORS for localhost:8000</text>
+<text x="484" y="611" font-size="12" fill="#0f172a">pentaho.xml: cors-requests-allowed</text>
+<text x="484" y="626" font-size="12" fill="#0f172a">and the allowed domain</text>
+</svg>

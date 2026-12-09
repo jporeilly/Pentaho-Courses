@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  formats.html (finished) - one report, every way a host page can show it.
+
+  The report is /public/Embed/embed-inventory.prpt from the previous workshop.
+  Each format goes where it belongs: HTML and PDF in the iframe, a PNG page
+  in an <img>, Excel and CSV as a download link, and the same report again
+  through a POSTed form, so the parameters stay out of the URL.
+  Serve this folder with serve.py and open http://localhost:8000/formats.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Steel Wheels Portal - Output Formats</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f4; color: #1b1b1b; }
+    header { background: #2e7d32; color: #fff; padding: 12px 24px; font-size: 20px; }
+    main { padding: 16px 24px; }
+    .row { display: flex; gap: 16px; align-items: end; margin-bottom: 12px; flex-wrap: wrap; }
+    label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+    iframe { width: 100%; height: 560px; border: 1px solid #c8d3c8; background: #fff; }
+    img { max-width: 100%; border: 1px solid #c8d3c8; background: #fff; }
+    #url { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; color: #555; }
+    .hidden { display: none; }
+    fieldset { border: 1px solid #c8d3c8; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>Steel Wheels Portal - Output Formats</header>
+  <main>
+    <div class="row">
+      <label>Format
+        <select id="format">
+          <option value="table/html;page-mode=stream">HTML, one page</option>
+          <option value="table/html;page-mode=page">HTML, paged</option>
+          <option value="pageable/pdf">PDF</option>
+          <option value="pageable/X-AWT-Graphics;image-type=png">PNG, first page</option>
+          <option value="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;page-mode=flow">Excel (XLSX)</option>
+          <option value="table/csv;page-mode=stream">CSV</option>
+        </select>
+      </label>
+      <a id="download" class="hidden" href="#">Download</a>
+    </div>
+    <p id="url"></p>
+    <iframe id="frame" name="frame" title="Report output"></iframe>
+    <img id="picture" class="hidden" alt="The first page of the inventory report, rendered by the Pentaho Server as a PNG image">
+
+    <fieldset>
+      <legend>The same report, POSTed</legend>
+      <form id="postForm" method="post" target="frame">
+        <input type="hidden" name="product_var" value="Motorcycles">
+        <input type="hidden" name="country_var" value="France">
+        <input type="hidden" name="output-target" value="table/html;page-mode=stream">
+        <button type="submit">Run Motorcycles in France by POST</button>
+      </form>
+    </fieldset>
+  </main>
+
+  <script>
+    const PENTAHO = "http://localhost:8080/pentaho";
+    const REPORT_PATH = "/public/Embed/embed-inventory.prpt";
+    const BASE = PENTAHO + "/api/repos/" + encodeURIComponent(REPORT_PATH.replace(/\//g, ":")) + "/generatedContent";
+
+    // Formats the browser shows inside a page, and the one that is a picture.
+    const IN_FRAME = ["table/html;page-mode=stream", "table/html;page-mode=page", "pageable/pdf"];
+    const AS_IMAGE = "pageable/X-AWT-Graphics;image-type=png";
+
+    function reportUrl(target) {
+      const query = new URLSearchParams({
+        product_var: "Classic Cars",
+        country_var: "Australia",
+        "output-target": target
+      });
+      // A picture is one physical page: the PNG exporter needs to be told which.
+      if (target === AS_IMAGE) query.set("accepted-page", "0");
+      return BASE + "?" + query.toString();
+    }
+
+    function show() {
+      const target = document.getElementById("format").value;
+      const url = reportUrl(target);
+      const frame = document.getElementById("frame");
+      const picture = document.getElementById("picture");
+      const download = document.getElementById("download");
+      document.getElementById("url").textContent = url;
+
+      frame.classList.toggle("hidden", !IN_FRAME.includes(target));
+      picture.classList.toggle("hidden", target !== AS_IMAGE);
+      download.classList.toggle("hidden", IN_FRAME.includes(target) || target === AS_IMAGE);
+
+      if (IN_FRAME.includes(target)) frame.src = url;
+      else if (target === AS_IMAGE) picture.src = url;
+      else download.href = url;
+    }
+
+    document.getElementById("postForm").action = BASE;
+    document.getElementById("postForm").addEventListener("submit", function () {
+      document.getElementById("format").value = "table/html;page-mode=stream";
+      document.getElementById("frame").classList.remove("hidden");
+      document.getElementById("picture").classList.add("hidden");
+      document.getElementById("download").classList.add("hidden");
+      document.getElementById("url").textContent = "POST " + BASE + " (parameters in the request body)";
+    });
+    document.getElementById("format").addEventListener("change", show);
+    show();
+  </script>
+</body>
+</html>

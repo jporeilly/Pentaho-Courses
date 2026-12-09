@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  report.html (starter) - a host page that embeds a published Pentaho
+  report in an iframe and drives its two parameters from its own pickers.
+
+  The report: /public/Embed/embed-inventory.prpt, with the parameters
+  product_var (a product line) and country_var (a customer country).
+  Serve this folder with serve.py and open http://localhost:8000/report.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Steel Wheels Portal - Inventory</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f4; color: #1b1b1b; }
+    header { background: #2e7d32; color: #fff; padding: 12px 24px; font-size: 20px; }
+    main { padding: 16px 24px; }
+    form { display: flex; gap: 16px; align-items: end; margin-bottom: 12px; }
+    label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+    iframe { width: 100%; height: 600px; border: 1px solid #c8d3c8; background: #fff; }
+    #url { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; color: #555; }
+  </style>
+</head>
+<body>
+  <header>Steel Wheels Portal - Inventory by Product Line</header>
+  <main>
+    <form id="pickers">
+      <label>Product line
+        <select id="productLine">
+          <option>Classic Cars</option>
+          <option>Motorcycles</option>
+          <option>Planes</option>
+          <option>Ships</option>
+          <option>Trains</option>
+          <option>Trucks and Buses</option>
+          <option>Vintage Cars</option>
+        </select>
+      </label>
+      <label>Country
+        <select id="country">
+          <option>Australia</option>
+          <option>France</option>
+          <option>Germany</option>
+          <option>Japan</option>
+          <option>Spain</option>
+          <option>UK</option>
+          <option>USA</option>
+        </select>
+      </label>
+      <button type="submit">Show report</button>
+    </form>
+    <p id="url"></p>
+    <iframe id="report" title="Inventory report"></iframe>
+  </main>
+
+  <script>
+    // Where the Pentaho Server is, and where the report lives in its repository.
+    const PENTAHO = "http://localhost:8080/pentaho";
+    const REPORT_PATH = "/public/Embed/embed-inventory.prpt";
+
+    // TODO (part 4): turn the repository path into the id the REST API expects.
+    function repoId(path) {
+      return "";
+    }
+
+    // TODO (part 4): build the generatedContent URL from the parameters.
+    function reportUrl(params) {
+      return "about:blank";
+    }
+
+    function show() {
+      const url = reportUrl({});
+      document.getElementById("url").textContent = url;
+      document.getElementById("report").src = url;
+    }
+
+    document.getElementById("pickers").addEventListener("submit", function (e) {
+      e.preventDefault();
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>

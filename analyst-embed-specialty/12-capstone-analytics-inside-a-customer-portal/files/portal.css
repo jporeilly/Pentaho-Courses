@@ -1,0 +1,20 @@
+/*
+  portal.css (starter) - Mobile Classics' brand, as its web team hands it
+  over. The tokens are fixed; the layout and the rules for the embedded
+  content are yours to write (requirement 6).
+*/
+
+:root {
+  --brand: #8a1c2b;        /* Mobile Classics burgundy */
+  --brand-dark: #5c111c;
+  --accent: #d9a441;       /* brass */
+  --surface: #ffffff;
+  --page: #f7f3ee;
+  --line: #e3d9cc;
+  --text: #2a2420;
+  --muted: #7a6e64;
+  --font: Georgia, "Times New Roman", serif;
+  --radius: 4px;
+}
+
+body { margin: 0; background: var(--page); color: var(--text); font-family: var(--font); }

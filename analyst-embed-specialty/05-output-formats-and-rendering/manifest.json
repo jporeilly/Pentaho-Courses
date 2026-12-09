@@ -1,0 +1,10 @@
+{
+  "title": "Output Formats and Rendering",
+  "description": "One report as HTML, PDF, PNG, XLSX and CSV, routed to the right element, run by POST, and fetched with curl.",
+  "order": 5,
+  "kind": "workshop",
+  "stepCount": 6,
+  "estimatedMinutes": 30,
+  "hasVideo": false,
+  "checks": []
+}

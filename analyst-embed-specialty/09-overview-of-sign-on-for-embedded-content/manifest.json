@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Sign-On for Embedded Content",
+  "description": "How embedded content gets a signed-in user: single sign-on, reverse proxy, trusted host, and why URL parameter authentication stays off.",
+  "order": 9,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

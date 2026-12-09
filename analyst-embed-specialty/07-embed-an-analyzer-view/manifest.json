@@ -1,0 +1,10 @@
+{
+  "title": "Embed an Analyzer View",
+  "description": "Build an Analyzer view with a parameterized filter and embed it in viewer and editor mode, with exports.",
+  "order": 7,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 35,
+  "hasVideo": false,
+  "checks": []
+}

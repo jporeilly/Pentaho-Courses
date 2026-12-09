@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  analyzer.html (starter) - a host page that embeds a saved Analyzer view.
+
+  The view is /public/Embed/sales-by-line.xanalyzer, built in this workshop:
+  Line on the rows, Sales as the measure, and a Territory filter with the
+  parameter name TERRITORY. The page picks the territory, switches between
+  the read-only viewer and the full editor, and offers PDF and CSV exports.
+  Serve this folder with serve.py and open http://localhost:8000/analyzer.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Steel Wheels Portal - Sales Analysis</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f4; color: #1b1b1b; }
+    header { background: #2e7d32; color: #fff; padding: 12px 24px; font-size: 20px; }
+    main { padding: 16px 24px; }
+    .row { display: flex; gap: 16px; align-items: end; margin-bottom: 12px; flex-wrap: wrap; }
+    label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+    iframe { width: 100%; height: 620px; border: 1px solid #c8d3c8; background: #fff; }
+    #url { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; color: #555; }
+  </style>
+</head>
+<body>
+  <header>Steel Wheels Portal - Sales by Product Line</header>
+  <main>
+    <div class="row">
+      <label>Territory
+        <select id="territory">
+          <option>APAC</option>
+          <option>EMEA</option>
+          <option>Japan</option>
+          <option>NA</option>
+        </select>
+      </label>
+      <label>Mode
+        <select id="mode">
+          <option value="viewer">Viewer (read-only)</option>
+          <option value="editor">Editor (full Analyzer)</option>
+        </select>
+      </label>
+      <a id="pdf" href="#">Export PDF</a>
+      <a id="csv" href="#">Export CSV</a>
+    </div>
+    <p id="url"></p>
+    <iframe id="analysis" title="Sales by product line"></iframe>
+  </main>
+
+  <script>
+    const PENTAHO = "http://localhost:8080/pentaho";
+    const VIEW_PATH = "/public/Embed/sales-by-line.xanalyzer";
+    const BASE = PENTAHO + "/api/repos/" + encodeURIComponent(VIEW_PATH.replace(/\//g, ":"));
+
+    // TODO (part 3): build the viewer or editor URL with the TERRITORY
+    // parameter, and point the two export links at service/export.
+    function show() {
+      const url = "about:blank";
+      document.getElementById("url").textContent = url;
+      document.getElementById("analysis").src = url;
+    }
+
+    document.getElementById("territory").addEventListener("change", show);
+    document.getElementById("mode").addEventListener("change", show);
+    show();
+  </script>
+</body>
+</html>

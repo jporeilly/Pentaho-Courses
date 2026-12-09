@@ -1,0 +1,10 @@
+{
+  "title": "Overview of Report URLs and Parameters",
+  "description": "A report URL taken apart: the repository id, the endpoints, parameters, output formats, and GET or POST.",
+  "order": 3,
+  "kind": "page",
+  "stepCount": 4,
+  "estimatedMinutes": 15,
+  "hasVideo": false,
+  "noProgress": true
+}

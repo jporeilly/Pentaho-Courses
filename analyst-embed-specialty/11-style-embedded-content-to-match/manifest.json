@@ -1,0 +1,10 @@
+{
+  "title": "Style Embedded Content to Match",
+  "description": "Style a portal holding a report, an Analyzer view and a dashboard: where host CSS stops at an iframe, and how to brand a chart.",
+  "order": 11,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 35,
+  "hasVideo": false,
+  "checks": []
+}

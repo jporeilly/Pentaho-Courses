@@ -1,0 +1,682 @@
+{
+  "title": "Specialty Exam",
+  "description": "30 questions drawn at random from a pool of 42, covering report URLs, parameters and output formats, embedded Analyzer views and CDE dashboards, sign-on, and styling. Pass mark is 80%. Open-book — browse any module to refresh your memory or ask the AI assistant for help. Your answers are saved as you go, so leaving the page to look something up is fine. Explanations show after submission so you can learn from any answers you missed.",
+  "passMark": 80,
+  "questionsPerAttempt": 30,
+  "shuffle": true,
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbzsCLkWA07Nr7qQCwibn6_RiyhYi33xzeq529mlYhf3xYZPAxKOntIN-Wd1qjv4M4c/exec",
+  "questions": [
+    {
+      "id": "emb-m1-q1",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "A host page is served from http://localhost:8000 and the Pentaho Server answers at http://localhost:8080/pentaho, both on the same lab machine.",
+      "prompt": "How does the browser treat the two?",
+      "options": [
+        "As two origins, because the port is part of an origin",
+        "As one origin, because both run on the same host name",
+        "As two sites, because each server sets its own cookies",
+        "As one origin once the host page has signed in to Pentaho"
+      ],
+      "correct": 0,
+      "explanation": "An origin is **scheme, host and port**, so `localhost:8000` and `localhost:8080` are two origins even on one machine. They are still **one site**, which is why the Pentaho cookie reaches framed requests in this lab.",
+      "source": "Analyst - Embedded Analytics Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "emb-m1-q2",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "A report is saved in the repository as /public/Sales/region-summary.prpt.",
+      "prompt": "Which URL returns only that report's output?",
+      "options": [
+        "/pentaho/api/repos/public/Sales/region-summary.prpt/generatedContent?id=1",
+        "/pentaho/api/repos/%3Apublic%3ASales%3Aregion-summary.prpt/viewer",
+        "/pentaho/api/repo/files/public:Sales:region-summary.prpt/output",
+        "/pentaho/api/repos/%3Apublic%3ASales%3Aregion-summary.prpt/generatedContent"
+      ],
+      "correct": 3,
+      "explanation": "The repository API addresses a file by its path with every `/` written as `:`, URL-encoded as `%3A`. `generatedContent` returns the output alone; `viewer` adds the prompt panel.",
+      "source": "Analyst - Embedded Analytics Specialty: Getting Started — Embedding Options in Pentaho 11"
+    },
+    {
+      "id": "emb-m1-q3",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "A portal's users must choose a report's product line and country themselves, from validated lists, before the report runs.",
+      "prompt": "Which embedding fits best?",
+      "options": [
+        "The report's generatedContent endpoint in an iframe",
+        "A server-side call that fetches the report as a PDF",
+        "The report's viewer endpoint in an iframe",
+        "The report rendered into the page with cde-embed.js"
+      ],
+      "correct": 2,
+      "explanation": "`/viewer` shows Pentaho's **prompt panel**, which validates the values and fills the lists. With `generatedContent` the host has to set every parameter itself.",
+      "source": "Analyst - Embedded Analytics Specialty: Getting Started — Embedding Options in Pentaho 11"
+    },
+    {
+      "id": "emb-m1-q4",
+      "module": "Getting Started",
+      "bloom": "Analyze",
+      "scenario": "A team embeds a CDE dashboard in an iframe. Their designer wants the dashboard to use the portal's fonts and to redraw when the portal's own drop-down changes.",
+      "prompt": "Why does the iframe stand in the way?",
+      "options": [
+        "A dashboard in an iframe cannot run its CDA queries until the frame is resized by the host",
+        "The framed dashboard is another origin's document, out of the host's CSS and scripts' reach",
+        "An iframe always strips a dashboard's parameters, so its components never listen for changes",
+        "Iframes show only static HTML, so a CDE dashboard loses its charts inside one"
+      ],
+      "correct": 1,
+      "explanation": "An iframe keeps the two pages apart: the host's styles and scripts stop at the frame's edge. Rendering the dashboard **into the page** removes that wall, at the cost of needing the server's CORS settings.",
+      "source": "Analyst - Embedded Analytics Specialty: Getting Started — Embedding Options in Pentaho 11"
+    },
+    {
+      "id": "emb-m1-q5",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "The workshops start a small Python script, serve.py, in each lab folder before opening the host page in Chrome.",
+      "prompt": "Why is the host page served over HTTP instead of being opened from disk?",
+      "options": [
+        "Chrome refuses to run JavaScript at all in a page that was opened from a file:// address",
+        "A page from disk has no web origin, so its requests are treated unlike an application's",
+        "The Pentaho Server accepts requests only from pages served on port 8000 of the same machine",
+        "serve.py signs the page in to Pentaho, which a file opened from disk cannot do"
+      ],
+      "correct": 1,
+      "explanation": "A `file://` page has no origin of its own, so cookies, CORS and framing behave differently from a real web application. `serve.py` gives the host page a real origin, `http://localhost:8000`.",
+      "source": "Analyst - Embedded Analytics Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "emb-m1-q6",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "You start serve.py for a new workshop and it stops at once with OSError: [Errno 98] Address already in use.",
+      "prompt": "What is the most likely cause, and the fix?",
+      "options": [
+        "An earlier serve.py still holds port 8000: stop it with Ctrl+C, or start this one with --port 8001",
+        "The Pentaho Server has taken port 8000: restart the pentaho-server service, then start serve.py again",
+        "The lab folder is read-only: copy it to your home folder and start serve.py from the copy",
+        "Python 3 is missing a module: install it with apt-get, then run serve.py with sudo"
+      ],
+      "correct": 0,
+      "explanation": "Only one server can listen on a port. The last workshop's `serve.py` is usually still running in another terminal; stop it, or move this one with `--port`.",
+      "source": "Analyst - Embedded Analytics Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "emb-m2-q1",
+      "module": "Embedding Reports",
+      "bloom": "Apply",
+      "scenario": "A host page builds a report URL by joining strings. It works for Ships but fails for Trucks and Buses, and for a customer called Smith & Sons.",
+      "prompt": "What is the right fix?",
+      "options": [
+        "Replace each space with an underscore before the value is joined in",
+        "Send the values in the POST body only when one of them contains a space",
+        "Wrap each value in double quotes so the server reads it as one value",
+        "Build the query string with URLSearchParams, which encodes each value"
+      ],
+      "correct": 3,
+      "explanation": "`URLSearchParams` encodes every value, so a space and an `&` stay inside the value instead of breaking the query string. `encodeURIComponent` does the same for the repository id.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Overview of Report URLs and Parameters"
+    },
+    {
+      "id": "emb-m2-q2",
+      "module": "Embedding Reports",
+      "bloom": "Understand",
+      "scenario": "A report parameter has the Name product_var and the Label Select a Productline: in Report Designer.",
+      "prompt": "Which URL argument sets it?",
+      "options": [
+        "Select a Productline:=Ships",
+        "productline=Ships",
+        "product_var=Ships",
+        "param_product_var=Ships"
+      ],
+      "correct": 2,
+      "explanation": "A query-string argument reaches the parameter with the same **Name**, never its Label. A name the report does not have is ignored.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Overview of Report URLs and Parameters"
+    },
+    {
+      "id": "emb-m2-q3",
+      "module": "Embedding Reports",
+      "bloom": "Analyze",
+      "scenario": "embed-inventory.prpt validates both parameters, and only product_var also has Reset to default value on invalid selections. A host page sends product_var=Spaceships, then country_var=Atlantis.",
+      "prompt": "What does each request show?",
+      "options": [
+        "Both requests are refused with the message that the parameters are not valid",
+        "Both fall back to their defaults, Classic Cars and Australia",
+        "Spaceships gives the Classic Cars report; Atlantis is refused as not valid",
+        "Spaceships is refused; Atlantis gives the report for every country"
+      ],
+      "correct": 2,
+      "explanation": "With **Validate Values** on, a value outside the list is never used. `product_var` resets to its default, Classic Cars; `country_var` does not reset, so the report answers that the parameters provided are not valid.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Embed a Report with Parameters"
+    },
+    {
+      "id": "emb-m2-q4",
+      "module": "Embedding Reports",
+      "bloom": "Evaluate",
+      "scenario": "A portal shows each customer a report filtered by a hidden customer_id URL parameter that the host page sets from its own login.",
+      "prompt": "What is the best judgment on this design?",
+      "options": [
+        "Safe: an iframe hides its address, so the user can neither see nor change the parameter",
+        "Unsafe: the user can change it; the data must be filtered by the signed-in user",
+        "Safe as long as the host sends the parameter by POST, which the user cannot alter",
+        "Unsafe only over HTTP; with HTTPS the URL is encrypted and cannot be changed"
+      ],
+      "correct": 1,
+      "explanation": "A URL parameter is not a security control: the user can read it, change it and request the URL again, by GET or POST. Row-level restriction belongs in the report's query or the data model, keyed on the **signed-in user**.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Overview of Report URLs and Parameters"
+    },
+    {
+      "id": "emb-m2-q5",
+      "module": "Embedding Reports",
+      "bloom": "Apply",
+      "scenario": "A host page with an iframe works for a user signed in to the User Console. A colleague opens the same page in an incognito window.",
+      "prompt": "What does the frame show?",
+      "options": [
+        "HTTP Status 401 – Unauthorized",
+        "The report for the default parameter values",
+        "A Pentaho login box inside the frame",
+        "An empty frame with a CORS error in the console"
+      ],
+      "correct": 0,
+      "explanation": "An incognito window has no Pentaho session, so `generatedContent` answers **401**, with no login prompt. That is the problem the sign-on module solves.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Embed a Report with Parameters"
+    },
+    {
+      "id": "emb-m2-q6",
+      "module": "Embedding Reports",
+      "bloom": "Understand",
+      "scenario": "A host page shows the same report in a frame as stream HTML, paged HTML, PDF and PNG, then as XLSX and CSV.",
+      "prompt": "What decides whether Chrome shows the output in place or saves it?",
+      "options": [
+        "The file extension the host page writes in the frame's name",
+        "Whether the report was published with page breaks or not",
+        "Whether the iframe has a sandbox attribute on the host page",
+        "The Content-Type the exporter for output-target sends back"
+      ],
+      "correct": 3,
+      "explanation": "Each `output-target` selects an exporter, which answers with its own `Content-Type`. Chrome renders the types it can display (HTML, PDF, PNG) and saves the rest as downloads.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Output Formats and Rendering"
+    },
+    {
+      "id": "emb-m2-q7",
+      "module": "Embedding Reports",
+      "bloom": "Apply",
+      "scenario": "A host page wants a thumbnail of a report's first page in an <img> element.",
+      "prompt": "Which output-target and extra argument does it use?",
+      "options": [
+        "pageable/X-AWT-Graphics;image-type=png with accepted-page=1",
+        "table/html;page-mode=page with accepted-page=0",
+        "pageable/pdf with image-type=png and accepted-page=1",
+        "pageable/X-AWT-Graphics;image-type=png with accepted-page=0"
+      ],
+      "correct": 3,
+      "explanation": "The PNG exporter draws **one physical page**, and has to be told which: `accepted-page` counts from **0**, so the first page is `accepted-page=0`.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Output Formats and Rendering"
+    },
+    {
+      "id": "emb-m2-q8",
+      "module": "Embedding Reports",
+      "bloom": "Analyze",
+      "scenario": "A user opens a paged HTML report URL with &accepted-page=1 added. The page shows column headings and the last Classic Cars rows, ending with the total and the page number 2, but no logo or title.",
+      "prompt": "What explains what they see?",
+      "options": [
+        "accepted-page=1 asks for the report's last page, whatever its number",
+        "accepted-page=1 skips the report header and shows every one of the pages after it",
+        "accepted-page counts from 0, so 1 is the report's second physical page",
+        "The logo is missing because paged HTML never includes images"
+      ],
+      "correct": 2,
+      "explanation": "`accepted-page` selects a physical page of `page-mode=page` output, counted from 0. The report header with the logo is on page 1 (`accepted-page=0`).",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Output Formats and Rendering"
+    },
+    {
+      "id": "emb-m2-q9",
+      "module": "Embedding Reports",
+      "bloom": "Analyze",
+      "scenario": "An HTML form posts product_var, country_var and output-target to generatedContent, with target=\"frame\". The report loads in a new tab instead of the page's iframe.",
+      "prompt": "What is missing?",
+      "options": [
+        "The form needs method=\"get\" before a frame can receive the answer",
+        "The iframe has no name=\"frame\" attribute for the form's target",
+        "The server refuses a POST into a frame without a CSRF token",
+        "output-target must be in the action URL, not in the form fields"
+      ],
+      "correct": 1,
+      "explanation": "A form's `target` names a browsing context. Without an iframe whose **name** matches, the browser opens a new one, a tab. `id` is not enough.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Output Formats and Rendering"
+    },
+    {
+      "id": "emb-m2-q10",
+      "module": "Embedding Reports",
+      "bloom": "Evaluate",
+      "scenario": "A report takes a list of forty product codes, and the team does not want the codes kept in proxy logs.",
+      "prompt": "Which way of sending the parameters fits, and what does it not do?",
+      "options": [
+        "POST: no length limit and out of the logs, though the browser still sends the values",
+        "GET with the codes encoded: short enough once encoded, and hidden from the user's browser",
+        "POST from a form: it hides the values from the signed-in user, so they cannot be changed",
+        "GET in an iframe: an iframe's address is never written to proxy or server logs"
+      ],
+      "correct": 0,
+      "explanation": "POST puts the values in the request body, out of URLs and logs, and has no practical length limit. Neither GET nor POST hides values from the signed-in user, whose browser sends them.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Overview of Report URLs and Parameters"
+    },
+    {
+      "id": "emb-m2-q11",
+      "module": "Embedding Reports",
+      "bloom": "Apply",
+      "scenario": "A nightly job on the host application's server fetches the inventory report as a PDF, then the same report as CSV, signed in as a service account.",
+      "prompt": "Which curl pattern is right?",
+      "options": [
+        "curl -u account -c jar ... for the PDF, then curl -b jar ... for the CSV",
+        "curl -u account ... for both requests, so that each one signs in on its own",
+        "curl with userid and password in each URL's query string",
+        "curl -b jar ... for the PDF, then curl -u account ... for the CSV"
+      ],
+      "correct": 0,
+      "explanation": "Sign in once with Basic authentication and keep the `JSESSIONID` in a cookie jar (`-c`), then reuse it (`-b`). Each new sign-in creates a session that lasts 30 minutes by default.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Output Formats and Rendering"
+    },
+    {
+      "id": "emb-m2-q12",
+      "module": "Embedding Reports",
+      "bloom": "Understand",
+      "scenario": "After fetching files with curl -c ~/pentaho-session.txt, the workshop deletes that file.",
+      "prompt": "Why?",
+      "options": [
+        "curl refuses to write the next download while the file still exists",
+        "The file holds the Basic authentication password, written in clear text",
+        "The Pentaho Server ends the session only once the file is deleted",
+        "The saved session cookie works like a password until the session ends"
+      ],
+      "correct": 3,
+      "explanation": "The cookie jar holds the session cookie. Anyone with it is that user until the session expires, so it is deleted as soon as the job is done. The password itself was never written down.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Reports — Output Formats and Rendering"
+    },
+    {
+      "id": "emb-m3-q1",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Understand",
+      "scenario": "A portal opens a saved Analyzer view with /viewer, and a power-user page opens the same view with /editor.",
+      "prompt": "What does each user get?",
+      "options": [
+        "Viewer: a static picture of the view; editor: the same view with drill-down added",
+        "Viewer: the view and its filters panel; editor: the view exported as a PDF",
+        "Viewer: the view, little interaction; editor: field list, layout and saving",
+        "Both: the full Analyzer interface, but only the editor reads URL parameters"
+      ],
+      "correct": 2,
+      "explanation": "`/viewer` shows the view, with no field list or layout panel and no saving. `/editor` is the full Analyzer interface inside the host's frame.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed an Analyzer View"
+    },
+    {
+      "id": "emb-m3-q2",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Apply",
+      "scenario": "A saved view has a Territory filter on EMEA, with Parameter Name TERRITORY. The host page opens it with /viewer?TERRITORY=NA.",
+      "prompt": "What does the frame show?",
+      "options": [
+        "The filter reads Territory includes EMEA and NA: the URL added to it",
+        "The filter reads Territory includes NA: the URL replaced EMEA",
+        "The filter reads Territory includes EMEA: a saved filter ignores the URL",
+        "An error, because the viewer accepts parameters only on export"
+      ],
+      "correct": 1,
+      "explanation": "A filter with a **Parameter Name** is a slot the URL fills. Analyzer puts `NA` in place of the saved member before it generates the MDX.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed an Analyzer View"
+    },
+    {
+      "id": "emb-m3-q3",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Analyze",
+      "scenario": "A user adds Years to Columns in an embedded /editor frame, does not save, and the host page then reopens the view with /viewer.",
+      "prompt": "Why are the Years columns gone?",
+      "options": [
+        "The viewer cannot show a column axis, only the rows and the measures",
+        "The viewer reads the saved file, and the change was never saved",
+        "The host page's reload cleared Analyzer's cache for that cube",
+        "Years needs a Parameter Name before the viewer will show it"
+      ],
+      "correct": 1,
+      "explanation": "Both endpoints load the `.xanalyzer` file. An unsaved change lives only in that editor session, so the viewer shows the view as it was saved.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed an Analyzer View"
+    },
+    {
+      "id": "emb-m3-q4",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Apply",
+      "scenario": "A host page offers its embedded Analyzer view as a CSV with a plain link.",
+      "prompt": "Which URL does the link use?",
+      "options": [
+        "<view id>/service/export?TERRITORY=EMEA&format=CSV",
+        "<view id>/viewer?TERRITORY=EMEA&output-target=table/csv",
+        "<view id>/generatedContent?TERRITORY=EMEA&format=CSV",
+        "<view id>/editor?TERRITORY=EMEA&export=CSV"
+      ],
+      "correct": 0,
+      "explanation": "`service/export` runs the saved view again **on the server**, with the URL's parameter values, and returns it in the `format` asked for. `output-target` belongs to reports.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed an Analyzer View"
+    },
+    {
+      "id": "emb-m3-q5",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Analyze",
+      "scenario": "A user filters an embedded Analyzer view to 2004 inside the frame, then selects the host page's Export to PDF link.",
+      "prompt": "Why does the PDF not show the 2004 filter?",
+      "options": [
+        "PDF exports always drop filters and show the view's whole cube",
+        "The frame's changes reach the export only after a second click",
+        "Exports run as the admin user, who sees no filters at all",
+        "The export reads the saved view and the URL, not the frame"
+      ],
+      "correct": 3,
+      "explanation": "`service/export` loads the saved file, applies the URL's parameters and runs the query on the server. Nothing the user did in the frame reaches it.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed an Analyzer View"
+    },
+    {
+      "id": "emb-m3-q6",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Understand",
+      "scenario": "A CDE dashboard must be rendered into a host page's <div> with require([\"dash!/public/Embed/sales.wcdf\"]).",
+      "prompt": "Which dashboard setting does this need?",
+      "options": [
+        "Bootstrap, selected as the dashboard's rendering engine",
+        "A Template, chosen from the dashboard's Layout perspective",
+        "RequireJS Support, selected in the dashboard's Settings",
+        "Cache, enabled on every data source in the dashboard"
+      ],
+      "correct": 2,
+      "explanation": "A dashboard saved with **RequireJS Support** is generated as a RequireJS module, a class any page can load. Without it, it is a whole HTML page that a host can only frame.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed a CTools Dashboard"
+    },
+    {
+      "id": "emb-m3-q7",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Apply",
+      "scenario": "A host page has a drop-down of product lines and an embedded dashboard whose pie listens to productLine.",
+      "prompt": "Which call makes the pie redraw for the chosen line?",
+      "options": [
+        "dashboard.setParameter(\"productLine\", value)",
+        "dashboard.getParameterValue(\"productLine\", value)",
+        "dashboard.fireChange(\"productLine\", value)",
+        "dashboard.render(\"productLine\", value)"
+      ],
+      "correct": 2,
+      "explanation": "`fireChange` sets the value **and** updates every component with the parameter in its **Listeners**. `setParameter` only stores it; nothing redraws.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed a CTools Dashboard"
+    },
+    {
+      "id": "emb-m3-q8",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Analyze",
+      "scenario": "A host page calls fireChange(\"productLine\", \"Ships\") and the parameter changes, but the pie never redraws. The data source has a productLine parameter used in its query.",
+      "prompt": "What is the most likely gap?",
+      "options": [
+        "The host page must call render() before every fireChange",
+        "The chart does not list productLine in its Listeners",
+        "The data source must be renamed after the parameter",
+        "fireChange works only for parameters set in the URL"
+      ],
+      "correct": 1,
+      "explanation": "Three links join the host's value to the chart: the dashboard parameter, the chart's **Parameters** passing it to the query, and the chart's **Listeners**. Without the listener, nothing redraws.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed a CTools Dashboard"
+    },
+    {
+      "id": "emb-m3-q9",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Apply",
+      "scenario": "A host page on http://localhost:8000 loads cde-embed.js from the Pentaho Server, and Chrome reports that CORS blocked the dashboard's requests.",
+      "prompt": "What does the administrator change?",
+      "options": [
+        "In pentaho.xml, allow CORS for http://localhost:8000 exactly, then restart the server",
+        "In pentaho.xml, set cors-requests-allowed-domains to * so any portal can load dashboards, then restart",
+        "In each plugin's settings.xml, add the host's origin to the cross-domain list, with no restart needed",
+        "In security.properties, set requestParameterAuthenticationEnabled to true, then restart"
+      ],
+      "correct": 0,
+      "explanation": "In Pentaho 11, two lines in `pentaho-solutions/system/pentaho.xml` cover CDE, CDF and CDA. List the exact origin, never a wildcard; the server reads the file when it starts.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed a CTools Dashboard"
+    },
+    {
+      "id": "emb-m3-q10",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Understand",
+      "scenario": "With cors-requests-allowed on, the server answers the host's requests with Access-Control-Allow-Origin: http://localhost:8000 and Access-Control-Allow-Credentials: true.",
+      "prompt": "What does the credentials header allow?",
+      "options": [
+        "The host page can read the signed-in user's password from the server's response",
+        "The server accepts a user name and password in the request's query string",
+        "The dashboard's requests run as the admin user, whoever is signed in",
+        "The requests carry the Pentaho cookie, and the page may read the answers"
+      ],
+      "correct": 3,
+      "explanation": "`Access-Control-Allow-Credentials: true` lets a cross-origin request carry cookies, so the dashboard's requests run as the signed-in user, and lets the host page read the answers.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed a CTools Dashboard"
+    },
+    {
+      "id": "emb-m3-q11",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Analyze",
+      "scenario": "An embedded dashboard's chart has its HtmlObject typed in as the plain text Panel_2. The dashboard draws in CDE's preview, but in the host page the chart's panel stays empty and no error appears.",
+      "prompt": "What explains it?",
+      "options": [
+        "The host page's CSS hides any element whose id starts with Panel_",
+        "A chart in an embedded dashboard needs its own RequireJS Support setting",
+        "CDA refuses queries from a chart whose HtmlObject is typed in by hand",
+        "Embedded, the panel id gains an alias prefix, so the typed name matches nothing"
+      ],
+      "correct": 3,
+      "explanation": "An embedded dashboard prefixes every layout id with an **alias**. A panel picked from the list is a reference the renderer resolves; typed-in text looks for an element that does not exist.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed a CTools Dashboard"
+    },
+    {
+      "id": "emb-m3-q12",
+      "module": "Embedding Analyzer and Dashboards",
+      "bloom": "Evaluate",
+      "scenario": "A team proposes letting the portal's users pick any product line by calling fireChange from the browser, and limiting each customer's data by which lines the portal lists.",
+      "prompt": "What is the best judgment?",
+      "options": [
+        "Safe: fireChange runs inside the dashboard, out of reach of the browser's tools",
+        "Safe, if the dashboard is rendered into the page rather than shown in a frame",
+        "Unsafe: anyone can call fireChange; the server must limit the data",
+        "Unsafe only if CORS lists more than one origin in pentaho.xml"
+      ],
+      "correct": 2,
+      "explanation": "Values the host sets are as visible and changeable as URL parameters: anyone with the developer tools can call `fireChange`. The data's security belongs on the server.",
+      "source": "Analyst - Embedded Analytics Specialty: Embedding Analyzer and Dashboards — Embed a CTools Dashboard"
+    },
+    {
+      "id": "emb-m4-q1",
+      "module": "Sign-On and Styling",
+      "bloom": "Understand",
+      "scenario": "A user is signed in to the host application, which embeds a Pentaho report in an iframe. The report shows 401.",
+      "prompt": "Why did the host's login not carry over?",
+      "options": [
+        "The iframe stripped the host's cookie, which would otherwise have signed the user in to Pentaho",
+        "Host and Pentaho keep separate sessions; no valid Pentaho cookie was sent",
+        "The browser sends cookies only to the port that set them, so 8080 never saw the host's cookie",
+        "Pentaho accepts only Basic authentication headers, which an iframe never sends"
+      ],
+      "correct": 1,
+      "explanation": "Each application keeps its own session in its own cookie. An embedded request runs as whoever its **JSESSIONID** says; with none, it runs as nobody.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Overview of Sign-On for Embedded Content"
+    },
+    {
+      "id": "emb-m4-q2",
+      "module": "Sign-On and Styling",
+      "bloom": "Evaluate",
+      "scenario": "A company's portal signs users in with Microsoft Entra ID. They want embedded Pentaho content with no second login.",
+      "prompt": "Which approach should they take?",
+      "options": [
+        "Shared single sign-on through the same identity provider",
+        "URL parameter authentication with one shared Pentaho service account",
+        "A trusted host, with the users' office network on TrustedIpAddrs",
+        "A reverse proxy alone, which signs users in to Pentaho by itself"
+      ],
+      "correct": 0,
+      "explanation": "With the same identity provider, a user signed in to the host is signed in to Pentaho by a redirect. A reverse proxy changes where cookies go but signs no one in; the other two expose credentials or trust.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Overview of Sign-On for Embedded Content"
+    },
+    {
+      "id": "emb-m4-q3",
+      "module": "Sign-On and Styling",
+      "bloom": "Analyze",
+      "scenario": "An administrator turned on requestParameterAuthenticationEnabled for a test, and the host page masked the password as ******** on screen.",
+      "prompt": "Where did suzy's password still appear in clear text?",
+      "options": [
+        "In the request URL in the Network tab, and in Tomcat's access log",
+        "Only in the Network tab, since the server masks it in every log it writes",
+        "Nowhere: the host page masked it before the browser sent it",
+        "Only in the browser's history, since logs record the path alone"
+      ],
+      "correct": 0,
+      "explanation": "The mask was only on the page. The URL carried `userid` and `password`, so the browser's tools, history, Tomcat's `localhost_access` log, proxies and `Referer` headers all record it.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Pass Sign-On from the Host Application"
+    },
+    {
+      "id": "emb-m4-q4",
+      "module": "Sign-On and Styling",
+      "bloom": "Evaluate",
+      "scenario": "A vendor's embedding guide says to set requestParameterAuthenticationEnabled=true and put the password in each report URL, over HTTPS.",
+      "prompt": "What is the right response?",
+      "options": [
+        "Accept: with HTTPS the URL and its password are encrypted end to end",
+        "Accept, if the password is changed every time the server restarts",
+        "Refuse only if the host and Pentaho run on different sites",
+        "Refuse: HTTPS guards the wire, not the page, logs or history"
+      ],
+      "correct": 3,
+      "explanation": "HTTPS encrypts the request in transit, not the page that writes the URL, the access logs, the browser history or the `Referer` header. Leave the setting **false** and use single sign-on.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Pass Sign-On from the Host Application"
+    },
+    {
+      "id": "emb-m4-q5",
+      "module": "Sign-On and Styling",
+      "bloom": "Apply",
+      "scenario": "In the lab, one curl to api/session/userName?_TRUST_USER_=suzy answers 401, and another to ServiceActionService?_TRUST_USER_=suzy answers 200 and sets a cookie.",
+      "prompt": "What explains the difference?",
+      "options": [
+        "The /api endpoints need the trusted user name in upper case, as SUZY",
+        "Only the second request came from an address on TrustedIpAddrs",
+        "The Proxy Trusting Filter covers ServiceActionService but not /api/*",
+        "The first request needs a CSRF token before the filter will act"
+      ],
+      "correct": 2,
+      "explanation": "The filter applies to the URL patterns listed in `web.xml` (`/ServiceActionService` among them, `/api/*` not). From a trusted address it signs the request in as the named user, and the session cookie then works everywhere.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Pass Sign-On from the Host Application"
+    },
+    {
+      "id": "emb-m4-q6",
+      "module": "Sign-On and Styling",
+      "bloom": "Evaluate",
+      "scenario": "An administrator wants to add the 10.20.0.0/16 office network, where users' laptops sit, to TrustedIpAddrs so the portal works for everyone.",
+      "prompt": "What is the best judgment?",
+      "options": [
+        "Accept: the filter still asks each laptop for the user's Pentaho password",
+        "Reject: anyone there could name any user, with no password",
+        "Accept, if the portal sends _TRUST_USER_ only in POST requests",
+        "Reject only because the filter accepts IPv6 addresses alone"
+      ],
+      "correct": 1,
+      "explanation": "The filter trusts addresses, not people. List only the host application's servers; never a network that users' browsers are on.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Pass Sign-On from the Host Application"
+    },
+    {
+      "id": "emb-m4-q7",
+      "module": "Sign-On and Styling",
+      "bloom": "Understand",
+      "scenario": "A host on portal.example.com embeds Pentaho from analytics.example.net, and Chrome stops sending the Pentaho cookie with the framed requests.",
+      "prompt": "Which change keeps the cookie first-party?",
+      "options": [
+        "Turn on URL parameter authentication so the iframe needs no cookie",
+        "Serve both as one site through a reverse proxy",
+        "Add portal.example.com to cors-requests-allowed-domains in pentaho.xml",
+        "Add the host's address to TrustedIpAddrs on the Pentaho Server"
+      ],
+      "correct": 1,
+      "explanation": "Two domains make Pentaho's cookie a **third-party** cookie, which browsers block or restrict. A reverse proxy puts both under one site, so the cookie is first-party again.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Overview of Sign-On for Embedded Content"
+    },
+    {
+      "id": "emb-m4-q8",
+      "module": "Sign-On and Styling",
+      "bloom": "Apply",
+      "scenario": "A security review asks how the lab's Pentaho Server 11, as installed, guards against being framed by a hostile page.",
+      "prompt": "What is the accurate answer?",
+      "options": [
+        "It sends no framing header; a proxy in front must add frame-ancestors",
+        "It sends X-Frame-Options: DENY, so the host must be added to its allow list in pentaho.xml",
+        "It sends frame-ancestors 'self', so only the User Console can frame Pentaho pages",
+        "It refuses every framed request without a CSRF token from /api/csrf/token"
+      ],
+      "correct": 0,
+      "explanation": "As installed it sends neither `X-Frame-Options` nor `frame-ancestors`, so any page can frame it. The allowed framers are set where the header is added: the reverse proxy or web server in front of Pentaho.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Overview of Sign-On for Embedded Content"
+    },
+    {
+      "id": "emb-m4-q9",
+      "module": "Sign-On and Styling",
+      "bloom": "Analyze",
+      "scenario": "A host stylesheet sets .card iframe body { font-family: Georgia; }, and in the console document.querySelector(\"iframe\").contentDocument prints null.",
+      "prompt": "What do these show?",
+      "options": [
+        "The iframe has not loaded yet; the rule applies once its document arrives",
+        "The selector is wrong: a body inside an iframe needs the :scope prefix",
+        "Pentaho blocks host CSS with a header that a proxy can remove",
+        "The framed page is another origin's: the host can't read or style it"
+      ],
+      "correct": 3,
+      "explanation": "The same-origin policy seals a document from another origin, so `contentDocument` is null and no host rule applies inside. The host controls only the frame: its size, border and position.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Style Embedded Content to Match"
+    },
+    {
+      "id": "emb-m4-q10",
+      "module": "Sign-On and Styling",
+      "bloom": "Apply",
+      "scenario": "A host page renders the Embed Sales dashboard and must hide its template header, whose id is embed-sales_alias1_Header today.",
+      "prompt": "Which selector keeps working if the page ever renders a second copy?",
+      "options": [
+        "#embed-sales_alias1_Header",
+        "[id^=\"embed-sales_alias1_\"]",
+        "[id$=\"_Header\"]",
+        "#Header"
+      ],
+      "correct": 2,
+      "explanation": "`[id$=\"_Header\"]` matches any id **ending** with the part you named in CDE, so it survives the alias the renderer adds (`alias1`, `alias2`).",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Style Embedded Content to Match"
+    },
+    {
+      "id": "emb-m4-q11",
+      "module": "Sign-On and Styling",
+      "bloom": "Analyze",
+      "scenario": "A host rule sets the dashboard chart's label font, but the labels keep CCC's font until the rule gets !important.",
+      "prompt": "Why was !important needed?",
+      "options": [
+        "The dashboard's stylesheet loads last, and the last rule always wins",
+        "SVG text ignores every CSS property that is not marked !important",
+        "CCC sets the font inline, which beats rules lacking !important",
+        "The webfont answered 401, and !important replaces a failed font"
+      ],
+      "correct": 2,
+      "explanation": "CCC writes `style=\"font: ...\"` on each label. An inline style beats any stylesheet rule that is not `!important`.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Style Embedded Content to Match"
+    },
+    {
+      "id": "emb-m4-q12",
+      "module": "Sign-On and Styling",
+      "bloom": "Evaluate",
+      "scenario": "A designer wants the pie's four territories in the portal's brand colours, the first territory always the darkest.",
+      "prompt": "Where should the colours be set, and why?",
+      "options": [
+        "In host CSS on the SVG paths, which keeps the chart free of brand settings",
+        "In the chart's colors property, which keeps each colour tied to its series",
+        "In the dashboard's template, which recolours every chart on the page",
+        "In portal.css with !important, which overrides CCC's colour list"
+      ],
+      "correct": 1,
+      "explanation": "CCC sets each mark's fill from its colour list, so the first series always gets the first colour. A CSS rule would match SVG elements by their order, which the next CCC version can change.",
+      "source": "Analyst - Embedded Analytics Specialty: Sign-On and Styling — Style Embedded Content to Match"
+    }
+  ]
+}

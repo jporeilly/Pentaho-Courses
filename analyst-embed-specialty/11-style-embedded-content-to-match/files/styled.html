@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  styled.html - the Steel Wheels Portal with all three kinds of embedded
+  content on one page: the inventory report and the Analyzer view in
+  iframes, and the CDE dashboard rendered into the page itself.
+  Its look comes from portal.css beside it; this workshop writes that file.
+  Serve this folder with serve.py and open http://localhost:8000/styled.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Steel Wheels Portal</title>
+  <script src="http://localhost:8080/pentaho/plugin/pentaho-cdf-dd/api/renderer/cde-embed.js"></script>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <header class="portal-header">
+    <span class="portal-brand">Steel Wheels</span>
+    <nav><a href="#">Orders</a> <a href="#" class="active">Analytics</a> <a href="#">Account</a></nav>
+  </header>
+
+  <main class="portal-grid">
+    <section class="card card-wide">
+      <h2>Sales by territory</h2>
+      <div id="salesDash" class="embed-dashboard"></div>
+    </section>
+
+    <section class="card">
+      <h2>Sales by product line</h2>
+      <iframe class="embed-frame" title="Sales by product line"
+        src="http://localhost:8080/pentaho/api/repos/%3Apublic%3AEmbed%3Asales-by-line.xanalyzer/viewer?TERRITORY=EMEA"></iframe>
+    </section>
+
+    <section class="card">
+      <h2>Inventory</h2>
+      <iframe class="embed-frame" title="Inventory report"
+        src="http://localhost:8080/pentaho/api/repos/%3Apublic%3AEmbed%3Aembed-inventory.prpt/generatedContent?product_var=Classic+Cars&amp;country_var=Australia&amp;output-target=table%2Fhtml%3Bpage-mode%3Dstream"></iframe>
+    </section>
+  </main>
+
+  <footer class="portal-footer">Steel Wheels, Inc. - analytics by Pentaho</footer>
+
+  <script>
+    require(["dash!/public/Embed/embed-sales.wcdf"], function (SalesDash) {
+      new SalesDash("salesDash").render();
+    });
+  </script>
+</body>
+</html>

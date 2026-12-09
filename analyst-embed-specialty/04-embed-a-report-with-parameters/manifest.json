@@ -1,0 +1,10 @@
+{
+  "title": "Embed a Report with Parameters",
+  "description": "Publish a parameterized report and embed it in a host page whose own pickers set its parameters.",
+  "order": 4,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 35,
+  "hasVideo": false,
+  "checks": []
+}

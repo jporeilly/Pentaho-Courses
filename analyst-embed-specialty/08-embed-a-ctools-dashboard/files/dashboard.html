@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  dashboard.html (starter) - a host page that renders a CDE dashboard
+  inside its own page, with no iframe, and drives it from a host picker.
+
+  The dashboard is /public/Embed/embed-sales.wcdf, built in this workshop
+  with RequireJS Support selected. cde-embed.js, loaded from the Pentaho
+  Server, configures RequireJS; the dash! loader returns the dashboard as
+  a class; the page renders an instance into #salesDash and sets its
+  productLine parameter with fireChange.
+  It needs CORS on the server for http://localhost:8000 (see the workshop).
+  Serve this folder with serve.py and open http://localhost:8000/dashboard.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Steel Wheels Portal - Dashboard</title>
+  <!-- TODO (part 4): load cde-embed.js from the Pentaho Server here. -->
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f4; color: #1b1b1b; }
+    header { background: #2e7d32; color: #fff; padding: 12px 24px; font-size: 20px; }
+    main { padding: 16px 24px; }
+    label { display: inline-flex; flex-direction: column; font-size: 13px; gap: 4px; margin-bottom: 12px; }
+    #salesDash { background: #fff; border: 1px solid #c8d3c8; min-height: 420px; }
+    #status { font-size: 12px; color: #555; }
+  </style>
+</head>
+<body>
+  <header>Steel Wheels Portal - Sales by Territory</header>
+  <main>
+    <label>Product line
+      <select id="productLine">
+        <option>Classic Cars</option>
+        <option>Motorcycles</option>
+        <option>Planes</option>
+        <option>Ships</option>
+        <option>Trains</option>
+        <option>Trucks and Buses</option>
+        <option>Vintage Cars</option>
+      </select>
+    </label>
+    <p id="status">Loading the dashboard...</p>
+    <div id="salesDash"></div>
+  </main>
+
+  <script>
+    // TODO (part 4): require the dashboard with the dash! loader, render it
+    // into #salesDash, and (part 5) send the picker's value to productLine.
+  </script>
+</body>
+</html>

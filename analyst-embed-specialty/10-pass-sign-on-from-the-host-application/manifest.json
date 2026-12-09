@@ -1,0 +1,10 @@
+{
+  "title": "Pass Sign-On from the Host Application",
+  "description": "Try each sign-on approach on a host page, URL parameter authentication included and then removed, and write the decision.",
+  "order": 10,
+  "kind": "workshop",
+  "stepCount": 5,
+  "estimatedMinutes": 45,
+  "hasVideo": false,
+  "checks": []
+}

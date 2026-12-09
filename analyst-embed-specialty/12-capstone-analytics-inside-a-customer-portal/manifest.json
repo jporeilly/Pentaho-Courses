@@ -1,0 +1,58 @@
+{
+  "title": "Capstone: Analytics Inside a Customer Portal",
+  "description": "Capstone: a dealer portal with an embedded report and PDF, an Analyzer view, and a dashboard driven by the portal, signed in safely and styled to match.",
+  "order": 12,
+  "kind": "workshop",
+  "stepCount": 13,
+  "estimatedMinutes": 120,
+  "hasVideo": false,
+  "checks": [
+    {
+      "id": "dashboard-in-page",
+      "kind": "file-contains",
+      "label": "Your portal, index.html, renders the embed-sales dashboard",
+      "path": "~/Workshop-EMB-Specialty/capstone/solution/index.html",
+      "text": "embed-sales.wcdf"
+    },
+    {
+      "id": "analyzer-viewer",
+      "kind": "file-contains",
+      "label": "index.html embeds sales-by-line in Analyzer's viewer",
+      "path": "~/Workshop-EMB-Specialty/capstone/solution/index.html",
+      "text": "viewer"
+    },
+    {
+      "id": "report-output",
+      "kind": "file-contains",
+      "label": "index.html runs the inventory report by generatedContent",
+      "path": "~/Workshop-EMB-Specialty/capstone/solution/index.html",
+      "text": "generatedContent"
+    },
+    {
+      "id": "report-pdf",
+      "kind": "file-contains",
+      "label": "index.html links the report as a PDF",
+      "path": "~/Workshop-EMB-Specialty/capstone/solution/index.html",
+      "text": "pageable/pdf"
+    },
+    {
+      "id": "picker-drives-dashboard",
+      "kind": "file-contains",
+      "label": "index.html drives the dashboard from the portal's picker",
+      "path": "~/Workshop-EMB-Specialty/capstone/solution/index.html",
+      "text": "fireChange"
+    },
+    {
+      "id": "decisions",
+      "kind": "file-exists",
+      "label": "Your decision record, decisions.md",
+      "path": "~/Workshop-EMB-Specialty/capstone/solution/decisions.md"
+    },
+    {
+      "id": "screenshot",
+      "kind": "file-exists",
+      "label": "A screenshot of the finished portal, portal.png",
+      "path": "~/Workshop-EMB-Specialty/capstone/solution/portal.png"
+    }
+  ]
+}
