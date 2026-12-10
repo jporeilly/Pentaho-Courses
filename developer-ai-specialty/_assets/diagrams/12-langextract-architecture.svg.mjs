@@ -1,6 +1,6 @@
 // LangExtract Overview: the architecture figure of 12-langextract/guide.md.
 // The layout and its facts are langextract-architecture.svg.mjs's; this
-// script draws it with the module's model, qwen2.5:7b (see
+// script draws it with the module's model, gemma4:12b (see
 // 12-langextract-model.mjs), as 12-langextract-architecture.svg and
 // ../images/12-langextract-architecture.png.
 //

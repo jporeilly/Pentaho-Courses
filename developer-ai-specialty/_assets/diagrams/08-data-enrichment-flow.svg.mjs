@@ -12,7 +12,7 @@
 //     result llm_json), json-enrich (JSON input: city, state, country,
 //     industry, industry_basis, employee_range), sv-results, txt-results
 //     (customers_enriched.csv).
-//   - Ollama ${MODEL_NAME} llama3.2:3b on ${OLLAMA_URL}/api/chat.
+//   - Ollama ${MODEL_NAME} gemma4:12b on ${OLLAMA_URL}/api/chat.
 //
 // Run from this folder:   node 08-data-enrichment-flow.svg.mjs
 import { ktrFlow } from './ktr-flow.mjs';
@@ -32,7 +32,7 @@ const { d } = ktrFlow({
     { at: 0, link: 'in', role: 'source', iconName: 'file-text', title: 'data_enrichment_customers.csv', lines: ['ten customers, 1001 to 1010, with no city,', 'state, country, industry or company size'] },
     { at: 1, link: 'sets', role: 'result', iconName: 'layers', title: 'The template, filled from parameters', lines: ['${INDUSTRY_LIST} and ${EMPLOYEE_RANGES}', 'replaced once, the same on every row'] },
     { at: 2, link: 'sets', role: 'result', iconName: 'layers', title: 'customer_message', lines: ['the task, then the record\'s values as', 'labeled lines: Company, Email, Phone ...'] },
-    { at: 3, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, llama3.2:3b', lines: ['POST ${OLLAMA_URL}/api/chat,', 'one request per customer'] },
+    { at: 3, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, gemma4:12b', lines: ['POST ${OLLAMA_URL}/api/chat,', 'one request per customer'] },
     { at: 4, link: 'sets', role: 'result', iconName: 'table-2', title: 'Fields from llm_json', lines: ['city, state, country, industry,', 'industry_basis, employee_range'] },
     { at: 6, link: 'out', role: 'write', iconName: 'file-output', title: 'customers_enriched.csv', lines: ['one row per customer, with', 'the six new fields'] },
   ],

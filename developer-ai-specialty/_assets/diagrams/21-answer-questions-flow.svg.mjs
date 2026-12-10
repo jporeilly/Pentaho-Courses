@@ -13,7 +13,7 @@
 //     const-instruction (Add constants: run_instruction: answer from the
 //     context only, say when it does not hold the answer, cite the sources,
 //     answer in JSON), ai-answer (AI Chat, message prompt, ${MODEL_NAME}
-//     llama3.2:3b, numCtx 4096, result llm_json), json-answer (answer,
+//     gemma4:12b, numCtx 4096, result llm_json), json-answer (answer,
 //     cited_sources from $.sources, found), sv-answers, txt-answers
 //     (answers.csv).
 //
@@ -39,7 +39,7 @@ const { d } = ktrFlow({
     { at: 2, link: 'call', role: 'store', iconName: 'database', title: 'kb_chunks in pgvector, localhost:5433', lines: ['the ${TOP_K} (4) closest chunks with', 'a score of at least ${MIN_SCORE} (0.75)'] },
     { at: 3, link: 'sets', role: 'result', iconName: 'layers', title: 'prompt', lines: ['Context: numbered passages, each with', 'its source file name; then Question:'] },
     { at: 4, link: 'sets', role: 'result', iconName: 'scroll-text', title: 'run_instruction', lines: ['answer from the context only, say when it', 'cannot, cite the sources, answer in JSON'] },
-    { at: 5, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, llama3.2:3b', lines: ['POST ${OLLAMA_URL}/api/chat,', 'numCtx 4096 for four passages'] },
+    { at: 5, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, gemma4:12b', lines: ['POST ${OLLAMA_URL}/api/chat,', 'numCtx 4096 for four passages'] },
     { at: 6, link: 'sets', role: 'result', iconName: 'table-2', title: 'Fields from llm_json', lines: ['answer, cited_sources, found'] },
     { at: 8, link: 'out', role: 'write', iconName: 'file-output', title: 'answers.csv', lines: ['one row per question: what was', 'retrieved, the answer and its sources'] },
   ],

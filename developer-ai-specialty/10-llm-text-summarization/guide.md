@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Data Quality](../07-llm-data-quality/guide.md): the AI Chat, run instruction and JSON input pattern this workshop reuses
-> * Ollama running on `http://localhost:11434` with `llama3.2:3b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 45 minutes
 
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/10-map-reduce-flow.png" alt="long_document_summary.ktr. Map, down the left: gr-document, doc-read reads annual_report_2024.docx, seg-chunks makes 800-token chunks with an 80-token overlap, sv-chunks, const-map, and ai-map in 2 copies summarizes each chunk into chunk_summary. Reduce, up the right: sort-chunks puts the parts back in index order, grp-concat joins them into part_summaries, const-reduce, ai-reduce summarizes them, sv-summary, and txt-summary writes long_document_summary.csv. Both AI Chat steps use llama3.2:3b" width="800">
+<img src="../_assets/images/10-map-reduce-flow.png" alt="long_document_summary.ktr. Map, down the left: gr-document, doc-read reads annual_report_2024.docx, seg-chunks makes 800-token chunks with an 80-token overlap, sv-chunks, const-map, and ai-map in 2 copies summarizes each chunk into chunk_summary. Reduce, up the right: sort-chunks puts the parts back in index order, grp-concat joins them into part_summaries, const-reduce, ai-reduce summarizes them, sv-summary, and txt-summary writes long_document_summary.csv. Both AI Chat steps use gemma4:12b" width="800">
 <figcaption>The second transformation, long_document_summary.ktr: the map half down the left, the reduce half up the right</figcaption>
 </figure>
 </div>
@@ -115,7 +115,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
+| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `STEP_COPIES` | `2` | Parallel copies of ai-summary |
 
@@ -148,6 +148,13 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > The instruction spells out the four parts and their JSON shape. **AI Chat** sends each document's `full_text` with it, and **JSON input** splits the answer into four fields.
 
+<div align="center">
+<figure>
+<img src="../_assets/images/10-summarization-flow.png" alt="text_summarization.ktr, top to bottom: csvi-documents reads text_summarization_documents.csv (ten documents), const-instruction adds run_instruction, ai-summary (two copies) sends full_text to Ollama, gemma4:12b, and keeps the answer in llm_json, json-summary splits it into summary, bullet_points, key_takeaways and action_items, with a red error hop to txt-bad-answers (bad_answers.csv) for an answer it cannot parse, sv-results keeps the document and its summary fields, and txt-results writes summaries.csv" width="800">
+<figcaption>The transformation this part builds, text_summarization.ktr, with its error hop</figcaption>
+</figure>
+</div>
+
 1. On the **Design** tab, open the **Transform** folder and drag **Add constants** onto the canvas. Create a hop from **csvi-documents** to it: hold `Shift` and drag from one step to the other.
 2. Double-click **Add constants** and set **Step name** to `const-instruction`. Add one row: **Name** `run_instruction`, **Type** `String`, with this text in **Value**:
 
@@ -156,6 +163,7 @@ You summarize one business document for a busy manager. Use only facts that are 
 Answer with one JSON object and nothing else, in exactly this shape:
 {"summary": "two or three sentences", "bullet_points": ["up to five key facts, with their figures"], "key_takeaways": ["up to three conclusions"], "action_items": ["each action the document asks for, with its owner and date when the document gives them"]}
 Use an empty list when the document has no action items.
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 3. Select **OK**.
@@ -170,6 +178,7 @@ Use an empty list when the document has no action items.
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `8192` |
+| `think` | `false` |
 | `timeout` | `300` |
 
 9. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `llm_json`, and keep **Stop on error** selected.
@@ -234,7 +243,7 @@ Use an empty list when the document has no action items.
 > A small model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other documents carry on.
 
 1. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, below **json-summary**.
-2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`. Select **OK**.
+2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. Select **OK**.
 3. Create a hop from **json-summary** to **txt-bad-answers**, and select **Error handling of step** in the menu that opens. The hop is drawn red, with a red error icon.
 4. Right-click **json-summary** and select **Error Handling...**. In **Step error handling settings**, enter these settings, then select **OK**:
 
@@ -272,11 +281,13 @@ Use an empty list when the document has no action items.
 7. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 8. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: **csvi-documents** shows 10 under **Written**, and the two copies of **ai-summary** read 10 rows between them, 5 each. **json-summary** reads 10, and **txt-results** and **txt-bad-answers** together write 10. In the measured run **json-summary** showed 1 under **Errors**: the answer for document 6, the press release, stopped after its `key_takeaways` list without closing the JSON object, so it went down the error hop to `bad_answers.csv`, and the other 9 were written. Your run may catch a different document, or none. On a machine with a GPU the ten calls take about 35 seconds; a long document takes a minute or more on a CPU-only machine.
+> **Success:** Checkpoint: **csvi-documents** shows 10 under **Written**, and the two copies of **ai-summary** read 10 rows between them, 5 each. **json-summary** reads 10, and **txt-results** and **txt-bad-answers** together write 10: in the measured run **json-summary** showed 0 under **Errors** and all 10 went to **txt-results**. Your run may send a document down the error hop. On a machine with a GPU the ten calls take about two minutes; a long document takes a minute or more on a CPU-only machine.
+>
+> With the earlier course model, `llama3.2:3b`, **json-summary** showed 1 under **Errors**: the answer for document 6, the press release, ended after its last list without the closing `}` of the JSON object, so it went down the error hop to `bad_answers.csv`. `gemma4:12b` closed all ten answers, and took about three times as long: it is four times the size.
 
 9. Open `summaries.csv` in `C:\Workshop-AI-Specialty\04-llm-integration\10-llm-text-summarization`.
 
-> **Success:** Checkpoint: its first line is `document_id,document_type,title,summary,bullet_points,key_takeaways,action_items`, followed by one row per answer that parsed: 9 in the measured run. For the meeting notes, `action_items` lists the owners and dates the notes give, for example `Michael Chen: Finalize API documentation by March 1st`; for a document that asks nothing of anyone, such as the legal contract, it can be `[]`. The wording is the model's and will differ. `bad_answers.csv` is there too: its first line is `document_id,llm_json,err_desc`, followed by one row per answer that did not parse, with the model's whole answer in `llm_json` and the parser's message, such as `Unexpected End Of File`, in `err_desc`. When every answer parsed, the file is empty, without even a header line.
+> **Success:** Checkpoint: its first line is `document_id,document_type,title,summary,bullet_points,key_takeaways,action_items`, followed by one row per answer that parsed: 10 in the measured run. For the meeting notes, `action_items` lists the owners and dates the notes give, for example `Finalize API documentation (Michael, March 1st)`; for a document that asks nothing of anyone, such as the annual report, it can be `[]`. The wording is the model's and will differ. `bad_answers.csv` is there too, but empty, without even a header line, when every answer parsed, as in the measured run. When an answer does not parse, its first line is `document_id,llm_json,err_desc`, followed by one row per such answer, with the model's whole answer in `llm_json` and the parser's message in `err_desc`, which starts `Error parsing string` and repeats the text it could not parse.
 
 ### 6. A Document Too Long
 
@@ -295,7 +306,7 @@ Use an empty list when the document has no action items.
 | Map | **AI Chat** | Each chunk gets its own three-to-five-sentence summary |
 | Order | **Sort rows** | The parallel copies return chunks out of order; sorting by the chunk number puts them back |
 | Join | **Group by** | The chunk summaries become one field, in order, separated by ` \| ` |
-| Reduce | **AI Chat** | The joined summaries, a few hundred tokens, get one executive summary |
+| Reduce | **AI Chat** | The joined summaries, about a thousand tokens, get one executive summary |
 
 **Why chunks overlap:** a chunk can end in the middle of a sentence or a table. An overlap of 80 tokens repeats the end of each chunk at the start of the next, so no fact is cut in half without either chunk seeing all of it.
 
@@ -314,7 +325,7 @@ Use an empty list when the document has no action items.
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
+| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `STEP_COPIES` | `2` | Parallel copies of ai-map |
 
@@ -323,7 +334,7 @@ Use an empty list when the document has no action items.
 5. Double-click **Generate Rows** and set **Step name** to `gr-document`. Set **Limit** to `1`, and fill the **Fields** grid with one row: **Name** `doc_name`, **Type** `String`, **Value** `annual_report_2024.docx`. Select **OK**.
 6. On the **Design** tab, open the **Input** folder and drag **Read Unstructured Document** onto the canvas. Create a hop from **gr-document** to it.
 7. Double-click **Read Unstructured Document** and set **Step name** to `doc-read`.
-8. Under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/annual_report_2024.docx`. Keep **File encoding** `UTF-8` and **File password** empty.
+8. Under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/annual_report_2024.docx`. Keep **File encoding** `UTF-8` and **File password** empty. The pictures show the solution's `${Internal.Entry.Current.Directory}/../annual_report_2024.docx`: the solution sits in `solution\`, one folder down, and reads one folder up.
 9. Under **Target**, set **Result Field name** to `doc_text`.
 <div align="center">
 <figure>
@@ -333,6 +344,14 @@ Use an empty list when the document has no action items.
 </div>
 
 10. Select **OK**, and save the transformation (`Ctrl+S`).
+
+> **Under the hood:**
+>
+> #### Apache Tika read the Word file into one text field, once per incoming row
+>
+> **Read Unstructured Document** runs Apache Tika's auto-detecting parser: it detects that the file is a Word document and writes its text, headings and tables included, into `doc_text`, without the formatting. The step does this once for each row it receives, which is why it needs **gr-document** even in **File** mode. In the measured run it read the one row and wrote one row with the whole report in `doc_text`, in about 2.5 seconds.
+>
+> **Why it matters:** the same step reads PDF, DOC, PPT, PPTX and plain text the same way, so the rest of the transformation never depends on the document's format.
 
 ### 8. Split into Chunks
 
@@ -391,7 +410,7 @@ Write three to five sentences in plain text, with no heading and no list. Keep e
 3. Select **OK**.
 4. On the **Design** tab, open the **AI** folder and drag **AI Chat** onto the canvas. Create a hop from **const-map** to it.
 5. Double-click **AI Chat** and set **Step name** to `ai-map`.
-6. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `chunk` and **Run instruction for LLM Field name** to `run_instruction`.
+6. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `chunk` and **Run instruction for LLM Field name** to `run_instruction`. Keep **Attach Document(s)** cleared.
 7. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${MODEL_NAME}`, and fill the **Model Configuration** grid, deleting any other row:
 
 | Parameter | Value |
@@ -399,6 +418,7 @@ Write three to five sentences in plain text, with no heading and no list. Keep e
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `4096` |
+| `think` | `false` |
 | `timeout` | `180` |
 
 8. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `chunk_summary`, and keep **Stop on error** selected.
@@ -451,7 +471,7 @@ Write three to five sentences in plain text, with no heading and no list. Keep e
 | Name | Subject | Type | Value |
 | --- | --- | --- | --- |
 | `part_summaries` | `chunk_summary` | Concatenate strings separated by | ` \| ` |
-| `chunk_count` | `index` | Number of rows (without field argument) | |
+| `chunk_count` | `index` | Number of Values (N) | |
 
 The separator is a space, a vertical bar and a space.
 
@@ -461,7 +481,7 @@ The separator is a space, a vertical bar and a space.
 >
 > #### Sort rows waited for every chunk, so the join is in document order
 >
-> The two copies of **ai-map** finish chunks at different speeds, so chunk 3 can reach the next step before chunk 2. **Sort rows** holds every row until the last chunk arrives, then passes them on by `index`. **Group by** then makes one row for the document, with every `chunk_summary` joined in that order and the number of chunks. This sort-and-join was checked by running it on three hand-written summaries sent in the order 2, 0, 1: the result was `Part one. | Part two. | Part three.` with a `chunk_count` of `3`.
+> The two copies of **ai-map** finish chunks at different speeds, so chunk 3 can reach the next step before chunk 2. **Sort rows** holds every row until the last chunk arrives, then passes them on by `index`. **Group by** then makes one row for the document, with every `chunk_summary` joined in that order and the number of chunks. In the measured run the two copies of **ai-map** finished 5 and 4 chunks, **sort-chunks** passed on all 9 once the last one arrived, and **grp-concat** wrote 1 row with a `chunk_count` of `9`.
 >
 > **Why it matters:** the reduce call reads the parts in the order the report tells them, so a figure in the outlook is not mistaken for last year's.
 
@@ -477,6 +497,8 @@ Use only facts from the summaries, and keep each figure exactly as they give it.
 9. Select **OK**.
 10. Drag **AI Chat** from the **AI** folder onto the canvas and create a hop from **const-reduce** to it.
 11. Double-click it and set **Step name** to `ai-reduce`. On the **Message** tab, select **Stream**, and set **Message Field name** to `part_summaries` and **Run instruction for LLM Field name** to `reduce_instruction`.
+12. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${MODEL_NAME}`, and fill the **Model Configuration** grid: `endpoint` `${OLLAMA_URL}`, `temperature` `0`, `numCtx` `4096`, `think` `false`, `timeout` `300`.
+13. On the **Response** tab, keep **Response format** `text` and set **Result Field name** to `report_summary`. Select **OK**. Keep it at one copy: there is only one row.
 
 <div align="center">
 <figure>
@@ -506,8 +528,6 @@ Use only facts from the summaries, and keep each figure exactly as they give it.
 </figure>
 </div>
 
-12. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${MODEL_NAME}`, and fill the **Model Configuration** grid: `endpoint` `${OLLAMA_URL}`, `temperature` `0`, `numCtx` `4096`, `timeout` `300`.
-13. On the **Response** tab, keep **Response format** `text` and set **Result Field name** to `report_summary`. Select **OK**. Keep it at one copy: there is only one row.
 14. Drag **Select values** onto the canvas and create a hop from **ai-reduce** to it. Double-click it, set **Step name** to `sv-summary`, and list `doc_name`, `chunk_count`, `report_summary` and `part_summaries`. Select **OK**.
 15. Drag **Text file output** onto the canvas and create a hop from **sv-summary** to it. Double-click it and set **Step name** to `txt-summary`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/long_document_summary` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab set **Encoding** to `UTF-8`, and on the **Fields** tab select **Get Fields**, then **Minimal width**. Select **OK**.
 16. Save the transformation (`Ctrl+S`).
@@ -523,7 +543,7 @@ Use only facts from the summaries, and keep each figure exactly as they give it.
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: every step finishes without errors. **gr-document** and **doc-read** write 1 row; **seg-chunks** reads 1 and writes 9, one row per chunk; the two copies of **ai-map** read the 9 between them (5 and 4); **grp-concat** reads 9 and writes 1, and **ai-reduce** and **txt-summary** write 1. On a machine with a GPU the run takes about 25 seconds.
+> **Success:** Checkpoint: every step finishes without errors. **gr-document** and **doc-read** write 1 row; **seg-chunks** reads 1 and writes 9, one row per chunk; the two copies of **ai-map** read the 9 between them (5 and 4); **grp-concat** reads 9 and writes 1, and **ai-reduce** and **txt-summary** write 1. On a machine with a GPU the run takes about 70 seconds, most of it the nine map calls; with the earlier course model, `llama3.2:3b`, a quarter of the size, it took about 40.
 
 3. Select **seg-chunks** on the canvas and open the **Preview data** tab.
 
@@ -531,7 +551,7 @@ Use only facts from the summaries, and keep each figure exactly as they give it.
 
 4. Open `long_document_summary.csv` in `C:\Workshop-AI-Specialty\04-llm-integration\10-llm-text-summarization`.
 
-> **Success:** Checkpoint: its first line is `doc_name,chunk_count,report_summary,part_summaries`, followed by one row: `annual_report_2024.docx` with a `chunk_count` of `9`. `report_summary` is one paragraph and up to five `- ` lines, with the report's own figures, such as revenue of `$899.0 million`, up 8.9% from `$825.5 million`; `part_summaries` holds the chunk summaries the reduce call read. The wording will differ from run to run.
+> **Success:** Checkpoint: its first line is `doc_name,chunk_count,report_summary,part_summaries`, followed by one row: `annual_report_2024.docx` with a `chunk_count` of `9`. `report_summary` is one paragraph and up to five `- ` lines, with the report's own figures, such as `Revenue of $899.0 million` and a dividend of `$0.84 per share`; `part_summaries` holds the chunk summaries the reduce call read. The wording will differ from run to run.
 
 5. Check two figures of `report_summary` against the report itself. A figure the report does not contain came from the model, not the document.
 

@@ -69,14 +69,14 @@ A client connects, lists what the server offers, and calls a tool or reads a res
 | --- | --- | --- |
 | Who chooses the tool | You, in the step: the same tool for every row, or a tool name from a field | The model, for each row, from the tools' descriptions |
 | Arguments | A JSON template with `{{field}}` placeholders, or a JSON object from a field | Built by the model from the message |
-| LLM involved | No | Yes: a model with tool-calling support, such as `qwen2.5:7b` on Ollama |
+| LLM involved | No | Yes: a model with tool-calling support, such as the course model, `gemma4:12b`, on Ollama |
 | Operations | **List tools** (one row per tool), **Call tool**, **Read resource** | Offers the tools; the step makes the calls the model asks for, then the model answers |
 | Output | `tool_result` and `tool_error`, or `tool_name`, `tool_description` and `tool_schema` | The model's answer, and optionally a **Tool calls field** with every call made |
 | Use it when | You know which tool to call: lookups, enrichment, automation | The input is free text and the right tool depends on what it asks |
 
 <div align="center">
 <figure>
-<img src="../_assets/images/22-mcp-two-ways.png" alt="Two panels over one MCP server. Left, MCP Client step: a row with order_id goes to Call tool lookup_order with an arguments template, the same call for every row, giving tool_result and tool_error, no LLM. Right, AI Chat step, Tools tab: a row with customer_question goes to AI Chat, which talks to Ollama (qwen2.5:7b) and makes the calls the model asks for, giving answer and tool_calls. Both call the server through the connection retail-tools" width="800">
+<img src="../_assets/images/22-mcp-two-ways.png" alt="Two panels over one MCP server. Left, MCP Client step: a row with order_id goes to Call tool lookup_order with an arguments template, the same call for every row, giving tool_result and tool_error, no LLM. Right, AI Chat step, Tools tab: a row with customer_question goes to AI Chat, which talks to Ollama (gemma4:12b) and makes the calls the model asks for, giving answer and tool_calls. Both call the server through the connection retail-tools" width="800">
 <figcaption>The same server, called by the step you configure or by the model</figcaption>
 </figure>
 </div>
@@ -89,6 +89,29 @@ A client connects, lists what the server offers, and calls a tool or reads a res
 | **Local process (stdio)** | The step starts the server as a child process and talks to it through its standard input and output: one process per step copy, stopped when the transformation ends | Servers that exist only as a local program, development, servers you would start with `npx`, `uvx` or `python` |
 
 The legacy **HTTP + SSE** transport, an endpoint that usually ends in `/sse`, is **not supported**: use the server's Streamable HTTP endpoint, or run it locally over stdio. On Windows, start a stdio server through `cmd`, with `/c` as the first argument: launchers such as `npx.cmd` cannot be started as a process on their own.
+
+**Protocol versions.** MCP is young and still changing, and a client and a server agree on a version when they meet. Two kinds of number are easy to confuse here:
+
+* **The protocol version** is a date, such as `2025-11-25`. It names a revision of the MCP specification: the messages a client and a server may send each other.
+* **An SDK's version** is an ordinary release number, such as `1.30.0` for the official Python SDK, the library this course's servers are written with. One SDK release speaks one or more protocol versions; Python SDK 1.30.0 speaks up to `2025-11-25`.
+
+Pentaho Data Integration does not use the Python SDK. The GenAI plugins carry their own MCP client, written in Java: LangChain4j's MCP module (`langchain4j-mcp` 1.22.0-beta32 in suite 1.2.0, in each plugin's `lib` folder). It knows three protocol versions, `2024-11-05`, `2025-11-25` and `2026-07-28`, and always offers the newest first. The two that matter in this course:
+
+| | `2025-11-25` | `2026-07-28` |
+| --- | --- | --- |
+| How a connection starts | The client sends `initialize`; the server answers with the version it speaks and what it offers, and the client confirms with `notifications/initialized` | No handshake: the client may send `server/discover` to ask what the server offers, then makes its requests |
+| Where the version travels | Once, in `initialize` | In every request, with the client's name and capabilities, so each request stands on its own |
+| What a server answers `server/discover` with | Nothing: a 1.x server rejects it as invalid | The versions it supports, what it offers, and how long a client may cache the answer |
+| Official Python SDK | 1.x, with the `FastMCP` class: this course pins `mcp==1.30.0` | 2.x, where `FastMCP` is renamed `MCPServer`; the decorators are the same |
+
+So the version a connection uses is decided by the server, not by Pentaho Data Integration. The course checked both:
+
+| Server | What happens when the **MCP Client** step connects | Protocol used |
+| --- | --- | --- |
+| Python SDK 1.30.0, as in this course | The step sends `server/discover`; the server rejects it as invalid; the step sends `initialize` instead and the server accepts | `2025-11-25` |
+| Python SDK 2.3.0 | The step sends `server/discover`; the server answers with `supportedVersions` `["2026-07-28"]` and what it offers | `2026-07-28` |
+
+The three **MCP Tools** transformations gave the same results against both servers. So the course's servers work today, and a server moved to the 2.x SDK works with no change to the transformation.
 
 **Connections live in the metastore, not in the `.ktr`.** You create an MCP connection once, from either step's **New...** button: its transport, URL or command and arguments, headers, environment variables, and **Allowed tools**. Pentaho Data Integration stores it in the metastore under your user profile, and a transformation refers to it only by name. So:
 

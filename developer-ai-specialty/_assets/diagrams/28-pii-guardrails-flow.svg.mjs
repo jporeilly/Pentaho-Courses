@@ -17,7 +17,7 @@
 //     js-reidentify (summary_internal; internal/summaries_internal.csv).
 //   - The model reads only prompt and run_instruction; pii_map stays in the
 //     row inside Pentaho Data Integration and is never written.
-//   - Ollama ${MODEL_NAME} llama3.2:3b on ${OLLAMA_URL}.
+//   - Ollama ${MODEL_NAME} gemma4:12b on ${OLLAMA_URL}.
 //
 // Run from this folder:   node 28-pii-guardrails-flow.svg.mjs
 import { ktrFlow } from './ktr-flow.mjs';
@@ -43,7 +43,7 @@ const { d } = ktrFlow({
     { at: 3, link: 'out', role: 'write', iconName: 'file-output', title: 'audit.csv', lines: ['sv-audit, txt-audit: counts of what', 'was masked per message, no values'] },
     { at: 4, link: 'out', role: 'reject', iconName: 'file-output', title: 'TRUE: internal/quarantine.csv', lines: ['sv-quarantine, txt-quarantine:', 'for a person, never for the model'] },
     { at: 5, link: 'out', role: 'write', iconName: 'file-output', title: 'masked_messages.csv', lines: ['sv-masked, txt-masked: the text', 'the model is allowed to read'] },
-    { at: 6, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, llama3.2:3b', lines: ['sees prompt and run_instruction only,', 'never pii_map'] },
+    { at: 6, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, gemma4:12b', lines: ['sees prompt and run_instruction only,', 'never pii_map'] },
     { at: 8, link: 'out', role: 'write', iconName: 'file-output', title: 'summaries.csv', lines: ['sv-summaries, txt-summaries: intent,', 'summary, summary_ok, check_note'] },
     { at: 9, link: 'out', role: 'reject', iconName: 'file-output', title: 'internal/summaries_internal.csv', lines: ['sv-internal, txt-internal: the trusted', 'zone only; pii_map is never written'] },
   ],

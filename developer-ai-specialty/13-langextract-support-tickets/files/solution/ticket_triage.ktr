@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>LX_MODEL</name>
-        <default_value>qwen2.5:7b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama model the LangExtract service runs</description>
       </parameter>
       <parameter>
@@ -568,7 +568,7 @@
     <notepad>
       <note>ticket_triage - extracts structured fields from each helpdesk ticket with the LangExtract service and routes
 the critical tickets.
-Needs: the LangExtract service on http://localhost:8765 (qwen2.5:7b) and the helpdesk.tickets table in the
+Needs: the LangExtract service on http://localhost:8765 (gemma4:12b) and the helpdesk.tickets table in the
 pgvector kit's genai database.
 
 1. tbl-tickets: Table input on connection genai: ticket_id, ticket_text FROM helpdesk.tickets WHERE
@@ -585,7 +585,7 @@ pgvector kit's genai database.
 7. flt-critical: Filter rows urgency = Critical; TRUE to critical, FALSE to others.
 8. critical, others: Dummy (do nothing) steps that end the two branches.
 
-Parameters: LX_MODEL qwen2.5:7b; PG_HOST localhost, PG_PORT 5433, PG_DATABASE genai, PG_USER
+Parameters: LX_MODEL gemma4:12b; PG_HOST localhost, PG_PORT 5433, PG_DATABASE genai, PG_USER
 genai, PG_PASSWORD genai.
 Shipped data: 6 tickets; 32 extractions, 6 ticket rows, 2 critical (T-1002, T-1004) and 4 others on the course
 PC.</note>
@@ -724,7 +724,7 @@ var request_json = JSON.stringify({
   text: ticket_text + '',
   prompt: prompt,
   examples: few_shot,
-  model_id: getVariable('LX_MODEL', 'qwen2.5:7b'),
+  model_id: getVariable('LX_MODEL', 'gemma4:12b'),
   max_char_buffer: 1200,
   extraction_passes: 2
 });

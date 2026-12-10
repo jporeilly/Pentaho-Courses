@@ -17,8 +17,8 @@
 > **Prerequisites:**
 >
 > * [Data Quality](../07-llm-data-quality/guide.md): the AI Chat, run instruction and JSON input pattern this workshop reuses
-> * Ollama running on `http://localhost:11434` with `llama3.2:3b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
-> * At least 6 GB of free memory: the CoreNLP models need about 4 GB of Java heap
+> * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * At least 6 GB of free memory: the **NER Extractor** user guide asks for a 4 GB Java heap for the CoreNLP models
 >
 > **Estimated time:** 40 minutes
 
@@ -30,7 +30,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/09-ner-two-ways.png" alt="named_entity_recognition.ktr: csvi-documents sends ner_documents.csv down two branches. NER Extractor, Stanford CoreNLP with no LLM: ner-corenlp, json-ner ($[*].text, $[*].ner), const-method-ner, sv-ner. AI Chat, a local LLM on Ollama: const-instruction, ai-extract (llama3.2:3b), json-llm ($.entities[*].text, $.entities[*].type), sv-llm. sort-entities merges both into entities.csv, and grp-counts counts entity_count per document and method into entity_counts.csv" width="800">
+<img src="../_assets/images/09-ner-two-ways.png" alt="named_entity_recognition.ktr: csvi-documents sends ner_documents.csv down two branches. NER Extractor, Stanford CoreNLP with no LLM: ner-corenlp, json-ner ($[*].text, $[*].ner), const-method-ner, sv-ner. AI Chat, a local LLM on Ollama: const-instruction, ai-extract (gemma4:12b), json-llm ($.entities[*].text, $.entities[*].type), sv-llm. sort-entities merges both into entities.csv, and grp-counts counts entity_count per document and method into entity_counts.csv" width="800">
 <figcaption>What you build: one input, two ways to find the entities, one merged result</figcaption>
 </figure>
 </div>
@@ -64,7 +64,7 @@ or call 555-123-4567. Our office is located at 123 Main Street, San Francisco, C
 | Network and cost | None: offline, no model server | One model call per document |
 | Same input, same output | Always | At `temperature` `0`, nearly always |
 | Language | English models only | Whatever the model reads |
-| Memory and start-up | About 4 GB of Java heap; the models load on the first row, 10 to 40 seconds | Ollama's memory, outside Pentaho Data Integration |
+| Memory and start-up | A 4 GB Java heap, the user guide's minimum; the models load when the transformation starts, before the first row moves | Ollama's memory, outside Pentaho Data Integration |
 
 **The custom types for AI Chat:**
 
@@ -91,7 +91,7 @@ or call 555-123-4567. Our office is located at 123 Main Street, San Francisco, C
 >
 > #### More Java Heap
 >
-> Spoon starts with a 2 GB Java heap. The CoreNLP models for **NER Extractor** need about 4 GB, so start Spoon with a larger heap through the `PENTAHO_DI_JAVA_OPTIONS` environment variable, which `Spoon.bat` reads in place of its own memory settings.
+> Spoon starts with a 2 GB Java heap. The **NER Extractor** user guide asks for at least 4 GB for the CoreNLP models, so start Spoon with a larger heap through the `PENTAHO_DI_JAVA_OPTIONS` environment variable, which `Spoon.bat` reads in place of its own memory settings.
 
 1. Start Spoon with a 4 GB heap. In PowerShell, run:
 
@@ -101,7 +101,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 .\Spoon.bat
 ```
 
-2. To keep the setting for the **Start Pentaho Data Integration** button and every later start, store it for your user, then close and start Spoon again:
+2. To keep the setting for every later start, store it for your user. The **Start Pentaho Data Integration** button uses it once the guide itself has been closed and opened again, or after you sign out and in:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("PENTAHO_DI_JAVA_OPTIONS", "-Xms1024m -Xmx4g", "User")
@@ -113,7 +113,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > #### The variable replaces Spoon's memory settings, not adds to them
 >
-> `Spoon.bat` passes `PENTAHO_DI_JAVA_OPTIONS` to Java when it is set, and its default `-Xms1024m -Xmx2048m` when it is not. `-Xmx4g` lets the Java heap grow to 4 GB, enough for CoreNLP's tagger and NER models; with 2 GB the step can stop with `OutOfMemoryError` on the first row. Pan and Kitchen read the same variable, so a scheduled run gets the same heap.
+> `Spoon.bat` passes `PENTAHO_DI_JAVA_OPTIONS` to Java when it is set, and its default `-Xms1024m -Xmx2048m` when it is not. `-Xmx4g` lets the Java heap grow to 4 GB for CoreNLP's tagger and NER models. The solution's ten short documents did run in Pan with the default `-Xmx2048m`, but Spoon's own windows share the heap, and more or longer documents need more; a heap that is too small stops the step with `OutOfMemoryError`. Pan and Kitchen read the same variable, so a scheduled run gets the same heap.
 >
 > **Why it matters:** CoreNLP's memory is inside the Pentaho Data Integration process, unlike an LLM's, which lives in Ollama. Size the heap for it wherever the transformation runs.
 
@@ -131,7 +131,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
+| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `STEP_COPIES` | `4` | Parallel copies of ai-extract |
 
@@ -222,7 +222,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > #### A path with [*] gave one row per array element
 >
-> `$[*].text` selects the `text` of every element of the array, so **JSON input** writes one row per entity, each with the fields of the row it came from (`document_id`, `source`). A document with three entities becomes three rows. This was checked by running the step on a CoreNLP-shaped array of three entities: three rows came out.
+> `$[*].text` selects the `text` of every element of the array, so **JSON input** writes one row per entity, each with the fields of the row it came from (`document_id`, `source`). A document with three entities becomes three rows: in the measured run, **json-ner** read the 10 arrays and wrote 118 rows.
 >
 > **Why it matters:** one row per entity is the shape a database table, a count or a join needs. The document's own fields travel with every entity.
 
@@ -244,6 +244,7 @@ Use these entity types only: PERSON, ORGANIZATION, LOCATION, DATE, MONEY, PRODUC
 List every entity once, with its text exactly as it appears in the document.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"entities": [{"text": "exact text from the document", "type": "one of the types above"}]}
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 4. Add the second row: **Name** `method`, **Type** `String`, **Value** `AI Chat`. Select **OK**.
@@ -258,6 +259,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `4096` |
+| `think` | `false` |
 | `numPredict` | `1024` |
 | `timeout` | `180` |
 
@@ -329,7 +331,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
 6. On the **Design** tab, open the **Statistics** folder and drag **Group by** onto the canvas. Create a hop from **sort-entities** to it. When Spoon asks, select **Copy**.
 7. Double-click **Group by** and set **Step name** to `grp-counts`.
 8. In **The fields that make up the group**, add `document_id` and `method`.
-9. In **Aggregates**, add one row: **Name** `entity_count`, **Subject** `entity_text`, **Type** `Number of rows (without field argument)`. Select **OK**.
+9. In **Aggregates**, add one row: **Name** `entity_count`, **Subject** `entity_text`, **Type** `Number of Values (N)`. It counts the rows with a value in `entity_text`, so a document whose answer held no entities counts `0`, not `1`. Select **OK**.
 10. Drag a **Text file output** onto the canvas and create a hop from **grp-counts** to it. Set it up as **txt-entities**, **Get Fields** and **Minimal width** included, with **Step name** `txt-counts` and **Filename** `${Internal.Entry.Current.Directory}/entity_counts`. Select **OK**.
 11. Save the transformation (`Ctrl+S`).
 
@@ -337,7 +339,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
 >
 > #### Two inputs merged because their rows had the same layout
 >
-> A step with two incoming hops reads rows from both, and Pentaho Data Integration requires that every input has the same fields in the same order and types, which the two **Select values** steps guarantee. **Sort rows** waits for every row from both branches, then sorts them, so **Group by**, which needs its input sorted by the group fields, can count each document and method in one pass. The merge, sort and count were checked by running them on hand-written answers: 3 CoreNLP entities and 4 LLM entities for one document gave 7 entity rows and two count rows, `3` and `4`.
+> A step with two incoming hops reads rows from both, and Pentaho Data Integration requires that every input has the same fields in the same order and types, which the two **Select values** steps guarantee. **Sort rows** waits for every row from both branches, then sorts them, so **Group by**, which needs its input sorted by the group fields, can count each document and method in one pass. In the measured run, **sort-entities** read 118 rows from one branch and 99 from the other, wrote all 217 to each of its two hops, and **grp-counts** made 20 rows from them, such as `1,NER Extractor,10` and `1,AI Chat,7`.
 >
 > **Why it matters:** the comparison is plain data, so it can be loaded, filtered or charted like any other. A spot check of one document's two lists shows more than a summary of either.
 
@@ -350,7 +352,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
 > A small model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other documents carry on.
 
 1. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, below **json-llm**.
-2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`. Select **OK**.
+2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. Select **OK**.
 3. Create a hop from **json-llm** to **txt-bad-answers**, and select **Error handling of step** in the menu that opens. The hop is drawn red, with a red error icon.
 4. Right-click **json-llm** and select **Error Handling...**. In **Step error handling settings**, enter these settings, then select **OK**:
 
@@ -377,12 +379,12 @@ Answer with one JSON object and nothing else, in exactly this shape:
 >
 > #### Run the Transformation
 >
-> The first row waits while CoreNLP loads its models; after that it tags a document in well under a second. The LLM branch makes one model call per document.
+> Nothing moves until CoreNLP has loaded its models, while the step starts: about 7 seconds in the measured run. It then tagged all ten documents in under 2 seconds. The LLM branch makes one model call per document.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: **csvi-documents** shows 20 under **Written**: its 10 documents, once down each of its two hops. **ner-corenlp** reads 10, and the four copies of **ai-extract** read 10 between them (for example 3, 3, 2 and 2). **json-ner** and **json-llm** write one row per entity, many more than 10 each: 118 and 128 in the measured run, with 0 under **Errors** for **json-llm**, so no answer went down the error hop. **txt-entities** writes the 246 entities, and **grp-counts** writes 20 rows: two per document. The AI Chat counts will differ a little from run to run. On a machine with a GPU the whole run takes under a minute.
+> **Success:** Checkpoint: **csvi-documents** shows 20 under **Written**: its 10 documents, once down each of its two hops. **ner-corenlp** reads 10, and the four copies of **ai-extract** read 10 between them (for example 3, 3, 2 and 2). **json-ner** and **json-llm** write one row per entity, many more than 10 each: 118 and 99 in the measured run, with 0 under **Errors** for **json-llm**, so no answer went down the error hop. **txt-entities** writes the 217 entities, and **grp-counts** writes 20 rows: two per document. The AI Chat counts will differ a little from run to run. On a machine with a GPU the whole run takes about a minute.
 
 3. Select **ner-corenlp** on the canvas and open the **Preview data** tab.
 
@@ -390,7 +392,9 @@ Answer with one JSON object and nothing else, in exactly this shape:
 
 4. Open `entity_counts.csv` and `entities.csv` in `C:\Workshop-AI-Specialty\04-llm-integration\09-llm-ner`, and compare the two methods document by document.
 
-> **Success:** Checkpoint: `entity_counts.csv` starts `document_id,method,entity_count`. In `entities.csv`, look for what only one method found: the `ID` and `TECHNOLOGY` entities, such as `CUST-98765`, only from AI Chat; the fine-grained types, such as `CITY` and `STATE_OR_PROVINCE`, only from NER Extractor. Mistakes show up on both sides: NER Extractor tagged the word `ID` as `STATE_OR_PROVINCE` (the abbreviation for Idaho), and AI Chat listed some entities twice, such as `555-123-4567` in document 1. `bad_answers.csv` is there too, but empty, without even a header line, when every answer parsed.
+> **Success:** Checkpoint: `entity_counts.csv` starts `document_id,method,entity_count`. In `entities.csv`, look for what only one method found: the `ID` and `TECHNOLOGY` entities, such as `CUST-98765`, only from AI Chat; the fine-grained types, such as `CITY` and `STATE_OR_PROVINCE`, only from NER Extractor. Mistakes show up on both sides: NER Extractor tagged the word `ID` as `STATE_OR_PROVINCE` (the abbreviation for Idaho), and AI Chat listed one entity twice, `March 1st` in document 10. `bad_answers.csv` is there too, but empty, without even a header line, when every answer parsed.
+>
+> With the earlier course model, `llama3.2:3b`, the AI Chat branch wrote 128 entities where `gemma4:12b` wrote 99: it listed several twice, such as `555-123-4567` in document 1, split that document's address into two `LOCATION` entities, and used a type the instruction does not list, `TIME`. `gemma4:12b` kept to the ten types and gave the address `123 Main Street, San Francisco, CA 94102` as one `LOCATION`.
 
 5. Run again and compare: the NER Extractor rows are identical every time; the AI Chat rows usually are, at `temperature` `0`, but a model can still word an entity differently.
 
@@ -413,16 +417,16 @@ Spoon is running with its default 2 GB heap. Close it and start it again with `P
 </details>
 
 <details>
-<summary>The first row takes a long time</summary>
+<summary>The run waits before the first row moves</summary>
 
-CoreNLP loads its models when the first row arrives, which takes 10 to 40 seconds. The rows after it are fast.
+**ner-corenlp** loads the CoreNLP models while the transformation starts, and no step processes a row until every step has started. That took about 7 seconds in the measured run; the **NER Extractor** user guide allows 10 to 40 seconds on a slower machine. The rows after it are fast.
 
 </details>
 
 <details>
-<summary>The AI Chat branch has no rows for a document</summary>
+<summary>The AI Chat branch has no entities for a document</summary>
 
-The model's answer was not the JSON the instruction asked for, so `$.entities[*]` found nothing. Preview **ai-extract** and read `llm_json` for that document. A larger model (`qwen2.5:7b`) usually fixes it.
+The model's answer was not the JSON the instruction asked for, so `$.entities[*]` found nothing: the document has one row with an empty `entity_text`, and `entity_counts.csv` shows `0` for it. Preview **ai-extract** and read `llm_json` for that document. If it starts with three backticks, the instruction is missing its last line (`Write the JSON as plain text: no markdown and no code fence.`); see [JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers).
 
 </details>
 

@@ -15,7 +15,7 @@
 //     (reduce_instruction), ai-reduce (AI Chat, one copy: message
 //     part_summaries, result report_summary), sv-summary, txt-summary
 //     (long_document_summary.csv).
-//   - Both AI Chat steps: Ollama, ${MODEL_NAME} llama3.2:3b, numCtx 4096.
+//   - Both AI Chat steps: Ollama, ${MODEL_NAME} gemma4:12b, numCtx 4096.
 //   - The copies of ai-map finish chunks out of order; Sort rows puts them
 //     back in index order before Group by joins them.
 //
@@ -47,7 +47,7 @@ const reduce = [
   { role: 'engine', iconName: 'combine', title: 'grp-concat', lines: ['Group by doc_name:', 'part_summaries, chunk_count'] },
   { role: 'engine', iconName: 'scroll-text', title: 'const-reduce', lines: ['Add constants:', 'reduce_instruction'] },
   { role: 'engine', iconName: 'messages-square', title: 'ai-reduce', lines: ['AI Chat, one copy: message', 'part_summaries'] },
-  { role: 'engine', iconName: 'list-filter', title: 'sv-summary', lines: ['Select values: doc_name,', 'chunk_count, report_summary'] },
+  { role: 'engine', iconName: 'list-filter', title: 'sv-summary', lines: ['Select values keeps doc_name,', 'chunk_count and both summaries'] },
   { role: 'write', iconName: 'file-output', title: 'txt-summary', lines: ['Text file output:', 'long_document_summary.csv'] },
 ].map((s, i) => d.box({ x: CX, y: rowY(5 - i), w: BW, h: BH, ...s }));
 
@@ -60,7 +60,7 @@ d.arrow({ x1: am.r, y1: am.cy + 14, x2: sc.x - 3, y2: sc.cy + 14, straight: true
 
 // Ollama in the middle: both AI Chat steps call it.
 const ow = 120, ox = W / 2 - ow / 2;
-const ol = d.box({ x: ox, y: rowY(2), w: ow, h: rowY(3) + BH - rowY(2), role: 'model', title: 'Ollama', lines: ['${MODEL_NAME},', 'llama3.2:3b,', 'numCtx 4096'], center: true });
+const ol = d.box({ x: ox, y: rowY(2), w: ow, h: rowY(3) + BH - rowY(2), role: 'model', title: 'Ollama', lines: ['${MODEL_NAME},', 'gemma4:12b,', 'numCtx 4096'], center: true });
 d.raw(`<path d="M${am.r} ${am.cy - 14}C${ol.cx - 30} ${am.cy - 14} ${ol.cx - 30} ${am.cy - 14} ${ol.cx - 30} ${ol.b + 3}" fill="none" stroke="#64748b" stroke-width="1.7" marker-start="url(#arrow)" marker-end="url(#arrow)"/>`);
 const ar = reduce[3];
 d.raw(`<path d="M${ar.x - 3} ${ar.cy}L${ol.r + 3} ${ar.cy}" fill="none" stroke="#64748b" stroke-width="1.7" marker-start="url(#arrow)" marker-end="url(#arrow)"/>`);

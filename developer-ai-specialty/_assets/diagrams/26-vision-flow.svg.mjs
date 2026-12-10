@@ -13,7 +13,7 @@
 //     ai-invoice (AI Chat, Stream, Message Field name run_instruction: with
 //     an image attached the step does not apply a separate run
 //     instruction; Attach Document(s), Field Format Image,
-//     Field name filename; Ollama, ${VISION_MODEL} gemma3:12b,
+//     Field name filename; Ollama, ${VISION_MODEL} gemma4:12b,
 //     ${OLLAMA_URL}; result llm_json), json-invoice (JSON input: supplier,
 //     invoice_number, invoice_date, currency, subtotal, tax, total,
 //     line_count, is_invoice), js-validate (Modified JavaScript value:
@@ -46,7 +46,7 @@ const { d, bottom } = ktrFlow({
   side: [
     { at: 0, link: 'in', role: 'source', iconName: 'folder-open', title: 'invoices: seven scanned documents', lines: ['six invoices and receipts and one agenda,', 'matching .*\\.(png|jpg)'] },
     { at: 1, link: 'sets', role: 'result', iconName: 'scroll-text', title: 'run_instruction: one JSON object', lines: ['nine keys, the figures copied exactly as', 'printed; sent as the message'] },
-    { at: 2, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: gemma3:12b, a vision model', lines: ['${VISION_MODEL} at ${OLLAMA_URL}; Field', 'Format Image: the file in filename, as Base64'] },
+    { at: 2, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: gemma4:12b, which reads images', lines: ['${VISION_MODEL} at ${OLLAMA_URL}; Field', 'Format Image: the file in filename, as Base64'] },
     { at: 3, link: 'sets', role: 'write', iconName: 'table-2', title: 'supplier, invoice_number, invoice_date,', lines: ['currency, subtotal, tax, total,', 'line_count, is_invoice'] },
     { at: 4, link: 'sets', role: 'write', iconName: 'list-plus', title: 'difference = subtotal + tax - total', lines: ['needs_review when it is more than 0.01 off, an', 'amount is missing or it is not an invoice'] },
     { at: 6, link: 'out', role: 'write', iconName: 'file-output', title: 'invoice_results.csv', lines: ['short_filename, the nine fields, difference,', 'needs_review and review_reason: 7 rows'] },

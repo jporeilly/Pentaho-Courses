@@ -18,7 +18,7 @@
 > **Prerequisites:**
 >
 > * The Agent-as-a-Service [Overview](../16-agent-as-a-service/guide.md)
-> * Python 3.11 or later, and Ollama with `llama3.2:3b`, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Python 3.12 and Ollama with `gemma4:12b`, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * [Sentiment Analysis](../06-llm-sentiment-analysis/guide.md), whose **Under the hood** panels show the **REST client** call that **AI Chat** replaces: here you make that call yourself, to the agent
 >
 > **Estimated time:** 90 minutes
@@ -60,16 +60,16 @@ Invoke-RestMethod http://localhost:11434
 ollama list
 ```
 
-> **Success:** Checkpoint: Ollama answers `Ollama is running`, and `ollama list` includes `llama3.2:3b`.
+> **Success:** Checkpoint: Ollama answers `Ollama is running`, and `ollama list` includes `gemma4:12b`.
 
-4. Start the agent. `agent.py` asks Ollama for the course model, `llama3.2:3b`, unless the `AGENT_MODEL_NAME` environment variable names another model. The first line sets it explicitly; to try a larger model later, such as `llama3.1:8b`, pull it with `ollama pull` and name it there. In PowerShell, run:
+4. Start the agent. `agent.py` asks Ollama for the course model, `gemma4:12b`, unless the `AGENT_MODEL_NAME` environment variable names another model. The first line sets it explicitly; to try another model later, pull it with `ollama pull` and name it there. In PowerShell, run:
 
 ```powershell
-$env:AGENT_MODEL_NAME = "llama3.2:3b"
-.\.venv\Scripts\python -m uvicorn agent.agent:app --host 0.0.0.0 --port 8000
+$env:AGENT_MODEL_NAME = "gemma4:12b"
+.\.venv\Scripts\python -m uvicorn agent.agent:app --host 127.0.0.1 --port 8000
 ```
 
-> **Success:** Checkpoint: the terminal shows `Application startup complete.`, then `Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)`.
+> **Success:** Checkpoint: the terminal shows `Application startup complete.`, then `Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)`.
 
 5. Leave this terminal open: the agent answers Pentaho Data Integration's requests from it. Open a second PowerShell window and run:
 
@@ -78,9 +78,9 @@ Set-Location C:\Workshop-AI-Specialty\07-agents-and-tools\17-agent-deploy\agent-
 Invoke-RestMethod http://localhost:8000/health
 ```
 
-> **Success:** Checkpoint: the agent answers with `status` `ok` and `model` `llama3.2:3b`.
+> **Success:** Checkpoint: the agent answers with `status` `ok` and `model` `gemma4:12b`.
 
-6. Open `http://localhost:8000/docs` in a web browser.
+6. Open `http://localhost:8000/docs` in Google Chrome.
 
 > **Success:** Checkpoint: the page is headed **Maintenance Assessment Agent**, version `1.0.0`, and lists two endpoints: `GET /health` and `POST /assess`.
 
@@ -102,7 +102,7 @@ Invoke-RestMethod http://localhost:8000/health
 
 **Why Regex evaluation falls short.** "bearing noise getting worse" and "intermittent vibration on startup since maintenance" both point to bearing degradation. They share no keyword, no common word sequence and no pattern a regular expression can match. What they share is meaning, and a regular expression sees only the surface form of the text.
 
-**Why Rules executor falls short.** A rule can fire on the keyword `bearing` in the current entry. It cannot conclude that this entry, read with two earlier entries about vibration and a bearing replacement 18 months ago, is a recurrence of the same root cause rather than a new fault. That conclusion means reading and combining four separate texts, and a rule tests the field values of the current row.
+**Why Rules executor falls short.** A rule can fire on the keyword `bearing` in the current entry. It cannot conclude that this entry, read with two earlier entries about vibration and a bearing replacement in January, is a recurrence of the same root cause rather than a new fault. That conclusion means reading and combining four separate texts, and a rule tests the field values of the current row.
 
 You could concatenate the history into one field and write a rule against that, but the rule still tests for keywords, not meaning. "No unusual noise but slight vibration" contains `vibration`, so a keyword rule treats it like "severe vibration on every startup". The negation and the qualifiers ("slight", "no unusual") change the meaning completely, and a rule cannot read them.
 
@@ -152,7 +152,7 @@ Read the diagram from top to bottom. Steps 1 to 4 are Pentaho Data Integration's
 | Uses | **Table input**, **Database join**, **Modified JavaScript value**, **REST client**, **Switch / case**, **Table output** | One LLM call with the history in the prompt; no tools |
 | Can rules replace it? | Yes: all the Pentaho Data Integration logic is deterministic | No: reasoning about language does not reduce to rules |
 
-1. In the second PowerShell window, send the agent a test request for `PUMP-017` with three history entries. On a CPU, the answer can take 15 to 30 seconds or more.
+1. In the second PowerShell window, send the agent a test request for `PUMP-017` with three history entries. With a GPU the answer takes about 8 seconds once the model is loaded; on a CPU alone, much longer.
 
 ```powershell
 $body = @'
@@ -172,7 +172,7 @@ Invoke-RestMethod -Uri http://localhost:8000/assess -Method Post -ContentType "a
 
 > **Success:** Checkpoint: the agent answers with seven keys: `log_id` `TEST-001`, `asset_id` `PUMP-017`, then `priority`, `fault_type`, `pattern`, `assessment` and `confidence`. In the agent's terminal, `Assessing TEST-001 for PUMP-017 (3 history entries)` is followed by `"POST /assess HTTP/1.1" 200 OK`.
 
-2. Compare the answer with the history you sent. The values are the model's, so they vary from run to run; this is what each key holds:
+2. Compare the answer with the history you sent. The values are the model's, so they can vary from run to run; this is what each key holds:
 
 | Key | What it holds |
 | --- | --- |
@@ -186,7 +186,11 @@ Invoke-RestMethod -Uri http://localhost:8000/assess -Method Post -ContentType "a
 >
 > #### The agent validated the request, then asked Ollama once
 >
-> FastAPI checked the body against the request model in `agent.py` before any LLM call: a missing key, or a body not sent as `application/json`, gets HTTP 422. `build_prompt` then wrote one prompt (the priority and pattern rules, the history oldest first, the current entry last), and `call_llm` sent it to Ollama's `/api/generate` with `"format": "json"`, a temperature of `0.1` and at most 300 tokens of answer. An answer that is not valid JSON gets a retry with a stricter instruction, up to 3 attempts before the agent answers 500; an unreachable Ollama, or a model Ollama does not have, gets 502. Last, the agent forces `priority` and `pattern` into their allowed values (anything else becomes `MEDIUM` and `NEW_FAULT`) and keeps `confidence` between 0 and 100.
+> FastAPI checked the body against the request model in `agent.py` before any LLM call: a missing key, or a body not sent as `application/json`, gets HTTP 422. `build_prompt` then wrote one prompt (the priority and pattern rules, the history oldest first, the current entry last), and `call_llm` sent it to Ollama's `/api/generate` with a temperature of `0.1`, at most 300 tokens of answer, `think` `false`, and a JSON schema as `format`. The schema is the `Assessment` model in `agent.py`: five keys, with `priority` one of four values and `pattern` one of four. Ollama lets the model write only JSON of that shape, so the answer cannot leave out a key, add a second pattern, or invent a priority. The agent checks the answer against the same model; an answer cut short at 300 tokens fails that check and gets a retry, up to 3 attempts before the agent answers 500. An unreachable Ollama, or a model Ollama does not have, gets 502. Last, the agent keeps `confidence` between 0 and 100.
+>
+> **What changed from the earlier agent:** the first version of this agent sent `"format": "json"`, which only makes Ollama return *some* JSON object. It described the keys in the prompt, then repaired what came back: it split answers such as `ESCALATION|NEW_FAULT` and kept the first value, turned an unknown priority into `MEDIUM`, and replaced a `fault_type` that repeated the prompt's placeholder. A JSON schema in `format`, which Ollama has accepted since version 0.5, moves those rules from repair code into the request. Over five runs of the five entries with `llama3.2:3b`, the schema version matched the rule table's `priority` 25 times out of 25 against 23, never left `fault_type` empty (the earlier version did so for `L-1003` in four runs of five), and never answered `confidence` `0` for `L-1005` (the earlier version did in every run), in the same time per answer.
+>
+> **With gemma4:12b**, the course model now, the agent also sends `"think": false`: gemma4 is a thinking model and would otherwise reason before every answer (see **Thinking models** in [LLM Integration](../05-llm-integration/guide.md#tab-3-model-configuration)). Over five runs of the five entries with the same schema, `gemma4:12b` gave the same `priority` and `pattern` for every entry in every run, where `llama3.2:3b` changed its answers from run to run. Both models matched the rule table on `priority` and `pattern` together for 15 answers of 25, but not on the same ones: `llama3.2:3b` matched every `priority` and 15 `pattern`s, while `gemma4:12b` matched 20 of each and gets the same two entries wrong every time, `L-1003` with `pattern` `NEW_FAULT` instead of `NORMAL_VARIATION`, and `L-1005` with `priority` `HIGH` instead of `MEDIUM`. It took 8.5 s per answer, against 5.9 s for `llama3.2:3b`.
 >
 > **Why it matters:** whatever the model writes, Pentaho Data Integration gets the same seven keys and one of four priorities back, so a **Switch / case** with four cases routes every row.
 
@@ -468,13 +472,11 @@ var history_json = JSON.stringify(history_buffer);
 //   agent_payload - serialized JSON string, the REST client body
 // ==========================================================================
 
-// 1. Clean log_text.
-//    Engineers enter free text - quotes and newlines are common.
+// 1. Clean log_text. JSON.stringify below escapes quotes and backslashes,
+//    so only the line breaks are handled here.
 var safe_text = (log_text + "")
-    .replace(/\\/g, "\\\\")   // escape backslashes first
-    .replace(/"/g,  '\\"')      // escape double quotes
-    .replace(/\n/g, " ")         // replace newlines with space
-    .replace(/\r/g, "");         // remove carriage returns
+    .replace(/\r/g, "")          // remove carriage returns
+    .replace(/\n/g, " ");        // replace newlines with space
 
 // 2. Parse the history JSON array.
 //    history_json arrives as a string: '[{"logged_at":"...","log_text":"..."}]'
@@ -688,7 +690,7 @@ A call that fails at the HTTP level reaches **Write HTTP Errors** with its code:
 >
 > Run the transformation while the agent is running, then check the row counts at each step, the agent's log and the rows in `assessed_log`.
 
-1. Check that the agent's terminal from **1. Start the Agent** still shows `Uvicorn running on http://0.0.0.0:8000`. If you closed it, open PowerShell and repeat steps 1 and 4 of that part.
+1. Check that the agent's terminal from **1. Start the Agent** still shows `Uvicorn running on http://127.0.0.1:8000`. If you closed it, open PowerShell and repeat steps 1 and 4 of that part.
 2. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 3. Watch the agent's terminal while the transformation runs.
 
@@ -702,7 +704,17 @@ A call that fails at the HTTP level reaches **Write HTTP Errors** with its code:
 
 4. When the run ends, in **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: in **Written**, **Read Log Entries** shows 5, **Get Asset History** 23, **Sort rows** 23, **Remove Duplicates** 12, **Aggregate History** 12, **Group by** 5 and **Build Agent Payload** 5. **Call Assessment Agent** has one line per copy (**Copynr** `0` and `1`), 5 rows between them, such as 3 and 2. The four **Write** steps share the 5 rows by the priorities the model chose, and **Write HTTP Errors** shows 0 when every call returned 200.
+> **Success:** Checkpoint: in **Written**, **Read Log Entries** shows 5, **Get Asset History** 23, **Sort rows** 23, **Remove Duplicates** 12, **Aggregate History** 12, **Group by** 5 and **Build Agent Payload** 5. **Call Assessment Agent** has one line per copy (**Copynr** `0` and `1`), 5 rows between them, such as 3 and 2. The four **Write** steps share the 5 rows by the priorities the model chose: on the course PC, **Write CRITICAL** 2, **Write HIGH** 2, **Write LOW** 1 and **Write MEDIUM** 0. **Write HTTP Errors** shows 0 when every call returned 200.
+
+If **Write HTTP Errors** shows a row, open `http_errors.txt` beside the transformation and read its `response_code` and `agent_response`, then see **Troubleshooting** below.
+
+> **Under the hood:**
+>
+> #### REST client passed a failed call on as a row, with its status code
+>
+> **REST client** does not stop on an HTTP error. For every row it writes the answer's body to `agent_response`, the status code to `response_code` and the time to `response_time_ms`, and passes the row on, whatever the code. In a measured run on a busy machine, the call for `L-1002` waited 133 seconds: the agent gave up on Ollama after its 120-second `AGENT_TIMEOUT` and answered `502` with `{"detail":"LLM backend unavailable: "}`. **Call Assessment Agent** still wrote 5 rows with no error; **Check HTTP Status** sent 4 to **Parse Agent Response** and 1 to **Write HTTP Errors**, and `assessed_log` got 4 rows.
+>
+> **Why it matters:** the step that calls a service does not decide what counts as failure: you do, with **Filter rows** on `response_code`. Without that filter, the 502 body would reach **Parse Agent Response**, which would read no `priority` from it and write the row as `MEDIUM`, as if the agent had assessed it.
 
 5. Select **Write HIGH** on the canvas (or any **Write** step that received rows) and open the **Preview data** tab.
 
@@ -714,7 +726,7 @@ A call that fails at the HTTP level reaches **Write HTTP Errors** with its code:
 .\.venv\Scripts\python -c "import sqlite3; con = sqlite3.connect('data/maintenance_log.db'); [print(r) for r in con.execute('SELECT log_id, asset_id, priority, pattern, confidence FROM assessed_log ORDER BY log_id')]"
 ```
 
-> **Success:** Checkpoint: 5 rows, `L-1001` to `L-1005`, each with the `priority`, `pattern` and `confidence` the agent returned.
+> **Success:** Checkpoint: 5 rows, `L-1001` to `L-1005`, each with the `priority`, `pattern` and `confidence` the agent returned. On the course PC: `('L-1001', 'PUMP-017', 'HIGH', 'RECURRENCE', 100)`, `('L-1002', 'COMP-004', 'CRITICAL', 'RECURRENCE', 100)`, `('L-1003', 'FAN-011', 'LOW', 'NEW_FAULT', 100)`, `('L-1004', 'PUMP-017', 'CRITICAL', 'ESCALATION', 100)` and `('L-1005', 'VALVE-022', 'HIGH', 'NEW_FAULT', 95)`, where the last `confidence` can be `90`.
 
 Compare your rows with the answers the prompt's rules in `agent.py` point to. The model can disagree with a rule; for any row that differs, read its `assessment` to see why.
 
@@ -726,7 +738,9 @@ Compare your rows with the answers the prompt's rules in `agent.py` point to. Th
 | `L-1004` | Vibration getting worse through the shift | Worse during the current shift | `CRITICAL` | `ESCALATION` |
 | `L-1005` | Valve sticking, never seen before | No history entry of the same symptom type | `MEDIUM` | `NEW_FAULT` |
 
-In a run of the solution with `llama3.2:3b`, the model agreed on every `priority` (`HIGH`, `CRITICAL`, `LOW`, `CRITICAL`, `MEDIUM`) and on `pattern` for `L-1003` to `L-1005`, but answered `ESCALATION` for `L-1001` and `L-1002` where the rules point to `RECURRENCE`. A larger model, such as `llama3.1:8b` set in `AGENT_MODEL_NAME`, usually follows the rules more closely.
+In runs of the solution with `gemma4:12b`, the model gave the same `priority` and `pattern` every time. It agreed with the rules on `L-1001`, `L-1002` and `L-1004`, and on one of the two values for the other two entries: for `L-1003` it answered `LOW` but `NEW_FAULT`, where the rules point to `NORMAL_VARIATION`, and for `L-1005` `NEW_FAULT` but `HIGH`, where they point to `MEDIUM`. So no row reaches **Write MEDIUM**. Read their `assessment` to see why. For `L-1003` the model agrees that the engineer states normal running, but `FAN-011` has no history, so the words of the `NEW_FAULT` rule, no prior history entry of the same symptom type, fit too. For `L-1005` it calls the sticking a new fault, then rates it `HIGH` because it is a mechanical failure, a reason the priority rules do not give.
+
+> **Note:** With the earlier course model, `llama3.2:3b`, a run of the solution agreed on every `priority` (`HIGH`, `CRITICAL`, `LOW`, `CRITICAL`, `MEDIUM`) and on `pattern` for `L-1003` to `L-1005`, but answered `ESCALATION` for `L-1001` and `L-1002` where the rules point to `RECURRENCE`, and its answers changed from run to run. `gemma4:12b` follows the `RECURRENCE` rule and answers the same way each time, but makes its own two mistakes.
 
 7. Before you run the transformation again, empty `assessed_log`: `log_id` is its primary key, and this transformation reads the same five entries every time, so a second run would stop on duplicate keys. In the second PowerShell window, run:
 
@@ -750,12 +764,14 @@ In a run of the solution with `llama3.2:3b`, the model agreed on every `priority
 >
 > Each call carries the agent's instructions, the asset's history and the current entry, so its prompt is longer than in the earlier workshops, and the time per call grows with the history.
 
-With the course model, `llama3.2:3b`, on a CPU, expect 15 to 30 seconds or more per call (see [Before You Start](../00-before-you-start/guide.md)). These times for the 5 entries were measured with the solution, `llama3.2:3b` and the model already loaded, on a machine with two NVIDIA RTX 3060 12 GB GPUs and Ollama's default settings:
+With the course model, `gemma4:12b`, on a CPU alone, expect tens of seconds per call (see [Before You Start](../00-before-you-start/guide.md)). These times for the 5 entries were measured with `gemma4:12b` and the model already loaded, on a machine with two NVIDIA RTX 3060 12 GB GPUs and Ollama's default settings:
 
 | Step copies | 5 entries, **Call Assessment Agent** | What happened |
 | --- | --- | --- |
-| 1 | about 36 s | The five calls one after another, about 7 s each |
-| 2 | about 34 s | Two requests in flight, but Ollama answered one at a time: each call waited for the other, and `response_time_ms` rose to between 7 and 20 seconds |
+| 1 | about 40 to 45 s | The five calls one after another, about 8.5 s each: the mean of 25 calls made one after another |
+| 2 | about 29 s | Two requests in flight: `response_time_ms` was between 7 and 18 seconds, longer for the first two calls, which arrived together |
+
+With the earlier course model, `llama3.2:3b`, the solution took about 36 s with one copy, about 7 s per call, and about 34 s with two, where Ollama answered one request at a time.
 
 1. Empty `assessed_log`, as in step 7 of **7. Run**.
 2. Press `F9` (**Action > Run**). In the **Run Options** dialog, open the **Parameters** tab, set the **Value** of `STEP_COPIES` to `1`, and select **Run**.
@@ -780,7 +796,9 @@ With the course model, `llama3.2:3b`, on a CPU, expect 15 to 30 seconds or more 
 <details>
 <summary>The agent answers 502 Bad Gateway</summary>
 
-Ollama is not running, or does not have the model the agent asks for. Check that `ollama list` shows `llama3.2:3b`, and that you set `AGENT_MODEL_NAME` in the agent's terminal before you started it: `http://localhost:8000/health` shows the model the agent uses. Ollama errors also show in the agent's terminal.
+Ollama is not running, does not have the model the agent asks for, or did not answer within `AGENT_TIMEOUT` (120 seconds). Check that `ollama list` shows `gemma4:12b`, and that you set `AGENT_MODEL_NAME` in the agent's terminal before you started it: `http://localhost:8000/health` shows the model the agent uses. Ollama errors also show in the agent's terminal.
+
+A timeout shows in the agent's terminal as `LLM backend error for L-1002:` with nothing after the colon, and in `http_errors.txt` as `{"detail":"LLM backend unavailable: "}` with a `response_time_ms` above 120000. It happens when Ollama is slow to answer: the model is still loading, the machine has no GPU, or the two copies of **Call Assessment Agent** queue behind each other. Stop the agent with `Ctrl+C`, run `$env:AGENT_TIMEOUT = "300"` in its terminal, start it again as in step 4 of **1. Start the Agent**, and run the transformation with `STEP_COPIES` `1`.
 
 </details>
 

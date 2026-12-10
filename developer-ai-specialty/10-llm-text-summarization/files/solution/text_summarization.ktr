@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -497,7 +497,8 @@ Needs Ollama at OLLAMA_URL with MODEL_NAME pulled, and the GenAI plugins with a 
 2. const-instruction: Add constants, run_instruction = the JSON shape: summary, bullet_points,
    key_takeaways, action_items.
 3. ai-summary: AI Chat x${STEP_COPIES}, Stream message full_text, run instruction run_instruction, Ollama
-   ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 8192, timeout 300, result llm_json.
+   ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 8192, think false, timeout 300, result
+   llm_json.
 4. json-summary: JSON input from llm_json: summary, bullet_points, key_takeaways, action_items.
 5. sv-results: document_id, document_type, title and the four summary fields.
 6. txt-results: Text file output, summaries.csv beside this file.
@@ -508,7 +509,7 @@ Shipped data: 10 documents of 10 kinds, from 269 to 1,657 words.</note>
       <xloc>160</xloc>
       <yloc>32</yloc>
       <width>626</width>
-      <heigth>314</heigth>
+      <heigth>332</heigth>
       <fontname>Segoe UI</fontname>
       <fontsize>10</fontsize>
       <fontbold>N</fontbold>
@@ -638,7 +639,7 @@ Shipped data: 10 documents of 10 kinds, from 269 to 1,657 words.</note>
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>394</yloc>
+      <yloc>412</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -664,7 +665,8 @@ Shipped data: 10 documents of 10 kinds, from 269 to 1,657 words.</note>
         <nullif>You summarize one business document for a busy manager. Use only facts that are in the document.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"summary": "two or three sentences", "bullet_points": ["up to five key facts, with their figures"], "key_takeaways": ["up to three conclusions"], "action_items": ["each action the document asks for, with its owner and date when the document gives them"]}
-Use an empty list when the document has no action items.</nullif>
+Use an empty list when the document has no action items.
+Write the JSON as plain text: no markdown and no code fence.</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -680,7 +682,7 @@ Use an empty list when the document has no action items.</nullif>
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>394</yloc>
+      <yloc>412</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -721,6 +723,10 @@ Use an empty list when the document has no action items.</nullif>
       <MODEL_PARAMETER_VALUE>8192</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>300</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -746,7 +752,7 @@ Use an empty list when the document has no action items.</nullif>
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>394</yloc>
+      <yloc>412</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -856,7 +862,7 @@ Use an empty list when the document has no action items.</nullif>
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>394</yloc>
+      <yloc>412</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -926,7 +932,7 @@ Use an empty list when the document has no action items.</nullif>
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>394</yloc>
+      <yloc>412</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1067,7 +1073,7 @@ Use an empty list when the document has no action items.</nullif>
     </remotesteps>
     <GUI>
       <xloc>960</xloc>
-      <yloc>394</yloc>
+      <yloc>412</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1160,7 +1166,7 @@ Use an empty list when the document has no action items.</nullif>
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>554</yloc>
+      <yloc>572</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

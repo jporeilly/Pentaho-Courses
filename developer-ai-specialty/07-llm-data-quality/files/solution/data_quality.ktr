@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -498,7 +498,8 @@ Needs Ollama at OLLAMA_URL with MODEL_NAME pulled, and the GenAI plugins with a 
 3. const-instruction: Add constants, run_instruction = the house formats and the JSON shape, with quality
    CLEAN, FIXED or REVIEW.
 4. ai-clean: AI Chat x${STEP_COPIES}, Stream message customer_record, run instruction run_instruction,
-   Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 2048, timeout 120, result llm_json.
+   Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 2048, think false, timeout 120,
+   result llm_json.
 5. json-clean: JSON input from llm_json: clean_name, clean_email, clean_phone, clean_address,
    clean_company, issues, quality.
 6. filter-quality: Filter rows, quality IN LIST CLEAN;FIXED; true to sv-clean, false (REVIEW or no answer) to
@@ -512,7 +513,7 @@ Shipped data: 10 customers, 1001 to 1010; three emails (1002, 1005, 1008) cannot
       <xloc>160</xloc>
       <yloc>32</yloc>
       <width>626</width>
-      <heigth>386</heigth>
+      <heigth>404</heigth>
       <fontname>Segoe UI</fontname>
       <fontsize>10</fontsize>
       <fontbold>N</fontbold>
@@ -684,7 +685,7 @@ Shipped data: 10 customers, 1001 to 1010; three emails (1002, 1005, 1008) cannot
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>546</yloc>
+      <yloc>564</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -733,7 +734,7 @@ var customer_record = "Name: " + name + "\n" +
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>546</yloc>
+      <yloc>564</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -761,7 +762,8 @@ Put each value in the house format: name in Title Case; email in lowercase; phon
 An email with no domain or no top-level domain, such as james@ or sarah.j@company, cannot be fixed: keep it as given.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"name": "...", "email": "...", "phone": "...", "address": "...", "company_name": "...", "issues": ["one short phrase per problem you found"], "quality": "CLEAN" | "FIXED" | "REVIEW"}
-quality is CLEAN when nothing needed a change, FIXED when you fixed every problem, and REVIEW when a value cannot be fixed.</nullif>
+quality is CLEAN when nothing needed a change, FIXED when you fixed every problem, and REVIEW when a value cannot be fixed.
+Write the JSON as plain text: no markdown and no code fence.</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -777,7 +779,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>546</yloc>
+      <yloc>564</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -818,6 +820,10 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
       <MODEL_PARAMETER_VALUE>2048</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -843,7 +849,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>546</yloc>
+      <yloc>564</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -992,7 +998,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>546</yloc>
+      <yloc>564</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1041,7 +1047,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>960</xloc>
-      <yloc>546</yloc>
+      <yloc>564</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1117,7 +1123,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>1120</xloc>
-      <yloc>466</yloc>
+      <yloc>484</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1270,7 +1276,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>1280</xloc>
-      <yloc>466</yloc>
+      <yloc>484</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1346,7 +1352,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>1120</xloc>
-      <yloc>626</yloc>
+      <yloc>644</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1499,7 +1505,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>1280</xloc>
-      <yloc>626</yloc>
+      <yloc>644</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1592,7 +1598,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>706</yloc>
+      <yloc>724</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

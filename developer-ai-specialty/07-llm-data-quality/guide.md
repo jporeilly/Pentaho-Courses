@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Sentiment Analysis](../06-llm-sentiment-analysis/guide.md): the AI Chat, run instruction and JSON input pattern this workshop reuses
-> * Ollama running on `http://localhost:11434` with `llama3.2:3b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 35 minutes
 
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/07-data-quality-flow.png" alt="data_quality.ktr: csvi-customers reads data_quality_customers.csv, customers 1001 to 1010; js-record builds customer_record; const-instruction adds the run_instruction; ai-clean, AI Chat, calls Ollama, llama3.2:3b; json-clean gives the clean_ fields, issues and quality; filter-quality tests quality IN LIST CLEAN;FIXED. TRUE rows go through sv-clean to customers_clean.csv; FALSE rows, REVIEW or no verdict, go through sv-review to customers_review.csv with the original values" width="800">
+<img src="../_assets/images/07-data-quality-flow.png" alt="data_quality.ktr: csvi-customers reads data_quality_customers.csv, customers 1001 to 1010; js-record builds customer_record; const-instruction adds the run_instruction; ai-clean, AI Chat, calls Ollama, gemma4:12b; json-clean gives the clean_ fields, issues and quality; filter-quality tests quality IN LIST CLEAN;FIXED. TRUE rows go through sv-clean to customers_clean.csv; FALSE rows, REVIEW or no verdict, go through sv-review to customers_review.csv with the original values" width="800">
 <figcaption>What you build: the steps of data_quality.ktr and the two files its Filter rows fills</figcaption>
 </figure>
 </div>
@@ -97,24 +97,25 @@ Three emails in the file cannot be valid as given: `sarah.j@company` (1002), `ja
 (Invoke-RestMethod http://localhost:11434/api/tags).models | Select-Object name
 ```
 
-> **Success:** Checkpoint: the list of models includes `llama3.2:3b`.
+> **Success:** Checkpoint: the list of models includes `gemma4:12b`.
 
 2. Send customer 1005 to the model. In PowerShell, run:
 
 ```powershell
 $body = @{
-  model    = "llama3.2:3b"
+  model    = "gemma4:12b"
   stream   = $false
+  think    = $false
   options  = @{ temperature = 0 }
   messages = @(
-    @{ role = "system"; content = 'You check and clean one customer record. An email with no domain cannot be fixed. Answer with one JSON object and nothing else: {"name": "...", "email": "...", "quality": "CLEAN" | "FIXED" | "REVIEW"}' }
+    @{ role = "system"; content = 'You check and clean one customer record. An email with no domain cannot be fixed. Answer with one JSON object and nothing else: {"name": "...", "email": "...", "quality": "CLEAN" | "FIXED" | "REVIEW"} Write the JSON as plain text: no markdown and no code fence.' }
     @{ role = "user";   content = "Name: JAMES WILSON`nEmail: james@`nPhone: 555-999-8888" }
   )
 } | ConvertTo-Json -Depth 4
 (Invoke-RestMethod -Uri http://localhost:11434/api/chat -Method Post -ContentType "application/json" -Body $body).message.content
 ```
 
-> **Success:** Checkpoint: one line of JSON with `name`, `email` and `quality`. With `llama3.2:3b` at temperature `0` it came back as `{"name": "JAMES WILSON", "email": "james@domain.com", "quality": "FIXED"}`: the model left the name in capitals, invented a domain and called the record fixed, against the instruction. Your answer may differ. A small model follows a short rule like this unreliably, which is why the transformation you build gives it a fuller instruction, with the house format of every field and examples of what cannot be fixed.
+> **Success:** Checkpoint: one line of JSON with `name`, `email` and `quality`. With `gemma4:12b` at temperature `0` it came back as `{"name": "JAMES WILSON", "email": "james@", "quality": "REVIEW"}`: the model kept the email as given and sent the record to review, as the rule says, but left the name in capitals, because this short instruction gives no format for it. Your answer may differ. With the earlier course model, `llama3.2:3b`, the same request came back with an invented domain, `james@domain.com`, and the verdict `FIXED`, against the rule. A short rule leaves the model to guess the rest, which is why the transformation you build gives it a fuller instruction, with the house format of every field and examples of what cannot be fixed.
 
 ### 3. Read the Customers
 
@@ -140,7 +141,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
+| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `STEP_COPIES` | `4` | Parallel copies of ai-clean |
 
@@ -229,6 +230,7 @@ An email with no domain or no top-level domain, such as james@ or sarah.j@compan
 Answer with one JSON object and nothing else, in exactly this shape:
 {"name": "...", "email": "...", "phone": "...", "address": "...", "company_name": "...", "issues": ["one short phrase per problem you found"], "quality": "CLEAN" | "FIXED" | "REVIEW"}
 quality is CLEAN when nothing needed a change, FIXED when you fixed every problem, and REVIEW when a value cannot be fixed.
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 6. Select **OK**.
@@ -262,6 +264,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `2048` |
+| `think` | `false` |
 | `timeout` | `120` |
 
 8. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `llm_json`, and keep **Stop on error** selected.
@@ -337,7 +340,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
 >
 > #### A missing key gives a null field, but a broken answer stops the run
 >
-> With **Ignore missing path** and **Default path leaf to null** selected, a key the model leaves out becomes a null field instead of failing the row, and so does an answer that is plain text with no JSON in it, such as `Sure! Here is the record.`. `issues` is an array in the answer; read as a String it keeps its JSON text, such as `["name in lowercase","phone with dots"]`.
+> With **Ignore missing path** and **Default path leaf to null** selected, a key the model leaves out becomes a null field instead of failing the row, and so does an answer that is plain text with no JSON in it, such as `Sure! Here is the record.` `issues` is an array in the answer; read as a String it keeps its JSON text, such as `["name in lowercase","phone with dots"]`.
 >
 > **Why it matters:** an answer that *starts* as JSON but is broken, with a missing brace or a stray bracket, is different: **JSON input** cannot parse it and stops the whole transformation. The section after the split catches those rows.
 
@@ -385,7 +388,7 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
 > A small model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other records carry on.
 
 1. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, below **json-clean**.
-2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`. Select **OK**.
+2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. Select **OK**.
 3. Create a hop from **json-clean** to **txt-bad-answers**, and select **Error handling of step** in the menu that opens. The hop is drawn red, with a red error icon.
 4. Right-click **json-clean** and select **Error Handling...**. In **Step error handling settings**, enter these settings, then select **OK**:
 
@@ -412,12 +415,12 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
 >
 > #### Run the Transformation
 >
-> Ten records are ten model calls. On a CPU-only machine each takes about 15 to 30 seconds; the four parallel copies overlap them as far as Ollama allows.
+> Ten records are ten model calls. On a machine without a GPU each takes tens of seconds; the four parallel copies overlap them as far as Ollama allows.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: **csvi-customers** shows 10 under **Written**, and the four copies of **ai-clean** read 10 rows between them (for example 3, 3, 2 and 2). **json-clean** writes 10 with 0 under **Errors**: every answer parsed, so none went down the error hop. **filter-quality** reads 10 and splits them: **txt-clean** writes 2 and **txt-review** writes 8. On a machine with a GPU the ten model calls take under 10 seconds.
+> **Success:** Checkpoint: **csvi-customers** shows 10 under **Written**, and the four copies of **ai-clean** read 10 rows between them (for example 3, 3, 2 and 2). **json-clean** writes 10 with 0 under **Errors**: every answer parsed, so none went down the error hop. **filter-quality** reads 10 and splits them between **sv-clean** and **sv-review**, and so between **txt-clean** and **txt-review**: 7 and 3 in the measured run with `gemma4:12b`; your split depends on the model's verdicts. On a machine with a GPU, with the model already loaded, the ten model calls take about 30 seconds.
 
 3. Select **json-clean** on the canvas and open the **Preview data** tab.
 
@@ -425,7 +428,9 @@ quality is CLEAN when nothing needed a change, FIXED when you fixed every proble
 
 4. Open `customers_review.csv` in `C:\Workshop-AI-Specialty\04-llm-integration\07-llm-data-quality`.
 
-> **Success:** Checkpoint: its first line is `customer_id,name,email,phone,address,company_name,quality,issues`. The records with an email that cannot be valid, `1002`, `1005` and `1008`, are among its 8 rows. `llama3.2:3b` is cautious: in the measured run it sent 1003, 1004, 1007, 1009 and 1010 to review too, and `customers_clean.csv` held only 1001 and 1006, both `FIXED`. Your split may differ. `bad_answers.csv` is there too, but empty, without even a header line, when every answer parsed.
+> **Success:** Checkpoint: its first line is `customer_id,name,email,phone,address,company_name,quality,issues`. The records with an email that cannot be valid, `1002`, `1005` and `1008`, are among its rows: in the measured run with `gemma4:12b` they were its only rows, each `REVIEW`, and `customers_clean.csv` held the other seven, all `FIXED`. Read `issues` as well as the verdict: for 1008 it named the name and the phone, not the email that sent the record to review. Your split may differ. `bad_answers.csv` is there too, but empty, without even a header line, when every answer parsed.
+>
+> With the earlier course model, `llama3.2:3b`, the split was 2 and 8: it also sent 1003, 1004, 1007, 1009 and 1010 to review, each with the issue `Email domain` although their emails are valid, and `customers_clean.csv` held only 1001 and 1006. `gemma4:12b` sent exactly the three records with an email that cannot be fixed.
 
 5. Compare the two files with `data_quality_customers.csv`. Where the model put a record in the clean file that you would review, tighten the instruction: name the case and the verdict it gets.
 
@@ -450,7 +455,7 @@ Ollama is not running, or does not have the model in `MODEL_NAME`. Start the Oll
 <details>
 <summary>Every record lands in customers_review.csv</summary>
 
-The verdicts are null: the answers were not the JSON the instruction asked for. Preview **ai-clean** and read `llm_json`. A larger model (`qwen2.5:7b`), or an instruction that repeats "nothing else", usually fixes it.
+The verdicts are null: the answers were not the JSON the instruction asked for. Preview **ai-clean** and read `llm_json`. If the answer starts with three backticks, the instruction is missing its last line (`Write the JSON as plain text: no markdown and no code fence.`); see [JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers). Otherwise, an instruction that repeats "nothing else" usually fixes it.
 
 </details>
 

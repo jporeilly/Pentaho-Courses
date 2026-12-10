@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -500,13 +500,13 @@ Needs Ollama at OLLAMA_URL with MODEL_NAME pulled, and the GenAI plugins with a 
 5. const-map: Add constants, run_instruction = summarize one part in three to five sentences, keep every
    figure.
 6. ai-map: AI Chat x${STEP_COPIES}, Stream message chunk, run instruction run_instruction, temperature 0,
-   numCtx 4096, timeout 180, result chunk_summary.
+   numCtx 4096, think false, timeout 180, result chunk_summary.
 7. sort-chunks: Sort rows by index, so the parts are back in document order.
 8. grp-concat: Group by doc_name: part_summaries = chunk_summary concatenated with " | ",
    chunk_count = number of rows.
 9. const-reduce: Add constants, reduce_instruction = one executive summary of the whole report.
 10. ai-reduce: AI Chat, Stream message part_summaries, run instruction reduce_instruction, temperature 0,
-    numCtx 4096, timeout 300, result report_summary.
+    numCtx 4096, think false, timeout 300, result report_summary.
 11. sv-summary / txt-summary: doc_name, chunk_count, report_summary, part_summaries to
     long_document_summary.csv beside this file.
 
@@ -825,6 +825,10 @@ Write three to five sentences in plain text, with no heading and no list. Keep e
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>180</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -1024,6 +1028,10 @@ Use only facts from the summaries, and keep each figure exactly as they give it.
     <model_parameter>
       <MODEL_PARAMETER_NAME>numCtx</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>

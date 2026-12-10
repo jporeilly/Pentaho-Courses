@@ -16,7 +16,7 @@
 >
 > **Prerequisites:**
 >
-> * The LangExtract [Overview](../12-langextract/guide.md): the service running on `http://localhost:8765`, and Ollama with `qwen2.5:7b`
+> * The LangExtract [Overview](../12-langextract/guide.md): the service running on `http://localhost:8765`, and Ollama with `gemma4:12b`
 > * The pgvector lab kit's PostgreSQL running (container `pcm-pgvector`, port `5433`), as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 45 minutes
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/13-support-tickets-flow.png" alt="A Pentaho Data Integration column for ticket_triage.ktr: tbl-tickets (Table input on helpdesk.tickets), js-request building request_json, rest-extract posting it to the LangExtract service on localhost:8765, which calls qwen2.5:7b on Ollama, json-extractions, sv-pivot, dnorm-tickets and flt-critical on urgency = Critical. TRUE rows go to the Dummy step critical and FALSE rows to others" width="800">
+<img src="../_assets/images/13-support-tickets-flow.png" alt="A Pentaho Data Integration column for ticket_triage.ktr: tbl-tickets (Table input on helpdesk.tickets), js-request building request_json, rest-extract posting it to the LangExtract service on localhost:8765, which calls gemma4:12b on Ollama, json-extractions, sv-pivot, dnorm-tickets and flt-critical on urgency = Critical. TRUE rows go to the Dummy step critical and FALSE rows to others" width="800">
 <figcaption>What you build: the steps of ticket_triage.ktr, the service they call, and where each ticket goes</figcaption>
 </figure>
 </div>
@@ -58,7 +58,7 @@ The transformation turns each ticket into one row with `ticket_id`, `issue_type`
 Invoke-RestMethod http://localhost:8765/health
 ```
 
-> **Success:** Checkpoint: `status` is `ok`, `model` is `qwen2.5:7b` and `model_url` is `http://localhost:11434`.
+> **Success:** Checkpoint: `status` is `ok`, `model` is `gemma4:12b` and `model_url` is `http://localhost:11434`.
 
 2. Send one ticket and one worked example to the extraction route. In PowerShell, run:
 
@@ -78,7 +78,7 @@ $body = @'
       ]
     }
   ],
-  "model_id": "qwen2.5:7b",
+  "model_id": "gemma4:12b",
   "max_char_buffer": 1200,
   "extraction_passes": 2
 }
@@ -88,7 +88,7 @@ $body = @'
 
 The first request can take longer while Ollama loads the model.
 
-> **Success:** Checkpoint: a table with the columns `class`, `text`, `start` and `end`. On the course PC it has four rows: `user` `Jane Smith` from 0 to 10, `system` `VPN`, `error_code` `VPN-403` and `urgency` `Urgent`. The classes and values are the model's, so they can differ.
+> **Success:** Checkpoint: a table with the columns `class`, `text`, `start` and `end`. On the course PC it has four rows: `user` `Jane Smith` from 0 to 10, `system` `VPN`, `error_code` `VPN-403` and `urgency` `urgent`, the ticket's own word. The classes and values are the model's, so they can differ.
 
 ### 2. Tickets Table
 
@@ -165,7 +165,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `LX_MODEL` | `qwen2.5:7b` | Ollama model the LangExtract service runs |
+| `LX_MODEL` | `gemma4:12b` | Ollama model the LangExtract service runs |
 | `PG_HOST` | `localhost` | pgvector host (lab kit: localhost) |
 | `PG_PORT` | `5433` | pgvector port (lab kit: 5433; 5432 is the Pentaho repository) |
 | `PG_DATABASE` | `genai` | Database |
@@ -254,7 +254,7 @@ var request_json = JSON.stringify({
   text: ticket_text + '',
   prompt: prompt,
   examples: few_shot,
-  model_id: getVariable('LX_MODEL', 'qwen2.5:7b'),
+  model_id: getVariable('LX_MODEL', 'gemma4:12b'),
   max_char_buffer: 1200,
   extraction_passes: 2
 });
@@ -269,7 +269,7 @@ var request_json = JSON.stringify({
 6. Select **OK**.
 7. Select **js-request** on the canvas, press `F10` (**Action > Preview**), and select **Quick Launch**.
 
-> **Success:** Checkpoint: 6 rows. Each keeps `ticket_id` and `ticket_text` and adds `request_json`, a JSON string that starts `{"text":"` with the ticket's text and contains `"model_id":"qwen2.5:7b"`.
+> **Success:** Checkpoint: 6 rows. Each keeps `ticket_id` and `ticket_text` and adds `request_json`, a JSON string that starts `{"text":"` with the ticket's text and contains `"model_id":"gemma4:12b"`.
 
 8. Select **Close**.
 
@@ -277,7 +277,7 @@ var request_json = JSON.stringify({
 >
 > #### The worked example teaches the model the classes and the exact words to copy
 >
-> LangExtract shows the model the example's text and its extractions before the ticket, so the model learns the five class names and that each value is copied word for word from the text: `Critical`, not a label it invents. `ticket_text + ''` turns the field into a JavaScript string, so `JSON.stringify` escapes its quotes and line breaks, and `getVariable('LX_MODEL', 'qwen2.5:7b')` reads the parameter, with the model as a fallback.
+> LangExtract shows the model the example's text and its extractions before the ticket, so the model learns the five class names and that each value is copied word for word from the text: `Critical`, not a label it invents. `ticket_text + ''` turns the field into a JavaScript string, so `JSON.stringify` escapes its quotes and line breaks, and `getVariable('LX_MODEL', 'gemma4:12b')` reads the parameter, with the model as a fallback.
 >
 > **Why it matters:** the example is the contract with the model. Ask in the prompt for `Critical, High, Medium, Low` and extract `Critical` in the example, and the urgency comes back in that form, which is what **Filter rows** compares against in part 6.
 
@@ -389,20 +389,20 @@ var request_json = JSON.stringify({
 >
 > #### Run and Check
 >
-> Run the transformation with the service running, then follow the tickets through **Step Metrics** and the preview data of each step. The run waits on the model for every ticket: about 35 seconds for the six on a machine with a GPU, several minutes on a CPU alone.
+> Run the transformation with the service running, then follow the tickets through **Step Metrics** and the preview data of each step. The run waits on the model for every ticket: about a minute for the six on a machine with a GPU, several minutes on a CPU alone.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: no step shows an error. **tbl-tickets**, **js-request** and **rest-extract** each write 6 rows. **json-extractions** writes one row per extraction, 32 in each of three runs on the course PC; the model decides the exact number. **dnorm-tickets** writes 6 rows, one per ticket, **critical** reads 2 and **others** reads 4.
+> **Success:** Checkpoint: no step shows an error. **tbl-tickets**, **js-request** and **rest-extract** each write 6 rows. **json-extractions** writes one row per extraction: 32 on the course PC with `gemma4:12b`, the same number as the earlier `qwen2.5:7b` gave in each of four runs; the model decides the exact number. **dnorm-tickets** writes 6 rows, one per ticket, **critical** reads 2 and **others** reads 4.
 
 3. Select **json-extractions** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: one row per extraction. Each row carries the ticket's `ticket_id`, `ticket_text`, `request_json` and `response_json`, and the `class`, `text`, `start` and `end` of one extraction. Some tickets, such as `T-1001`, have two `urgency` rows, one from each extraction pass.
+> **Success:** Checkpoint: one row per extraction. Each row carries the ticket's `ticket_id`, `ticket_text`, `request_json` and `response_json`, and the `class`, `text`, `start` and `end` of one extraction. Some tickets, such as `T-1001`, have two `urgency` rows, one from each extraction pass. On the course PC both are `High`, with `start` and `end` empty: the ticket says it is blocking work, not `High`, so LangExtract found no place for the word.
 
 4. Select **dnorm-tickets** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 6 rows, one per ticket. On the course PC: `T-1001` `can't log into the VPN`, `VPN`, `High`, `Jane Smith`, `VPN-403`; `T-1002` with `affected_system` `SAP S/4HANA`, `urgency` `Critical` and `error_code` `DYNPRO_SEND_IN_BACKGROUND`; `T-1003` `Low`; `T-1004` `Workday`, `Critical`, `Maria Lopez`, `PAY-5001`; `T-1005` `Jira`, `Low`; `T-1006` `printer`, `Medium`. A column is `<null>` when the model found nothing of that class in the ticket.
+> **Success:** Checkpoint: 6 rows, one per ticket. On the course PC: `T-1001` `can't log into`, `VPN`, `High`, `Jane Smith`, `VPN-403`; `T-1002` with `affected_system` `ERP system (SAP S/4HANA)`, `urgency` `Critical` and `error_code` `DYNPRO_SEND_IN_BACKGROUND`; `T-1003` `Low`; `T-1004` `Workday`, `Critical`, `Maria Lopez`, `PAY-5001`; `T-1005` `Jira`, `Low`; `T-1006` `shared printer on floor 3`, `Medium`. A column is `<null>` when the model found nothing of that class in the ticket. With the earlier `qwen2.5:7b`, the same facts were cut at other words: `can't log into the VPN`, `SAP S/4HANA` and `printer`.
 
 5. Select **critical** on the canvas and open the **Preview data** tab.
 
@@ -433,7 +433,7 @@ The lab kit's container is not running, or the port is wrong. In PowerShell, run
 <details>
 <summary>critical and others are empty, or every extracted column is null</summary>
 
-Select **rest-extract** on the canvas and open the **Preview data** tab. If `response_json` starts `{"detail":"langextract failed:`, the service could not run the extraction, and the rest of the message names the cause, such as a model that Ollama doesn't have. If it is `{"extractions":[]}`, look at the service's window for `Chunk omitted from results (parse error)`: the model did not answer in LangExtract's format, which is why this module uses `qwen2.5:7b` rather than `llama3.2:3b`.
+Select **rest-extract** on the canvas and open the **Preview data** tab. If `response_json` starts `{"detail":"langextract failed:`, the service could not run the extraction, and the rest of the message names the cause, such as a model that Ollama doesn't have. If it is `{"extractions":[]}`, look at the service's window for `Chunk omitted from results (parse error)`: the model did not answer in LangExtract's format. Check that `LX_MODEL` is `gemma4:12b`: the course's earlier small model, `llama3.2:3b`, answered no chunk in that format.
 
 </details>
 
