@@ -21,7 +21,7 @@
 > * Partitions, offsets and consumer groups, from the Kafka [Overview](../07-kafka/guide.md)
 > * Familiarity with steps, hops and database connections
 >
-> **Estimated time:** 45 minutes
+> **Estimated time:** 30 minutes
 
 This workshop uses Pentaho Data Integration's parent/child pattern. The parent's **Kafka consumer** reads messages in batches, every 500 milliseconds or 100 records, whichever comes first, and passes each batch to the child, which parses, transforms and writes it to MySQL:
 

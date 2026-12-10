@@ -21,7 +21,7 @@
 > * Kafka on `127.0.0.1:9092` and the MySQL kit's `sampledata-mysql`, from [Before You Start](../00-before-you-start/guide.md)
 > * Streaming kit 1.2.0 or later: `C:\Streaming\run-podman-streaming.ps1` prints its version when it runs
 >
-> **Estimated time:** 45 minutes
+> **Estimated time:** 30 minutes
 
 This workshop's pipeline: `produce_signups.py` publishes to `pdi-signups`, the parent's **Kafka consumer** reads it as the group `pdi-signup-loader`, and each batch runs the child. Messages that keep the contract go along the top to `user_events`; messages that break it drop to the error path and leave on `pdi-signups-rejects`:
 
