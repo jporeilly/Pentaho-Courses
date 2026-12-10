@@ -6,7 +6,7 @@
 <path d="M16 28a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#1d4ed8"/>
 <g transform="translate(29 26) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></g>
 <text x="56" y="36" font-size="14" font-weight="700" fill="#ffffff">train_fraud_model.ktr</text>
-<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">learn from the labelled history; never let a weak model through</text>
+<text x="56" y="52" font-size="11.5" fill="#ffffff" opacity="0.92">learn from the labeled history; never let a weak model through</text>
 <rect x="16" y="324" width="768" height="268" rx="12" fill="#f8fafc" stroke="#f1f5f9" stroke-width="1.5"/>
 <path d="M16 336a12 12 0 0 1 12-12h744a12 12 0 0 1 12 12v32h-768z" fill="#475569"/>
 <g transform="translate(29 334) scale(0.8333333333333334)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></g>
@@ -25,7 +25,7 @@
 <circle cx="62" cy="112" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
 <g transform="translate(50 100) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></g>
 <text x="92" y="95" font-size="14" font-weight="700" fill="#1e3a8a">history.csv</text>
-<text x="92" y="112" font-size="12" fill="#1e3a8a">labelled orders,</text>
+<text x="92" y="112" font-size="12" fill="#1e3a8a">labeled orders,</text>
 <text x="92" y="127" font-size="12" fill="#1e3a8a">Y/N flags, two zips</text>
 <rect x="288" y="72" width="224" height="80" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="318" cy="112" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
@@ -43,7 +43,7 @@
 <circle cx="574" cy="228" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
 <g transform="translate(562 216) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
 <text x="604" y="211" font-size="14" font-weight="700" fill="#134e4a">Quality gate</text>
-<text x="604" y="228" font-size="12" fill="#134e4a">validation AUC below 0.90:</text>
+<text x="604" y="228" font-size="12" fill="#134e4a">validation AUC below 0.85:</text>
 <text x="604" y="243" font-size="12" fill="#134e4a">abort, screen nothing</text>
 <rect x="288" y="188" width="224" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="318" cy="228" r="19" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
@@ -73,8 +73,8 @@
 <circle cx="574" cy="420" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
 <g transform="translate(562 408) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g>
 <text x="604" y="403" font-size="14" font-weight="700" fill="#3b0764">Score every order</text>
-<text x="604" y="420" font-size="12" fill="#3b0764">Python Executor loads</text>
-<text x="604" y="435" font-size="12" fill="#3b0764">the model: p1 per order</text>
+<text x="604" y="420" font-size="12" fill="#3b0764">Python Executor loads the</text>
+<text x="604" y="435" font-size="12" fill="#3b0764">model, scores each order</text>
 <rect x="375.25" y="282" width="49.5" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="400" y="300" text-anchor="middle" font-size="12" fill="#334155">loads</text>
 <rect x="288" y="496" width="224" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" filter="url(#shadow)"/>

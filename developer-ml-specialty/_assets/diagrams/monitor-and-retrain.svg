@@ -35,6 +35,8 @@
 <path d="M200 140L200 164Q200 172 192 172L120 172" fill="none" stroke="#b91c1c" stroke-width="2"/>
 <path d="M400 140L400 164Q400 172 392 172L200 172" fill="none" stroke="#b91c1c" stroke-width="2"/>
 <path d="M120 172Q112 172 112 180L112 193" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#hop-b91c1c)"/>
+<path d="M576 252L576 262Q576 270 568 270L120 270" fill="none" stroke="#b91c1c" stroke-width="2"/>
+<path d="M120 270Q112 270 112 262L112 255" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#hop-b91c1c)"/>
 <path d="M140 512L140 529" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
 <path d="M400 512L400 529" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>
 <path d="M400 612L400 629" fill="none" stroke="#64748b" stroke-width="1.7" marker-end="url(#arrow)"/>

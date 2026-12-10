@@ -87,6 +87,10 @@ const by = gy + 8;
 line(`M${lo.x + 32} ${lo.b}L${lo.x + 32} ${by - 8}Q${lo.x + 32} ${by} ${lo.x + 24} ${by}L${ab.cx + 8} ${by}`, RED);
 line(`M${mm.x + 32} ${mm.b}L${mm.x + 32} ${by - 8}Q${mm.x + 32} ${by} ${mm.x + 24} ${by}L${lo.x + 32} ${by}`, RED);
 hop(`M${ab.cx + 8} ${by}Q${ab.cx} ${by} ${ab.cx} ${by + 8}L${ab.cx} ${ab.y - 3}`, RED);
+// retrain_and_rescore failing: red, under the second row, into Abort job's bottom.
+const fy = rr.b + 18, fx = rr.x + 24;
+line(`M${fx} ${rr.b}L${fx} ${fy - 8}Q${fx} ${fy} ${fx - 8} ${fy}L${ab.cx + 8} ${fy}`, RED);
+hop(`M${ab.cx + 8} ${fy}Q${ab.cx} ${fy} ${ab.cx} ${fy - 8}L${ab.cx} ${ab.b + 3}`, RED);
 
 // --- The three transformations ----------------------------------------
 const PY = 376, PW = 248, BW = 232, BH = 80, G = 20;

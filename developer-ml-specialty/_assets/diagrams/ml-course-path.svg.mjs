@@ -9,7 +9,7 @@
 //   - 01-overview: two approaches; first H2O AutoML trains and ranks
 //     several models; second a Gradient Boosting Machine trained with H2O in Python
 //     scores new transactions with a fraud probability.
-//   - 03-automl, part 1 "Data wrangling": four files of 100,000 rows each
+//   - 03-automl, part 1 "Data wrangling": four files of 200,000 rows each
 //     (customer.csv, customer_billing.csv, transaction_details.csv,
 //     transaction_fraud_report.csv), joined into one row per transaction
 //     by three Stream lookup steps; the lab saves autoML.ktr.
@@ -73,7 +73,7 @@ d.panel({ x: 16, y: 16, w: 768, h: 268, role: 'tool', iconName: 'workflow', titl
 
 // Row 1, left to right: the four files, the joins, the derived fields.
 const R1 = 72;
-const files = d.box({ x: COL[0], y: R1, w: BW, h: BH, role: 'source', iconName: 'files', title: 'Four source files', lines: ['customer, billing, details,', 'fraud report: 100,000 rows'] });
+const files = d.box({ x: COL[0], y: R1, w: BW, h: BH, role: 'source', iconName: 'files', title: 'Four source files', lines: ['customer, billing, details,', 'fraud report: 200,000 rows'] });
 const look = d.box({ x: COL[1], y: R1, w: BW, h: BH, role: 'join', iconName: 'merge', title: '3 Stream lookups', lines: ['data wrangling: one row', 'per transaction'] });
 const feat = d.box({ x: COL[2], y: R1, w: BW, h: BH, role: 'engine', iconName: 'calculator', title: 'Feature engineering', lines: ['Formula: zip code match;', 'Select values: flags to 1/0'] });
 d.arrow({ x1: files.r, y1: files.cy, x2: look.x - 3, y2: look.cy });

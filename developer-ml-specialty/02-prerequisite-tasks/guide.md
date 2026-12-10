@@ -14,7 +14,7 @@
 > * Sign in to Google Colab (optional)
 > * Prove the setup with a two-step Python transformation
 >
-> **Prerequisites:** Pentaho Data Integration 11 in `C:\Pentaho\design-tools\data-integration`, and Python 3.11 or later. On your own machine you also install Podman, in this lab
+> **Prerequisites:** Pentaho Data Integration 11 in `C:\Pentaho\design-tools\data-integration`, and Python 3.11 or later. On your own machine, Podman Desktop from [Before You Start](../00-before-you-start/guide.md).
 >
 > **Estimated time:** 45 min, most of it the first downloads of the libraries and the container images
 
@@ -54,6 +54,8 @@ The course installer put a setup script at `C:\ML\setup-ml.ps1`. It creates `h2o
 > **Success:** Checkpoint: the script ends with `Machine Learning setup is complete.`, after an `OK` line for the libraries and `OK    H2O ... starts its engine on C:\Pentaho\java`. It names the environment's Python, `C:\Users\<you>\h2o-env\Scripts\python.exe`: the **Python Executor** step asks for this program.
 
 ### Your own machine
+
+If you installed the course with its installer, it put the same script in `C:\ML`: follow the **Lab machine** tab. Without the installer:
 
 1. In PowerShell, check the Python version:
 
@@ -118,10 +120,10 @@ The course installer put the MySQL kit in `C:\MySQL` and the MySQL driver in Pen
 1. Start MySQL. In PowerShell:
 
    ```powershell
-   C:\MySQL\run-podman-mysql.ps1
+   powershell -ExecutionPolicy Bypass -File C:\MySQL\run-podman-mysql.ps1
    ```
 
-> **Success:** Checkpoint: the script ends with `sampledata-mysql` running on port 3306. It is safe to run again: it starts what is stopped and leaves what runs.
+> **Success:** Checkpoint: the script ends with `sampledata MySQL is up.` and `MySQL   : 127.0.0.1:3306`. It is safe to run again: it makes the container again and keeps the data.
 
 2. Check the driver:
 
@@ -133,15 +135,15 @@ The course installer put the MySQL kit in `C:\MySQL` and the MySQL driver in Pen
 
 ### Your own machine
 
-1. Install Podman, and start its virtual machine, which runs the containers. In PowerShell:
+If you installed the course with its installer, it put the same MySQL kit in `C:\MySQL` and the driver in Pentaho Data Integration's `lib` folder: follow the **Lab machine** tab. Without the installer, MySQL runs under the Podman Desktop you set up in [Before You Start](../00-before-you-start/guide.md):
+
+1. Check that Podman's machine is running:
 
    ```powershell
-   winget install -e --id RedHat.Podman
-   podman machine init
-   podman machine start
+   podman machine list
    ```
 
-   Open a new PowerShell window after the install, so that `podman` is on the `PATH`. `podman machine init` needs WSL 2, which Windows 11 installs when asked.
+   If its **LAST UP** column does not say `Currently running`, start it with `podman machine start`.
 
 2. Start a MySQL container with the name and password the course uses:
 
@@ -162,7 +164,7 @@ The course installer put the MySQL kit in `C:\MySQL` and the MySQL driver in Pen
 
 :::
 
-3. Create the `fraud` database, its user and its five tables. Download `fraud_schema.sql` from **Lab Files** below, or use the copy in `C:\Workshop-ML-Specialty\02-machine-learning\02-prerequisite-tasks`, and run it as MySQL's `root` user from that folder. It is safe to run again:
+4. Create the `fraud` database, its user and its five tables. Use the copy of `fraud_schema.sql` in `C:\Workshop-ML-Specialty\02-machine-learning\02-prerequisite-tasks`, or download it from **Lab Files** below and go to the folder you saved it in instead, and run it as MySQL's `root` user. It is safe to run again:
 
    ```powershell
    Set-Location C:\Workshop-ML-Specialty\02-machine-learning\02-prerequisite-tasks
@@ -205,10 +207,12 @@ The course's transformations connect as `fraud_user`, with the password `passwor
 1. Start Kafka and create the `orders` topic. The Streaming kit in `C:\Streaming` runs several message brokers; `-Broker kafka` starts only Kafka:
 
    ```powershell
-   C:\Streaming\run-podman-streaming.ps1 -Broker kafka -Topic orders
+   powershell -ExecutionPolicy Bypass -File C:\Streaming\run-podman-streaming.ps1 -Broker kafka -Topic orders
    ```
 
 ### Your own machine
+
+If you installed the course with its installer, it put the Streaming kit in `C:\Streaming`: follow the **Lab machine** tab. Without the installer:
 
 1. Download `run-podman-streaming.ps1` from **Lab Files** below, the same script the lab machine has in `C:\Streaming`, and run it from the folder you saved it in. It pulls Kafka's image the first time:
 
@@ -220,7 +224,7 @@ The course's transformations connect as `fraud_user`, with the password `passwor
 
 > **Success:** Checkpoint: the script ends by describing the topic: `Topic: orders`, `PartitionCount: 1`.
 
-Leave Kafka running. After a restart of the machine, the same command starts it again; the topic and its messages are kept.
+Leave Kafka running. After a restart of the machine, the same command starts it again: it starts Kafka if it is stopped, and creates the topic only if it is missing. The topic and its messages are kept.
 
 > **Under the hood:**
 >
@@ -302,7 +306,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 </figure>
 </div>
 
-7. Open the **Input** tab. Under **Row processing**, select **All rows**. Under **Available variables**, add a variable with the plus sign button: **Variable name** `rows`, **Step** `Generate rows`, **Data structure** `Pandas dataframe`. Make sure the **Mapping** grid holds one row: **Data structure field** `run`, **Data structure type** `int64`, **Pentaho Data Integration field** `run`, **Pentaho Data Integration data type** Integer.
+7. Open the **Input** tab. Under **Row processing**, select **All rows**. Under **Available variables**, add a variable with the plus sign button: **Variable name** `rows`, **Step** `Generate rows`, **Data structure** `Pandas dataframe`. Make sure the **Mapping** grid holds one row: **Data structure field** `run`, **Data structure type** `int64`, **PDI field** `run`, **PDI data type** Integer (select **Get fields** if the grid is empty).
 <div align="center">
 <figure>
 <img src="../_assets/images/prereq_py_input.png" alt="The Python Executor Input tab: All rows; variable rows from Generate rows as a Pandas dataframe, mapping run, int64, to the Integer field run" width="800">
@@ -312,12 +316,12 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 8. Open the **Output** tab. Under **Output processing**, select **Variables to fields**, and fill the **Mapping** grid. Each is a `str` in Python and a String in Pentaho Data Integration:
 
-| Variable         | Python data type | Pentaho Data Integration field | Pentaho Data Integration data type |
-| ---------------- | ---------------- | ------------------------------ | ---------------------------------- |
-| `python_version` | `str`            | `python_version`               | String                             |
-| `h2o_version`    | `str`            | `h2o_version`                  | String                             |
-| `pandas_version` | `str`            | `pandas_version`               | String                             |
-| `numpy_version`  | `str`            | `numpy_version`                | String                             |
+| Variable         | Python data type | PDI field        | PDI data type |
+| ---------------- | ---------------- | ---------------- | ------------- |
+| `python_version` | `str`            | `python_version` | String        |
+| `h2o_version`    | `str`            | `h2o_version`    | String        |
+| `pandas_version` | `str`            | `pandas_version` | String        |
+| `numpy_version`  | `str`            | `numpy_version`  | String        |
 
 <div align="center">
 <figure>
@@ -330,7 +334,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 <div align="center">
 <figure>
 <img src="../_assets/images/prereq_test_python.png" alt="The test_python transformation under its note: Generate rows, then a hop to Python Executor" width="666">
-<figcaption>test_python.ktr</figcaption>
+<figcaption>test_python.ktr (the shipped copy, with its note)</figcaption>
 </figure>
 </div>
 
@@ -362,21 +366,21 @@ Set-Location C:\Pentaho\design-tools\data-integration
 <details>
 <summary>Cannot run program ... h2o-env: CreateProcess error=5, Access is denied</summary>
 
-**Use a Python virtual environment** names the folder. Enter the Python program inside it, as the table in step 5 shows.
+**Use a Python virtual environment** names the folder. Enter the Python program inside it, as step 5 of **Validate with a Python Transformation** shows.
 
 </details>
 
 <details>
 <summary>podman: The term 'podman' is not recognized</summary>
 
-Podman is not installed, or this PowerShell window was open before it was. Install it as in **MySQL and the Fraud Database**, then open a new window.
+Podman is not installed, or this PowerShell window was open before it was. Install Podman Desktop as in [Before You Start](../00-before-you-start/guide.md), then open a new window.
 
 </details>
 
 <details>
 <summary>ERROR 2002 (HY000): Can't connect to local MySQL server, or Error: no container with name sampledata-mysql</summary>
 
-MySQL is not running, or is still starting. Run `C:\MySQL\run-podman-mysql.ps1` on the lab machine, or `podman start sampledata-mysql` on your own, wait half a minute, and try again.
+MySQL is not running, or is still starting. Run `powershell -ExecutionPolicy Bypass -File C:\MySQL\run-podman-mysql.ps1` on the lab machine, or `podman start sampledata-mysql` on your own, wait half a minute, and try again.
 
 </details>
 

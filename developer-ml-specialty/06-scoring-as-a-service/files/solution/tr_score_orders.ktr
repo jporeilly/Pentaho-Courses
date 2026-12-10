@@ -564,7 +564,7 @@ Parameters: SERVICE_URL, MODEL_ID, THRESHOLD (0.15, from Monitoring and Tuning),
 2. map-features: Mapping, Credit Card's own tr_features.ktr, from CREDIT_CARD_DIR.
 3. sv-features: Select values, the two ids and the eight features.
 4. py-score_orders: Python Executor, All rows as orders; h2o.connect, get_model, predict and
-   predict_contributions in the service; flagged at THRESHOLD; h2o.remove the uploaded frame.
+   predict_contributions in the service; flagged at THRESHOLD; h2o.remove all three frames.
 5. iu-order_scores: Insert / Update, fraud.order_scores keyed on transaction_id.
 
 Shipped data: 2,000 orders (transactions 210,001-212,000), 28 flagged, 13 of the night's 25 frauds among

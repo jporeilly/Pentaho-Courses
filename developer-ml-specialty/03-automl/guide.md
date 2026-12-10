@@ -4,7 +4,7 @@
 >
 > #### Workshop - AutoML
 >
-> Juniper & Vale, a direct retailer of homewares, takes orders by phone and on its website and ships the goods to the customer. It keeps its customers' details and their orders in a database, and its fraud team keeps a CSV report of past orders that turned out to be fraudulent. To reduce its losses from orders paid with stolen credit cards, the fraud team wants a model that flags likely fraud, and first asks whether one can, and which kind. Blend its files into one training set in Pentaho Data Integration, then let H2O AutoML train several algorithms and rank them.
+> Juniper & Vale, a direct retailer of homewares, takes orders by phone and on its website and ships the goods to the customer. It keeps its customers' details and their orders in a database, and its fraud team keeps a CSV report of past orders that turned out to be fraudulent. To reduce its losses from orders paid with stolen credit cards, the fraud team wants a model that flags likely fraud, and first asks whether such a model can be built, and of which kind. Blend its files into one training set in Pentaho Data Integration, then let H2O AutoML train several algorithms and rank them.
 >
 > **What you'll do**
 >
@@ -48,7 +48,7 @@ Read the diagram top to bottom. The transformation joins the four files into one
 >
 > #### Data wrangling
 >
-> The retailer's data is in four files of 100,000 rows each. `customer.csv` holds each customer's name and billing zip code; `customer_billing.csv` names the transaction and card each customer used; `transaction_details.csv` describes each order (shipping address, amount, number of items, the customer's age, whether it was a web order, the customer's transactions to date and the hour of day); and `transaction_fraud_report.csv` says whether each transaction was reported as fraud. Join them into one row per transaction.
+> The retailer's data is in four files of 200,000 rows each. `customer.csv` holds each customer's name and billing zip code; `customer_billing.csv` names the transaction and card each customer used; `transaction_details.csv` describes each order (shipping address, amount, number of items, the customer's age, whether it was a web order, the customer's transactions to date and the hour of day); and `transaction_fraud_report.csv` says whether each transaction was reported as fraud. Join them into one row per transaction.
 
 1. Start Spoon with the **Start Pentaho Data Integration** button below, or from a terminal:
 
@@ -224,7 +224,7 @@ The first rows of **Examine preview data**:
 
 <div align="center">
 <figure>
-<img src="../_assets/images/automl_data_wrangling.png" alt="The data wrangling part of the canvas: three inputs feed three Stream lookup steps in a row, with a note reading Join and blend data from different sources" width="602">
+<img src="../_assets/images/automl_data_wrangling.png" alt="The data wrangling part of the canvas: four inputs, the customer data on the main stream and three lookup inputs feeding three Stream lookup steps in a row, with a note reading Join and blend data from different sources" width="602">
 <figcaption>Three lookups, one row per transaction (an earlier capture, with the Credit Card lab's step names)</figcaption>
 </figure>
 </div>
@@ -244,7 +244,7 @@ The first rows of **Examine preview data**:
 > keeps them in memory, keyed on the lookup fields. Each main row is then
 > a single lookup in memory: no sorting, no database. The **Limit** you
 > set on **csvi-customer** applies to the main stream only, so each of
-> the three lookup files is read in full, 100,000 rows each.
+> the three lookup files is read in full, 200,000 rows each.
 > **Preserve memory (costs CPU)** stores those rows in a compact form and
 > unpacks them on each match.
 >
@@ -482,7 +482,7 @@ The script does four things:
 7. Under **Available variables**, add a variable with the plus sign button. Set **Variable name** to `dataset`, **Step** to `sv-change_to_numbers` and **Data structure** to `Pandas dataframe`.
 8. Fill the **Mapping** grid so it matches this table:
 
-| Data structure field         | Data structure type | Pentaho Data Integration field | Pentaho Data Integration data type |
+| Data structure field         | Data structure type | PDI field | PDI data type |
 | ---------------------------- | ------------------- | ------------------------------ | ---------------------------------- |
 | `first_time_customer`        | `float64`           | `first_time_customer`          | Number                             |
 | `order_dollar_amount`        | `float64`           | `order_dollar_amount`          | Number                             |
@@ -504,7 +504,7 @@ The script does four things:
 9. Open the **Output** tab and, under **Output processing**, select **Variables to fields**.
 10. Fill the **Mapping** grid with the ten variables the script leaves behind:
 
-| Variable         | Python data type | Pentaho Data Integration field | Pentaho Data Integration data type |
+| Variable         | Python data type | PDI field | PDI data type |
 | ---------------- | ---------------- | ------------------------------ | ---------------------------------- |
 | `best_model_id`  | `str`            | `best_model_id`                | String                             |
 | `best_algorithm` | `str`            | `best_algorithm`               | String                             |
@@ -553,7 +553,7 @@ The script does four things:
 
 14. Select **auto machine learning** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 1 row with the ten fields from `best_model_id` to `model_path`: `best_algorithm` `gbm`, `best_auc` `0.9134`, `best_aucpr` `0.3400`, `best_precision` `0.4127`, `best_recall` `0.3969`, `best_f1` `0.4047`, `models_trained` `5` and `test_rows` `12486`. `best_model_id` starts with `GBM_1_AutoML_1_` and ends with the time of the run, and `model_path` is a folder of that name under `automl_output`. With `seed=42` and `max_models=5`, every run trains the same five models.
+> **Success:** Checkpoint: 1 row with the ten fields from `best_model_id` to `model_path`: `best_algorithm` `gbm`, `best_auc` `0.9134`, `best_aucpr` `0.3400`, `best_precision` `0.4127`, `best_recall` `0.3969`, `best_f1` `0.4047`, `models_trained` `5` and `test_rows` `12486`. `best_model_id` starts with `GBM_1_AutoML_1_` and ends with the time of the run, and `model_path` is a file of that name in `automl_output`. With `seed=42` and `max_models=5`, every run trains the same five models.
 
 `best_precision`, `best_recall` and `best_f1` are measured at the threshold that gives the best F1 score, one probability cut-off for all three.
 
@@ -861,7 +861,7 @@ Precision, recall and F1 depend on the probability above which an order counts a
 
 > **Success:** Checkpoint: a two-by-two table of actual against predicted classes at a threshold of about `0.036`: `12,281` true negatives, `74` false positives, `79` false negatives and `52` true positives, and the line `Caught 52 fraud cases, missed 79.`
 
-The test rows hold 131 frauds among 12,486 orders. The threshold that gives the best F1 is very low, about 0.04: when fraud is rare, even a small probability is many times the 1% base rate. The model catches about two frauds in five there, with a little over one false alarm for each fraud it catches: realistic for card fraud, and why the Credit Card workshop trains on the full history and Monitoring and Tuning chooses the threshold from costs.
+The test rows hold 131 frauds among 12,486 orders. The threshold that gives the best F1 is very low, about 0.04: when fraud is rare, even a small probability is many times the 1% base rate. The model catches about two frauds in five there, with about three false alarms for every two frauds it catches: realistic for card fraud, and why the Credit Card workshop trains on the full history and Monitoring and Tuning chooses the threshold from costs.
 
 A false negative is fraud that got through: a direct loss. A false positive is a legitimate order declined: friction for a real customer. Where to strike the balance depends on what each costs the business.
 
@@ -885,9 +885,9 @@ A false negative is fraud that got through: a direct loss. A false positive is a
 </figure>
 </div>
 
-Feature importance explains what drives the predictions, shows where more feature engineering would pay off, and lets you check that the model relies on fields that make business sense. The zip code flag you built in **Feature Engineering** is the second most important feature.
+Feature importance explains what drives the predictions, shows where more feature engineering would pay off, and lets you check that the model relies on fields that make business sense. The zip code flag you built in **Feature Engineering** ranks sixth of the eight: it adds some signal, but less than whether the customer is new, the hour and the amount.
 
-13. Run the next cell. It saves the best model in `automl_output`, next to the notebook. The folder is an H2O model, which you can load back into H2O; exporting it as a MOJO (H2O's standalone Java scoring file, which runs without an H2O cluster) is a separate step:
+13. Run the next cell. It saves the best model in `automl_output`, next to the notebook. The file is a binary H2O model, which you can load back into H2O with `h2o.load_model`; exporting it as a MOJO (H2O's standalone Java scoring file, which runs without an H2O cluster) is a separate step:
 
    ```python
    # Save the best model in automl_output, next to the notebook
@@ -972,8 +972,8 @@ A summary like this serves model tracking, reports to stakeholders, comparisons 
 
 <div align="center">
 <figure>
-<img src="../_assets/images/automl_gradient_boosting.png" alt="A boosting diagram: model 1 trains on the training data and sorts its predictions into incorrect and correct; the incorrect ones carry more weight in the data for model 2, and so on to model n" width="800">
-<figcaption>Each model concentrates on what the models before it got wrong</figcaption>
+<img src="../_assets/images/gbm-boosting.png" alt="How a GBM trains: a baseline score of about 1% fraud for every order; measure the errors (residuals, the actual answer minus the score); fit a small tree of depth 4 to the residuals, not to the fraud flag; update the score by the learning rate 0.05 times the tree's output; repeat with the new residuals, up to 500 trees or until the AUC stops improving; the model is the baseline plus every tree's small correction" width="800">
+<figcaption>Each new tree is fitted to the errors the trees before it left</figcaption>
 </figure>
 </div>
 
@@ -1027,7 +1027,7 @@ If fraud is 1% of transactions, a model that predicts "legitimate" for every row
 
 Click a file to download. For `.ktr` and `.kjb` files, **Open in Pentaho Data Integration** launches Pentaho Data Integration with the file loaded. If Pentaho Data Integration is already running, the path is copied to your clipboard — switch to Pentaho Data Integration and press `Ctrl+O`, `Ctrl+V`, `Enter`.
 
-The four source files, 100,000 rows each:
+The four source files, 200,000 rows each:
 
 [customer.csv](./files/customer.csv)
 

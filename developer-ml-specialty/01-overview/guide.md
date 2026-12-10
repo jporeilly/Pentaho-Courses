@@ -4,7 +4,7 @@
 >
 > #### Machine Learning
 > 
-> The machine learning use case in Pentaho Data Integration addresses credit card fraud detection. Fraud is a costly business problem: organizations lose about 5% of their yearly revenue to fraud of all kinds\*.
+> The machine learning use case in Pentaho Data Integration addresses credit card fraud detection. Fraud is a costly business problem: organizations lose about 5% of their yearly revenue to occupational fraud, fraud by their own staff\*.
 > 
 > The workshops take two approaches to fraud detection:
 > 
@@ -14,7 +14,7 @@
 > 
 > Then the model goes into production: Pentaho Data Integration measures it against the outcomes the fraud team confirms, chooses the threshold that costs least, retrains it only when it drifts, serves it from a long-running H2O scoring service, and scores orders as they arrive from Kafka.
 > 
-> A key focus of this use case is handling imbalanced datasets, which is essential since fraudulent transactions are rare compared to legitimate ones. The use case provides practical techniques for properly classifying data when dealing with this common real-world challenge, ensuring that machine learning models can effectively identify fraud without being overwhelmed by the volume of normal transactions. (In the course's data, as in real card data, about one order in a hundred is fraud.)
+> A key focus is imbalanced data: fraudulent transactions are rare compared with genuine ones (in the course's data, as in real card data, about one order in a hundred is fraud), and the workshops show how to train and judge a model on such data.
 > 
 > \*Association of Certified Fraud Examiners (ACFE) "Occupational Fraud 2024: A Report to the Nations," published in March 2024
 
@@ -35,7 +35,7 @@ You are the data engineer who runs Juniper & Vale's Pentaho Data Integration pip
 
 ### The data <!-- no-step -->
 
-Juniper & Vale's order system numbers its transactions in the order they happen. The history the models learn from holds 200,000 of them, each with the customer's details, the order's details and the fraud team's verdict; the AutoML workshop samples its first 50,000 customers. Every later set is new data, in files of its own: Credit Card scores this week's 10,000 orders (200,001 to 210,000), and Monitoring and Tuning receives their outcomes a month later; Scoring as a Service screens tonight's 2,000 (210,001 to 212,000); Real-time Scoring receives 500 more live; the capstone has a history and new orders of its own. No order is ever scored by a model that learned from it, as in production.
+Juniper & Vale's order system numbers its transactions in the order they happen. The history the models learn from holds 200,000 of them, each with the customer's details, the order's details and the fraud team's verdict; the AutoML workshop samples its first 49,999 customers. Every later set is new data, in files of its own: Credit Card scores this week's 10,000 orders (200,001 to 210,000), and Monitoring and Tuning receives their outcomes a month later; Scoring as a Service screens tonight's 2,000 (210,001 to 212,000); Real-time Scoring receives 500 more live; the capstone has a history and new orders of its own. No order is ever scored by a model that learned from it, as in production.
 
 The data is synthetic, made to behave like a real retailer's. About one order in a hundred is fraud. Ages, order values and order times follow realistic spreads: most customers are between 25 and 60, most baskets are under 100 dollars, and few orders come in at night. And fraud shows in combinations of signals rather than any one of them: a first order shipped to another address, a late-night web order, a large basket from a new customer. So the models score like real fraud models: they rank orders well, with an AUC around 0.9, but at any threshold they flag several genuine orders for every fraud they catch, and they miss many. Choosing that threshold is a business decision, and [Monitoring and Tuning](../05-monitoring-and-tuning/guide.md) makes it.
 

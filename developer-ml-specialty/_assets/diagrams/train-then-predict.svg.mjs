@@ -31,18 +31,18 @@
 //     h2o.save_model writes train_model_output/gbm_fraud; Variables to
 //     fields returns one row, which wlog-model writes to the log.
 //   - Part 3 note and step table: predict_fraud runs tr_predict_fraud.ktr,
-//     which joins the customer, billing and transaction files the same
-//     way, without the fraud report: csvi-customer, csvi-customer_billing,
-//     csvi-customer_transaction; slkp-customer, slkp-transaction_details;
-//     frmla-billing=shipping; sv-fields, sv-predict_fields and
-//     sv-convert_booleans_to_numbers keep customer_id, transaction_id and
-//     the eight features.
+//     which joins this week's customer, billing and transaction files
+//     (week_customer.csv, week_customer_billing.csv,
+//     week_transaction_details.csv) the same way, without the fraud
+//     report; both transformations make the eight features with the
+//     shared tr_features.ktr (map-features), keeping customer_id and
+//     transaction_id.
 //   - Part 3 steps 2 to 8: py-predict_fraud, All rows as the data frame
 //     test; h2o.load_model reads train_model_output/gbm_fraud; predict()
 //     gives fraud_probability, and the script adds fraud_pct and
 //     predicted_fraud; Frame to fields returns the data frame scored;
 //     Predict Fraud (Text file output) writes
-//     output/credit_card_fraud_<HHmmss>.csv (part 4, step 5) with 13
+//     output/credit_card_fraud_<HHmmss>.csv (part 4, step 5) with 14
 //     columns (part 4 checkpoint).
 //
 // Colors: slate the job's panel, blue its START (a tool you start) and
@@ -118,7 +118,7 @@ d.panel({ x: RX, y: PY, w: PW, h: row(5) - PY - GAP + 16, role: 'engine', iconNa
 // Each side: inputs, lookups, features, Python step.
 const bx = LX + 16, px = RX + 16;
 const t1 = d.box({ x: bx, y: row(0), w: BW, h: BH, role: 'source', iconName: 'file-input', title: '4 CSV file inputs', lines: ['customer.csv, customer_billing.csv,', 'transaction_details.csv and', 'transaction_fraud_report.csv'] });
-const p1 = d.box({ x: px, y: row(0), w: BW, h: BH, role: 'source', iconName: 'file-input', title: '3 CSV file inputs', lines: ['customer.csv, customer_billing.csv,', 'transaction_details.csv;', 'not the fraud report'] });
+const p1 = d.box({ x: px, y: row(0), w: BW, h: BH, role: 'source', iconName: 'file-input', title: '3 CSV file inputs', lines: ['week_customer.csv, week_customer_billing.csv,', 'week_transaction_details.csv;', 'not the fraud report'] });
 const t2 = d.box({ x: bx, y: row(1), w: BW, h: BH, role: 'join', iconName: 'merge', title: '3 Stream lookups', lines: ['slkp-customer, slkp-transaction_details,', 'slkp-fraud_report: adds', 'reported_as_fraud_historic'] });
 const p2 = d.box({ x: px, y: row(1), w: BW, h: BH, role: 'join', iconName: 'merge', title: '2 Stream lookups', lines: ['slkp-customer,', 'slkp-transaction_details:', 'the same joins'] });
 const t3 = d.box({ x: bx, y: row(2), w: BW, h: BH, role: 'engine', iconName: 'calculator', title: 'Eight features + the label', lines: ['map-features runs the shared', 'tr_features.ktr; the label', 'becomes a Number'] });

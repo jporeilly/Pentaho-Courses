@@ -4,7 +4,7 @@
 >
 > #### Workshop - Real-time Scoring
 >
-> Twice a day is still too late for the orders that matter most: a fraudster who orders express delivery is gone before the next batch. Juniper & Vale's web shop team offers to publish every order to Kafka the moment it is placed, if the fraud team can screen it there and then. Score each order as it arrives: the web shop publishes every order to a Kafka topic, and a Pentaho Data Integration transformation reads the topic continuously, scores each batch of orders through the H2O scoring service from [Scoring as a Service](../06-scoring-as-a-service/guide.md), writes the scores to MySQL, and raises an alert for every order that looks like fraud, seconds after it was placed.
+> Twice a day is still too late for the orders that matter most: a fraudster who orders express delivery is gone before the next batch. Juniper & Vale's web shop team offers to publish every order to Kafka the moment it is placed, if the fraud team can screen it there and then. Score each order as it arrives: a Pentaho Data Integration transformation reads the topic continuously, scores each batch of orders through the H2O scoring service from [Scoring as a Service](../06-scoring-as-a-service/guide.md), writes the scores to MySQL, and raises an alert for every order that looks like fraud, seconds after it was placed.
 >
 > **What you'll do**
 >
@@ -46,20 +46,20 @@ Read the diagram from the topic down. The parent transformation never ends: its 
 1. Make sure Kafka is running and the `orders` topic exists. In PowerShell, on the lab machine:
 
    ```powershell
-   C:\Streaming\run-podman-streaming.ps1 -Broker kafka -Topic orders
+   powershell -ExecutionPolicy Bypass -File C:\Streaming\run-podman-streaming.ps1 -Broker kafka -Topic orders
    ```
 
    On your own machine, run the copy of `run-podman-streaming.ps1` you downloaded in Prerequisite Tasks, with the same parameters. It starts Kafka only if it is stopped, and creates the topic only if it is missing.
 
 > **Success:** Checkpoint: the script ends by describing the topic: `Topic: orders`, `PartitionCount: 1`.
 
-2. Check that the scoring service is running and holds the model:
+2. Check that the scoring service is running:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File C:\ML\start-h2o-service.ps1 -Status
    ```
 
-If the service has been restarted since Scoring as a Service, run **tr_publish_model** again: the service holds the model in memory only.
+If it is not running, start it with the same command without `-Status`. If it has been started or restarted since Scoring as a Service, run **tr_publish_model** again: the service holds the model in memory only.
 
 3. Start Spoon with the **Start Pentaho Data Integration** button below, or from a terminal:
 
@@ -70,7 +70,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 <button data-launch="spoon" data-path="">Start Pentaho Data Integration</button>
 
-4. Select **File > Open** (`Ctrl+O`) and open `tr_live_orders.ktr` and `tr_score_live.ktr` from this lab's folder, `C:\Workshop-ML-Specialty\03-ml-in-production\07-real-time-scoring`. (On your own machine, download this lab's files from **Lab Files** below into one folder, beside a `02-machine-learning\04-credit-card` folder with the Credit Card files.)
+4. Select **File > Open** (`Ctrl+O`) and open `tr_live_orders.ktr` and `tr_score_live.ktr` from this lab's folder, `C:\Workshop-ML-Specialty\03-ml-in-production\07-real-time-scoring`. (On your own machine, download this lab's files from **Lab Files** below into a folder `03-ml-in-production\07-real-time-scoring`, in the same parent folder as the `02-machine-learning` folder that holds your Credit Card files.)
 
 <div align="center">
 <figure>
@@ -163,7 +163,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 | **sv-rejected**, **txt-rejected_messages** | Select values, Text file output | Keep `partition`, `offset` and `message`, appended to `output/rejected_messages.csv` |
 | **map-features** | Mapping (sub-transformation) | Credit Card's `tr_features.ktr`, from `${CREDIT_CARD_DIR}` |
 | **sv-features** | Select values | The two ids, the eight features, `partition` and `offset` |
-| **py-score_live** | Python Executor | Scores the batch in the service; returns `kafka_partition` and `kafka_offset` too |
+| **py-score_live** | Python Executor | Scores the batch in the service and flags it at `${THRESHOLD}`, `0.15`; returns `kafka_partition` and `kafka_offset` too |
 | **iu-live_scores** | Insert / Update | Into `live_scores`, keyed on `transaction_id` |
 | **fltr-flagged** | Filter rows | `flagged` = `1`: true goes on to **txt-fraud_alerts**; false ends there |
 | **txt-fraud_alerts** | Text file output | Appends the flagged orders to `output/fraud_alerts.csv` |
@@ -184,7 +184,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 </figure>
 </div>
 
-3. Double-click **py-score_live**. The script is Scoring as a Service's, for a data frame named `batch`: it leaves `partition` and `offset` out of the frame it sends to the service, and copies them into `scored` beside each score. Select **Cancel**.
+3. Double-click **py-score_live**. The script is Scoring as a Service's, for a data frame named `batch`: it leaves `partition` and `offset` out of the frame it sends to the service, and copies them into `scored` beside each score, and flags each order whose probability is `0.15` or more (the parameter `THRESHOLD`), the cheapest threshold from Monitoring and Tuning. Select **Cancel**.
 4. Double-click **txt-fraud_alerts**. On the **Content** tab, **Append** is selected, so each batch adds its alerts to the same file, and **Header** is cleared, because an appended file would repeat it. Select **Cancel**.
 
 > **Under the hood:**
@@ -304,6 +304,13 @@ The group `fraud-scoring` has already read the topic: it starts where it last co
 <summary>py-score_live: Could not establish link, or Object 'gbm_fraud' not found</summary>
 
 The scoring service is not running, or it was restarted and holds no model. Run `C:\ML\start-h2o-service.ps1`, then **tr_publish_model** from Scoring as a Service.
+
+</details>
+
+<details>
+<summary>py-score_live: pdiPyServer failed to initialize in time</summary>
+
+The Python step starts a new Python process for every batch, and PDI allows it 10 seconds to start. On a busy machine it can miss that, and the consumer stops. Close other heavy programs and run **tr_live_orders** again: the failed batch was never committed, so the consumer starts again from that batch and no order is lost.
 
 </details>
 

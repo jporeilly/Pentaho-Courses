@@ -1403,7 +1403,7 @@ scored["fraud_probability"] = pred["p1"].round(4).values      # 0 to 1
 scored["fraud_pct"] = (pred["p1"] * 100).round(2).values      # the same, as a percentage
 scored["predicted_fraud"] = (pred["p1"] &gt;= 0.5).astype("int64").values  # 1 at 0.5 or more
 
-# Why: the feature that pushes each score hardest towards fraud. H2O's
+# Why: the feature that pushes each score hardest toward fraud. H2O's
 # predict_contributions gives every feature's share of the score (SHAP values).
 contrib = gbm.predict_contributions(frame).as_data_frame(use_multi_thread=True)
 reasons = contrib.drop(columns=["BiasTerm"])

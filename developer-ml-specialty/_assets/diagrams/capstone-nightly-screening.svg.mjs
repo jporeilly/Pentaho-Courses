@@ -4,7 +4,7 @@
 // under "Suggested shape" in 08-capstone-nightly-fraud-screening/guide.md.
 //
 // Facts it encodes, and where each comes from (the capstone page):
-//   - Inputs: data\history.csv (labelled orders) and data\new_orders.csv
+//   - Inputs: data\history.csv (labeled orders) and data\new_orders.csv
 //     (tonight's orders, no label); both raw: Y/N flags, two zip codes.
 //   - Both transformations engineer the same features: the billing and
 //     shipping zip match, and the Y/N flags as 1 and 0.
@@ -32,9 +32,9 @@ const COL = [32, 288, 544];
 const BW = 224, BH = 80;
 
 // Training panel.
-d.panel({ x: 16, y: 16, w: 768, h: 268, role: 'tool', iconName: 'workflow', title: 'train_fraud_model.ktr', sub: 'learn from the labelled history; never let a weak model through' });
+d.panel({ x: 16, y: 16, w: 768, h: 268, role: 'tool', iconName: 'workflow', title: 'train_fraud_model.ktr', sub: 'learn from the labeled history; never let a weak model through' });
 const R1 = 72, R2 = 188;
-const hist = d.box({ x: COL[0], y: R1, w: BW, h: BH, role: 'source', iconName: 'file-spreadsheet', title: 'history.csv', lines: ['labelled orders,', 'Y/N flags, two zips'] });
+const hist = d.box({ x: COL[0], y: R1, w: BW, h: BH, role: 'source', iconName: 'file-spreadsheet', title: 'history.csv', lines: ['labeled orders,', 'Y/N flags, two zips'] });
 const f1 = d.box({ x: COL[1], y: R1, w: BW, h: BH, role: 'join', iconName: 'layers', title: 'features.ktr', lines: ['through a Mapping step:', 'zip match; Y/N to 1/0'] });
 const tr = d.box({ x: COL[2], y: R1, w: BW, h: BH, role: 'model', iconName: 'brain-circuit', title: 'Train an H2O GBM', lines: ['Python Executor; some', 'rows held back to measure'] });
 d.arrow({ x1: hist.r, y1: hist.cy, x2: f1.x - 3, y2: f1.cy });
@@ -51,7 +51,7 @@ d.panel({ x: 16, y: PB, w: 768, h: 268, role: 'support', iconName: 'list-ordered
 const R3 = PB + 56, R4 = R3 + BH + 36;
 const neu = d.box({ x: COL[0], y: R3, w: BW, h: BH, role: 'source', iconName: 'file-spreadsheet', title: 'new_orders.csv', lines: ["tonight's orders,", 'no label'] });
 const f2 = d.box({ x: COL[1], y: R3, w: BW, h: BH, role: 'join', iconName: 'layers', title: 'The same features.ktr', lines: ['the same Mapping step:', 'exactly as in training'] });
-const sc = d.box({ x: COL[2], y: R3, w: BW, h: BH, role: 'engine', iconName: 'code', title: 'Score every order', lines: ['Python Executor loads', 'the model: p1 per order'] });
+const sc = d.box({ x: COL[2], y: R3, w: BW, h: BH, role: 'engine', iconName: 'code', title: 'Score every order', lines: ['Python Executor loads the', 'model, scores each order'] });
 d.arrow({ x1: neu.r, y1: neu.cy, x2: f2.x - 3, y2: f2.cy });
 d.arrow({ x1: f2.r, y1: f2.cy, x2: sc.x - 3, y2: sc.cy });
 d.arrow({ x1: model.cx, y1: model.b, x2: model.cx, y2: PB - 3, straight: true, label: 'loads' });

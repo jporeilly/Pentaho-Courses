@@ -8,7 +8,8 @@
 > that the workshop folders and files are in place. The course trains
 > and runs fraud models in Pentaho Data Integration, with Python and H2O,
 > and writes the scores to a MySQL database, and **none of the lab time
-> should go on setup**: this page does it in advance.
+> should go on setup**: this page and
+> [Prerequisite Tasks](../02-prerequisite-tasks/guide.md) do it in advance.
 >
 > **What you'll do:**
 >
@@ -94,16 +95,16 @@ to it later.
    C:\Pentaho\design-tools\data-integration\spoon.bat
    ```
 
-2. The course runs Pentaho Data Integration on the **Java 21** it ships
-   with, which is where H2O is proven to start.
+   The course runs it on the **Java 21** it ships with, in
+   `C:\Pentaho\java`, which is where H2O is proven to start.
 
-3. From the Credit Card workshop on, the transformations write to MySQL,
+2. From the Credit Card workshop on, the transformations write to MySQL,
    and Pentaho Data Integration 11 does not ship a MySQL JDBC driver.
    The course installer puts one in
    `C:\Pentaho\design-tools\data-integration\lib`; restart Spoon if it
    was open when you installed the course.
 
-4. Start Spoon once from the button above these tabs.
+3. Start Spoon once from the button above these tabs.
 
 ### 2. Container runtime
 
@@ -243,8 +244,8 @@ the one thing worth catching now rather than in the middle of a lab.
 ## Check the database
 
 From the Credit Card workshop on, the scores go to MySQL: the MySQL
-kit's `sampledata-mysql` container, which `C:\MySQL\run-podman-mysql.ps1`
-starts. To see that it runs, in PowerShell, run:
+kit's `sampledata-mysql` container, which the lab starts when you sign
+in, and `C:\MySQL\run-podman-mysql.ps1` starts by hand. To see that it runs, in PowerShell, run:
 
 ```powershell
 podman ps --filter name=sampledata-mysql
@@ -293,9 +294,9 @@ so you can learn from anything you missed. The pass mark is **80%**.
 You are asked for your name, email and organization before you begin
 (and your Partner ID, if you are taking it as part of the Pentaho Partner
 Program); those are what your accreditation is made out to. Pass the
-exam, and have the capstone's checks pass, and your **Pentaho Developer
-- Machine Learning - Specialty Level** course accreditation appears on
-the results screen to download. It is valid for two years, and you can
+exam, and have the capstone's checks pass, and your
+**Pentaho Developer - Machine Learning - Specialty Level** course
+accreditation appears on the results screen to download. It is valid for two years, and you can
 come back for it later from the same screen.
 
 The capstone, [Capstone: Nightly Fraud Screening](../08-capstone-nightly-fraud-screening/guide.md),

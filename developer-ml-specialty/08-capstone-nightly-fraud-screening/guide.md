@@ -47,7 +47,9 @@ pipelines are yours to build.
 > | 8 | Your `README.md`: how to run the job, schedule it, and read its results | `C:\Workshop-ML-Specialty\capstone\solution\` |
 >
 > Your `solution\` folder starts with a **blank** transformation or job
-> for each file named below: build each one and save it. A blank file
+> for each of the four pipeline files this page names (`features.ktr`,
+> `train_fraud_model.ktr`, `screen_orders.ktr` and
+> `jb_nightly_screening.kjb`): build each one and save it. A blank file
 > passes no check. Select **Run checks** under **Verification checks**
 > to see where you stand.
 
@@ -114,15 +116,16 @@ line:
   `customer_id`, `order_dollar_amount` and `fraud_probability`.
 - `fraud_review_queue.csv`: the same columns for the orders whose
   probability is `0.15` or more, highest first. The fraud team chose
-  `0.15`, not `0.5`, the cheapest threshold in
-  [Monitoring and Tuning](../05-monitoring-and-tuning/guide.md): a missed
-  fraud costs them more than a review.
+  `0.15`, the cheapest threshold in
+  [Monitoring and Tuning](../05-monitoring-and-tuning/guide.md), not
+  `0.5`: a missed fraud costs them more than a review.
 
 ### 4. One job, every night *(Credit Card)*
 
 `jb_nightly_screening.kjb` runs `train_fraud_model.ktr` and then, only
 if it succeeded, `screen_orders.ktr`. If either fails, the job ends in
-failure. Keep the three files in `capstone\solution\` and write a
+failure. Keep the four files (`features.ktr`, the two
+transformations and the job) in `capstone\solution\` and write a
 `README.md` that says how to run the job with Kitchen, how to schedule
 it to run every night, and what to open in the morning.
 
@@ -239,8 +242,8 @@ at the top; 9 of the night's 15 frauds were among them.
 > **Why it matters:** the threshold is a business decision, not a
 > property of the model. The same model, with the same AUC, gives a
 > short queue of near-certain fraud at a high threshold and a longer
-> queue that misses less at a low one. `0.15` is where a review at 25
-> and a missed fraud at 200 balance; the fraud team chooses the trade,
+> queue that misses less at a low one. `0.15` was the cheapest threshold
+> with a review at 25 and a missed fraud at 200; the fraud team chooses the trade,
 > and the job carries it out every night.
 
 ---

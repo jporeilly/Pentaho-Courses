@@ -34,7 +34,7 @@
 <g transform="translate(50 100) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></g>
 <text x="92" y="95" font-size="14" font-weight="700" fill="#1e3a8a">Four source files</text>
 <text x="92" y="112" font-size="12" fill="#1e3a8a">customer, billing, details,</text>
-<text x="92" y="127" font-size="12" fill="#1e3a8a">fraud report: 100,000 rows</text>
+<text x="92" y="127" font-size="12" fill="#1e3a8a">fraud report: 200,000 rows</text>
 <rect x="288" y="72" width="224" height="80" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="318" cy="112" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
 <g transform="translate(306 100) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6 4-4 4 4"/><path d="M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"/><path d="m20 22-5-5"/></g>

@@ -15,10 +15,10 @@
 //   - Training Set: tfo-H2O writes data/H2O.csv, semicolons, no header,
 //     49,999 lines. The hop to the Python step is a Copy hop.
 //   - AutoML in PDI: auto machine learning, h2o-env's python.exe, All rows
-//     as dataset; up to five models, ranked by AUC; one row back (best_
+//     as dataset; up to five models, ranked by AUCPR; one row back (best_
 //     algorithm gbm, best_aucpr 0.3400); the best model saved in automl_output.
 //   - The notebook (credit_card_fraud.ipynb, JupyterLab; Colab optional):
-//     reads data/H2O.csv, 7,510 training and 2,489 test rows; AutoML trains
+//     reads data/H2O.csv, 37,513 training and 12,486 test rows; AutoML trains
 //     three GBMs, a DRF and a GLM by AUCPR; the best scores test AUCPR 0.3400; the
 //     confusion matrix and feature importance follow; GBM goes on to the
 //     Credit Card workshop.
@@ -53,7 +53,7 @@ d.arrow({ x1: pyx.x, y1: pyx.cy, x2: best.r + 3, y2: best.cy });
 const PB = 324;
 d.panel({ x: 16, y: PB, w: 768, h: 268, role: 'browser', iconName: 'notebook-pen', title: 'credit_card_fraud.ipynb in JupyterLab', sub: 'the same search, one cell at a time; Colab is the optional cloud route' });
 const R3 = PB + 56, R4 = R3 + BH + 36;
-const load = d.box({ x: COL[0], y: R3, w: BW, h: BH, role: 'source', iconName: 'file-spreadsheet', title: 'Load and split', lines: ['reads H2O.csv: 7,510 to', 'train, 2,489 to test'] });
+const load = d.box({ x: COL[0], y: R3, w: BW, h: BH, role: 'source', iconName: 'file-spreadsheet', title: 'Load and split', lines: ['reads H2O.csv: 37,513 to', 'train, 12,486 to test'] });
 const aml = d.box({ x: COL[1], y: R3, w: BW, h: BH, role: 'model', iconName: 'list-ordered', title: 'AutoML leaderboard', lines: ['3 GBMs, a DRF, a GLM,', '5-fold CV, ranked by AUCPR'] });
 const judge = d.box({ x: COL[2], y: R3, w: BW, h: BH, role: 'engine', iconName: 'gauge', title: 'Judge the best', lines: ['test AUCPR 0.3400; confusion', 'matrix; feature importance'] });
 d.arrow({ x1: tfo.cx, y1: tfo.b, x2: load.cx, y2: PB - 3, straight: true, label: 'H2O.csv' });

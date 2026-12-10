@@ -57,13 +57,13 @@ Set-Location C:\Pentaho\design-tools\data-integration
 2. Check that the scores from Credit Card are in MySQL. In PowerShell:
 
    ```powershell
-   C:\MySQL\run-podman-mysql.ps1
+   powershell -ExecutionPolicy Bypass -File C:\MySQL\run-podman-mysql.ps1
    podman exec sampledata-mysql mysql -ufraud_user -ppassword -e "SELECT COUNT(*) FROM transaction_scores" fraud
    ```
 
 > **Success:** Checkpoint: `10000`. If the table is missing or empty, run the Credit Card job first.
 
-3. Select **File > Open** (`Ctrl+O`) and open `jb_monitor_and_retrain.kjb` from this lab's folder, `C:\Workshop-ML-Specialty\03-ml-in-production\05-monitoring-and-tuning`. (On your own machine, download this lab's files from **Lab Files** below into one folder, beside a `02-machine-learning\04-credit-card` folder with the Credit Card files.)
+3. Select **File > Open** (`Ctrl+O`) and open `jb_monitor_and_retrain.kjb` from this lab's folder, `C:\Workshop-ML-Specialty\03-ml-in-production\05-monitoring-and-tuning`. (On your own machine, download this lab's files from **Lab Files** below into a folder `03-ml-in-production\05-monitoring-and-tuning`, in the same parent folder as the `02-machine-learning` folder that holds your Credit Card files.)
 
 <div align="center">
 <figure>
@@ -148,7 +148,7 @@ Each outcome now sits in MySQL beside the score Credit Card gave the same transa
 | **sort-threshold** | Sort rows | By `threshold`, because **Group by** needs its groups together |
 | **grp-threshold** | Group by | One row per threshold: the sums of `tp`, `fp` and `fn` |
 | **frmla-precision_recall_cost** | Formula | `flagged`, `precision_rate`, `recall_rate`, and `cost` = missed fraud × `cost_missed_fraud` + flagged orders × `cost_review` |
-| **sv-format** | Select values | On the **Meta-data** tab, formats the rates to four places and the costs to whole numbers |
+| **sv-format** | Select values | On the **Meta-data** tab, formats the thresholds to two places, the rates to four places and the costs to whole numbers |
 | **txt-threshold_report** | Text file output | `output/threshold_report.csv` |
 | **wlog-threshold_report** | Write to log | One block per threshold under `Cost of each threshold` |
 

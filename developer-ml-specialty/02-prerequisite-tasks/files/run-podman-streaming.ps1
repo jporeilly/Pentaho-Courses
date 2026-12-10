@@ -39,8 +39,9 @@
 
 .PARAMETER Topic
     Create this Kafka topic if it does not exist (with -Partitions), then
-    describe it: its partitions, and which broker leads each. Kafka must be
-    running. Exits after.
+    describe it: its partitions, and which broker leads each. Exits after.
+    Kafka must be running, unless -Broker kafka is given too: then a
+    stopped or missing Kafka is started first.
 
 .PARAMETER Partitions
     The partition count for a topic -Topic creates. Default 1. An existing
@@ -49,6 +50,16 @@
 .PARAMETER Group
     Describe this Kafka consumer group: for each partition it has read,
     the committed offset, the end of the log and the lag. Exits after.
+
+.PARAMETER Rewind
+    With -Group: move the group's committed offsets back to the start of
+    every topic it reads, so its next run reads them all again. The group
+    must have no running consumer: stop the transformation first.
+
+.PARAMETER Read
+    Print every record on this Kafka topic, key and value, from its first
+    record, and exit when no new record arrives for 5 seconds. Reads with
+    a throwaway consumer group, so no group's offsets move.
 
 .PARAMETER NoCgroups
     Start the containers with --cgroups=disabled from the outset. Normally
@@ -64,6 +75,8 @@
     .\run-podman-streaming.ps1 -Broker kafka -Reset
     .\run-podman-streaming.ps1 -Topic line1-alerts -Partitions 3
     .\run-podman-streaming.ps1 -Group line1-alert-loader
+    .\run-podman-streaming.ps1 -Group pdi-signup-loader -Rewind
+    .\run-podman-streaming.ps1 -Read pdi-signups-rejects
 
 .NOTES
     Windows PowerShell 5.1+. ASCII only.
@@ -81,6 +94,15 @@
     topic and -Group describes a consumer group, with Kafka's own tools
     inside pcm-kafka, so a Windows learner never types a container path
     (the Streaming Data capstone uses both).
+
+    1.2.0 (2026-11-27): -Group <name> -Rewind resets a stopped group to the
+    start of its topics, and -Read <topic> prints a topic's records with
+    their keys (the Contracts, Rejects and Replay workshop uses both).
+
+    1.2.1 (2026-12-10): -Broker kafka with -Topic, -Group or -Read starts a
+    stopped or missing Kafka first, then runs them. Until now that command
+    failed with "Kafka is not running" on a machine where Kafka was
+    stopped, though the ML course gives it as the way to start Kafka.
 #>
 [CmdletBinding()]
 param(
@@ -93,11 +115,13 @@ param(
     [ValidateRange(1, 64)]
     [int]$Partitions = 1,
     [string]$Group = "",
+    [switch]$Rewind,
+    [string]$Read = "",
     [switch]$NoCgroups
 )
 
 $ErrorActionPreference = 'Continue'
-$ScriptVersion = '1.1.0'
+$ScriptVersion = '1.2.1'
 $script:NoCgroups = [bool]$NoCgroups
 
 # One row per broker: everything the labs depend on is in this table.
@@ -242,9 +266,8 @@ if ($Status) {
 # Kafka's own tools, run inside pcm-kafka, so a learner on Windows never
 # types a path inside the container.
 
-if ($Topic -or $Group) {
-    $s = Get-State 'pcm-kafka'
-    if (-not $s -or -not $s.Running) { Fail "Kafka is not running. Start it first: .\run-podman-streaming.ps1 -Broker kafka" }
+if ($Rewind -and -not $Group) { Fail "-Rewind needs -Group <name>: the consumer group to move back to the start." }
+function Invoke-KafkaTools {
     $kt = '/opt/kafka/bin'
     if ($Topic) {
         if ($Topic -notmatch '^[A-Za-z0-9._-]{1,249}$') { Fail "'$Topic' is not a valid Kafka topic name." }
@@ -252,11 +275,38 @@ if ($Topic -or $Group) {
         if ($LASTEXITCODE -ne 0) { Fail "Could not create the topic $Topic." }
         podman exec pcm-kafka "$kt/kafka-topics.sh" --bootstrap-server 127.0.0.1:9092 --describe --topic $Topic
     }
+    if ($Group -and $Rewind) {
+        $out = podman exec pcm-kafka "$kt/kafka-consumer-groups.sh" --bootstrap-server 127.0.0.1:9092 --reset-offsets --group $Group --all-topics --to-earliest --execute 2>&1 | ForEach-Object { "$_" }
+        if ($LASTEXITCODE -ne 0 -or ($out -join ' ') -match 'inactive|Error') {
+            $out | Where-Object { $_ -match 'Error|inactive' } | ForEach-Object { Write-Host "  $_" }
+            Fail "Could not rewind $Group. Stop the transformation that reads as $Group, then run this again."
+        }
+        Write-Host "Rewound $Group to the start of its topics. Its next run reads every record again."
+    }
     if ($Group) {
         podman exec pcm-kafka "$kt/kafka-consumer-groups.sh" --bootstrap-server 127.0.0.1:9092 --describe --group $Group
         if ($LASTEXITCODE -ne 0) { Fail "Could not describe the group $Group (has it read anything yet?)." }
     }
-    exit 0
+    if ($Read) {
+        if ($Read -notmatch '^[A-Za-z0-9._-]{1,249}$') { Fail "'$Read' is not a valid Kafka topic name." }
+        Write-Host "Records on $Read (key | value), from the first:"
+        podman exec pcm-kafka "$kt/kafka-console-consumer.sh" --bootstrap-server 127.0.0.1:9092 --topic $Read --from-beginning --timeout-ms 5000 --formatter-property print.key=true --formatter-property 'key.separator= | ' 2>&1 |
+            ForEach-Object { "$_" } | Where-Object { $_ -notmatch 'TimeoutException|terminating consumer|KIP-848|consumer_rebalance_protocol|^\s+at |^\[\d{4}-|^Processed a total' }
+    }
+}
+
+# With -Broker kafka named, a stopped or missing Kafka is started first (by
+# the Run section below) and the tools run once it accepts clients;
+# otherwise they need Kafka running.
+$script:ToolsAfterStart = $false
+if ($Topic -or $Group -or $Read) {
+    $s = Get-State 'pcm-kafka'
+    if ($s -and $s.Running) { Invoke-KafkaTools; exit 0 }
+    if (-not ($PSBoundParameters.ContainsKey('Broker') -and $Broker -contains 'kafka')) {
+        Fail "Kafka is not running. Start it first: .\run-podman-streaming.ps1 -Broker kafka"
+    }
+    $script:ToolsAfterStart = $true
+    $keys = @('kafka')
 }
 
 # ------------------------------------------------------------------ Stop ---
@@ -338,6 +388,11 @@ foreach ($k in $keys) {
 if ($keys -contains 'kafka' -and $allUp) {
     podman exec pcm-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server 127.0.0.1:9092 --create --if-not-exists --topic pdi-users --partitions 1 --replication-factor 1 2>&1 | Out-Null
     if ($LASTEXITCODE -ne 0) { Write-Host "Could not create the topic pdi-users." -ForegroundColor Red; $allUp = $false }
+}
+if ($script:ToolsAfterStart) {
+    if (-not $allUp) { Fail "Kafka did not start, so -Topic, -Group and -Read did not run." }
+    Invoke-KafkaTools
+    exit 0
 }
 
 # --------------------------------------------------------------- Summary ---

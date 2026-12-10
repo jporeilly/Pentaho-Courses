@@ -63,8 +63,8 @@
 <circle cx="62" cy="420" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
 <g transform="translate(50 408) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></g>
 <text x="92" y="403" font-size="14" font-weight="700" fill="#1e3a8a">Load and split</text>
-<text x="92" y="420" font-size="12" fill="#1e3a8a">reads H2O.csv: 7,510 to</text>
-<text x="92" y="435" font-size="12" fill="#1e3a8a">train, 2,489 to test</text>
+<text x="92" y="420" font-size="12" fill="#1e3a8a">reads H2O.csv: 37,513 to</text>
+<text x="92" y="435" font-size="12" fill="#1e3a8a">train, 12,486 to test</text>
 <rect x="288" y="380" width="224" height="80" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="318" cy="420" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
 <g transform="translate(306 408) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></g>

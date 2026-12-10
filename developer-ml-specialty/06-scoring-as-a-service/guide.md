@@ -41,7 +41,7 @@ Read the diagram from the middle. The H2O scoring service is a long-running proc
 >
 > #### Start the scoring service
 >
-> The scoring service is H2O itself, the same `h2o.jar` your `h2o-env` virtual environment runs, started on its own as a server. `C:\ML\start-h2o-service.ps1` starts it on port 54400, bound to this machine only, on Pentaho's Java. Credit Card's and Monitoring and Tuning's Python steps keep starting their own H2O on the default port, 54321, so the two never meet.
+> The scoring service is H2O itself, the same `h2o.jar` your `h2o-env` virtual environment runs, started on its own as a server. `C:\ML\start-h2o-service.ps1` starts it on port 54400, bound to this machine only, on Pentaho's Java. Credit Card's Python steps, which Monitoring and Tuning's job also runs, keep starting their own H2O on the default port, 54321, so the two never meet.
 
 1. Start the service. In PowerShell:
 
@@ -53,7 +53,7 @@ Read the diagram from the middle. The H2O scoring service is a long-running proc
 
 > **Success:** Checkpoint: `The H2O scoring service is running on http://127.0.0.1:54400 (H2O 3.46.0.12, cloud fraud-scoring).` Run it again with `-Status` at any time to check; `-Stop` shuts it down.
 
-2. Open `http://127.0.0.1:54400` in a browser. This is H2O Flow, the service's own web page. Select **Model > List All Models**.
+2. Open `http://127.0.0.1:54400` in Google Chrome. This is H2O Flow, the service's own web page. Select **Model > List All Models**.
 
 > **Success:** Checkpoint: Flow lists no models yet. The service is running but empty.
 
@@ -69,8 +69,8 @@ H2O lists Java 8 to 17 as supported, and Pentaho's Java is 21. The script starts
 > takes calls from this machine only. Its logs go to
 > `%TEMP%\h2o-scoring-service`.
 >
-> **Why it matters:** the Python steps in Credit Card and Monitoring and
-> Tuning start an H2O of their own on port 54321 and shut it down when
+> **Why it matters:** the Python steps in Credit Card, run on their own
+> or from Monitoring and Tuning's job, start an H2O of their own on port 54321 and shut it down when
 > they finish. On its own port, the service is never the one they shut
 > down. In production it would run on a server, as a service that starts
 > with the machine, with access limited to the machines that score.
@@ -84,7 +84,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 <button data-launch="spoon" data-path="">Start Pentaho Data Integration</button>
 
-4. Select **File > Open** (`Ctrl+O`) and open `tr_publish_model.ktr` and `tr_score_orders.ktr` from this lab's folder, `C:\Workshop-ML-Specialty\03-ml-in-production\06-scoring-as-a-service`. (On your own machine, download this lab's files from **Lab Files** below into one folder, beside a `02-machine-learning\04-credit-card` folder where the Credit Card job has run.)
+4. Select **File > Open** (`Ctrl+O`) and open `tr_publish_model.ktr` and `tr_score_orders.ktr` from this lab's folder, `C:\Workshop-ML-Specialty\03-ml-in-production\06-scoring-as-a-service`. (On your own machine, download this lab's files from **Lab Files** below into a folder `03-ml-in-production\06-scoring-as-a-service`, in the same parent folder as the `02-machine-learning` folder where the Credit Card job has run.)
 
 ### 2. Publish the Model
 
@@ -94,14 +94,14 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > `tr_publish_model.ktr` is a **Generate rows** step, one row to start the Python step, and a **Python Executor** step that connects to the service and loads the Credit Card model into it. Three parameters say where: `SERVICE_URL` (`http://127.0.0.1:54400`), `MODEL_ID` (`gbm_fraud`) and `CREDIT_CARD_DIR`, the Credit Card lab folder two folders up.
 
-1. Select the **tr_publish_model** tab and double-click **py-publish_model**. On the **Script** tab:
-
 <div align="center">
 <figure>
 <img src="../_assets/images/sas_publish_canvas.png" alt="The tr_publish_model transformation under its note: Generate rows, py-publish_model and wlog-published" width="688">
 <figcaption>tr_publish_model.ktr</figcaption>
 </figure>
 </div>
+
+1. Select the **tr_publish_model** tab and double-click **py-publish_model**. On the **Script** tab:
 
 
 ```python
@@ -177,7 +177,7 @@ In Flow, select **Model > List All Models** again: one `gbm_fraud`, not two.
 >
 > #### Score through the service
 >
-> `new_orders.csv` holds tonight's 2,000 orders, one row per order, already joined: transaction numbers `210001` to `212000`, new orders from new customers. The model has never seen them. `tr_score_orders.ktr` makes their features, has the service score them, and writes the scores to `fraud.order_scores`.
+> `new_orders.csv` holds tonight's 2,000 orders, one row per order, already joined: transaction numbers `210001` to `212000`, new orders from customers the model has never seen. `tr_score_orders.ktr` makes their features, has the service score them, and writes the scores to `fraud.order_scores`.
 
 1. Select the **tr_score_orders** tab.
 
@@ -368,7 +368,8 @@ The fraud team later confirmed 25 of tonight's 2,000 orders as fraud; 13 of them
 > header row, filters, and two conditional formatting rules on the
 > queue, a red fill where the risk in column D is 50% or more and amber
 > on every other queued row. The first writer copies it to a new file
-> and writes values only, so the rules color whatever rows arrive. The
+> and writes the values, with the number formats from its Fields grid,
+> so the rules color whatever rows arrive. The
 > two writers share one file, so the summary must not open it before
 > the queue is finished: **Block this step until steps finish** holds the
 > summary row until **xls-review_queue** has closed the file.
@@ -414,7 +415,7 @@ The service is not running. Run `C:\ML\start-h2o-service.ps1`, then `C:\ML\start
 <details>
 <summary>The H2O scoring service did not answer within 60 seconds</summary>
 
-Its logs are in `%TEMP%\h2o-scoring-service`. The commonest cause is port 54400 in use by another program; start the service on another port with `-Port 54401`, and set `SERVICE_URL` to match in both transformations.
+Its logs are in `%TEMP%\h2o-scoring-service`. The commonest cause is port 54400 in use by another program; start the service on another port with `-Port 54401`, pass the same `-Port` to `-Status` and `-Stop`, and set `SERVICE_URL` to match in both transformations, and in Real-time Scoring as well.
 
 </details>
 
@@ -461,7 +462,7 @@ The report's look, which **tr_review_report** fills with data:
 
 ### Solution <!-- no-step -->
 
-The finished transformations for this lab. Open them alongside your own to compare, or run them to see the expected result. The solution's transformations use the Credit Card solution's model and `tr_features.ktr`.
+The finished transformations for this lab. Open them alongside your own to compare, or run them to see the expected result. The solution's transformations use the Credit Card solution's model and `tr_features.ktr`: run the Credit Card solution's job first, so that its `solution\train_model_output\gbm_fraud` exists.
 
 Also on disk at `C:\Workshop-ML-Specialty\03-ml-in-production\06-scoring-as-a-service\solution`.
 

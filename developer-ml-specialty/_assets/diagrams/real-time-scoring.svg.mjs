@@ -51,7 +51,7 @@ const c0 = m(0, 'source', 'inbox', 'Get records from stream', ['the batch']);
 const c1 = m(1, 'engine', 'braces', 'json-order', ['11 fields from message']);
 const c2 = m(2, 'check', 'filter', 'fltr-parsed', ['transaction_id IS NOT NULL']);
 const c3 = m(3, 'join', 'layers', 'map-features', ["Credit Card's tr_features"]);
-const c4 = m(4, 'engine', 'filter', 'sv-features', ['ids, features, offset']);
+const c4 = m(4, 'engine', 'filter', 'sv-features', ['ids, features, partition, offset']);
 const c5 = m(5, 'engine', 'code', 'py-score_live', ['score in the service']);
 const c6 = m(6, 'write', 'database', 'iu-live_scores', ['with partition, offset']);
 const c7 = m(7, 'check', 'filter', 'fltr-flagged', ['flagged = 1']);

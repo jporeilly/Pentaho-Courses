@@ -12,11 +12,10 @@
 >
 > * Open the main job and the transformations it runs
 > * Train on the 200,000-transaction history, and score this week's 10,000 new orders from their own files
-> * Write the scores with four copies of **Insert / Update** working in parallel
 > * See how one sub-transformation, called through a **Mapping** step, makes the features for training and for scoring
 > * Check the settings of a **Python Executor** step that trains a GBM model, measures it and saves it to a folder
 > * Check a second one that scores the transactions and says why each score is what it is
-> * Write the scores to MySQL with **Insert / Update**, safe to run twice
+> * Write the scores to MySQL with four copies of **Insert / Update**, safe to run twice
 > * Run the job and read the scored file and table
 >
 > **Prerequisites:** [Prerequisite Tasks](../02-prerequisite-tasks/guide.md): the `h2o-env` virtual environment, MySQL with the `fraud` database, and the MySQL driver
@@ -43,7 +42,7 @@
 </figure>
 </div>
 
-Read the diagram from the job down. The job runs **train_model** first; only when it succeeds does the green hop start **predict_fraud**, and a failure in either one takes its red hop to **Abort job**. The two transformations underneath are built alike, row for row, with one difference: training also reads `transaction_fraud_report.csv` and keeps `reported_as_fraud_historic` as the label the model learns, from the history files; prediction has no label to read, and reads this week's files, `week_customer.csv`, `week_customer_billing.csv` and `week_transaction_details.csv`. Both run the same sub-transformation, `tr_features.ktr`, through a **Mapping** step to make the features. The model crosses between them as a file: `py-train_gbm` saves `gbm_fraud` in `train_model_output`, and `py-predict_fraud` loads it to score each transaction, then the scores go to a CSV file and to the MySQL table `fraud.transaction_scores`.
+Read the diagram from the job down. The job runs **train_model** first; only when it succeeds does the green hop start **predict_fraud**, and a failure in either one takes its red hop to **Abort job**. The two transformations underneath are built alike, step for step, with two differences: training also reads `transaction_fraud_report.csv` and keeps `reported_as_fraud_historic` as the label the model learns; and training reads the history files, while prediction, which has no label to read, reads this week's files, `week_customer.csv`, `week_customer_billing.csv` and `week_transaction_details.csv`. Both run the same sub-transformation, `tr_features.ktr`, through a **Mapping** step to make the features. The model crosses between them as a file: `py-train_gbm` saves `gbm_fraud` in `train_model_output`, and `py-predict_fraud` loads it to score each transaction, then the scores go to a CSV file and to the MySQL table `fraud.transaction_scores`.
 
 > **Note:**
 >
@@ -65,7 +64,7 @@ Read the diagram from the job down. The job runs **train_model** first; only whe
 >
 > #### Set up the lab folder
 >
-> The job and both transformations find their files through the folder they are saved in: the job through `${Internal.Entry.Current.Directory}`, the transformations through `${Internal.Transformation.Filename.Directory}`. (Inside a transformation, `${Internal.Entry.Current.Directory}` names the same folder, which is why **Predict Fraud** can use it.) Keep the data, the job and the transformations in one folder.
+> The job and both transformations find their files through the folder they are saved in: the job through `${Internal.Entry.Current.Directory}`, the transformations through `${Internal.Transformation.Filename.Directory}`. (Inside a transformation, `${Internal.Entry.Current.Directory}` names the same folder, which is why **map-features** and **Predict Fraud** can use it.) Keep the data, the job and the transformations in one folder.
 
 1. Start Spoon with the **Start Pentaho Data Integration** button below, or from a terminal:
 
@@ -79,7 +78,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 2. Check that MySQL is running and holds the `fraud` database from [Prerequisite Tasks](../02-prerequisite-tasks/guide.md). In PowerShell:
 
    ```powershell
-   C:\MySQL\run-podman-mysql.ps1
+   powershell -ExecutionPolicy Bypass -File C:\MySQL\run-podman-mysql.ps1
    podman exec sampledata-mysql mysql -ufraud_user -ppassword -e "SHOW TABLES" fraud
    ```
 
@@ -163,7 +162,7 @@ The steps before the Python step prepare the data:
 > a change to a feature reaches training and scoring together.
 
 4. Close `tr_features.ktr`, select the **tr_train_model_fraud** tab, and double-click **py-train_gbm**.
-5. On the **Script** tab, under **Source**, select **Embed**. Select **Use a Python virtual environment**, and enter the path of the Python program in the virtual environment from [Prerequisite Tasks](../02-prerequisite-tasks/guide.md). The step runs that program, so enter the program, not the folder:
+5. On the **Script** tab, check that **Source** is **Embed** and that **Use a Python virtual environment** is selected, with the path of the Python program in the virtual environment from [Prerequisite Tasks](../02-prerequisite-tasks/guide.md). The step runs that program, so the box names the program, not the folder:
 
    ```text
    ${user.home}\h2o-env\Scripts\python.exe
@@ -257,6 +256,7 @@ The GBM settings:
 | --- | --- | --- |
 | `ntrees` | `500` | At most 500 boosting iterations, one tree each |
 | `stopping_rounds`, `stopping_metric` | `5`, `"AUC"` | Stop early when five scoring rounds in a row don't improve the AUC on the held-back rows |
+| `score_tree_interval` | `10` | Measure the model every 10 trees: one scoring round |
 | `max_depth` | `4` | Maximum depth of each tree |
 | `learn_rate` | `0.05` | How much each tree corrects the trees before it: higher learns in fewer trees, too high overshoots |
 | `min_rows` | `10` | Fewest rows in a leaf |
@@ -405,7 +405,7 @@ The two ids are not model inputs: they ride along so that each score names its c
    scored["fraud_pct"] = (pred["p1"] * 100).round(2).values      # the same, as a percentage
    scored["predicted_fraud"] = (pred["p1"] >= 0.5).astype("int64").values  # 1 at 0.5 or more
 
-   # Why: the feature that pushes each score hardest towards fraud. H2O's
+   # Why: the feature that pushes each score hardest toward fraud. H2O's
    # predict_contributions gives every feature's share of the score (SHAP values).
    contrib = gbm.predict_contributions(frame).as_data_frame(use_multi_thread=True)
    reasons = contrib.drop(columns=["BiasTerm"])
@@ -423,7 +423,7 @@ The two ids are not model inputs: they ride along so that each score names its c
 
 `gbm.predict` returns, for each row, the predicted class and the probability of each class; `p1` is the probability of fraud. `predicted_fraud` turns it into a flag at a threshold of 0.5. Lower the threshold, to 0.15 for example, to catch more fraud at the cost of more false alarms; the [Monitoring and Tuning](../05-monitoring-and-tuning/guide.md) workshop chooses it from what each mistake costs.
 
-`gbm.predict_contributions` explains each score: for every row it returns how much each feature pushed the score up or down (the feature's SHAP value), plus a `BiasTerm`, the starting point all rows share. `top_reason` is the feature with the largest push towards fraud, so a fraud reviewer can see at a glance why an order was flagged.
+`gbm.predict_contributions` explains each score: for every row it returns how much each feature pushed the score up or down (the feature's SHAP value), plus a `BiasTerm`, the starting point all rows share. `top_reason` is the feature with the largest push toward fraud, so a fraud reviewer can see at a glance why an order was flagged.
 
 4. Open the **Input** tab. **All rows** is selected, and the variable `test` takes its rows from `sv-convert_booleans_to_numbers` as a `Pandas dataframe`: `customer_id` and `transaction_id` as `int64` to Integer, then the eight features as in the training step.
 
@@ -455,7 +455,7 @@ The two ids are not model inputs: they ride along so that each score names its c
 
 <div align="center">
 <figure>
-<img src="../_assets/images/cc_py_predict_output.png" alt="The py-predict_fraud Output tab: Frame to fields with Variable scored, mapping 14 columns; the float64 columns go to BigNumber and the int64 columns to Integer, ending with fraud_probability, fraud_pct, predicted_fraud and top_reason as String" width="800">
+<img src="../_assets/images/cc_py_predict_output.png" alt="The py-predict_fraud Output tab: Frame to fields with Variable scored, mapping 14 columns; the float64 columns go to BigNumber and the int64 columns to Integer, ending with fraud_probability and fraud_pct as BigNumber, predicted_fraud as Integer and top_reason as String" width="800">
 <figcaption>py-predict_fraud, Output tab</figcaption>
 </figure>
 </div>
@@ -474,7 +474,7 @@ The two ids are not model inputs: they ride along so that each score names its c
 </figure>
 </div>
 
-10. Under **The key(s) to look up the value(s)**, the one key is **Table field** `transaction_id`, **Comparator** `=`, **Stream field 1** `transaction_id`. Under **Update fields**, `transaction_id` is written with **Update** `N`, and `customer_id`, `fraud_probability`, `predicted_fraud` and `top_reason` with **Update** `Y`.
+10. Under **The key(s) to look up the value(s)**, the one key is **Table field** `transaction_id`, **Comparator** `=`, **Stream field1** `transaction_id`. Under **Update fields**, `transaction_id` is written with **Update** `N`, and `customer_id`, `fraud_probability`, `predicted_fraud` and `top_reason` with **Update** `Y`.
 11. Select **OK**.
 12. Right-click **iu-transaction_scores** and select **Change Number of Copies to Start**. It is `4`: on the canvas, the step shows `x4`.
 
@@ -484,8 +484,9 @@ The two ids are not model inputs: they ride along so that each score names its c
 >
 > For each row, **Insert / Update** looks the key up in the table: a
 > `transaction_id` that is not there yet is inserted, and one that is
-> has the fields marked **Update** `Y` overwritten. The table's
-> `scored_at` column moves to the time of the update.
+> has the fields marked **Update** `Y` overwritten when their values
+> differ. The table's `scored_at` column moves only when a row really
+> changes, so a rerun with the same model leaves it as it was.
 >
 > **Why it matters:** a job that runs every night, and sometimes twice
 > after a failure, must not double its output. With a key and **Insert /
@@ -507,7 +508,7 @@ The two ids are not model inputs: they ride along so that each score names its c
 >
 > #### Run the job
 >
-> Run the job: it trains the model, then scores the transactions with it. Each Python step starts and stops its own H2O engine, which takes most of the run: about a minute and a half.
+> Run the job: it trains the model, then scores the transactions with it. Each Python step starts and stops its own H2O engine, which takes most of the run: a minute and a half to two minutes, depending on the machine.
 
 1. Select the **jb_fraud_main_job** tab.
 2. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
@@ -531,7 +532,7 @@ The two ids are not model inputs: they ride along so that each score names its c
 
 > **Success:** Checkpoint: **train_model** and **predict_fraud** both succeed and the job ends at **Success**; **Abort job** doesn't run.
 
-On **Step Metrics**, see where the minute and a half went. In this run:
+The time stamps on the **Logging** tab show where the minute and a half went. In this run:
 
 | Part | Time |
 | --- | --- |
@@ -551,7 +552,7 @@ Read the two numbers together. An AUC of 0.93 says the model ranks a fraud above
 
 5. In the lab folder, open the `output` folder and open the newest `credit_card_fraud_<HHmmss>.csv` in a text editor or a spreadsheet. **Predict Fraud** adds the time of the run, `<HHmmss>`, to the name.
 
-> **Success:** Checkpoint: a header line, then 10,000 rows with 14 columns: `customer_id`, `transaction_id`, the eight model inputs, `fraud_probability` (0 to 1), `fraud_pct` (the same as a percentage), `predicted_fraud` (`1` when the probability is 0.5 or more) and `top_reason`. The first row is customer `210000`, transaction `200001`, with `fraud_probability` `0.0020`, `predicted_fraud` `0` and `top_reason` `total_transactions_to_date`: a returning customer's ordinary order.
+> **Success:** Checkpoint: a header line, then 10,000 rows with 14 columns: `customer_id`, `transaction_id`, the eight model inputs, `fraud_probability` (0 to 1), `fraud_pct` (the same as a percentage), `predicted_fraud` (`1` when the probability is 0.5 or more) and `top_reason`. The first row is customer `210000`, transaction `200001`, with `fraud_probability` `0.002`, `predicted_fraud` `0` and `top_reason` `total_transactions_to_date`: a returning customer's ordinary order.
 
 6. Check the table. In PowerShell:
 
