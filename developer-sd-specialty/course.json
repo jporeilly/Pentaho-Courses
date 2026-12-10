@@ -13,7 +13,7 @@
   },
   "title": "Developer - SD Specialty",
   "description": "Real-time streaming data integration with Pentaho Data Integration. Consume and process unbounded event streams over MQTT, AMQP, and Apache Kafka — IoT sensor telemetry, message-queue pipelines, and real-time user-activity streams using Pentaho Data Integration's parent/child streaming pattern.",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "kind": "workshop",
   "platform": "windows11",
   "level": {
@@ -40,6 +40,7 @@
       "qwen2.5:7b"
     ],
     "subject": "streaming data pipelines in PDI (MQTT, AMQP and Kafka consumers, brokers and message processing)",
+    "startCollapsed": true,
     "suggestions": [
       "What is the difference between MQTT, AMQP and Kafka?",
       "How does the MQTT consumer step hand records to a child transformation?",

@@ -1,10 +1,20 @@
 {
   "id": "admin-auth-specialty",
+  "contact": {
+    "to": "academy@pentaho.com",
+    "heading": "Contact Us",
+    "blurb": "Ask us anything about the course, or tell us what you would like to know about Pentaho products and services. This is separate from the exam.",
+    "messagePlaceholder": "What would you like to know?",
+    "sendLabel": "Send"
+  },
   "title": "Administrator - Integrating Authentication Mechanisms Specialty",
   "description": "Sign-on for Pentaho 11 beyond the login page: the out-of-the-box LDAP and Active Directory providers, OpenID Connect with Keycloak and Microsoft Entra ID, and Kerberos/IWA silent login for domain-joined users.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "workshop",
   "mode": "sequential",
+  "welcome": {
+    "caption": "Welcome Tour: coming soon"
+  },
   "install": {
     "code": "AUTH"
   },
@@ -35,6 +45,7 @@
     ],
     "mcpURL": "https://docs.pentaho.com/~gitbook/mcp",
     "subject": "Pentaho 11 authentication: the LDAP and Active Directory providers, OpenID Connect / OAuth 2.0 sign-on with Keycloak and Microsoft Entra ID, and Kerberos/IWA silent login",
+    "startCollapsed": true,
     "suggestions": [
       "How does Pentaho 11 match an OIDC user to Pentaho roles?",
       "What is the redirect URI Keycloak needs for the Pentaho client?",
@@ -95,7 +106,7 @@
     "capstone": "Completed a capstone project: single sign-on for a client, with Kerberos for office staff, Keycloak for contractors and every role from nested Active Directory groups.",
     "validYears": 2,
     "signatory": {
-      "name": "Jason Allaway",
+      "name": "Cameron Fortier",
       "title": "President Pentaho - A Leo Software Group Company"
     },
     "watermark": "PENTAHO"

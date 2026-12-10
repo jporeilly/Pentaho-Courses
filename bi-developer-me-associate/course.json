@@ -13,11 +13,14 @@
   },
   "title": "BI Developer - ME Associate",
   "description": "Hands-on workshop for the BI Developer. Build business-friendly semantic models with Pentaho Metadata Editor — physical layer, business models, relationships, business views, properties, reusable concepts, and security — then publish XMI domains for ad-hoc Interactive Reporting.",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "kind": "workshop",
   "platform": "windows11",
   "level": { "number": 2, "name": "Associate" },
   "mode": "sequential",
+  "welcome": {
+    "caption": "Welcome Tour: coming soon"
+  },
   "theme": {
     "accent": "#2e7d32"
   },
@@ -31,6 +34,7 @@
     },
     "ladder": ["gemma4:12b", "qwen2.5:7b"],
     "subject": "Pentaho Metadata Editor (physical layer, business models, concepts and publishing XMI domains)",
+    "startCollapsed": true,
     "suggestions": [
       "What's the difference between the physical layer and a business model?",
       "How do I build a business model from my database tables?",
@@ -48,12 +52,12 @@
           "courseId": "analyst-ba-practitioner"
         },
         {
-          "title": "Schema Workbench",
-          "courseId": "bi-developer-sw-associate"
-        },
-        {
           "title": "Metadata Editor",
           "courseId": "bi-developer-me-associate"
+        },
+        {
+          "title": "Schema Workbench",
+          "courseId": "bi-developer-sw-associate"
         },
         {
           "title": "Report Designer",
@@ -62,6 +66,14 @@
         {
           "title": "CTools",
           "courseId": "bi-developer-ct-associate"
+        },
+        {
+          "title": "Embedded Analytics",
+          "courseId": "analyst-embed-specialty"
+        },
+        {
+          "title": "Analytics Performance",
+          "courseId": "analyst-perf-specialty"
         },
         {
           "title": "Certified Solution Analyst",
@@ -121,7 +133,7 @@
     ],
     "validYears": 2,
     "signatory": {
-      "name": "Jason Allaway",
+      "name": "Cameron Fortier",
       "title": "President Pentaho - A Leo Software Group Company"
     },
     "watermark": "PENTAHO",

@@ -13,11 +13,14 @@
   },
   "title": "BI Developer - RD Associate",
   "description": "Hands-on workshop for Pentaho Report Designer: data sources, report elements and groups, calculations, formatting, parameters, charts, sub-reports, and publishing to the BA repository.",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "kind": "workshop",
   "platform": "windows11",
   "level": { "number": 2, "name": "Associate" },
   "mode": "sequential",
+  "welcome": {
+    "caption": "Welcome Tour: coming soon"
+  },
   "theme": {
     "accent": "#2e7d32"
   },
@@ -45,6 +48,7 @@
     },
     "ladder": ["gemma4:12b", "qwen2.5:7b"],
     "subject": "Pentaho Report Designer",
+    "startCollapsed": true,
     "suggestions": [
       "How do I add a group and a group header to a report?",
       "What's the difference between a Details band and a Group band?",
@@ -62,12 +66,12 @@
           "courseId": "analyst-ba-practitioner"
         },
         {
-          "title": "Schema Workbench",
-          "courseId": "bi-developer-sw-associate"
-        },
-        {
           "title": "Metadata Editor",
           "courseId": "bi-developer-me-associate"
+        },
+        {
+          "title": "Schema Workbench",
+          "courseId": "bi-developer-sw-associate"
         },
         {
           "title": "Report Designer",
@@ -76,6 +80,14 @@
         {
           "title": "CTools",
           "courseId": "bi-developer-ct-associate"
+        },
+        {
+          "title": "Embedded Analytics",
+          "courseId": "analyst-embed-specialty"
+        },
+        {
+          "title": "Analytics Performance",
+          "courseId": "analyst-perf-specialty"
         },
         {
           "title": "Certified Solution Analyst",
@@ -143,7 +155,7 @@
     ],
     "validYears": 2,
     "signatory": {
-      "name": "Jason Allaway",
+      "name": "Cameron Fortier",
       "title": "President Pentaho - A Leo Software Group Company"
     },
     "watermark": "PENTAHO",

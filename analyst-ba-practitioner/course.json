@@ -13,7 +13,7 @@
   },
   "title": "Analyst - BA Practitioner",
   "description": "Hands-on workshop for the Pentaho Business Analytics Practitioner. Pentaho User Console, Interactive Reports, Analyzer Reports and Dashboard Designer.",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "kind": "workshop",
   "level": { "number": 1, "name": "Practitioner" },
   "mode": "sequential",
@@ -49,12 +49,12 @@
           "courseId": "analyst-ba-practitioner"
         },
         {
-          "title": "Schema Workbench",
-          "courseId": "bi-developer-sw-associate"
-        },
-        {
           "title": "Metadata Editor",
           "courseId": "bi-developer-me-associate"
+        },
+        {
+          "title": "Schema Workbench",
+          "courseId": "bi-developer-sw-associate"
         },
         {
           "title": "Report Designer",
@@ -63,6 +63,14 @@
         {
           "title": "CTools",
           "courseId": "bi-developer-ct-associate"
+        },
+        {
+          "title": "Embedded Analytics",
+          "courseId": "analyst-embed-specialty"
+        },
+        {
+          "title": "Analytics Performance",
+          "courseId": "analyst-perf-specialty"
         },
         {
           "title": "Certified Solution Analyst",
@@ -109,7 +117,7 @@
     "capstone": "Completed a capstone project: an APAC sales pack of an Interactive Report with prompts and totals, an Analyzer report with a calculated measure, and a dashboard that links them, built in the Pentaho User Console.",
     "validYears": 2,
     "signatory": {
-      "name": "Jason Allaway",
+      "name": "Cameron Fortier",
       "title": "President Pentaho - A Leo Software Group Company"
     },
     "watermark": "PENTAHO",

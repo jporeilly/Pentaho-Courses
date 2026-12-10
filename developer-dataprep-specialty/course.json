@@ -2,7 +2,7 @@
   "id": "developer-dataprep-specialty",
   "title": "Developer - DP Specialty",
   "description": "Use Pentaho Data Integration to build the star schemas and summary tables that cubes and domains sit on: a date dimension, dimensions with slowly changing history, fact and summary tables, and a scheduled load that refreshes the cube.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "kind": "workshop",
   "platform": "windows11",
   "mode": "sequential",
@@ -39,6 +39,7 @@
     ],
     "mcpURL": "https://docs.pentaho.com/~gitbook/mcp",
     "subject": "preparing data for Pentaho analytics with Pentaho Data Integration (dimensional modeling, slowly changing dimensions, fact and summary tables, scheduled loads)",
+    "startCollapsed": true,
     "suggestions": [
       "How does Dimension lookup/update keep the history of a customer?",
       "How do I name an aggregate table so Mondrian can use it?",
@@ -84,7 +85,7 @@
     "capstone": "Completed a capstone project: a sales-by-rep star schema with a type 2 sales rep dimension, a re-runnable fact load and an aggregate table, loaded by a job scheduled on the Pentaho Server that refreshes the cube.",
     "validYears": 2,
     "signatory": {
-      "name": "Jason Allaway",
+      "name": "Cameron Fortier",
       "title": "President Pentaho - A Leo Software Group Company"
     },
     "watermark": "PENTAHO",

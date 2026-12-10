@@ -13,10 +13,13 @@
   },
   "title": "Solution Architect - Containers Specialty",
   "description": "Deploy the Pentaho Server with containers and Kubernetes: build the EE image from a staged archive, run it with Podman Compose against PostgreSQL, then take the same deployment to K3s with raw manifests and Helm.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "kind": "workshop",
   "level": { "number": 2, "name": "Specialty" },
   "mode": "sequential",
+  "welcome": {
+    "caption": "Welcome Tour: coming soon"
+  },
   "theme": {
     "accent": "#1d5fbf"
   },
@@ -36,6 +39,7 @@
     },
     "ladder": ["gemma4:12b", "qwen2.5:7b"],
     "subject": "deploying the Pentaho Server with containers (Podman image builds, Compose with PostgreSQL, K3s manifests and Helm)",
+    "startCollapsed": true,
     "suggestions": [
       "What does the softwareOverride layer pattern do in the image build?",
       "Why does the repository need three PostgreSQL databases and two schemas?",

@@ -13,7 +13,7 @@
   },
   "title": "Solution Architect - Installation - Certified",
   "description": "Pentaho 11 installation, configuration, upgrade, and post-install tasks. Archive deployment on Linux, server + client tools, plugins.",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "kind": "workshop",
   "level": {
     "number": 3,
@@ -39,6 +39,7 @@
       "qwen2.5:7b"
     ],
     "subject": "installing the Pentaho platform (archive installation on Linux, the Server, its PostgreSQL repository, plugins and client tools)",
+    "startCollapsed": true,
     "suggestions": [
       "What's the difference between archive and installer deployments?",
       "Which directories and users should I prepare before installing the Server?",
@@ -115,7 +116,7 @@
     ],
     "validYears": 2,
     "signatory": {
-      "name": "Jason Allaway",
+      "name": "Cameron Fortier",
       "title": "President Pentaho - A Leo Software Group Company"
     },
     "watermark": "PENTAHO"
