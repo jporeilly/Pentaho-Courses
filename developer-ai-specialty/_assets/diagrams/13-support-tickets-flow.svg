@@ -91,10 +91,10 @@
 <g transform="translate(390 123) scale(1)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
 <text x="432" y="110.5" font-size="14" font-weight="700" fill="#0f172a">request_json: one per row</text>
 <text x="432" y="127.5" font-size="12" fill="#0f172a">text: ticket_text, prompt, examples (one ticket,</text>
-<text x="432" y="142.5" font-size="12" fill="#0f172a">the five classes), model_id: gemma4:12b,</text>
+<text x="432" y="142.5" font-size="12" fill="#0f172a">the five classes), model_id: qwen2.5:7b,</text>
 <text x="432" y="157.5" font-size="12" fill="#0f172a">max_char_buffer: 1200, extraction_passes: 2</text>
 <rect x="648" y="332" width="124" height="72" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
-<text x="710" y="351" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a">gemma4:12b</text>
+<text x="710" y="351" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a">qwen2.5:7b</text>
 <text x="710" y="368" text-anchor="middle" font-size="12" fill="#134e4a">the model that</text>
 <text x="710" y="383" text-anchor="middle" font-size="12" fill="#134e4a">model_id names</text>
 <rect x="372" y="512" width="412" height="64" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>

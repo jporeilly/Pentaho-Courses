@@ -4,7 +4,7 @@
 >
 > #### Get Ready — Before You Start
 >
-> Before the first workshop, check that Pentaho Data Integration starts with the GenAI plugin suite and its license, that Ollama has the course's two models, that the pgvector database answers, and that Python and the workshop folder are in place. The course builds AI pipelines that run entirely on this machine, and **none of the lab time should go on setup**: this page does it in advance.
+> Before the first workshop, check that Pentaho Data Integration starts with the GenAI plugin suite and its license, that Ollama has the course's four models, that the pgvector database answers, and that Python and the workshop folder are in place. The course builds AI pipelines that run entirely on this machine, and **none of the lab time should go on setup**: this page does it in advance.
 >
 > **What you'll do:**
 >
@@ -13,7 +13,7 @@
 > * Confirm the plugins, the license, the models, the database and Python.
 > * Check the workshop folder: *C:\Workshop-AI-Specialty*
 >
-> **Prerequisites:** Some experience building transformations in Pentaho Data Integration, and a basic understanding of SQL. A Windows 11 machine with an NVIDIA graphics card (GPU) that has at least 12 GB of video memory (VRAM); lab machines have one.
+> **Prerequisites:** Some experience building transformations in Pentaho Data Integration, and a basic understanding of SQL.
 >
 > **Estimated time:** 5 minutes on a lab VM; about 45 minutes the first time on your own machine, most of it downloading models.
 
@@ -52,19 +52,14 @@ SELECT 'hello from the lab guide' AS greeting;
 Four things run on your machine for this course:
 
 * **Pentaho Data Integration** (Spoon) with the **Pentaho GenAI plugin suite**: 12 steps that read documents, call a Large Language Model (LLM), make embeddings, write and search a vector store, call Model Context Protocol (MCP) tools and find named entities. Every one of them needs a Pentaho Enterprise Edition (EE) license with GenAI (GENAI-EE) rights.
-* **Ollama**, the local LLM server on `http://localhost:11434`, with the course's two models: `gemma4:12b` answers the prompts, calls tools and reads images, and `nomic-embed-text` turns text into embeddings. Your data never leaves the machine.
+* **Ollama**, the local LLM server on `http://localhost:11434`, with four models: `llama3.2:3b` answers the prompts, `qwen2.5:7b` answers when the model must call tools, `gemma3:12b` reads images, and `nomic-embed-text` turns text into embeddings. Your data never leaves the machine.
 * **PostgreSQL with pgvector**, in a Podman container, on port `5433`: the vector store of the Retrieval-Augmented Generation (RAG) workshops, and the database the LangExtract workshops load. Port `5432` stays free for a Pentaho Server repository.
 * **Python 3.12 or later**, for the Key Concepts scripts, the LangExtract service, the MCP server and the agent.
 
-Two more things the machine needs:
-
-* **A GPU with at least 12 GB of VRAM.** Ollama loads a model into the graphics card's memory and runs it there; the part of a model that does not fit runs on the processor (CPU), many times slower. With 12 GB, `gemma4:12b` (7.6 GB) fits with room for its working memory. On a CPU alone the models still answer, but each call takes tens of seconds instead of a second or two, and a workshop run that makes dozens of calls takes many minutes.
-* **Google Chrome**, the browser for the services' own pages, such as `http://localhost:8765/docs`, and for the Pentaho User Console.
-
 <div align="center">
 <figure>
-<img src="../_assets/images/00-the-machine.png" alt="Spoon, with the GenAI plugin suite (12 steps), the GENAI-EE license, kettle.properties and the lab files, calls Ollama on localhost:11434 (gemma4:12b, thinking off, for prompts, tool calls and images; nomic-embed-text for embeddings), which load into an NVIDIA GPU with 12 GB or more, pgvector in pcm-pgvector on localhost:5433, and the Python 3.12 services: the MCP server, LangExtract on 8765 and the agent on 8000. Optional: Pentaho Server on 8080 (lab 25) and Carte on 8081 (lab 29). Google Chrome opens localhost:8765/docs, localhost:8000/docs and localhost:8080/pentaho" width="800">
-<figcaption>What runs on your machine, the ports it answers on, and the pages Chrome opens</figcaption>
+<img src="../_assets/images/00-the-machine.png" alt="Spoon, with the GenAI plugin suite (12 steps), the GENAI-EE license, kettle.properties and the lab files, calls Ollama on localhost:11434 (llama3.2:3b for prompts, qwen2.5:7b for tool calls, gemma3:12b for images, nomic-embed-text for embeddings), pgvector in pcm-pgvector on localhost:5433, and the Python 3.12 services: LangExtract on 8765, the MCP server and the agent on 8000. Optional: Pentaho Server on 8080 (lab 25) and Carte on 8081 (lab 29)" width="800">
+<figcaption>The four things that run on your machine, and the ports they answer on</figcaption>
 </figure>
 </div>
 
@@ -91,7 +86,7 @@ the running window instead of starting a second copy.
 
 ### I'm using a lab VM
 
-Nothing to install. The machine has a GPU with at least 12 GB of VRAM, and Pentaho Data Integration, the GenAI plugin suite and its license, Ollama with the course's two models (`gemma4:12b` and `nomic-embed-text`), the pgvector database, Python and Google Chrome are already on it. The workshop files are in `C:\Workshop-AI-Specialty`.
+Nothing to install. Pentaho Data Integration, the GenAI plugin suite and its license, Ollama with the four models, the pgvector database and Python are already on the machine, and the workshop files are in `C:\Workshop-AI-Specialty`.
 
 The pgvector database runs in a Podman container that the course starts when it needs it. **Check your environment**, below these tabs, shows whether everything answers.
 
@@ -163,9 +158,9 @@ The suite comes as one bundled archive, `pdi-genai-plugins-bundle-1.2.0-157.zip`
 
    > **Success:** Checkpoint: 12 names, from `pdi-step-ai-chat-messagebox-plugin` to `pdi-step-tika-plugin`. Each folder holds the plugin's `.jar`, a `lib` folder, `docs` and `samples`; none holds another folder of the same name.
 
-5. Start Spoon and select **Tools > Show plugin information**. In the **Plugin browser**, set **Plugin type** to `Step`, and select the **Category** column heading to sort the steps by their palette folder.
+5. Start Spoon and select **Tools > Show plugin information**. In the **Plugin browser**, set **Plugin type** to `Step` and type `AI` in the filter.
 
-   > **Success:** Checkpoint: the rows with the **Category** `AI` include **AI Chat**, **Text to Vector**, **Vector Writer** and **MCP Client**. Select **Close**. On the **Design** tab, the **AI** folder holds eight steps; **HTML Parser** and **Read Unstructured Document** are in **Input**, **Discover Metadata from Unstructured Documents** in **Metadata Discovery**, and **Base64 Encoder** in **Transform**.
+   > **Success:** Checkpoint: the **Detected plugins** list shows the AI steps, among them **AI Chat**, **Text to Vector**, **Vector Writer** and **MCP Client**. Select **Close**. On the **Design** tab, the **AI** folder holds eight steps; **HTML Parser** and **Read Unstructured Document** are in **Input**, **Discover Metadata from Unstructured Documents** in **Metadata Discovery**, and **Base64 Encoder** in **Transform**.
 
 6. **The license.** Every step of the suite checks, when a transformation starts, for a Pentaho EE license with GenAI (GENAI-EE) rights; install it as Pentaho's license instructions describe. Without it, the steps are in the palette and their dialogs open, but a transformation that uses one stops before it reads a row, and the log says:
 
@@ -184,80 +179,47 @@ The suite comes as one bundled archive, `pdi-genai-plugins-bundle-1.2.0-157.zip`
 
 ### 3. Ollama and the Models
 
-Every LLM call in the course goes to Ollama on this machine, and Ollama runs the models on the GPU.
+Every LLM call in the course goes to Ollama on this machine.
 
-1. Check the GPU and its memory. In PowerShell, run:
-
-   ```powershell
-   nvidia-smi --query-gpu=name,memory.total --format=csv
-   ```
-
-   > **Success:** Checkpoint: under the header `name, memory.total [MiB]`, one line per graphics card, with its name and its memory, at least `12288 MiB` (12 GB), for example `NVIDIA GeForce RTX 3060, 12288 MiB`. If `nvidia-smi` is not recognized, install the NVIDIA driver for the card first.
-
-2. Open PowerShell in the **`provisioning`** folder of the app's install. For a **Just for me** install, run:
+1. If you used this course's installer, Ollama is already installed. Otherwise, from the app's install folder, in PowerShell, run:
 
    ```powershell
-   Set-Location "$env:LOCALAPPDATA\Programs\Pentaho Content Manager\provisioning"
+   provisioning\install-ollama.ps1
    ```
 
-   For an **All users** install, run instead:
+2. Pull the models and write the two variables the transformations read, `OLLAMA_URL` and `MODEL_NAME`, into `kettle.properties`. In PowerShell, run:
 
    ```powershell
-   Set-Location "C:\Program Files\Pentaho Content Manager\provisioning"
+   provisioning\setup-ollama.ps1 -Profile cpu -LabModel llama3.2:3b
    ```
 
-   If you used this course's installer, Ollama is already installed. Otherwise, run:
+   It pulls `llama3.2:3b` (2.0 GB), and the three models the labs also need: `qwen2.5:7b` (4.7 GB), the tool-calling model of the MCP Tools workshop, which its transformations name in the `TOOL_MODEL` parameter, `gemma3:12b` (8.1 GB), the vision model of the Invoices workshop, and `nomic-embed-text` (274 MB) for embeddings.
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\install-ollama.ps1
-   ```
-
-   `-ExecutionPolicy Bypass` runs this one script without changing the machine's policy, which on Windows 11 blocks scripts by default.
-
-3. Pull the models and write the two variables the transformations read, `OLLAMA_URL` and `MODEL_NAME`, into `kettle.properties`. In PowerShell, run:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\setup-ollama.ps1 -Profile gpu -ProfileOnly
-   ```
-
-   It pulls the course's two models: `gemma4:12b` (7.6 GB), which every workshop and this app's assistant use, and `nomic-embed-text` (274 MB) for embeddings. `-ProfileOnly` leaves out the small model the assistant would use on a machine without a GPU.
-
-4. Check the models and the variables. In PowerShell, run:
+3. Check the models and the variables. In PowerShell, run:
 
    ```powershell
    ollama list
    Select-String -Path "$env:USERPROFILE\.kettle\kettle.properties" -Pattern "OLLAMA_URL|MODEL_NAME"
    ```
 
-   > **Success:** Checkpoint: `ollama list` shows `gemma4:12b` and `nomic-embed-text:latest`, and `kettle.properties` has `OLLAMA_URL=http://localhost:11434` and `MODEL_NAME=gemma4:12b`. Restart Spoon if it was open, so it reads them.
-
-   The script ends by loading `gemma4:12b` and reporting where Ollama put it, for example `OK gemma4:12b runs 100% on the GPU`. A line that says `runs 100% on the CPU` means Ollama has not found the GPU: see **Troubleshooting** below.
-
-   > **Under the hood:**
-   > #### Ollama finds the GPU when it starts
-   >
-   > Ollama looks for an NVIDIA driver once, when it starts, and from then on loads every model either into the GPU's memory or into ordinary memory. It does not look again, and it does not warn you: a model in ordinary memory still answers, only many times slower. `gemma4:12b` holds about 8 GB of the GPU's 12 GB, which is why the course asks for a 12 GB card. `ollama ps` shows where each loaded model is, in its **PROCESSOR** column, and the **Ollama on the GPU** row of the environment check at the end of this page loads `gemma4:12b` and reads the same thing.
-   >
-   > **Why it matters:** a slow lab is usually not a slow model but a model on the CPU. Checking once, here, saves guessing in every workshop.
+   > **Success:** Checkpoint: `ollama list` shows `llama3.2:3b`, `qwen2.5:7b`, `gemma3:12b` and `nomic-embed-text:latest`, and `kettle.properties` has `OLLAMA_URL=http://localhost:11434` and `MODEL_NAME=llama3.2:3b`. Restart Spoon if it was open, so it reads them.
 
 <details>
 <summary>Troubleshooting</summary>
 
 **`ollama list` says it cannot connect.** Ollama is not running: start the Ollama app, or run `ollama serve` in a PowerShell window of its own.
 
-**A model is missing.** Pull it by name, for example `ollama pull gemma4:12b`. The environment check lists each of the course's models on its own row.
+**A model is missing.** Pull it by name, for example `ollama pull qwen2.5:7b`.
 
 **The Chat tab says the assistant is unavailable, but `ollama list` works.** Ollama refuses the app's origin. `setup-ollama.ps1` sets `OLLAMA_ORIGINS` and restarts Ollama: run it again, then restart this app.
 
-**`setup-ollama.ps1` or the environment check says a model runs 100% on the CPU.** Ollama started before it could see the GPU, usually because the NVIDIA driver was installed after Ollama. Quit Ollama from the taskbar tray (right-click its icon, **Quit Ollama**), start it again from the Start menu, then run `provisioning\setup-ollama.ps1 -Profile gpu -ProfileOnly` again.
-
-**Generation is slow.** The model is running on the CPU. While a workshop runs, run `ollama ps` in PowerShell: the **PROCESSOR** column should say `100% GPU`. A share of CPU means the model did not fit in the GPU's free memory (close other programs that use the GPU) or Ollama cannot use the card (update the NVIDIA driver). A model that thinks before it answers is slow too: every workshop's AI Chat step has the `think` row set to `false` in its **Model Configuration** grid, and [LLM Integration](../05-llm-integration/guide.md#tab-3-model-configuration) explains why.
+**Generation is slow.** Expected on a CPU: 15 to 30 seconds per call for `llama3.2:3b`. With a supported NVIDIA GPU, Ollama uses it by itself.
 
 </details>
 
 ### 4. The pgvector Database
 
-The course's PostgreSQL with the pgvector extension runs in a Podman container, `pcm-pgvector`, from the image `docker.io/pgvector/pgvector:0.8.7-pg17`. The image names its version on purpose. pgvector 1.0.0, released on 8 December 2026, took over the `pg17` tag that the course used before. It turns on iterative index scans for HNSW indexes by default, so a filtered search keeps reading the index until it has enough rows, and it drops PostgreSQL 13 and 14. The course's results were measured on 0.8.7, so the kit stays on it until the RAG workshops are measured again on 1.0.0. The course's lab kit is `C:\PGVector\run-podman-pgvector.ps1`, which the course installer lays down.
+The course's PostgreSQL with the pgvector extension runs in a Podman container, `pcm-pgvector`, from the image `docker.io/pgvector/pgvector:pg17`. Its lab kit is `C:\PGVector\run-podman-pgvector.ps1`, which the course installer lays down.
 
 1. Install Podman Desktop, and create and start its Podman machine, if you have not already:
 
@@ -270,7 +232,7 @@ The course's PostgreSQL with the pgvector extension runs in a Podman container, 
 2. Start the database. The first run pulls the image and creates the container and its data volume; later runs start the same container. In PowerShell, run:
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File C:\PGVector\run-podman-pgvector.ps1
+   C:\PGVector\run-podman-pgvector.ps1
    ```
 
    > **Success:** Checkpoint: the script ends with `PostgreSQL with pgvector is up.`, `Host     : localhost   Port: 5433` and `Database : genai   Login: genai / genai`.
@@ -281,7 +243,7 @@ The course's PostgreSQL with the pgvector extension runs in a Podman container, 
    podman exec pcm-pgvector psql -U genai -d genai -tAc "SELECT extversion FROM pg_extension WHERE extname = 'vector';"
    ```
 
-   > **Success:** Checkpoint: one line, the pgvector version, `0.8.7`.
+   > **Success:** Checkpoint: one line, the pgvector version, `0.8.7` with the current image.
 
 To stop it and keep the data, run `C:\PGVector\run-podman-pgvector.ps1 -Stop`; `-Reset` removes the container and its data and starts fresh.
 
@@ -319,12 +281,12 @@ The Key Concepts workshop, the LangExtract service, the MCP server of the MCP To
 3. Install the MCP library, which the MCP Tools workshop's server (`retail_mcp_server.py`, an MCP server on FastMCP that Spoon starts over standard input and output) imports. In PowerShell, run:
 
    ```powershell
-   python -m pip install "mcp==1.30.0"
+   python -m pip install "mcp<2"
    ```
 
    The server uses FastMCP from the 1.x releases of the library; release 2 renamed it, so the version stays below 2.
 
-   > **Success:** Checkpoint: pip ends with `Successfully installed`, naming `mcp-1.30.0`, or says `Requirement already satisfied: mcp==1.30.0`. The course pins this version because the labs' checkpoints were measured with it: a newer release can report a newer protocol date.
+   > **Success:** Checkpoint: pip ends with `Successfully installed`, naming `mcp-1.` and a version number, or says `Requirement already satisfied: mcp<2`.
 
 The other workshops' libraries (the Key Concepts scripts' `requirements.txt`, the LangExtract service's) go into their own virtual environments when you reach them.
 
@@ -347,7 +309,7 @@ The installer lays this course's lab files out under **`C:\Workshop-AI-Specialty
 It is an optional component, so a **Minimal (app only)** install, or a cleared **Workshop lab files** box, skips it. Lay it down at any time from the `provisioning` folder of the app's install folder:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install-workshop.ps1
+.\install-workshop.ps1
 ```
 
 It only ever adds and refreshes files, and never deletes your work.
@@ -378,7 +340,7 @@ When the last tab is done, **Check your environment** below these tabs should be
 
 ## Check your environment
 
-This panel probes the machine live: Pentaho Data Integration and the GenAI plugin suite, Ollama and its models, Python, the pgvector database, and the lab services the later modules start. Each row reports one of four states:
+This panel probes the machine live: Pentaho Data Integration, Ollama and its models, Python, and the lab services the later modules start. Each row reports one of four states:
 
 * **<span class="pcm-c-ok">Green</span>** — the check passed; that piece is present and answering.
 * **<span class="pcm-c-warn">Amber</span>** — usable, but worth tidying before the session.
@@ -410,7 +372,7 @@ C:\Workshop-AI-Specialty
 ├── 04-llm-integration
 │   └── 06-llm-sentiment-analysis ... 11-llm-multi-staged, 26-llm-vision-documents
 ├── 05-retrieval-augmented-generation
-│   └── 20-rag-knowledge-base, 21-rag-answer-questions, 27-rag-evaluation, 30-catalog-duplicates
+│   └── 20-rag-knowledge-base, 21-rag-answer-questions, 27-rag-evaluation
 ├── 06-langextract
 │   ├── 12-langextract                         the extraction service, in langextract-service\
 │   └── 13-langextract-support-tickets ... 15-langextract-contract-documents
@@ -463,7 +425,7 @@ expand the workshops underneath.
 ## The exam and your course accreditation
 
 When you have worked through the sections, the **AI Pipelines
-Specialty Exam** in the sidebar draws 30 questions from a pool of 72. It
+Specialty Exam** in the sidebar draws 30 questions from a pool of 69. It
 is open-book — take your time, browse any page to refresh your memory,
 or ask the assistant. Your answers are saved as you go, so leaving the
 page to look something up is fine, and the explanations show afterwards

@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>llama3.2:3b</default_value>
         <description>Ollama chat model (AI Segmentation only labels its token estimate with it)</description>
       </parameter>
       <parameter>

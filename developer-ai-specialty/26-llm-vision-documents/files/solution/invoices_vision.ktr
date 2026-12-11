@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>VISION_MODEL</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>gemma3:12b</default_value>
         <description>Ollama vision model</description>
       </parameter>
       <parameter>
@@ -485,7 +485,7 @@
     <notepad>
       <note>invoices_vision - reads each invoice and receipt image with a local vision model and checks that subtotal +
 tax = total.
-Needs Ollama with ${VISION_MODEL} (gemma4:12b) and the GenAI plugins with a GENAI-EE license.
+Needs Ollama with ${VISION_MODEL} (gemma3:12b) and the GenAI plugins with a GENAI-EE license.
 
 1. gfn-invoices: Get File Names, ../invoices, wildcard .*\.(png|jpg), one row per image (filename,
    short_filename).
@@ -495,14 +495,14 @@ Needs Ollama with ${VISION_MODEL} (gemma4:12b) and the GenAI plugins with a GENA
 3. ai-invoice: AI Chat; Stream message run_instruction (with an image attached the step does not apply a
    separate run instruction, so the instruction travels as the message), run instruction run_instruction; Attach
    Document(s), Stream, Field Format Image, field filename; Ollama ${VISION_MODEL} at ${OLLAMA_URL},
-   temperature 0, numCtx 4096, think false, timeout 300; result llm_json.
+   temperature 0, numCtx 4096, timeout 300; result llm_json.
 4. json-invoice: JSON input from llm_json: the nine fields.
 5. js-validate: Modified JavaScript value, difference = subtotal + tax - total; needs_review when it is over
    0.01, an amount is missing, or is_invoice is false.
 6. sv-results: Select values, the file name, the nine fields and the three check fields, in order.
 7. txt-results: Text file output, invoice_results.csv beside this file.
 
-Parameters: VISION_MODEL gemma4:12b, OLLAMA_URL http://localhost:11434.
+Parameters: VISION_MODEL gemma3:12b, OLLAMA_URL http://localhost:11434.
 Shipped data: 7 images (6 invoices and receipts, 1 meeting agenda); invoice_truth.csv holds the printed
 figures.
 Error hop: json-invoice sends an answer it cannot parse to txt-bad-answers: short_filename, llm_json,
@@ -633,8 +633,7 @@ Answer with one JSON object and nothing else, without code fences, in exactly th
 {"supplier": "the company that issued the document", "invoice_number": "the invoice or receipt number as printed", "invoice_date": "the date as YYYY-MM-DD", "currency": "a three-letter code such as USD, EUR or GBP", "subtotal": the amount before tax as a number, "tax": the tax amount as a number, "total": the amount due as a number, "line_count": the number of line items as an integer, "is_invoice": true for an invoice or a receipt, otherwise false}
 Write numbers without currency symbols or thousands separators, with a dot for decimals.
 Copy the figures exactly as printed; do not calculate or correct them.
-If the document is not an invoice or a receipt, set is_invoice to false and every other value to null.
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+If the document is not an invoice or a receipt, set is_invoice to false and every other value to null.</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -689,10 +688,6 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
     <model_parameter>
       <MODEL_PARAMETER_NAME>numCtx</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>

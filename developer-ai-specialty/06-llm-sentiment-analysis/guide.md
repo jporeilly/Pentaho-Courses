@@ -16,10 +16,10 @@
 >
 > **Prerequisites:**
 >
-> * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `llama3.2:3b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * The LLM Integration [Overview](../05-llm-integration/guide.md): what the AI Chat step does with a row
 >
-> **Estimated time:** 40 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/06-sentiment-flow.png" alt="sentiment_analysis.ktr from top to bottom: csvi-reviews reads customer_reviews.csv, five reviews; const-instruction adds the same run_instruction to every row; ai-sentiment, AI Chat in ${STEP_COPIES} (4) copies, sends review_text to Ollama, ${MODEL_NAME} gemma4:12b, at ${OLLAMA_URL}/api/chat, one request per row, and puts the answer in llm_json; json-sentiment turns it into sentiment, score, confidence, key_phrases and summary; sv-results orders the fields, and txt-results writes sentiment_results.csv" width="800">
+<img src="../_assets/images/06-sentiment-flow.png" alt="sentiment_analysis.ktr from top to bottom: csvi-reviews reads customer_reviews.csv, five reviews; const-instruction adds the same run_instruction to every row; ai-sentiment, AI Chat in ${STEP_COPIES} (4) copies, sends review_text to Ollama, ${MODEL_NAME} llama3.2:3b, at ${OLLAMA_URL}/api/chat, one request per row, and puts the answer in llm_json; json-sentiment turns it into sentiment, score, confidence, key_phrases and summary; sv-results orders the fields, and txt-results writes sentiment_results.csv" width="800">
 <figcaption>What you build: the steps of sentiment_analysis.ktr and what each one reads, calls and writes</figcaption>
 </figure>
 </div>
@@ -107,26 +107,25 @@ An LLM reads the whole sentence, so it can handle context, negation and much sar
 (Invoke-RestMethod http://localhost:11434/api/tags).models | Select-Object name
 ```
 
-> **Success:** Checkpoint: the list of models includes `gemma4:12b`.
+> **Success:** Checkpoint: the list of models includes `llama3.2:3b`.
 
 2. Send one review to the model, with the instruction this workshop gives it. In PowerShell, run:
 
 ```powershell
 $body = @{
-  model    = "gemma4:12b"
+  model    = "llama3.2:3b"
   stream   = $false
-  think    = $false
   messages = @(
-    @{ role = "system"; content = 'You classify the sentiment of one customer review. Answer with one JSON object and nothing else: {"sentiment": "positive|negative|neutral", "score": -1.0 to 1.0} Write the JSON as plain text: no markdown and no code fence.' }
+    @{ role = "system"; content = 'You classify the sentiment of one customer review. Answer with one JSON object and nothing else: {"sentiment": "positive|negative|neutral", "score": -1.0 to 1.0}' }
     @{ role = "user";   content = "This product is amazing! Best purchase ever." }
   )
 } | ConvertTo-Json -Depth 4
 (Invoke-RestMethod -Uri http://localhost:11434/api/chat -Method Post -ContentType "application/json" -Body $body).message.content
 ```
 
-`think = $false` turns off the model's reasoning before it answers, as the `think` row of the step's grid does later ([Thinking models](../05-llm-integration/guide.md#tab-3-model-configuration)), and the instruction's last sentence keeps the JSON out of a markdown code fence ([JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers)). The first call can take longer while Ollama loads the model into memory.
+The first call can take longer while Ollama loads the model into memory.
 
-> **Success:** Checkpoint: one line of JSON with a `sentiment` and a `score`, such as `{"sentiment": "positive", "score": 1.0}`. The values are the model's and can differ between runs.
+> **Success:** Checkpoint: one line of JSON with a `sentiment` and a `score`, such as `{"sentiment": "positive", "score": 0.9}`. The values are the model's and can differ between runs.
 
 The **AI Chat** step you set up in the **Ask the Model** tab sends this same request for every review.
 
@@ -162,7 +161,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
+| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `STEP_COPIES` | `4` | Parallel copies of ai-sentiment |
 
@@ -172,7 +171,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 9. Set **Step name** to `csvi-reviews`.
 10. Set **Filename** to `${Internal.Entry.Current.Directory}/customer_reviews.csv`.
 11. Keep **Delimiter** `,`, **Enclosure** `"` and **Header row present?** selected. Clear **Lazy conversion?**.
-12. Select **Get Fields**. In **Sample size**, keep `100` and select **OK**, then select **Close** in **Scan results**. Compare the **Fields** grid with this table, and set each **Length** to the value in the table: **Get Fields** sets a String's length from the longest value it read, so a longer review in your own data would not fit.
+12. Select **Get Fields**, then **Close** on the summary, and compare the **Fields** grid with this table:
 
 | Name | Type | Length |
 | --- | --- | --- |
@@ -208,7 +207,6 @@ Set-Location C:\Pentaho\design-tools\data-integration
 You classify the sentiment of one customer review.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"sentiment": "positive" | "negative" | "neutral", "score": a number from -1.0 to 1.0, "confidence": an integer from 0 to 100, "key_phrases": ["up to four short phrases from the review"], "summary": "one sentence"}
-Write the JSON as plain text: no markdown and no code fence.
 ```
 
 6. Select **OK**.
@@ -242,11 +240,9 @@ Write the JSON as plain text: no markdown and no code fence.
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `2048` |
-| `think` | `false` |
 | `timeout` | `120` |
 
 8. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `llm_json`, and keep **Stop on error** selected.
-
 <div align="center">
 <figure>
 <img src="../_assets/images/06-sentiment_analysis-ai-sentiment-message.png" alt="The AI Chat dialog for ai-sentiment, Message tab, with the settings this workshop gives it" width="800">
@@ -355,10 +351,10 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### Error Handling on JSON Input
 >
-> A model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other reviews carry on.
+> A small model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other reviews carry on.
 
 1. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, below **json-sentiment**.
-2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. Select **OK**.
+2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`. Select **OK**.
 3. Create a hop from **json-sentiment** to **txt-bad-answers**, and select **Error handling of step** in the menu that opens. The hop is drawn red, with a red error icon.
 4. Right-click **json-sentiment** and select **Error Handling...**. In **Step error handling settings**, enter these settings, then select **OK**:
 
@@ -385,24 +381,22 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### Run the Transformation
 >
-> Each review is one model call. On a machine without a GPU a call takes tens of seconds, so allow a few minutes for the five.
+> Each review is one model call. On a CPU-only machine a call takes about 15 to 30 seconds, so allow a few minutes for the five.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: **csvi-reviews** shows 5 under **Written**. **ai-sentiment** has four lines, copies 0 to 3, that between them read the 5 rows (for example 2, 1, 1 and 1). **json-sentiment** reads 5 and writes 5 with 0 under **Errors**, and **txt-results** shows 5 under **Written**. No answer went down the error hop, so `bad_answers.csv` is empty. The first run waits while Ollama loads the model into memory: the five calls took 21 seconds in the measured run on a machine with a GPU, loading included (the whole run, with Java start-up, about 40), and the next lab's ten calls, with the model already loaded, about 30 seconds.
+> **Success:** Checkpoint: **csvi-reviews** shows 5 under **Written**. **ai-sentiment** has four lines, copies 0 to 3, that between them read the 5 rows (for example 2, 1, 1 and 1). **json-sentiment** reads 5 and writes 5 with 0 under **Errors**, and **txt-results** shows 5 under **Written**. No answer went down the error hop, so `bad_answers.csv` is empty. On a machine with a GPU the five model calls take about 8 seconds.
 
 3. Select **txt-results** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 5 rows, one per review, each with a `sentiment` of `positive`, `negative` or `neutral`, a `score` between -1 and 1, a `confidence`, `key_phrases` and a one-sentence `summary`. With `gemma4:12b` at temperature `0`, reviews 1, 3 and 4 came back `positive` and 2 and 5 `negative` in the measured run: the mixed review 3 leans positive, with a score of `0.7` against `0.95` for 1 and 4. `key_phrases` is a JSON array kept as text, such as `["phrase one","phrase two"]`. The numbers and wording are the model's and will differ from run to run, and the rows can arrive in a different order than in the file, because four copies answer in parallel.
->
-> The earlier course model, `llama3.2:3b`, gave the same five labels. `gemma4:12b` gave four key phrases for every review, the most the instruction allows, where `llama3.2:3b` gave two or three, and a `confidence` of 95 to 100 where it gave 90 to 98.
+> **Success:** Checkpoint: 5 rows, one per review, each with a `sentiment` of `positive`, `negative` or `neutral`, a `score` between -1 and 1, a `confidence`, `key_phrases` and a one-sentence `summary`. Reviews 1, 3 and 4 come back `positive` and 2 and 5 `negative`; for example, review 1 scored `0.9` with confidence `98` and the key phrases `["exceeded expectations","worth every penny"]`. The numbers and wording are the model's and will differ from run to run, and the rows can arrive in a different order than in the file, because four copies answer in parallel.
 
 4. Open `C:\Workshop-AI-Specialty\04-llm-integration\06-llm-sentiment-analysis\sentiment_results.csv`.
 
 > **Success:** Checkpoint: its first line is `review_id,customer_name,product,review_text,date,sentiment,score,confidence,key_phrases,summary`, followed by 5 rows.
 
-5. Try other settings: press `F9` again and, in the **Run Options** dialog, change `STEP_COPIES` to `1` before you select **Run**: one copy shows how much the parallel copies saved. To compare models, pull another chat model with `ollama pull <model>` and change `MODEL_NAME` to it; a model that does not think ignores the `think` row.
+5. Try another model: press `F9` again and, in the **Run Options** dialog, change `MODEL_NAME` to `qwen2.5:7b` (pull it first with `ollama pull qwen2.5:7b`) or `STEP_COPIES` to `1` before you select **Run**. A larger model answers more slowly and usually more consistently; one copy shows how much the parallel copies saved.
 
 ::::
 
@@ -432,7 +426,7 @@ Ollama does not have the model named in `MODEL_NAME`. Run `ollama list`, and pul
 <details>
 <summary>The sentiment fields are null on a row</summary>
 
-The model's answer was not the JSON the instruction asked for. Preview **ai-sentiment** and read `llm_json`. If the answer starts with three backticks, the instruction is missing its last line, `Write the JSON as plain text: no markdown and no code fence.`: see [JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers). Otherwise, an instruction that repeats "nothing else" usually fixes it.
+The model's answer was not the JSON the instruction asked for. Preview **ai-sentiment** and read `llm_json` for that row. A larger model, or an instruction that repeats "nothing else", usually fixes it.
 
 </details>
 

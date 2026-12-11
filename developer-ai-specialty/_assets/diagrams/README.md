@@ -51,7 +51,7 @@ own; run the diagram that uses them.
   [`12-langextract-architecture.svg.mjs`](12-langextract-architecture.svg.mjs)
   runs it under its own name, with the module's model.
 * [`12-langextract-model.mjs`](12-langextract-model.mjs): the LangExtract
-  module's model, `gemma4:12b`, which the LangExtract diagrams name;
+  module's model, `qwen2.5:7b`, which the LangExtract diagrams name;
   `langextract-flow.mjs` names it itself, and the overview draws it in
   place of the service's old default in `langextract-architecture.svg.mjs`.
 * [`sequence.mjs`](sequence.mjs): the agent workshop's sequence diagram,
@@ -180,7 +180,7 @@ and commit the script, the `.svg` and the `.png` together.
 | `23-capstone-shape` | Capstone, Suggested shape: the three files, the folders and where the results land; the shape only, never settings, because the capstone is assessed |
 | `24-where-pipelines-run` | Moving to Production overview: one file, five runtimes, where each keeps its plugins, and what every runtime needs |
 | `25-server-deployment` | Run on Pentaho Server: Spoon and the User Console, the job in the server's repository, its plugins and settings, and what they point at |
-| `26-vision-flow` | Invoices with a Vision Model: `invoices_vision.ktr` from the images through AI Chat and `gemma4:12b` to the arithmetic check and `invoice_results.csv`, and the Base64 route of `invoices_base64.ktr` |
-| `27-evaluation-flow` | Evaluate the Answers: `evaluate_rag.ktr` summarized stage by stage, from retrieving once through the two settings, the answer (`ai-answer`) and the judge (`ai-judge`, the same `gemma4:12b`) to `eval_results.csv` and the scorecard |
+| `26-vision-flow` | Invoices with a Vision Model: `invoices_vision.ktr` from the images through AI Chat and `gemma3:12b` to the arithmetic check and `invoice_results.csv`, and the Base64 route of `invoices_base64.ktr` |
+| `27-evaluation-flow` | Evaluate the Answers: `evaluate_rag.ktr` summarized stage by stage, from retrieving once through the two settings, the answer (`ai-answer`) and the judge (`ai-judge`, `qwen2.5:7b`) to `eval_results.csv` and the scorecard |
 | `28-pii-guardrails-flow` | Guard Personal Data: regex masks, NER Extractor with the rule file, placeholders, the residual check to quarantine, AI Chat, validation and re-identification inside the trusted zone |
 | `29-pentaho-mcp-shape` | Project: Pentaho MCP Server: an assistant, PDI's MCP Client and AI Chat calling the MCP server, its allowed folder and audit log, and Carte running the samples |

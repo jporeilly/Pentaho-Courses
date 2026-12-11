@@ -4,7 +4,7 @@
 >
 > #### Workshop - Evaluate the Answers
 >
-> Build a Pentaho Data Integration transformation that tests the Retrieval-Augmented Generation (RAG) pipeline of [Answer Questions](../21-rag-answer-questions/guide.md) against a fixed evaluation set. It measures the retrieval, has a second **AI Chat** step grade every answer as a judge, compares two settings in one run, and writes a scorecard you can keep and compare after every change.
+> Build a Pentaho Data Integration transformation that tests the Retrieval-Augmented Generation (RAG) pipeline of [Answer Questions](../21-rag-answer-questions/guide.md) against a fixed evaluation set. It measures the retrieval, has a second, stronger model grade every answer as a judge, compares two settings in one run, and writes a scorecard you can keep and compare after every change.
 >
 > **What you'll do**
 >
@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Answer Questions](../21-rag-answer-questions/guide.md), completed: this workshop reuses its search, prompt and instruction, and searches the table `kb_chunks` that [Build the Knowledge Base](../20-rag-knowledge-base/guide.md) loads
-> * Ollama running on `http://localhost:11434` with `gemma4:12b` and `nomic-embed-text` pulled, the GenAI plugins installed, and the pgvector container `pcm-pgvector` running, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `llama3.2:3b`, `qwen2.5:7b` and `nomic-embed-text` pulled, the GenAI plugins installed, and the pgvector container `pcm-pgvector` running, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 75 minutes
 
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/27-evaluation-flow.png" alt="evaluate_rag.ktr in six stages: csvi-eval, emb-question and vs-kb retrieve 4 passages once per question of eval_set.csv; join-settings pairs every question with the two settings in dg-settings, top_k_1 and top_k_4; ai-answer answers with gemma4:12b; ai-judge grades each answer with the same gemma4:12b; frmla-scores scores every row into eval_results.csv; and grp-scorecard sums each setting into a new scorecard file on every run." width="800">
+<img src="../_assets/images/27-evaluation-flow.png" alt="evaluate_rag.ktr in six stages: csvi-eval, emb-question and vs-kb retrieve 4 passages once per question of eval_set.csv; join-settings pairs every question with the two settings in dg-settings, top_k_1 and top_k_4; ai-answer answers with llama3.2:3b; ai-judge grades each answer with qwen2.5:7b; frmla-scores scores every row into eval_results.csv; and grp-scorecard sums each setting into a new scorecard file on every run." width="800">
 <figcaption>evaluate_rag.ktr, stage by stage: retrieve, two settings, answer, judge, scores and scorecard</figcaption>
 </figure>
 </div>
@@ -87,7 +87,7 @@ Every expected fact appears word for word in its expected document, and no docum
 >
 > #### The set tests the pipeline's edges, not only its happy path
 >
-> Questions 9 and 11 use other words than the documents ("lock the controls" for the child lock, "add to the warranty" for "extends"), so they test search by meaning. Question 10's answer is in the support FAQ, while the dishwasher manual also says where its serial number is, so the right document competes with a close one. Questions 6, 7 and 15 have no answer: questions 6 and 15 retrieve dishwasher and washing machine passages that look relevant, and only the instruction stops the model from inventing a rating or a feature. The facts are phrases from the documents, so a step can find them in the passages without a model.
+> Questions 9 and 11 use other words than the documents ("lock the controls" for the child lock, "add to the warranty" for "extends"), so they test search by meaning. Question 10's answer is in the support FAQ, while the dishwasher manual also says where its serial number is, so the right document competes with a close one. Questions 6, 7 and 15 have no answer: question 6 and 15 retrieve dishwasher and washing machine passages that look relevant, and only the instruction stops the model from inventing a rating or a feature. The facts are phrases from the documents, so a step can find them in the passages without a model.
 >
 > **Why it matters:** a set of easy questions gives a high score that says little. Questions the documents cannot answer measure the refusals, which matter more to a customer than one more right answer.
 
@@ -114,7 +114,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 (Invoke-RestMethod http://localhost:11434/api/tags).models | Select-Object name
 ```
 
-> **Success:** Checkpoint: the list of models includes `gemma4:12b` and `nomic-embed-text:latest`. If `gemma4:12b` is missing, run `ollama pull gemma4:12b`.
+> **Success:** Checkpoint: the list of models includes `qwen2.5:7b`, `llama3.2:3b` and `nomic-embed-text:latest`. If `qwen2.5:7b` is missing, run `ollama pull qwen2.5:7b`.
 
 3. Grade one answer twice, with and without its passage. `judge_instruction.txt` in the workshop folder holds the rubric you give the judge in the **The Judge** tab. In PowerShell, run:
 
@@ -127,9 +127,8 @@ function Get-Verdict($passages) {
     "Expected facts: fee of `$89; removing the old appliance`n`n" +
     "Passages:`n$passages`n`nAnswer: $answer`nThe system says it found the answer: true"
   $body = @{
-    model    = "gemma4:12b"
+    model    = "qwen2.5:7b"
     stream   = $false
-    think    = $false
     options  = @{ temperature = 0; num_ctx = 4096 }
     messages = @(
       @{ role = "system"; content = $rubric }
@@ -142,9 +141,9 @@ Get-Verdict "[1] Source: larkspur-customer-support-faq.txt`nInstallation`n`nLark
 Get-Verdict "(not shown)"
 ```
 
-The first call can take longer while Ollama loads the model. `think = $false` keeps `gemma4:12b` from reasoning before it answers, as the `think` row does in **AI Chat** (see [Thinking models](../05-llm-integration/guide.md#tab-3-model-configuration)).
+The first call can take longer while Ollama loads the model.
 
-> **Success:** Checkpoint: two JSON answers. With the passage, `missing_facts` is empty, `unsupported_claims` names `the old appliance is recycled free of charge` and `faithful` is `false`. In the course's run, `gemma4:12b` gave the same lists and `faithful` without the passage too: the expected facts in the message say nothing about recycling either. Both times it graded the answer `incorrect`, although the rubric bases the verdict on `missing_facts` alone, which is empty, so by the rubric the verdict is `correct`. With the earlier judge, `qwen2.5:7b`, the two answers differed: without the passage it found no unsupported claim and graded the answer faithful, and with it, it listed `fee of $89` as missing, although the answer states the fee.
+> **Success:** Checkpoint: two lines of JSON. With the passage, `unsupported_claims` names `the old appliance is recycled free of charge` and `faithful` is `false`. Without it, `unsupported_claims` is empty and `faithful` is `true`: the judge had nothing to check the answer against. On a test machine, `qwen2.5:7b` gave the same two answers on every run; with the passage it also listed `fee of $89` under `missing_facts` and graded the answer `partially_correct`, although the answer states the fee.
 
 The **ai-judge** step you set up in **The Judge** tab sends this same request for every answer, with the passages the answering model was given.
 
@@ -152,7 +151,7 @@ The **ai-judge** step you set up in **The Judge** tab sends this same request fo
 >
 > #### The judge can only check faithfulness against passages it sees
 >
-> *Faithfulness* asks whether every claim in an answer is in the passages the model was given; *correctness* asks whether the answer gives the expected facts. With the passage, the judge compares each sentence of the answer with it, and the recycling claim has nothing to match. Without it, the judge can compare the answer only with the question and the expected facts, so it cannot tell a claim from the documents from one the model knew from elsewhere. The same run also shows the judge's own mistake: it let the unsupported claim decide the verdict, which the rubric keeps for `faithful`. A judge is a model too, which is why the **Is the Judge Right?** tab checks it.
+> *Faithfulness* asks whether every claim in an answer is in the passages the model was given; *correctness* asks whether the answer gives the expected facts. The expected facts here say nothing about recycling, so without the passage the judge has no way to see that the claim was made up, and the answer looks correct. With the passage, the judge compares each sentence with it. The same run also shows the judge's own mistake: it missed that "costs $89" states the "fee of $89". A judge is a model too, which is why the **Is the Judge Right?** tab checks it.
 >
 > **Why it matters:** a RAG pipeline that answers correctly from the model's own knowledge, and not from the documents, passes a correctness check and fails a faithfulness check. Only the second tells you whether the answer can be traced back to a document.
 
@@ -171,8 +170,8 @@ The **ai-judge** step you set up in **The Judge** tab sends this same request fo
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `gemma4:12b` | Ollama chat model that answers (the model under test) |
-| `JUDGE_MODEL` | `gemma4:12b` | Ollama chat model that grades the answers (the same model here; in production a different, stronger one) |
+| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model that answers (the model under test) |
+| `JUDGE_MODEL` | `qwen2.5:7b` | Ollama chat model that grades the answers (stronger than MODEL_NAME) |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `PG_HOST` | `localhost` | pgvector host (lab kit: localhost) |
 | `PG_PORT` | `5433` | pgvector port (lab kit: 5433; 5432 is the Pentaho repository) |
@@ -187,7 +186,7 @@ The **ai-judge** step you set up in **The Judge** tab sends this same request fo
 7. Double-click **CSV file input** and set **Step name** to `csvi-eval`.
 8. Set **Filename** to `${Internal.Entry.Current.Directory}/eval_set.csv`.
 9. Keep **Delimiter** `,`, **Enclosure** `"` and **Header row present?** selected. Clear **Lazy conversion?**.
-10. Select **Get Fields**. In **Sample size**, keep `100` and select **OK**, then select **Close** in **Scan results**, and compare the **Fields** grid with this table:
+10. Select **Get Fields**, then **Close** on the summary, and compare the **Fields** grid with this table:
 
 | Name | Type | Length |
 | --- | --- | --- |
@@ -372,7 +371,6 @@ If the passages do not contain the answer, set "found" to false and set "answer"
 Cite the source file name of every passage you used.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"answer": "the answer in two or three sentences", "sources": ["the source file names you used"], "found": true or false}
-Write the JSON as plain text: no markdown and no code fence.
 ```
 
 3. Select **OK**.
@@ -408,7 +406,7 @@ Write the JSON as plain text: no markdown and no code fence.
 </div>
 
 6. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `prompt` and **Run instruction for LLM Field name** to `run_instruction`. Keep **Attach Document(s)** cleared.
-7. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${MODEL_NAME}`.
+7. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name** to `${MODEL_NAME}`.
 8. Fill the **Model Configuration** grid. Delete any row that is not in this table:
 
 | Parameter | Value |
@@ -416,7 +414,6 @@ Write the JSON as plain text: no markdown and no code fence.
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `4096` |
-| `think` | `false` |
 | `timeout` | `180` |
 
 9. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `llm_json`, and keep **Stop on error** selected. Select **OK**.
@@ -474,7 +471,6 @@ Work in this order:
 4. faithful: true when unsupported_claims is empty, false otherwise.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"missing_facts": ["..."], "unsupported_claims": ["..."], "verdict": "correct" | "partially_correct" | "incorrect" | "correctly_declined", "faithful": true or false, "reason": "one short sentence"}
-Write the JSON as plain text: no markdown and no code fence.
 ```
 
 6. Select **OK**.
@@ -510,7 +506,7 @@ Write the JSON as plain text: no markdown and no code fence.
 </div>
 
 9. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `judge_prompt` and **Run instruction for LLM Field name** to `judge_instruction`. Keep **Attach Document(s)** cleared.
-10. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${JUDGE_MODEL}`.
+10. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name** to `${JUDGE_MODEL}`.
 11. Fill the **Model Configuration** grid. Delete any row that is not in this table:
 
 | Parameter | Value |
@@ -518,7 +514,6 @@ Write the JSON as plain text: no markdown and no code fence.
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `4096` |
-| `think` | `false` |
 | `timeout` | `180` |
 
 12. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `judge_json`, and keep **Stop on error** selected. Select **OK**.
@@ -540,7 +535,7 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### The judge lists what is missing and what is unsupported before it gives a verdict
 >
-> An *LLM as judge* is a chat model asked to grade text instead of writing it. The rubric makes it work in a fixed order: the expected facts the answer misses, the claims the passages do not support, and only then the verdict and `faithful`, which follow from those two lists. A model writes its answer one token after another, so a verdict written after the lists is decided by them; a verdict asked for first tends to be a general impression. When the course's judge was `qwen2.5:7b`, the first version of this rubric, which asked for the verdict straight away, called every decline unfaithful and passed an answer that left out the $49 collection fee as `correct`; the rubric that lists the facts first graded the declines faithful and that answer no longer `correct`. With `gemma4:12b` as judge, the course's run graded every decline faithful and both answers that left out the $49 fee `partially_correct`. The lists also go to the results file, so you can see why each verdict was given. `temperature` `0` makes the judge pick its most likely words, so the same answer gets the same grade on the next run.
+> An *LLM as judge* is a chat model asked to grade text instead of writing it. The rubric makes it work in a fixed order: the expected facts the answer misses, the claims the passages do not support, and only then the verdict and `faithful`, which follow from those two lists. A model writes its answer one token after another, so a verdict written after the lists is decided by them; a verdict asked for first tends to be a general impression. With the first version of this rubric, which asked for the verdict straight away, `qwen2.5:7b` called every decline unfaithful and passed an answer that left out the $49 collection fee as `correct`. In a trial against Ollama, the rubric that lists the facts first graded the declines faithful and that answer no longer `correct`. The lists also go to the results file, so you can see why each verdict was given. `temperature` `0` makes the judge pick its most likely words, so the same answer gets the same grade on the next run.
 >
 > **Why it matters:** the judge does the reading a person would do for every answer, every run. It is only useful if its grades can be checked and repeated, and the lists and the temperature are what make them so.
 
@@ -677,16 +672,16 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### Run the Transformation
 >
-> The run makes 30 answer calls and 30 judge calls. In the course's runs on a GPU, the whole run took 3 to 4 minutes; on a CPU-only machine each call takes far longer, so allow time.
+> The run makes 30 answer calls and 30 judge calls. On a GPU each took about a second in a trial against Ollama; on a CPU-only machine each call takes far longer, the judge's most, so allow time.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: **dg-settings** shows 2 under **Written**; **csvi-eval**, **emb-question** and **vs-kb** show 15; **join-settings** and every step after it up to **json-verdict** show 30; **frmla-scores** shows 60, because it copies each row to two steps; **txt-results** shows 30; **grp-scorecard** and every step after it show 2. **json-answer** and **json-verdict** normally show 0 under **Errors**. A row whose answer the parser cannot read leaves **json-answer** or **json-verdict** by the error hop instead: it counts under that step's **Errors**, **txt-bad-answers** or **txt-bad-verdicts** writes it, and the counts after that step are lower. With a GPU, the whole run took 174 s and 237 s in the course's two runs; with the earlier models, `llama3.2:3b` answering and `qwen2.5:7b` judging, it took 619 s.
+> **Success:** Checkpoint: **dg-settings** shows 2 under **Written**; **csvi-eval**, **emb-question** and **vs-kb** show 15; **join-settings** and every step after it up to **json-verdict** show 30; **frmla-scores** shows 60, because it copies each row to two steps; **txt-results** shows 30; **grp-scorecard** and every step after it show 2. **json-answer** and **json-verdict** normally show 0 under **Errors**. A row whose answer the parser cannot read leaves **json-answer** or **json-verdict** by the error hop instead: it counts under that step's **Errors**, **txt-bad-answers** or **txt-bad-verdicts** writes it, and the counts after that step are lower. With a GPU, the whole run takes under two minutes.
 
 3. Select **txt-scorecard** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 2 rows, `top_k_1` and `top_k_4`, each with `questions` `15`, `answerable_n` `12`, and `gemma4:12b` as both `answer_model` and `judge_model`. `top_k_4` has a `hit_rate` and a `context_recall` at least as high as `top_k_1`, because its passages include `top_k_1`'s: in a measured run, `hit_rate` `0.83` and `1.00`, `context_recall` `0.73` and `0.96`. `ungraded` should be `0`. The other figures are the model's and can differ between machines: the same run had `accuracy` `0.62` and `0.88`, `faithfulness` `1.00` and `0.93`, and `decline_rate` `1.33` and `1.00`. A `decline_rate` above `1` is a judge mistake: it graded one decline of a question the documents answer `correctly_declined`, so 4 declines counted against 3 questions with no answer (the **Is the Judge Right?** tab finds it). With the earlier models, `llama3.2:3b` answering and `qwen2.5:7b` judging, the retrieval figures were the same, and `accuracy` was `0.58` and `0.79`, `faithfulness` `0.73` and `0.80`.
+> **Success:** Checkpoint: 2 rows, `top_k_1` and `top_k_4`, each with `questions` `15`, `answerable_n` `12` and the two model names. `top_k_4` has a `hit_rate` and a `context_recall` at least as high as `top_k_1`, because its passages include `top_k_1`'s: in a measured run, `hit_rate` `0.83` and `1.00`, `context_recall` `0.73` and `0.96`. `ungraded` should be `0`. The other figures are the models' and can differ between runs and machines: the same run had `accuracy` `0.58` and `0.79`, `faithfulness` `0.73` and `0.80`, and `decline_rate` `1.00` and `0.67`.
 
 4. Open the new `scorecard_<date>_<time>.csv` in `C:\Workshop-AI-Specialty\05-retrieval-augmented-generation\27-rag-evaluation`, and then `eval_results.csv`.
 
@@ -716,16 +711,16 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### Check the Judge Before You Trust the Scorecard
 >
-> The scorecard is only as good as the judge. Check that it repeats itself, know which model grades which, and check that its verdicts agree with yours on a sample.
+> The scorecard is only as good as the judge. Check that it repeats itself, that it is stronger than the model it grades, and that its verdicts agree with yours on a sample.
 
 1. **Temperature 0.** Save a copy of `eval_results.csv` under another name, such as `eval_results_run1.csv`, because the next run overwrites it. Press `F9` again and select **Run**. Compare the `verdict` and `faithful` columns of the two files. With `temperature` `0` on **ai-judge**, the verdicts should be the same; a verdict that changes marks an answer the rubric does not decide clearly.
 
-> **Success:** Checkpoint: the same `verdict` on every row, or almost every row. In the course's pair of runs, all 30 answers, verdicts, `faithful` flags and reasons were word for word the same. With the earlier models, 28 of the 30 verdicts matched: `llama3.2:3b` worded two answers differently in the second run, and the judge graded them differently. `temperature` `0` makes a model repeatable only as far as the server computes each token the same way, so a verdict that changes is still possible, and a `reason` can be worded differently.
+> **Success:** Checkpoint: the same `verdict` on almost every row. In the measured pair of runs, 28 of the 30 verdicts matched. The two that changed (question 5 and question 14, both at `top_k_1`) had a differently worded answer in the second run: the answering model, not the judge, moved, because `temperature` `0` makes a model repeatable only as far as the server computes each token the same way. 27 of the 30 answers were word for word the same. A `reason` can also be worded differently.
 
-2. **Which model judges.** Here the answering model and the judge are both `gemma4:12b`, because the course installs one chat model. That is a limitation of this lab's setup: a model grading its own answers is more likely to accept its own mistakes, so the sample you check by hand in the next step matters more than it would with a separate judge. In production, set `JUDGE_MODEL` to a different, stronger model than `MODEL_NAME`, on your model server or from a hosted provider. To try one on a machine with the memory for it, pull it with `ollama pull`, press `F9`, set the **Value** of `JUDGE_MODEL` on the **Parameters** tab of the **Run Options** dialog, and select **Run**. A new judge starts a new baseline, so compare its scorecard with the first run as a different measurement, not as a better or worse pipeline. (Until the course moved to `gemma4:12b`, a larger `qwen2.5:7b` judged the answers of `llama3.2:3b`.)
+2. **A stronger judge.** The answering model is `llama3.2:3b` and the judge `qwen2.5:7b`, a larger model that follows long instructions better. A judge weaker than, or the same as, the model it grades tends to accept that model's mistakes. To test a stronger answering model, press `F9`, and on the **Parameters** tab of the **Run Options** dialog set the **Value** of `MODEL_NAME` to `qwen2.5:7b`. Keep the judge larger than the model it grades: set `JUDGE_MODEL` to `gemma3:12b`, the 12-billion-parameter model the course installed for [Invoices with a Vision Model](../26-llm-vision-documents/guide.md). Select **Run** and compare the new scorecard with the first. A new judge starts a new baseline, so compare it with the first run as a different measurement, not as a better or worse pipeline.
 3. **Spot-check a sample by hand.** Open `eval_results.csv` and pick 6 rows: 2 `correct`, 2 that are not, and 2 `correctly_declined`. For each, read `answer` and the question's `expected_facts` in the **The Evaluation Set** tab, and decide the verdict and `faithful` yourself before you read the judge's. Then read `missing_facts` and `unsupported_claims` for the rows where you disagree.
 
-> **Success:** Checkpoint: a table of your 6 verdicts next to the judge's. Count the rows where you agree. All 30 rows of the course's run were also read by hand against the documents: the judge agreed on 28 of the 30 verdicts and 29 of the 30 `faithful` flags, and its two mistakes went opposite ways. Question 1's `top_k_4` answer gives all three expected facts, but the judge listed `that the sink waste it connects to is not blocked` as unsupported, although the dishwasher manual's passage says it, and graded the answer `incorrect` and not faithful. Question 3's `top_k_1` answer declined a question the documents answer, which the rubric grades `incorrect`, but the judge accepted the decline as `correctly_declined`, which is why that setting's `decline_rate` is `1.33`. With the earlier models, a trial of this rubric directly against Ollama had `qwen2.5:7b` agree with a careful reader on the verdict of 7 of 9 `llama3.2:3b` answers, its mistakes all too strict.
+> **Success:** Checkpoint: a table of your 6 verdicts next to the judge's. Count the rows where you agree. In a trial of this rubric directly against Ollama, `qwen2.5:7b` agreed with a careful reader on the verdict of 7 of 9 `llama3.2:3b` answers and on 8 of 9 faithfulness flags; its mistakes were all too strict, such as listing a fact as missing that the answer states in other words. In a measured PDI run, two verdicts were worth a second look: question 15's `top_k_4` answer, `I could not find this in the Larkspur documents.`, was graded `incorrect` although declining is right (which is why that run's `decline_rate` was `0.67`), and question 1 got the same answer under both settings but `partially_correct` for one and `incorrect` for the other.
 
 4. When you disagree with the judge, fix the cause, not the score: reword an expected fact that the judge reads too literally, make a rule of the rubric clearer, or try a stronger `JUDGE_MODEL`. Then run the set again and spot-check again.
 
@@ -733,7 +728,7 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### Four habits make a judge's scores worth comparing
 >
-> **Temperature 0** removes sampling: the judge picks its most likely words, so two runs differ only when the inputs do. **A judge other than, and stronger than, the answering model** is less likely to share its mistakes; with one chat model installed, this lab cannot have one, which is why its sample checked by hand matters more. **A sample checked by hand** measures how often the judge agrees with a person; if that rate is low, the scorecard is measuring the judge. **The passages in the judge's message** are what lets it grade faithfulness at all, as the **Check the Judge by Hand** tab explained: without them, the judge cannot tell a claim from the documents from one the model knew from elsewhere. Keep `JUDGE_MODEL` and the rubric fixed while you compare runs; a new judge or rubric starts a new baseline.
+> **Temperature 0** removes sampling: the judge picks its most likely words, so two runs differ only when the inputs do. **A stronger judge** than the answering model catches mistakes that the answering model would make itself. **A sample checked by hand** measures how often the judge agrees with a person; if that rate is low, the scorecard is measuring the judge. **The passages in the judge's message** are what lets it grade faithfulness at all, as the **Check the Judge by Hand** tab showed: without them, an answer from the model's own knowledge looks right. Keep `JUDGE_MODEL` and the rubric fixed while you compare runs; a new judge or rubric starts a new baseline.
 >
 > **Why it matters:** an evaluation is a measurement, and a measurement needs a calibrated instrument. The spot-check is cheap, and it is the only part of the evaluation no model can do for you.
 
@@ -800,13 +795,6 @@ The judge's answer for those rows was not the JSON the rubric asks for, so `verd
 </details>
 
 <details>
-<summary>ai-answer or ai-judge fails with request timed out</summary>
-
-One model call took longer than the `timeout` of `180` seconds in the step's **Model Configuration** grid, and with **Stop on error** selected the whole run stops: the rows already answered are not written. This happens when Ollama has to load `gemma4:12b` while other models fill the GPU, or on a CPU-only machine. Check with `ollama ps` which models are loaded, close what you do not need, and raise `timeout` on **ai-answer** and **ai-judge**, for example to `600`. Then run the transformation again.
-
-</details>
-
-<details>
 <summary>Every row of top_k_1 has the same figures as top_k_4</summary>
 
 `TOP_K` is `1`, so **vs-kb** retrieves one passage and both settings get it. Keep `TOP_K` at least as large as the largest `top_k` in **dg-settings**.
@@ -816,7 +804,7 @@ One model call took longer than the `timeout` of `180` seconds in the step's **M
 <details>
 <summary>frmla-scorecard fails with a division by zero</summary>
 
-The set has no answerable questions, or no unanswerable ones: `decline_rate` divides by the number of `none` questions and the other rates by `answerable_n`. Keep both kinds of question in `eval_set.csv`.
+The set has no answerable questions, or none that are not: `decline_rate` divides by the number of `none` questions and the other rates by `answerable_n`. Keep both kinds of question in `eval_set.csv`.
 
 </details>
 

@@ -12,7 +12,7 @@
 //     entity_type), const-method-ner (method NER Extractor), sv-ner.
 //   - LLM branch: const-instruction (run_instruction naming ten types, and
 //     method AI Chat), ai-extract (AI Chat x ${STEP_COPIES}, message text,
-//     ${MODEL_NAME} gemma4:12b, result llm_json), json-llm
+//     ${MODEL_NAME} llama3.2:3b, result llm_json), json-llm
 //     ($.entities[*].text, $.entities[*].type), sv-llm.
 //   - Both Select values give document_id, source, method, entity_text,
 //     entity_type in the same order; sort-entities (Sort rows on
@@ -51,7 +51,7 @@ const ner = col(LX, [
 ]);
 const llm = col(RX, [
   { role: 'engine', iconName: 'scroll-text', title: 'const-instruction', lines: ['Add constants: run_instruction,', 'and method AI Chat'] },
-  { role: 'engine', iconName: 'messages-square', title: 'ai-extract', lines: ['AI Chat x${STEP_COPIES}: message text,', '${MODEL_NAME} gemma4:12b, llm_json'] },
+  { role: 'engine', iconName: 'messages-square', title: 'ai-extract', lines: ['AI Chat x${STEP_COPIES}: message text,', '${MODEL_NAME} llama3.2:3b, llm_json'] },
   { role: 'engine', iconName: 'file-json', title: 'json-llm', lines: ['JSON input: $.entities[*].text and', '$.entities[*].type, one row per entity'] },
   { role: 'engine', iconName: 'list-filter', title: 'sv-llm', lines: ['Select values: the same five', 'fields, in the same order'] },
 ]);

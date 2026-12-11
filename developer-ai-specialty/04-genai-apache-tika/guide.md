@@ -69,12 +69,12 @@ Set-Location C:\Pentaho\design-tools\data-integration
 </figure>
 </div>
 
-9. On the **Main** tab, under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/product-brief.docx`. Keep **File encoding** `UTF-8` and leave **File password** empty. The pictures show the solution's `${Internal.Entry.Current.Directory}/../product-brief.docx`: the solution sits in `solution\`, one folder down, and reads one folder up.
+9. On the **Main** tab, under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/product-brief.docx`. Keep **File encoding** `UTF-8` and leave **File password** empty.
 10. Under **Target**, set **Result Field name** to `text`. Select **OK**.
 11. On the **Design** tab, open the **Transform** folder and drag **Select values** onto the canvas. Create a hop from **doc-brief** to **Select values**.
 12. Double-click **Select values**, set **Step name** to `sv-brief`, and on the **Select & Alter** tab list the fields `document` and `text`. Select **OK**.
 13. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas. Create a hop from **sv-brief** to **Text file output**.
-14. Double-click **Text file output** and set **Step name** to `txt-brief`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/product_brief_text` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, select **Force the enclosure around fields?** and set **Encoding** to `UTF-8`. On the **Fields** tab, select **Get Fields**, then **Minimal width**, and select **OK**. The text runs over many lines, and Text file output puts quotes around a field only when it holds a comma or a quote, never for a line break: forcing the quotes keeps each document in one CSV row.
+14. Double-click **Text file output** and set **Step name** to `txt-brief`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/product_brief_text` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. On the **Fields** tab, select **Get Fields**, then **Minimal width**, and select **OK**.
 15. Save the transformation (`Ctrl+S`).
 16. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 17. Select **txt-brief** on the canvas and open the **Preview data** tab.
@@ -89,7 +89,7 @@ The text keeps the document's order, one paragraph or bullet point per line.
 >
 > The step opens the file and hands it to Tika's auto-detecting parser, which reads the first bytes, recognizes a Word document (a DOCX file is a ZIP archive of XML parts), and passes it to the parser for that format. The parser walks the document's paragraphs, headings and list items and writes their text, one per line, into a content handler with no size limit; the step trims the result into `text`. The step then adds the field to the row it received, so `document` passes through beside it.
 >
-> **Why it matters:** without this step, Pentaho Data Integration has no step that turns a DOCX or a PDF into text. **Load file content in memory** reads a file's bytes, which for a Word document are compressed XML. The alternative is a **User defined Java class** that calls Tika itself, the code this step already is.
+> **Why it matters:** without this step, Pentaho Data Integration has no step that turns a DOCX or a PDF into text. **Load file content in memory** reads a file's bytes, which for a Word document are compressed XML. The alternative is a **User Defined Java Class** that calls Tika itself, the code this step already is.
 
 ### 2. A Password-Protected PDF
 
@@ -101,7 +101,7 @@ The text keeps the document's order, one paragraph or bullet point per line.
 
 1. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `tika_password.ktr` in `C:\Workshop-AI-Specialty\03-documents-to-text\04-genai-apache-tika`.
 2. Add **Generate rows** as in the first part: **Step name** `gr-one-row`, **Limit** `1`, one field **Name** `document`, **Type** `String`, **Value** `quarterly-report-protected.pdf`.
-3. Add **Read Unstructured Document** after **gr-one-row** and set **Step name** to `doc-report`. Under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/quarterly-report-protected.pdf` (the picture shows the solution's `/../quarterly-report-protected.pdf`). Set **File password** to `tika-2026`. Under **Target**, set **Result Field name** to `text`. Select **OK**.
+3. Add **Read Unstructured Document** after **gr-one-row** and set **Step name** to `doc-report`. Under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/quarterly-report-protected.pdf`. Set **File password** to `tika-2026`. Under **Target**, set **Result Field name** to `text`. Select **OK**.
 
 <div align="center">
 <figure>
@@ -111,17 +111,17 @@ The text keeps the document's order, one paragraph or bullet point per line.
 </div>
 
 4. Add **Select values** after **doc-report**: **Step name** `sv-report`, and on the **Select & Alter** tab the fields `document` and `text`.
-5. Add **Text file output** after **sv-report**: **Step name** `txt-report`, **Filename** `${Internal.Entry.Current.Directory}/quarterly_report_text`, **Extension** `csv`, **Create Parent folder** selected, **Force the enclosure around fields?** selected, **Encoding** `UTF-8`, and on the **Fields** tab **Get Fields**, then **Minimal width**.
+5. Add **Text file output** after **sv-report**: **Step name** `txt-report`, **Filename** `${Internal.Entry.Current.Directory}/quarterly_report_text`, **Extension** `csv`, **Create Parent folder** selected, **Encoding** `UTF-8`, and on the **Fields** tab **Get Fields**, then **Minimal width**.
 6. Save the transformation (`Ctrl+S`), press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 7. Select **txt-report** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: one row whose `text` (675 characters) starts `Q3 2026 Sales Summary` and holds both pages, the second starting `Outlook`. The lines break where the PDF's lines break, mid-sentence, with a blank line after every line, and each page's footer, such as `TechGadgets Q3 2026 Sales Summary - page 1 of 2`, is part of the text.
+> **Success:** Checkpoint: one row whose `text` (675 characters) starts `Q3 2026 Sales Summary` and holds both pages, the second starting `Outlook`. The lines break where the PDF's lines break, mid-sentence, with blank lines between paragraphs, and each page's footer, such as `TechGadgets Q3 2026 Sales Summary - page 1 of 2`, is part of the text.
 
 8. Double-click **doc-report**, change **File password** to `wrong`, select **OK**, and run again.
 
-> **Success:** Checkpoint: the run does not stop. In **Step Metrics**, **doc-report** shows 1 under **Errors**, and the **Logging** tab shows `Transformation detected one or more steps with errors.` The row still reaches **txt-report**: its `text` holds Tika's message, `Unable to process: document is encrypted`, not the report, and `quarterly_report_text.csv` holds that row. Set **File password** back to `tika-2026` and save.
+> **Success:** Checkpoint: the run does not stop. **doc-report** shows 1 under **Errors** and the log reads `TikaException. Error with Apache Tika parsing the data.`; the row still reaches **txt-report**, with `document` set and `text` empty, so `quarterly_report_text.csv` holds the header and one row with no report text. Set **File password** back to `tika-2026` and save.
 
-The step needs the exact password; Tika has no way to guess it. Because a failed document still passes a row on, with the error message as its text, a pipeline that sends `text` to a model should check the step's error count, or filter out that message, before it does.
+The step needs the exact password; Tika has no way to guess it.
 
 > **Under the hood:**
 >
@@ -143,7 +143,7 @@ The step needs the exact password; Tika has no way to guess it. Because a failed
 
 1. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `tika_folder.ktr` in `C:\Workshop-AI-Specialty\03-documents-to-text\04-genai-apache-tika`.
 2. On the **Design** tab, open the **Input** folder and drag **Get file names** onto the canvas.
-3. Double-click **Get file names** and set **Step name** to `gfn-documents`. On the **File** tab, set **File or directory** to `${Internal.Entry.Current.Directory}/documents` and **Regular Expression** to `.*\.(docx|pdf|pptx|txt)`, and select **Add**.
+3. Double-click **Get file names** and set **Step name** to `gfn-documents`. On the **File** tab, set **File or directory** to `${Internal.Entry.Current.Directory}/documents` and **Wildcard (RegExp)** to `.*\.(docx|pdf|pptx|txt)`, and select **Add**.
 4. Select **Show filename(s)...**.
 
 > **Success:** Checkpoint: the list shows 5 files: `contract-protected.pdf`, `onboarding-deck.pptx`, `release-notes.txt`, `support-policy.docx` and `warranty-terms.pdf`. Select **Close**, then **OK**.
@@ -161,11 +161,11 @@ The step needs the exact password; Tika has no way to guess it. Because a failed
 
 8. Add a second **Formula** after **doc-text**: **Step name** `frmla-length`, one row with **New field** `text_length`, **Formula** `LEN([text])`, **Value type** `Integer`.
 9. Add **Select values** after **frmla-length**: **Step name** `sv-documents`, and on the **Select & Alter** tab the fields `short_filename`, `extension`, `size`, `text_length` and `text`, in this order.
-10. Add **Text file output** after **sv-documents**: **Step name** `txt-documents`, **Filename** `${Internal.Entry.Current.Directory}/documents_text`, **Extension** `csv`, **Create Parent folder** selected, **Force the enclosure around fields?** selected, **Encoding** `UTF-8`, and on the **Fields** tab **Get Fields**, then **Minimal width**.
+10. Add **Text file output** after **sv-documents**: **Step name** `txt-documents`, **Filename** `${Internal.Entry.Current.Directory}/documents_text`, **Extension** `csv`, **Create Parent folder** selected, **Encoding** `UTF-8`, and on the **Fields** tab **Get Fields**, then **Minimal width**.
 11. Save the transformation (`Ctrl+S`), press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 12. Select **txt-documents** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 5 rows, one per document. `text_length` is `326` for `contract-protected.pdf`, `266` for `onboarding-deck.pptx`, `270` for `release-notes.txt` (a plain-text file keeps its Windows line breaks, two characters each), `422` for `support-policy.docx` and `479` for `warranty-terms.pdf`. The contract's `text` starts `Supplier Agreement`, read with the password from `filepass`; the deck's holds each slide's title and bullet points, starting `Welcome to TechGadgets Support`.
+> **Success:** Checkpoint: 5 rows, one per document. `text_length` is `326` for `contract-protected.pdf`, `266` for `onboarding-deck.pptx`, `265` for `release-notes.txt`, `422` for `support-policy.docx` and `479` for `warranty-terms.pdf`. The contract's `text` starts `Supplier Agreement`, read with the password from `filepass`; the deck's holds each slide's title and bullet points, starting `Welcome to TechGadgets Support`.
 
 Scroll the **Preview data** tab to compare the five texts.
 
@@ -216,7 +216,7 @@ The keys come from the formats, so they differ by file type:
 | `meta:page-count` | The number of pages Word recorded | Word |
 | `xmpTPg:NPages` | The number of pages | PDF and Word |
 | `pdf:encrypted` | `true` for a password-protected PDF | PDF |
-| `X-TIKA:Parsed-By` | `org.apache.tika.parser.DefaultParser`, the auto-detecting parser that passed the file to the parser for its format | Every file |
+| `X-TIKA:Parsed-By` | The Tika parser that read the file | Every file |
 
 > **Under the hood:**
 >
@@ -254,7 +254,7 @@ The PDF needs a password and the step had none, or the wrong one. In File mode, 
 <details>
 <summary>A file in the folder returns no text</summary>
 
-The step reads only TXT, PDF, DOC, DOCX, PPT and PPTX files. Keep the **Regular Expression** of **Get file names** to those extensions. A scanned PDF holds pictures of text, not text, so Tika returns little or nothing from it without OCR.
+The step reads only TXT, PDF, DOC, DOCX, PPT and PPTX files. Keep the **Wildcard (RegExp)** to those extensions. A scanned PDF holds pictures of text, not text, so Tika returns little or nothing from it without OCR.
 
 </details>
 

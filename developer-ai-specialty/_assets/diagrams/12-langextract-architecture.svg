@@ -88,5 +88,5 @@
 <text x="698" y="359.5" text-anchor="middle" font-size="14" font-weight="700" fill="#134e4a">The model</text>
 <text x="698" y="376.5" text-anchor="middle" font-size="12" fill="#134e4a">model_id, or</text>
 <text x="698" y="391.5" text-anchor="middle" font-size="12" fill="#134e4a">LX_DEFAULT_MODEL</text>
-<text x="698" y="406.5" text-anchor="middle" font-size="12" fill="#134e4a">(gemma4:12b)</text>
+<text x="698" y="406.5" text-anchor="middle" font-size="12" fill="#134e4a">(qwen2.5:7b)</text>
 </svg>

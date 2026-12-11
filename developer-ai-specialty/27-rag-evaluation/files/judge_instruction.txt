@@ -12,4 +12,3 @@ Work in this order:
 4. faithful: true when unsupported_claims is empty, false otherwise.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"missing_facts": ["..."], "unsupported_claims": ["..."], "verdict": "correct" | "partially_correct" | "incorrect" | "correctly_declined", "faithful": true or false, "reason": "one short sentence"}
-Write the JSON as plain text: no markdown and no code fence.

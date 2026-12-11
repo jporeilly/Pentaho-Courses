@@ -137,7 +137,7 @@ So a score of `0.75` means a cosine similarity of `0.5`, and the **Min score** s
 
 | Setting | Value |
 | --- | --- |
-| Container | `pcm-pgvector` (image `docker.io/pgvector/pgvector:0.8.7-pg17`) |
+| Container | `pcm-pgvector` (image `docker.io/pgvector/pgvector:pg17`) |
 | Host and port | `localhost:5433` (port 5432 belongs to the Pentaho Server repository's PostgreSQL) |
 | Database | `genai` |
 | User and password | `genai` / `genai` |

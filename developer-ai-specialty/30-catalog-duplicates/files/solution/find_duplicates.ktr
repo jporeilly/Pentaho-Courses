@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>llama3.2:3b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -541,7 +541,7 @@ container and a GENAI-EE license.
 6. const-instruction: Add constants, run_instruction: same product, or different size, capacity, gender,
    garment or model; answer in JSON.
 7. ai-same: AI Chat, Stream, message prompt, instruction run_instruction, Ollama ${MODEL_NAME},
-   temperature 0, numCtx 2048, think false, timeout 120, result llm_json.
+   temperature 0, numCtx 2048, timeout 120, result llm_json.
 8. json-same: JSON input from llm_json: same_product, reason. Error hop to txt-bad-answers
    (bad_pair_answers.csv).
 9. sv-pairs, txt-pairs: duplicate_candidates.csv beside this file: product_a, product_b, title_a, title_b,
@@ -1128,8 +1128,7 @@ Each record is: title | brand | category | description.
 The same product: the same brand, model, size, capacity and version, even when the title is worded differently, has typos or other capitals, or writes the SKU another way.
 A different product: any difference in size, capacity, volume, number of people, gender, garment type or model, even when everything else matches.
 Use only the two records. Answer with one JSON object and nothing else, in exactly this shape:
-{"same_product": true or false, "reason": "one short sentence that names the difference or why they match"}
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+{"same_product": true or false, "reason": "one short sentence that names the difference or why they match"}</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -1184,10 +1183,6 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
     <model_parameter>
       <MODEL_PARAMETER_NAME>numCtx</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>2048</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>

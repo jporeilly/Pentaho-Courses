@@ -69,7 +69,7 @@
 <g transform="translate(442 320) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></g>
 <text x="484" y="315" font-size="14" font-weight="700" fill="#3b0764">ai-extract</text>
 <text x="484" y="332" font-size="12" fill="#3b0764">AI Chat x${STEP_COPIES}: message text,</text>
-<text x="484" y="347" font-size="12" fill="#3b0764">${MODEL_NAME} gemma4:12b, llm_json</text>
+<text x="484" y="347" font-size="12" fill="#3b0764">${MODEL_NAME} llama3.2:3b, llm_json</text>
 <rect x="424" y="384" width="344" height="64" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="454" cy="416" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
 <g transform="translate(442 404) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></g>

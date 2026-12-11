@@ -16,7 +16,7 @@
 >
 > **Prerequisites:**
 >
-> * Python, Ollama with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Python, Ollama with `qwen2.5:7b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * The Agents and Tools [Overview](../16-agent-as-a-service/guide.md): what MCP is
 > * **AI Chat** in Stream mode and **JSON input**, as used in [Sentiment Analysis](../06-llm-sentiment-analysis/guide.md)
 >
@@ -50,7 +50,7 @@ The server offers four tools and one resource:
 
 | Tool or resource | Arguments | What it returns |
 | --- | --- | --- |
-| `lookup_order` | `order_id` | The order's date and status (`processing`, `shipped`, `delayed` or `delivered`), carrier, tracking number, estimated delivery, delivery date, a status note, an item count and its items |
+| `lookup_order` | `order_id` | The order's status (`processing`, `shipped`, `delayed` or `delivered`), carrier, tracking number, estimated delivery, delivery date, a status note and its items |
 | `check_stock` | `sku` | The product's name and category, units on hand, warehouse and restock date |
 | `get_return_policy` | `category` | The return window in days, the condition the item must be in, and how the refund is paid |
 | `start_return` | `order_id`, `sku`, `reason` | Starts a return and gives it an RMA number. The one tool that changes something: it appends a line to `returns_log.jsonl` beside the server |
@@ -60,7 +60,7 @@ What you build: in parts 3 and 4, **MCP Client** steps that call the tool you na
 
 <div align="center">
 <figure>
-<img src="../_assets/images/22-mcp-two-ways.png" alt="Two panels over one MCP server. Left, MCP Client step: a row with order_id goes to Call tool lookup_order with an arguments template, the same call for every row, giving tool_result and tool_error, no LLM. Right, AI Chat step, Tools tab: a row with customer_question goes to AI Chat, which talks to Ollama (gemma4:12b) and makes the calls the model asks for, giving answer and tool_calls. Both call the server through the connection retail-tools" width="800">
+<img src="../_assets/images/22-mcp-two-ways.png" alt="Two panels over one MCP server. Left, MCP Client step: a row with order_id goes to Call tool lookup_order with an arguments template, the same call for every row, giving tool_result and tool_error, no LLM. Right, AI Chat step, Tools tab: a row with customer_question goes to AI Chat, which talks to Ollama (qwen2.5:7b) and makes the calls the model asks for, giving answer and tool_calls. Both call the server through the connection retail-tools" width="800">
 <figcaption>Two ways to call the same MCP server: the tool you choose, or the tools the model chooses</figcaption>
 </figure>
 </div>
@@ -68,7 +68,7 @@ What you build: in parts 3 and 4, **MCP Client** steps that call the tool you na
 1. Install the MCP Python SDK into the Python you installed in Before You Start. In PowerShell, run:
 
 ```powershell
-python -m pip install "mcp==1.30.0"
+python -m pip install "mcp<2"
 ```
 
 > **Success:** Checkpoint: pip ends with a line that starts `Successfully installed` and names `mcp`, or reports `Requirement already satisfied: mcp`.
@@ -80,7 +80,7 @@ Set-Location C:\Workshop-AI-Specialty\07-agents-and-tools\22-mcp-tools\mcp-serve
 python check_server.py
 ```
 
-> **Success:** Checkpoint: the script prints `Server: ridgeline-retail, protocol 2025-11-25`, then `4 tools:` with `lookup_order(order_id)`, `check_stock(sku)`, `get_return_policy(category)` and `start_return(order_id, sku, reason)`. Under `lookup_order A1001:` comes a JSON object with `"customer_first_name": "Maya"`, `"status": "shipped"` and `"estimated_delivery": "2026-11-28"`, and the resource's first line is `Ridgeline Outfitters shipping policy`.
+> **Success:** Checkpoint: the script prints `Server: ridgeline-retail, protocol 2025-06-18`, then `4 tools:` with `lookup_order(order_id)`, `check_stock(sku)`, `get_return_policy(category)` and `start_return(order_id, sku, reason)`. Under `lookup_order A1001:` comes a JSON object with `"customer_first_name": "Maya"`, `"status": "shipped"` and `"estimated_delivery": "2026-11-28"`, and the resource's first line is `Ridgeline Outfitters shipping policy`.
 
 The script started the server and stopped it again when it ended: nothing is left running.
 
@@ -91,8 +91,6 @@ The script started the server and stopped it again when it ended: nothing is lef
 > `check_server.py` started `retail_mcp_server.py` with the same Python, then wrote JSON-RPC 2.0 messages to the server's standard input and read the answers from its standard output: `initialize`, then `tools/list`, `tools/call` with `{"order_id": "A1001"}`, and `resources/read`. That is the *stdio* transport. When the script ended, the server process ended with it. This is why the server writes nothing else to standard output: one stray `print` would corrupt the protocol.
 >
 > **Why it matters:** the **MCP Client** step does exactly this for you, from a connection you define once. The tool's description and argument schema are what a model reads in part 5 to decide which tool to call, so a server's docstrings are part of its interface.
->
-> **Which protocol version:** `check_server.py` printed `2025-11-25`. That date is the MCP protocol version, not a software release: the server is built with the Python SDK 1.30.0, and that release speaks protocol versions up to `2025-11-25`, with its `initialize` handshake. The newer `2026-07-28` drops that handshake and sends the version with every request ([Model Context Protocol](../16-agent-as-a-service/guide.md#tab-2-model-context-protocol) compares the two). The **MCP Client** step asks for `2026-07-28` first and falls back to `2025-11-25` when this server refuses it, so nothing in this workshop changes. The course pins `mcp==1.30.0` so that every checkpoint stays as measured: `pip install mcp` without a version now installs the 2.x SDK, where `from mcp.server.fastmcp import FastMCP` fails because the class is now `MCPServer`.
 
 ### 2. Create the Connection
 
@@ -115,7 +113,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 3. Select **File > Save as** and save it as `mcp_list_tools.ktr` in `C:\Workshop-AI-Specialty\07-agents-and-tools\22-mcp-tools`.
 4. On the **Design** tab, open the **AI** folder and drag **MCP Client** onto the canvas.
 5. Double-click **MCP Client**. Set **Step name** to `mcp-list-tools`.
-6. Next to **MCP connection**, select **New...**. The **New MCP connection** dialog opens.
+6. Next to **MCP connection**, select **New...**. The MCP connection dialog opens.
 7. Enter these settings. **Arguments** takes one argument per line:
 
 | Setting | Value |
@@ -129,9 +127,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 8. Leave **Environment variables** and **Allowed tools** empty, and select **OK**. **MCP connection** now reads `retail-tools`.
 9. Select **List tools**.
 
-> **Success:** Checkpoint: the **Tool name** list opens with the server's four tools, in alphabetical order: `check_stock`, `get_return_policy`, `lookup_order` and `start_return`. Press `Esc` to close the list without choosing one.
-
-10. Set **Operation** to `List tools`: this step lists the server's tools instead of calling one, so it needs no **Tool name**. With **Operation** still `Call tool` and **Tool name** empty, **OK** shows `Enter the name of the tool to call.` and keeps the dialog open.
+> **Success:** Checkpoint: the **Tool name** list opens with the server's four tools: `lookup_order`, `check_stock`, `get_return_policy` and `start_return`.
 
 <div align="center">
 <figure>
@@ -147,7 +143,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 </figure>
 </div>
 
-11. Select **OK** to close **mcp-list-tools**, and save the transformation (`Ctrl+S`).
+10. Select **OK** to close **mcp-list-tools**, and save the transformation (`Ctrl+S`).
 
 > **Under the hood:**
 >
@@ -165,7 +161,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > **List tools** writes one row per tool, with its name, description and argument schema; it needs no input step. **Read resource** reads a resource for each row it receives, so a one-row **Generate rows** step drives it once.
 
-1. Double-click **mcp-list-tools** and check that **Operation** reads `List tools`, as you set it in part 2. Select **OK**.
+1. Double-click **mcp-list-tools** and set **Operation** to `List tools`. Select **OK**.
 2. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas.
 3. Create a hop from **mcp-list-tools** to **Text file output**: hold `Shift` and drag from one step to the other.
 4. Double-click **Text file output** and set **Step name** to `txt-tools`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/tools` and **Extension** to `csv`, and select **Create Parent folder**.
@@ -216,10 +212,10 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > **Call tool** calls one tool for every row. The arguments are a JSON template whose `{{field}}` placeholders take the row's values. No model is involved: the same tool, with arguments built the same way, every time.
 
-1. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `mcp_call_tools.ktr` in `C:\Workshop-AI-Specialty\07-agents-and-tools\22-mcp-tools`, next to `order_ids.csv`. (On your own machine, download `order_ids.csv` from **Lab Files** below into that folder.)
+1. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `mcp_call_tools.ktr` in `C:\Workshop-AI-Specialty\07-agents-and-tools\22-mcp-tools`, next to `order_ids.csv`.
 2. On the **Design** tab, open the **Input** folder and drag **CSV file input** onto the canvas.
 3. Double-click **CSV file input**. Set **Step name** to `csvi-orders` and **Filename** to `${Internal.Entry.Current.Directory}/order_ids.csv`. Keep **Delimiter** `,` and **Header row present?** selected, and clear **Lazy conversion?**.
-4. Select **Get Fields**. In **Sample size**, keep `100` and select **OK**, then select **Close** in **Scan results**. The grid has one field, `order_id`, **Type** `String`. Set its **Length** to `10`, and select **OK**.
+4. Select **Get Fields**, then **Close** on the summary. The grid has one field, `order_id`, **Type** `String`. Set its **Length** to `10`, and select **OK**.
 5. From the **AI** folder, drag **MCP Client** onto the canvas. Create a hop from **csvi-orders** to it.
 6. Double-click **MCP Client** and set **Step name** to `mcp-lookup-order`. Select `retail-tools` in **MCP connection** and keep **Operation** `Call tool`.
 
@@ -301,21 +297,21 @@ check_stock
 get_return_policy
 ```
 
-2. Select **OK** to save the connection and close **Edit MCP connection**, then select **List tools**.
+2. Select **OK**, then select **List tools**.
 
-> **Success:** Checkpoint: because **Operation** is `List tools`, the step answers with a message instead of a list: `3 tool(s) found:`, then `lookup_order`, `check_stock` and `get_return_policy`, each with the first line of its description. `start_return` is gone.
+> **Success:** Checkpoint: the **Tool name** list now has three tools: `start_return` is gone.
 
-3. Select **OK** to close the message, then **Cancel** to close **mcp-list-tools**. The connection was saved to the metastore when you selected **OK** in **Edit MCP connection**; **Cancel** discards only changes to the step.
-4. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `mcp_ai_chat_tools.ktr` in `C:\Workshop-AI-Specialty\07-agents-and-tools\22-mcp-tools`, next to `customer_questions.csv`. (On your own machine, download `customer_questions.csv` from **Lab Files** below into that folder.)
+3. Select **Cancel** to close **mcp-list-tools** without changes.
+4. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `mcp_ai_chat_tools.ktr` in `C:\Workshop-AI-Specialty\07-agents-and-tools\22-mcp-tools`, next to `customer_questions.csv`.
 5. Double-click an empty part of the canvas. On the **Parameters** tab of **Transformation properties**, fill the grid:
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `TOOL_MODEL` | `gemma4:12b` | Ollama chat model with tool calling |
+| `TOOL_MODEL` | `qwen2.5:7b` | Ollama chat model with tool calling |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 
-6. Select **OK**. If `gemma4:12b` is not pulled yet, run `ollama pull gemma4:12b` in PowerShell.
-7. From the **Input** folder, drag **CSV file input** onto the canvas. Double-click it, set **Step name** to `csvi-questions` and **Filename** to `${Internal.Entry.Current.Directory}/customer_questions.csv`, and clear **Lazy conversion?**. Select **Get Fields**; in **Sample size**, keep `100` and select **OK**, then **Close** in **Scan results**, and set the **Length** of `question_id` to `10` and of `customer_question` to `500`, both **Type** `String`. Select **OK**.
+6. Select **OK**. If `qwen2.5:7b` is not pulled yet, run `ollama pull qwen2.5:7b` in PowerShell.
+7. From the **Input** folder, drag **CSV file input** onto the canvas. Double-click it, set **Step name** to `csvi-questions` and **Filename** to `${Internal.Entry.Current.Directory}/customer_questions.csv`, and clear **Lazy conversion?**. Select **Get Fields**, then **Close**, and set the **Length** of `question_id` to `10` and of `customer_question` to `500`, both **Type** `String`. Select **OK**.
 
 The six questions in `customer_questions.csv`:
 
@@ -370,14 +366,13 @@ If no tool can answer the question, say so and suggest contacting the store.
 </div>
 
 11. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `customer_question` and **Run instruction for LLM Field name** to `run_instruction`. Keep **Attach Document(s)** cleared.
-12. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${TOOL_MODEL}`. Fill the **Model Configuration** grid, and delete any row that is not in this table:
+12. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name** to `${TOOL_MODEL}`. Fill the **Model Configuration** grid, and delete any row that is not in this table:
 
 | Parameter | Value |
 | --- | --- |
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `8192` |
-| `think` | `false` |
 | `timeout` | `300` |
 
 13. Open the **Tools** tab. Select **Offer the tools of MCP servers to the LLM**, and add `retail-tools` as the one row of **MCP connections**. Keep **Maximum tool calls per row** `10` and **Tool call timeout (seconds)** `60`, and set **Tool calls field** to `tool_calls`.
@@ -389,7 +384,7 @@ If no tool can answer the question, say so and suggest contacting the store.
 >
 > When the transformation starts, **ai-support** connects to `retail-tools` and lists its tools once: the three **Allowed tools**, so the model never learns that `start_return` exists. For each row, it sends Ollama the run instruction, the question, and each tool's name, description and argument schema. If the model answers with tool calls instead of text, the step makes each call over MCP, adds the results to the conversation and asks again, until the model answers in text or makes more than **Maximum tool calls per row**. A tool error goes back to the model as a result, not as a failed row. **Tool calls field** records every call: its connection, tool, arguments, result and whether it failed.
 >
-> **Why it matters:** the plugin does the loop that an agent framework would otherwise do for you. The model needs tool-calling support, which `gemma4:12b` has (`ollama show gemma4:12b` lists `tools` among its capabilities), and `numCtx` must hold the instruction, the tool descriptions and every tool result: 8,192 tokens leaves room for several calls. `think` `false` keeps `gemma4:12b` from reasoning before every answer, as [LLM Integration](../05-llm-integration/guide.md#tab-3-model-configuration) explains.
+> **Why it matters:** the plugin does the loop that an agent framework would otherwise do for you. The model needs tool-calling support, which `qwen2.5:7b` has, and `numCtx` must hold the instruction, the tool descriptions and every tool result: 8,192 tokens leaves room for several calls.
 
 15. From the **Scripting** folder, drag **Modified JavaScript value** onto the canvas. Create a hop from **ai-support** to it. Double-click it, set **Step name** to `js-tools-used`, and replace the text on the **Script 1** tab with:
 
@@ -425,11 +420,11 @@ if (tool_calls != null && (tool_calls + "") != "") {
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. When the run ends, select **txt-answers** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 6 rows, one per question, each with an `answer`. `tools_used` shows the model's choices, which can vary between runs: in a measured run with `gemma4:12b`, `lookup_order` for `Q1`, `check_stock` for `Q2`, `get_return_policy` for `Q3`, `lookup_order, get_return_policy` for `Q4` and `Q6`, and nothing for `Q5` (`tool_call_count` `0`), whose answer says the assistant has no information about store hours. For `Q6`, `tools_used` never contains `start_return`, because the model was never offered it, and `returns_log.jsonl` does not appear in `mcp-server`.
+> **Success:** Checkpoint: 6 rows, one per question, each with an `answer`. `tools_used` shows the model's choices, which can vary between runs: in a measured run with `qwen2.5:7b`, `lookup_order` for `Q1`, `check_stock` for `Q2`, `get_return_policy` for `Q3`, `lookup_order` only for `Q4` and `Q6`, and nothing for `Q5` (`tool_call_count` `0`), whose answer says the assistant has no information about store hours. For `Q6`, `tools_used` never contains `start_return`, because the model was never offered it, and `returns_log.jsonl` does not appear in `mcp-server`.
 
 3. Open `support_answers.csv` in the lab folder and read each `answer` against its `tools_used`.
 
-> **Warning:** A model can answer from what it thinks it knows instead of calling a tool. With the earlier course model, `qwen2.5:7b`, a measured run called only `lookup_order` for `Q4` and `Q6`, and both answers gave a 30-day return window for the boots: 30 days is not the footwear policy's 60. In the measured run with `gemma4:12b`, both rows also called `get_return_policy` for `footwear`, as the instruction asks, and `Q4`'s answer gives the 60-day window. The `tool_calls` field is how you catch the difference: an answer that states a policy without `get_return_policy` in `tools_used` is not grounded.
+> **Warning:** A model can answer from what it thinks it knows instead of calling a tool. In the same measured run, the answers to `Q4` and `Q6` both gave a 30-day return window for the boots: only `lookup_order` was called, and 30 days is not the footwear policy's 60. The `tool_calls` field is how you catch it: an answer that states a policy without `get_return_policy` in `tools_used` is not grounded.
 
 4. Compare the two ways you called the server:
 
@@ -442,7 +437,7 @@ if (tool_calls != null && (tool_calls + "") != "") {
 | Result | The tool's own output, ready to parse | The model's answer, written from the tool results |
 | Use it when | You know which tool to call: lookups, enrichment, automation | The input is free text and the right tool depends on what it asks |
 
-5. Optional: to see **Allowed tools** at work the other way, edit `retail-tools`, clear **Allowed tools**, and run again. `Q6` may now call `start_return`, and `returns_log.jsonl` in `mcp-server` gets a line. Set **Allowed tools** back to the three names afterwards, and delete `returns_log.jsonl` from `mcp-server`: the part 6 checkpoint expects no such file. In a measured run with `gemma4:12b` and no **Allowed tools**, `Q6` called `lookup_order`, then `start_return`; `returns_log.jsonl` got one line, and the answer gave the number the tool returned, `RMA-A1005-BOOT-HK-W8`. In the same run `Q3` called `lookup_order` instead of `get_return_policy` and asked for an order number: the same question can get different tools from one run to the next. With the earlier course model, `qwen2.5:7b`, the model did not call `start_return` for `Q6`, but its answer announced a return authorization number, `RMA-123456`, that no tool had created: an answer that reports an action without the tool that does it in `tools_used` is not grounded either.
+5. Optional: to see **Allowed tools** at work the other way, edit `retail-tools`, clear **Allowed tools**, and run again. `Q6` may now call `start_return`, and `returns_log.jsonl` in `mcp-server` gets a line. Set **Allowed tools** back to the three names afterwards. In a measured run without **Allowed tools**, the model was offered all four tools and still did not call `start_return` for `Q6`, but its answer announced a return authorization number, `RMA-123456`, that no tool had created: an answer that reports an action without the tool that does it in `tools_used` is not grounded either.
 
 > **Under the hood:**
 >
@@ -473,14 +468,14 @@ The transformation names a connection this machine's metastore does not have. Cr
 <details>
 <summary>Cannot connect with the MCP connection 'retail-tools'</summary>
 
-The server did not start. Run `python check_server.py` from the `mcp-server` folder: `No module named 'mcp'` means the SDK is not installed in the Python that `python` starts, so run `python -m pip install "mcp==1.30.0"` again. Check that the third line of **Arguments** is the full path of `retail_mcp_server.py`, and that **Command** is `cmd` with `/c` as the first argument.
+The server did not start. Run `python check_server.py` from the `mcp-server` folder: `No module named 'mcp'` means the SDK is not installed in the Python that `python` starts, so run `python -m pip install "mcp<2"` again. Check that the third line of **Arguments** is the full path of `retail_mcp_server.py`, and that **Command** is `cmd` with `/c` as the first argument.
 
 </details>
 
 <details>
 <summary>tools_used is empty for every question</summary>
 
-The model did not call any tool. Check that **Offer the tools of MCP servers to the LLM** is selected and `retail-tools` is in **MCP connections**, and that `TOOL_MODEL` is a model with tool calling, such as `gemma4:12b`. A model without tool support fails the row or answers without the tools.
+The model did not call any tool. Check that **Offer the tools of MCP servers to the LLM** is selected and `retail-tools` is in **MCP connections**, and that `TOOL_MODEL` is a model with tool calling, such as `qwen2.5:7b`. A model without tool support fails the row or answers without the tools.
 
 </details>
 

@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>llama3.2:3b</default_value>
         <description>Ollama chat model for every stage</description>
       </parameter>
       <parameter>
@@ -491,8 +491,8 @@
       <note>multi_stage_pipeline - routes fifteen business documents through five chained LLM stages: classify, rate
 urgency, extract details, list actions, route.
 Needs Ollama at OLLAMA_URL with MODEL_NAME pulled, and the GenAI plugins with a GENAI-EE license.
-Each AI Chat: Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 4096, think false,
-timeout 120, x${STEP_COPIES}.
+Each AI Chat: Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 4096, timeout 120,
+x${STEP_COPIES}.
 
 1. csvi-documents: CSV file input, ../multi_stage_documents.csv: document_id, source, raw_text,
    received_date.
@@ -728,7 +728,7 @@ Shipped data: 15 documents, DOC-001 to DOC-015.</note>
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>682</yloc>
+      <yloc>664</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -755,8 +755,7 @@ Shipped data: 15 documents, DOC-001 to DOC-015.</note>
 Types: security_incident (vulnerability reports, breaches), legal_threat (cease and desist, trademark or copyright claims), critical_ticket (high-value customer issues, billing errors), business_opportunity (partnership offers, sales leads), bug_report (defects, crashes), feature_request (enhancement ideas), general_inquiry (questions, basic support), positive_feedback (praise, thank-you messages).
 Choose the most specific type that fits.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"doc_type": "one of the types above", "confidence": a number from 0.0 to 1.0, "reasoning": "one sentence"}
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+{"doc_type": "one of the types above", "confidence": a number from 0.0 to 1.0, "reasoning": "one sentence"}</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -772,8 +771,7 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
 Typical urgency by type: security_incident 8-10, legal_threat 7-9, critical_ticket 6-9, business_opportunity 5-7, bug_report 4-8, feature_request 2-5, general_inquiry 1-4, positive_feedback 1-2. Weigh business impact, deadlines, legal exposure and the customer's value.
 priority follows from urgency: 9-10 CRITICAL, 7-8 HIGH, 4-6 MEDIUM, 1-3 LOW.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"urgency": an integer from 1 to 10, "priority": "LOW" | "MEDIUM" | "HIGH" | "CRITICAL", "reasoning": "one sentence"}
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+{"urgency": an integer from 1 to 10, "priority": "LOW" | "MEDIUM" | "HIGH" | "CRITICAL", "reasoning": "one sentence"}</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -789,8 +787,7 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
 Each action says who does what, with a timeframe when the priority is HIGH or CRITICAL.
 Examples: a security_incident needs the security team alerted and a patch scheduled; a legal_threat goes to legal counsel with a reply prepared before the deadline; a critical_ticket gets a senior engineer and a call to the customer within 2 hours; a business_opportunity gets a discovery call and an account executive.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"actions": ["up to four actions"], "requires_escalation": true or false}
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+{"actions": ["up to four actions"], "requires_escalation": true or false}</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -806,8 +803,7 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
 Routing rules: security_incident to Security (SLA 2-4 hours), escalate to CTO when CRITICAL; legal_threat to Legal (4-8 hours), escalate to CEO when the liability is high; critical_ticket to Support (4-24 hours by urgency), cc Sales when the account is worth more than $100,000; business_opportunity to Sales (24-48 hours); bug_report to Engineering (24-72 hours); feature_request to Product (168 hours); general_inquiry to Support (48 hours); positive_feedback to Marketing (168 hours).
 Urgency 9 or more always escalates to an executive.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"primary_dept": "Security" | "Legal" | "Support" | "Engineering" | "Product" | "Sales" | "Marketing", "escalate_to": "CEO" | "CTO" | "CFO" | "VP" | "none", "cc_depts": ["other departments to inform"], "sla_hours": an integer}
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+{"primary_dept": "Security" | "Legal" | "Support" | "Engineering" | "Product" | "Sales" | "Marketing", "escalate_to": "CEO" | "CTO" | "CFO" | "VP" | "none", "cc_depts": ["other departments to inform"], "sla_hours": an integer}</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -823,7 +819,7 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>682</yloc>
+      <yloc>664</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -864,10 +860,6 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -893,7 +885,7 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>682</yloc>
+      <yloc>664</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -990,7 +982,7 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>682</yloc>
+      <yloc>664</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1044,7 +1036,7 @@ var stage2_message = "Document type: " + doc_type + "\n\nDocument:\n" + raw_text
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>842</yloc>
+      <yloc>824</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1085,10 +1077,6 @@ var stage2_message = "Document type: " + doc_type + "\n\nDocument:\n" + raw_text
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -1114,7 +1102,7 @@ var stage2_message = "Document type: " + doc_type + "\n\nDocument:\n" + raw_text
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>842</yloc>
+      <yloc>824</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1211,7 +1199,7 @@ var stage2_message = "Document type: " + doc_type + "\n\nDocument:\n" + raw_text
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>842</yloc>
+      <yloc>824</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1250,8 +1238,7 @@ if (doc_type == "security_incident") {
   shape = '{"summary": "one sentence", "key_points": ["up to three points"], "mentions_deadline": true or false}';
 }
 var stage3_instruction = "You extract the details that matter from one " + doc_type + " document.\n" +
-  "Answer with one JSON object and nothing else, in exactly this shape:\n" + shape + "\n" +
-  "Write the JSON as plain text: no markdown and no code fence.";</jsScript_script>
+  "Answer with one JSON object and nothing else, in exactly this shape:\n" + shape;</jsScript_script>
       </jsScript>
     </jsScripts>
     <fields>
@@ -1290,7 +1277,7 @@ var stage3_instruction = "You extract the details that matter from one " + doc_t
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>842</yloc>
+      <yloc>824</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1331,10 +1318,6 @@ var stage3_instruction = "You extract the details that matter from one " + doc_t
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -1360,7 +1343,7 @@ var stage3_instruction = "You extract the details that matter from one " + doc_t
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>842</yloc>
+      <yloc>824</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1416,7 +1399,7 @@ var stage4_message = "Document type: " + doc_type + "\n" +
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>1002</yloc>
+      <yloc>984</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1457,10 +1440,6 @@ var stage4_message = "Document type: " + doc_type + "\n" +
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -1486,7 +1465,7 @@ var stage4_message = "Document type: " + doc_type + "\n" +
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>1002</yloc>
+      <yloc>984</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1570,7 +1549,7 @@ var stage4_message = "Document type: " + doc_type + "\n" +
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>1002</yloc>
+      <yloc>984</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1639,7 +1618,7 @@ var stage5_message = "Earlier analysis:\n" +
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>1002</yloc>
+      <yloc>984</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1680,10 +1659,6 @@ var stage5_message = "Earlier analysis:\n" +
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -1709,7 +1684,7 @@ var stage5_message = "Earlier analysis:\n" +
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>1002</yloc>
+      <yloc>984</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1819,7 +1794,7 @@ var stage5_message = "Earlier analysis:\n" +
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>1162</yloc>
+      <yloc>1144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1891,7 +1866,7 @@ if (sla_hours == null) sla_hours = 48;</jsScript_script>
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>1162</yloc>
+      <yloc>1144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2003,7 +1978,7 @@ if (sla_hours == null) sla_hours = 48;</jsScript_script>
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>1162</yloc>
+      <yloc>1144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2228,7 +2203,7 @@ if (sla_hours == null) sla_hours = 48;</jsScript_script>
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>1162</yloc>
+      <yloc>1144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2321,7 +2296,7 @@ if (sla_hours == null) sla_hours = 48;</jsScript_script>
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>1322</yloc>
+      <yloc>1304</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2414,7 +2389,7 @@ if (sla_hours == null) sla_hours = 48;</jsScript_script>
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>1322</yloc>
+      <yloc>1304</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2507,7 +2482,7 @@ if (sla_hours == null) sla_hours = 48;</jsScript_script>
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>1322</yloc>
+      <yloc>1304</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2600,7 +2575,7 @@ if (sla_hours == null) sla_hours = 48;</jsScript_script>
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>1322</yloc>
+      <yloc>1304</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>TOOL_MODEL</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>qwen2.5:7b</default_value>
         <description>Ollama chat model with tool calling</description>
       </parameter>
       <parameter>
@@ -486,25 +486,25 @@
       <note>mcp_ai_chat_ops - an operations assistant: AI Chat lets the model run and check Carte work through the
 Pentaho MCP server's tools.
 Needs Carte on 127.0.0.1:8081, the MCP connection pentaho-carte in your metastore (Allowed tools: every
-tool but stop_transformation and stop_job), and Ollama with gemma4:12b.
+tool but stop_transformation and stop_job), and Ollama with qwen2.5:7b.
 
 1. csvi-requests: CSV file input, ../ops_requests.csv: request_id, request (String).
 2. const-instruction: Add constants, run_instruction (String): the operations assistant's instruction.
 3. ai-ops: AI Chat, Stream: message request, run instruction run_instruction; Ollama, model
-   ${TOOL_MODEL}, endpoint ${OLLAMA_URL}, temperature 0, numCtx 8192, think false, timeout 600; Tools:
-   offer the tools of pentaho-carte, maximum 10 calls per row, tool call timeout 60, Tool calls field
-   tool_calls; result field answer.
+   ${TOOL_MODEL}, endpoint ${OLLAMA_URL}, temperature 0, numCtx 8192, timeout 600; Tools: offer the
+   tools of pentaho-carte, maximum 10 calls per row, tool call timeout 60, Tool calls field tool_calls; result
+   field answer.
 4. js-tools-used: Modified JavaScript value, reads the tool_calls array into tools_used (String) and
    tool_call_count (Integer).
 5. sv-answers: Select values, request_id, request, answer, tool_call_count, tools_used, tool_calls.
 6. txt-answers: Text file output, ${Internal.Entry.Current.Directory}/ops_answers.csv.
 
-Parameters: TOOL_MODEL gemma4:12b, OLLAMA_URL http://localhost:11434.
+Parameters: TOOL_MODEL qwen2.5:7b, OLLAMA_URL http://localhost:11434.
 Shipped data: 4 requests; the answers and the tools the model calls are the model's and vary between
 models.</note>
       <xloc>160</xloc>
       <yloc>32</yloc>
-      <width>630</width>
+      <width>629</width>
       <heigth>350</heigth>
       <fontname>Segoe UI</fontname>
       <fontsize>10</fontsize>
@@ -608,7 +608,7 @@ models.</note>
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>448</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -651,7 +651,7 @@ Answer in two or three sentences: what you ran, its Carte id, whether it succeed
     </remotesteps>
     <GUI>
       <xloc>340</xloc>
-      <yloc>448</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -692,10 +692,6 @@ Answer in two or three sentences: what you ran, its Carte id, whether it succeed
       <MODEL_PARAMETER_VALUE>8192</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>600</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -728,7 +724,7 @@ Answer in two or three sentences: what you ran, its Carte id, whether it succeed
     </remotesteps>
     <GUI>
       <xloc>520</xloc>
-      <yloc>448</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -792,7 +788,7 @@ if (tool_calls != null &amp;&amp; (tool_calls + "") != "") {
     </remotesteps>
     <GUI>
       <xloc>700</xloc>
-      <yloc>448</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -856,7 +852,7 @@ if (tool_calls != null &amp;&amp; (tool_calls + "") != "") {
     </remotesteps>
     <GUI>
       <xloc>880</xloc>
-      <yloc>448</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -985,7 +981,7 @@ if (tool_calls != null &amp;&amp; (tool_calls + "") != "") {
     </remotesteps>
     <GUI>
       <xloc>1060</xloc>
-      <yloc>448</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

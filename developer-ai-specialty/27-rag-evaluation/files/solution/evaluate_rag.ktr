@@ -11,12 +11,12 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>llama3.2:3b</default_value>
         <description>Ollama chat model that answers (the model under test)</description>
       </parameter>
       <parameter>
         <name>JUDGE_MODEL</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>qwen2.5:7b</default_value>
         <description>Ollama chat model that grades the answers (stronger than MODEL_NAME)</description>
       </parameter>
       <parameter>
@@ -540,14 +540,14 @@ nomic-embed-text, the pcm-pgvector container and a GENAI-EE license.
    hit_rank (rank of the first passage from expected_source, 0 if none) and facts_in_context / facts_total.
 7. const-instruction: Add constants, run_instruction: lab 21's answer instruction, word for word.
 8. ai-answer: AI Chat, Stream, message prompt, instruction run_instruction, Ollama ${MODEL_NAME},
-   temperature 0, numCtx 4096, think false, timeout 180, result llm_json.
+   temperature 0, numCtx 4096, timeout 180, result llm_json.
 9. json-answer: JSON input from llm_json: answer, cited_sources ($.sources), found.
 10. js-judge-prompt: Modified JavaScript value, judge_prompt: the question, the expected facts (or none),
     the passages the model was given, the answer and found.
 11. const-judge: Add constants, judge_instruction: list missing_facts and unsupported_claims, then the
     verdict (correct, partially_correct, incorrect, correctly_declined), faithful and a short reason, in JSON.
 12. ai-judge: AI Chat, Stream, message judge_prompt, instruction judge_instruction, Ollama
-    ${JUDGE_MODEL}, temperature 0, numCtx 4096, think false, timeout 180, result judge_json.
+    ${JUDGE_MODEL}, temperature 0, numCtx 4096, timeout 180, result judge_json.
 13. json-verdict: JSON input from judge_json: verdict, faithful, reason, missing_facts, unsupported_claims.
 14. frmla-scores: Formula, one 0/1 field per measure: answerable, hit, reciprocal_rank, is_correct, is_partial,
     is_declined_ok, is_faithful, is_wrong_decline, is_ungraded.
@@ -1140,8 +1140,7 @@ Use only the numbered passages under "Context". Do not use any other knowledge.
 If the passages do not contain the answer, set "found" to false and set "answer" to "I could not find this in the Larkspur documents."
 Cite the source file name of every passage you used.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"answer": "the answer in two or three sentences", "sources": ["the source file names you used"], "found": true or false}
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+{"answer": "the answer in two or three sentences", "sources": ["the source file names you used"], "found": true or false}</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -1340,8 +1339,7 @@ Work in this order:
 - "correctly_declined": the expected facts are none and the answer says it could not find the answer.
 4. faithful: true when unsupported_claims is empty, false otherwise.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"missing_facts": ["..."], "unsupported_claims": ["..."], "verdict": "correct" | "partially_correct" | "incorrect" | "correctly_declined", "faithful": true or false, "reason": "one short sentence"}
-Write the JSON as plain text: no markdown and no code fence.</nullif>
+{"missing_facts": ["..."], "unsupported_claims": ["..."], "verdict": "correct" | "partially_correct" | "incorrect" | "correctly_declined", "faithful": true or false, "reason": "one short sentence"}</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -1521,10 +1519,6 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>180</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -1589,10 +1583,6 @@ Write the JSON as plain text: no markdown and no code fence.</nullif>
     <model_parameter>
       <MODEL_PARAMETER_NAME>numCtx</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
-    </model_parameter>
-    <model_parameter>
-      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
-      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>

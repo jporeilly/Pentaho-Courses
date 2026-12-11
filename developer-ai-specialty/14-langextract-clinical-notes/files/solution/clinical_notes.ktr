@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>LX_MODEL</name>
-        <default_value>gemma4:12b</default_value>
+        <default_value>qwen2.5:7b</default_value>
         <description>Ollama model the LangExtract service runs</description>
       </parameter>
       <parameter>
@@ -568,7 +568,7 @@
     <notepad>
       <note>clinical_notes - extracts medications, symptoms, diagnoses and allergies from each clinical note with the
 LangExtract service and loads one row per fact.
-Needs: the LangExtract service on http://localhost:8765 (gemma4:12b) and staging.patient_extractions in the
+Needs: the LangExtract service on http://localhost:8765 (qwen2.5:7b) and staging.patient_extractions in the
 pgvector kit's genai database.
 
 1. gfn-notes: Get file names, ${Internal.Entry.Current.Directory}/../notes, Regular Expression .*\.txt.
@@ -585,9 +585,9 @@ pgvector kit's genai database.
 7. tbl-extractions: Table output on connection genai, staging.patient_extractions: patient_id, class, text,
    start, end.
 
-Parameters: LX_MODEL gemma4:12b; PG_HOST localhost, PG_PORT 5433, PG_DATABASE genai, PG_USER
+Parameters: LX_MODEL qwen2.5:7b; PG_HOST localhost, PG_PORT 5433, PG_DATABASE genai, PG_USER
 genai, PG_PASSWORD genai.
-Shipped data: 5 synthetic notes; 56 facts loaded on the course PC (12, 12, 11, 7 and 14 per patient).</note>
+Shipped data: 5 synthetic notes; 48 facts loaded on the course PC (12, 8, 10, 7 and 11 per patient).</note>
       <xloc>160</xloc>
       <yloc>32</yloc>
       <width>630</width>
@@ -784,7 +784,7 @@ var request_json = JSON.stringify({
   prompt: 'Extract medications with their dose, symptoms, diagnoses, and allergies. ' +
           'Use the exact words of the note. Use only the classes medication, symptom, diagnosis and allergy.',
   examples: few_shot,
-  model_id: getVariable('LX_MODEL', 'gemma4:12b'),
+  model_id: getVariable('LX_MODEL', 'qwen2.5:7b'),
   max_char_buffer: 1200,
   extraction_passes: 2
 });

@@ -169,7 +169,7 @@ Set-Content $props $lines -Encoding ASCII
 Get-Content $props | Select-String '^(OLLAMA_URL|MODEL_NAME|PG_|RAG_)'
 ```
 
-> **Success:** Checkpoint: 9 lines: `MODEL_NAME=gemma4:12b`, `OLLAMA_URL=http://localhost:11434`, the five `PG_` lines and the two `RAG_` lines, the last `RAG_OUT_DIR=C:/Workshop-AI-Specialty/08-moving-to-production/25-production-server/out`. Any of the nine lines your file already had keeps its place and now has the value from `server-kettle.properties`; the others are added at the end.
+> **Success:** Checkpoint: 9 lines, from `OLLAMA_URL=http://localhost:11434` to `RAG_OUT_DIR=C:/Workshop-AI-Specialty/08-moving-to-production/25-production-server/out`. A `MODEL_NAME` or `OLLAMA_URL` line your file already had now has the value from `server-kettle.properties`.
 
 4. Start the Pentaho Server. In PowerShell, run:
 
@@ -234,7 +234,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > #### A parameter default is used before kettle.properties
 >
-> When a transformation starts, each parameter it declares is set from the value the run passes, or else from its default. Only names the transformation does not declare fall through to the variables of `kettle.properties`. With the seven connection parameters gone, `${OLLAMA_URL}`, `${PG_HOST}` and the others in the steps now come from the runtime's file, whichever runtime that is. `TOP_K` and `MIN_SCORE` stay parameters because they belong to the pipeline's design; to let a schedule change them, declare them on the job as well.
+> When a transformation starts, each parameter it declares is set from the value the run passes, or else from its default. Only names the transformation does not declare fall through to the variables of `kettle.properties`. With the seven connection parameters gone, `${OLLAMA_URL}`, `${PG_HOST}` and the others in the steps now come from the runtime's file, whichever runtime that is. `TOP_K` and `MIN_SCORE` stay parameters because they belong to the pipeline's design, and a schedule can still override them.
 >
 > **Why it matters:** the same two files now run unchanged in Spoon, with Kitchen, and on the server, each against its own model server and database.
 
@@ -253,7 +253,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 5. Create a hop from **Start** to **Transformation**: hold `Shift` and drag from one entry to the other.
 6. Double-click **Transformation**. Set **Entry Name** to `tr_load_knowledge_base`.
 7. Set **Transformation** to `${Internal.Entry.Current.Directory}/build_knowledge_base.ktr`.
-8. On the **Options** tab, keep **Run configuration** `Pentaho local` and **Wait for remote transformation to complete** selected. On the **Parameters** tab, keep **Pass parameter values to sub transformation** selected. Select **OK**.
+8. On the **Options** tab, keep **Run configuration** `Pentaho local` and **Wait for remote transformation to finish** selected. On the **Parameters** tab, keep **Pass parameter values to sub transformation** selected. Select **OK**.
 9. Add a second **Transformation** entry the same way, with a hop from **tr_load_knowledge_base** to it: **Entry Name** `tr_answer_questions`, **Transformation** `${Internal.Entry.Current.Directory}/answer_questions.ktr`.
 10. On the **Design** tab, open the **General** folder and drag **Success** onto the canvas, and create a hop from **tr_answer_questions** to it.
 11. On the **Design** tab, open the **Utility** folder and drag **Abort job** onto the canvas. Double-click it, set **Message** to `The RAG pipeline failed: read the log of the failed entry.`, and select **OK**.
@@ -281,7 +281,7 @@ Settings come from that runtime's kettle.properties.
 
 15. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. This run is in Spoon, with `Pentaho local`, from the disk folder.
 
-> **Success:** Checkpoint: in **Execution Results**, the **Job metrics** tab shows `tr_load_knowledge_base` and `tr_answer_questions` with result `Success`, then **Success**. `C:\Workshop-AI-Specialty\08-moving-to-production\25-production-server\out` holds `kb_load_log.csv`, a header and 15 lines, one per chunk, and `answers.csv`, a header and 7 lines, one per question with its answer and sources. `bad_answers.csv` is there too, empty (0 bytes) when every answer parsed. On the **Logging** tab, **vw-kb** reports `15 records written to PGVector (kb_chunks)` and **vs-kb** `7 searches, 28 matches found in PGVector (kb_chunks)`.
+> **Success:** Checkpoint: in **Execution Results**, the **Job metrics** tab shows `tr_load_knowledge_base` and `tr_answer_questions` with result `Success`, then **Success**. `C:\Workshop-AI-Specialty\08-moving-to-production\25-production-server\out` holds `kb_load_log.csv`, a header and 15 lines, one per chunk, and `answers.csv`, a header and 7 lines, one per question with its answer and sources. On the **Logging** tab, **vw-kb** reports `15 records written to PGVector (kb_chunks)` and **vs-kb** `7 searches, 28 matches found in PGVector (kb_chunks)`.
 
 Spoon ran the job from disk. The same file runs from the repository next.
 
@@ -332,7 +332,7 @@ Uploading a file again replaces it, which is how a changed pipeline reaches the 
 > **Success:** Checkpoint: `admin` and `Pentaho Server` show in the upper right corner of the Spoon toolbar.
 
 4. Select **File > Open** (`Ctrl+O`). In the repository browser, open **public > ai-pipelines**, select `jb_rag_pipeline` and select **Open**.
-5. Open the **View** tab, right-click **Run configurations** and select **New...**.
+5. Open the **View** tab, right-click **Run configurations** and select **New**.
 6. Set **Name** to `pentaho-server`, **Engine** to `Pentaho` and, under **Settings**, select **Pentaho server**. Select **OK**.
 7. Press `F9` (**Action > Run**). In the **Run Options** dialog, set **Run configuration** to `pentaho-server` and select **Run**.
 
@@ -370,16 +370,6 @@ The run took place on the server, not in Spoon.
 
 > **Success:** Checkpoint: **Manage Schedules** lists `jb_rag_pipeline`, every day at 03:00, with **Last Run** the time of **Execute Now** and **Next Run** 03:00 tomorrow.
 
-**Execute Now** gave you a server run to check now, rather than at 03:00: the next tab reads it.
-
-> **Under the hood:**
->
-> #### The schedule lives in the server, and runs as the user who made it
->
-> **Finish** stores the schedule in the server's scheduler (Quartz), in the server's own database, with the repository path `/public/ai-pipelines/jb_rag_pipeline.kjb` and the user who created it, `admin`. At 03:00 the scheduler loads the job from the repository and runs it inside the server, with that user's repository rights, the server's GenAI plugins and the server's `kettle.properties`. **Execute Now** fires the same schedule once. No Spoon and no browser take part.
->
-> **Why it matters:** the schedule outlives your session, and a server restart. It also means the run uses only what the server has: a file in a folder the server's account cannot read fails at 03:00, not while you watched.
-
 ### 9. Read the Result and the Log
 
 > **Note:**
@@ -395,7 +385,7 @@ Import-Csv C:\Workshop-AI-Specialty\08-moving-to-production\25-production-server
   Format-Table question_id, found, cited_sources, expected_source -AutoSize
 ```
 
-> **Success:** Checkpoint: 7 rows, `question_id` `1` to `7`, each with `found` and the sources the model cited. Questions 1 to 5 have `found` `true` and a `cited_sources` that names `expected_source`; questions 6 and 7, whose `expected_source` is `none`, have `found` `false`. With `gemma4:12b` their `cited_sources` is empty (`[]`); the earlier course model, `llama3.2:3b`, listed the documents it had read there, so `found` is the column that says whether the documents answered.
+> **Success:** Checkpoint: 7 rows, `question_id` `1` to `7`, each with `found` and the sources the model cited. Questions 1 to 5 have `found` `true` and a `cited_sources` that includes `expected_source`, sometimes with a second document; questions 6 and 7, whose `expected_source` is `none`, have `found` `false`.
 
 2. Read the run in the server's log. In PowerShell, run:
 

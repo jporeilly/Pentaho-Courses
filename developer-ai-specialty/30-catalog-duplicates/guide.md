@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Answer Questions](../21-rag-answer-questions/guide.md): how **Vector Search** scores a match
-> * Ollama running on `http://localhost:11434` with `gemma4:12b` and `nomic-embed-text` pulled, the GenAI plugins installed, and the pgvector container `pcm-pgvector` running, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `llama3.2:3b` and `nomic-embed-text` pulled, the GenAI plugins installed, and the pgvector container `pcm-pgvector` running, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 75 minutes
 
@@ -44,7 +44,7 @@
 >
 > `catalog.csv` holds 40 products of Fernmoor Outdoor Co., one per row: `product_id`, `title`, `brand`, `category`, `description` and `price`. Like most real catalogs, it was filled by several people over several years.
 
-Some products are listed twice, and one three times. The second listing was typed by someone else, so it never matches the first exactly:
+Some products are listed twice. The second listing was typed by someone else, so it never matches the first exactly:
 
 | Listed as | And again as | What differs |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ podman exec pcm-pgvector psql -U genai -d genai -c "select version()"
 ollama list
 ```
 
-> **Success:** Checkpoint: PostgreSQL prints one row with its version, and `ollama list` includes `gemma4:12b` and `nomic-embed-text`.
+> **Success:** Checkpoint: PostgreSQL prints one row with its version, and `ollama list` includes `llama3.2:3b` and `nomic-embed-text`.
 
 Both answer, so the transformations can reach them through the parameters you set in the next tab.
 
@@ -115,7 +115,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 8. Double-click **CSV file input** and set **Step name** to `csvi-catalog`.
 9. Set **Filename** to `${Internal.Entry.Current.Directory}/catalog.csv`.
 10. Keep **Delimiter** `,`, **Enclosure** `"` and **Header row present?** selected. Clear **Lazy conversion?**.
-11. Select **Get Fields**. In **Sample size**, keep `100` and select **OK**, then select **Close** in **Scan results**. Set the **Type** of `price` to `String`, so that `119.00` stays `119.00`, and compare the **Fields** grid with this table:
+11. Select **Get Fields**, then **Close** on the summary. Set the **Type** of `price` to `String`, so that `119.00` stays `119.00`, and compare the **Fields** grid with this table:
 
 | Name | Type | Length |
 | --- | --- | --- |
@@ -152,8 +152,8 @@ var embed_text = title + " | " + brand + " | " + category + " | " + d;
 
 <div align="center">
 <figure>
-<img src="../_assets/images/30-index_catalog-emb-catalog-model.png" alt="The Text to Vector dialog for emb-catalog, Embedding Model tab, with the settings this workshop gives it" width="800">
-<figcaption>emb-catalog: the Embedding Model tab</figcaption>
+<img src="../_assets/images/30-index_catalog-emb-catalog-model.png" alt="The Text to Vector dialog for emb-catalog, Model tab, with the settings this workshop gives it" width="800">
+<figcaption>emb-catalog: the Model tab</figcaption>
 </figure>
 </div>
 
@@ -203,7 +203,7 @@ var embed_text = title + " | " + brand + " | " + category + " | " + d;
 
 27. On the **Connection** tab, keep **Vector database** `PGVector`, set **Collection / index / table** to `catalog_items`, and fill the **Connection Parameters** grid: **Host** `${PG_HOST}`, **Port** `${PG_PORT}`, **Database** `${PG_DATABASE}`, **Username** `${PG_USER}`, **Password** `${PG_PASSWORD}`, and **Schema** empty.
 28. On the **Fields** tab, set **Vector field** to `embedding`, **ID field (optional)** to `embedding_id`, **Text field (optional)** to `embed_text` and **Metadata field (optional)** to `embedding_metadata`. Leave the **Metadata fields** grid empty.
-29. On the **Options** tab, keep **Write mode** `Upsert`, **Batch size (records per request)** `100` and **Create the collection if missing** selected. Set **Vector dimension** to `768` and **Stored ID output field (optional)** to `stored_id`. **Distance metric** stays gray at `Cosine`: it applies only to a Qdrant or Milvus collection. Keep **Stop on error** selected. Select **OK**.
+29. On the **Options** tab, keep **Write mode** `Upsert`, **Batch size (records per request)** `100` and **Create the collection if missing** selected. Set **Vector dimension** to `768` and **Stored ID output field (optional)** to `stored_id`. Keep **Stop on error** selected. Select **OK**.
 30. On the **Design** tab, open the **Transform** folder and drag **Select values** onto the canvas, and create a hop from **vw-catalog** to it.
 31. Double-click **Select values**, set **Step name** to `sv-load-log`, and on the **Select & Alter** tab list these fields in this order: `product_id`, `stored_id`, `embedding_dimensions`. Select **OK**.
 32. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, and create a hop from **sv-load-log** to it.
@@ -227,7 +227,7 @@ The table now holds what the next transformation searches: one row per product, 
 >
 > #### The product ID makes the load repeatable
 >
-> **Text to Vector** copies `product_id` into `embedding_id`. **Vector Writer** turns an ID that is not a UUID into a name-based UUID, the same UUID for the same ID on every run, and writes with an upsert, so loading the catalog again overwrites each product in place instead of adding a second copy. The table `catalog_items` has four columns: `embedding_id`, `embedding` (a `vector(768)`), `text` (the `embed_text`) and `metadata`, a JSON object with `product_id` and `title` from the grid, plus `embedding_provider`, `embedding_model`, `dimensions`, `source_field` and `created_at`, which **Text to Vector** adds.
+> **Text to Vector** copies `product_id` into `embedding_id`. **Vector Writer** turns an ID that is not a UUID into a name-based UUID, the same UUID for the same ID on every run, and writes with an upsert, so loading the catalog again overwrites each product in place instead of adding a second copy. The table `catalog_items` has four columns: `embedding_id`, `embedding` (a `vector(768)`), `text` (the `embed_text`) and `metadata`, a JSON object with `product_id` and `title` from the grid, plus the model's name and the time.
 >
 > **Why it matters:** a catalog changes every day. A load you can re-run safely is one you can schedule; a load without IDs doubles the table on every run, and then every product looks like its own duplicate.
 
@@ -245,7 +245,7 @@ The table now holds what the next transformation searches: one row per product, 
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
+| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
 | `TOP_K` | `3` | Matches per product, the product itself included |
 | `MIN_SCORE` | `0.9` | Lowest score Vector Search returns, 0 to 1 ((1 + cosine similarity) / 2) |
 | `DUP_THRESHOLD` | `0.93` | Lowest score a pair needs to be checked as a duplicate |
@@ -298,7 +298,7 @@ The table now holds what the next transformation searches: one row per product, 
 >
 > For each row, **Vector Search** on PGVector runs one query: `SELECT (2 - (embedding <=> q)) / 2 AS score, ... FROM catalog_items WHERE (embedding <=> q) <= 2 - 2 * min_score ORDER BY embedding <=> q LIMIT top_k`, with the product's vector in place of `q`. `<=>` is pgvector's cosine distance, so the score is `(1 + cosine similarity) / 2`, and a product compared with itself scores 1. With 40 products, that is 40 queries, each over 40 rows: a self-join of the catalog, written for you. `match_text` is the `text` column, the `embed_text` of the match; the metadata output fields lift `product_id` and `title` out of its metadata JSON.
 >
-> **Why it matters:** with an index ([Build the Knowledge Base](../20-rag-knowledge-base/guide.md) shows how to add one), the same query finds look-alikes among millions of products, where comparing every pair of rows by hand would not finish.
+> **Why it matters:** with an index (Build the Knowledge Base shows how to add one), the same query finds look-alikes among millions of products, where comparing every pair of rows by hand would not finish.
 
 ### 4. One Row per Pair
 
@@ -345,7 +345,7 @@ if (match_product_id != null && String(match_product_id) != String(product_id) &
 
 5. Select **OK**.
 6. On the **Design** tab, open the **Flow** folder and drag **Filter rows** onto the canvas, and create a hop from **js-pair** to it.
-7. Double-click **Filter rows** and set **Step name** to `flt-pairs`. In **The condition**, select `<field>` on the left and select `is_pair`. Keep the function `=`. Select `<value>`. In the **Enter value** dialog, set **Type** to `String` and **Value** to `Y`, then select **OK**. The condition reads `is_pair = Y`. Leave **Send 'true' data to step** and **Send 'false' data to step** for now. Select **OK**.
+7. Double-click **Filter rows** and set **Step name** to `flt-pairs`. In **The condition**, select the field `is_pair`, the function `=`, and as the value type `Y` with the type `String`. Leave **Send 'true' data to step** and **Send 'false' data to step** for now. Select **OK**.
 8. On the **Design** tab, open the **Transform** folder and drag **Sort rows** onto the canvas, and create a hop from **flt-pairs** to it. When a menu asks which kind of hop, select **Result is TRUE**.
 9. Double-click **Sort rows** and set **Step name** to `srt-pairs`. Fill the **Fields** grid with `product_a` and `product_b`, both **Ascending** `Y`, and select **Only pass unique rows? (verifies keys only)**. Select **OK**.
 10. Double-click **flt-pairs** and check that **Send 'true' data to step** is `srt-pairs` and **Send 'false' data to step** is empty: rows that are not pairs are dropped. Select **OK**, and save the transformation (`Ctrl+S`).
@@ -421,7 +421,6 @@ The same product: the same brand, model, size, capacity and version, even when t
 A different product: any difference in size, capacity, volume, number of people, gender, garment type or model, even when everything else matches.
 Use only the two records. Answer with one JSON object and nothing else, in exactly this shape:
 {"same_product": true or false, "reason": "one short sentence that names the difference or why they match"}
-Write the JSON as plain text: no markdown and no code fence.
 ```
 
 3. Select **OK**.
@@ -457,14 +456,13 @@ Write the JSON as plain text: no markdown and no code fence.
 </div>
 
 6. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `prompt` and **Run instruction for LLM Field name** to `run_instruction`. Keep **Attach Document(s)** cleared.
-7. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${MODEL_NAME}`. Fill the **Model Configuration** grid, and delete any row that is not in this table:
+7. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name** to `${MODEL_NAME}`. Fill the **Model Configuration** grid, and delete any row that is not in this table:
 
 | Parameter | Value |
 | --- | --- |
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `2048` |
-| `think` | `false` |
 | `timeout` | `120` |
 
 8. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `llm_json`, and keep **Stop on error** selected. Select **OK**.
@@ -486,7 +484,7 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### The model reads what the vector blurs
 >
-> The vector of a record is one point; the difference between `750 ml` and `500 ml` is a few characters of it. The model reads both records as text, and the instruction tells it which differences make a different product. That is the same rule a person merging the catalog would apply, written down once. `temperature` `0` makes the verdict repeatable: with the course's earlier chat model, `llama3.2:3b`, two runs on the course's test machine wrote the same file byte for byte. It removes the sampling, not every difference in how the server computes: in a later check, with other jobs sharing the same Ollama server, one of fourteen verdicts changed between two runs, `FM-1005` / `FM-1031` coming back `false`. Two short records, the instruction and the answer fit in `numCtx` `2048` with room to spare.
+> The vector of a record is one point; the difference between `750 ml` and `500 ml` is a few characters of it. The model reads both records as text, and the instruction tells it which differences make a different product. That is the same rule a person merging the catalog would apply, written down once. `temperature` `0` makes the verdict repeatable: two runs on the course's test machine wrote the same file byte for byte. Two short records, the instruction and the answer fit in `numCtx` `2048` with room to spare.
 >
 > **Why it matters:** the search keeps the model's work small, 14 calls instead of 780, and the model keeps the search honest. Neither is enough alone.
 
@@ -526,7 +524,7 @@ Write the JSON as plain text: no markdown and no code fence.
 >
 > #### Run find_duplicates
 >
-> One embedding request per product, one search per product, and one model call per pair. On the course's test machine, with a GPU, the 14 model calls took about 26 seconds, loading the model included; on a CPU-only machine allow a few minutes.
+> One embedding request per product, one search per product, and one model call per pair. On the course's test machine, with a GPU, the 14 model calls took about 16 seconds; on a CPU-only machine allow a few minutes.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
@@ -535,15 +533,15 @@ Write the JSON as plain text: no markdown and no code fence.
 
 3. Open `C:\Workshop-AI-Specialty\05-retrieval-augmented-generation\30-catalog-duplicates\duplicate_candidates.csv`.
 
-> **Success:** Checkpoint: the header `product_a,product_b,title_a,title_b,match_score,same_product,reason` and 14 rows. In the course's test run with `gemma4:12b`, `same_product` was `true` for exactly the 8 pairs the key calls duplicates (the shoes, the 750 ml bottles, the base layer tops, the 3-person tents, the hydration bladders, and the three pairs of the three trekking pole listings) and `false` for the 6 look-alikes, with reasons such as `The products have different capacities (750 ml vs 500 ml).`, `Record A is for two people and Record B is for three people.` and `Record A is a top and Record B is leggings.` `bad_pair_answers.csv` is beside it, empty (0 bytes): **Text file output** writes its header with the first row, and no row reached it.
+> **Success:** Checkpoint: the header `product_a,product_b,title_a,title_b,match_score,same_product,reason` and 14 rows. In the course's test run with `llama3.2:3b`, `same_product` was `true` for exactly the 8 pairs the key calls duplicates (the shoes, the 750 ml bottles, the base layer tops, the 3-person tents, the hydration bladders, and the three pairs of the three trekking pole listings) and `false` for the 6 look-alikes, with reasons such as `different capacity`, `different number of people` and `different garment type`. `bad_pair_answers.csv` holds only its header.
 
-Read the `reason` column too: a verdict is only as useful as the reason a person can check. In the test run every reason supported its verdict, such as `'TrailRunner 2' and 'Trail Runner II' being different ways of writing the same version` for `FM-1003` / `FM-1027`. With the earlier course model, `llama3.2:3b`, that pair's verdict was also `true`, but with the reason `different product due to different model numbers`, which says the opposite: a small model's verdict can be more reliable than its explanation.
+Read the `reason` column too. For `FM-1003` / `FM-1027` the test run's verdict was `true`, the right answer, with the reason `different product due to different model numbers`, which says the opposite. A 3-billion-parameter model's verdict is more reliable than its explanation.
 
-4. Optional, on a machine with the memory for a second chat model: pull one with `ollama pull <model>`. Press `F9` again. In the **Run Options** dialog, on the **Parameters** tab, set the **Value** of `MODEL_NAME` to it, and select **Run**.
+4. Press `F9` again. In the **Run Options** dialog, on the **Parameters** tab, set the **Value** of `MODEL_NAME` to `qwen2.5:7b` (pull it first with `ollama pull qwen2.5:7b`), and select **Run**.
 
-> **Success:** Checkpoint: the same 14 pairs: the search does not use the chat model. With the earlier course models, `qwen2.5:7b` and `llama3.2:3b`, the course's test runs gave the same 14 verdicts as `gemma4:12b`, `qwen2.5:7b` with reasons that match them, such as `Title and description match, only capitalization differs` for `FM-1017` / `FM-1033`.
+> **Success:** Checkpoint: the same 14 pairs and, in the course's test run, the same 14 verdicts, with reasons that match them, such as `Title and description match, only capitalization differs` for `FM-1017` / `FM-1033`. The run took about a minute longer.
 
-5. Press `F9` again. Set `MODEL_NAME` back to `gemma4:12b` if you changed it, set `DUP_THRESHOLD` to `0.95`, and select **Run**.
+5. Press `F9` again. Set `MODEL_NAME` back to `llama3.2:3b` and `DUP_THRESHOLD` to `0.95`, and select **Run**.
 
 > **Success:** Checkpoint: **flt-pairs** writes 20 rows and `duplicate_candidates.csv` has 10 pairs. The two pairs of `FM-1033`, the listing in capitals, are gone: a duplicate the model never sees cannot be found. The four look-alikes that score above 0.95, the bottles and the tents, are still there.
 
@@ -570,11 +568,11 @@ Read the `reason` column too: a verdict is only as useful as the reason a person
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
+| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 
 3. Select **OK**.
-4. Switch to the `find_duplicates.ktr` tab, which is still open, right-click **csvi-catalog** and select **Copy**. Back in `enrich_descriptions.ktr`, right-click the canvas and select **Paste**. The pasted step keeps its name, its **Filename** and its **Fields** grid, with `price` as a `String`.
+4. In `index_catalog.ktr`, right-click **csvi-catalog** and select **Copy**; back in `enrich_descriptions.ktr`, right-click the canvas and select **Paste**. The pasted step keeps its name and its **Fields** grid.
 5. On the **Design** tab, open the **Scripting** folder and drag **Modified JavaScript value** onto the canvas, and create a hop from **csvi-catalog** to it.
 6. Double-click it and set **Step name** to `js-quality`. Replace the text in the script pane with this script:
 
@@ -593,7 +591,7 @@ if (d.length == 0) {
 
 7. Fill the **Fields** grid with one row: **Fieldname** `quality_issue`, **Type** `String`, **Replace value 'Fieldname' or 'Rename to'** `N`. Select **OK**.
 8. On the **Design** tab, open the **Flow** folder and drag **Filter rows** onto the canvas, and create a hop from **js-quality** to it.
-9. Double-click **Filter rows** and set **Step name** to `flt-weak`. In **The condition**, select `<field>` on the left and select `quality_issue`. Select the function (it shows `=`), then select `IS NOT NULL`, and leave the right-hand value empty. Select **OK**, and save the transformation (`Ctrl+S`).
+9. Double-click **Filter rows** and set **Step name** to `flt-weak`. In **The condition**, select the field `quality_issue` and the function `IS NOT NULL`. Select **OK**, and save the transformation (`Ctrl+S`).
 10. Select **flt-weak**, press `F10`, and select **Quick Launch**.
 
 > **Success:** Checkpoint: 9 rows: `FM-1002` and `FM-1040` `empty`; `FM-1010`, `FM-1019`, `FM-1024`, `FM-1029` and `FM-1033` `too short` (`Stove.`, `see title`, `N/A`, `Warm.`, `SEE TITLE`); `FM-1015` and `FM-1037` `all caps`.
@@ -635,12 +633,11 @@ Use only the facts in the record: the title, brand, category and price. Do not a
 Write two sentences in plain American English, in normal sentence case with the product name capitalized as in the title, and no exclamation marks. Do not mention the price or the store.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"description": "the new description", "basis": "the facts from the record you used, separated by semicolons"}
-Write the JSON as plain text: no markdown and no code fence.
 ```
 
 7. Select **OK**.
 8. On the **Design** tab, open the **AI** folder and drag **AI Chat** onto the canvas, and create a hop from **const-instruction** to it.
-9. Double-click **AI Chat** and set **Step name** to `ai-describe`. Give it the same settings as **ai-same**: on the **Message** tab **Stream**, **Message Field name** `prompt` and **Run instruction for LLM Field name** `run_instruction`; on the **Model** tab **LLM Provider** `Ollama`, **Model name/Deployment name/Model ID** `${MODEL_NAME}`, and the **Model Configuration** rows `endpoint` `${OLLAMA_URL}`, `temperature` `0`, `numCtx` `2048`, `think` `false` and `timeout` `120`; on the **Response** tab **Result Field name** `llm_json`. Select **OK**.
+9. Double-click **AI Chat** and set **Step name** to `ai-describe`. Give it the same settings as **ai-same**: on the **Message** tab **Stream**, **Message Field name** `prompt` and **Run instruction for LLM Field name** `run_instruction`; on the **Model** tab **LLM Provider** `Ollama`, **Model name** `${MODEL_NAME}`, and the **Model Configuration** rows `endpoint` `${OLLAMA_URL}`, `temperature` `0`, `numCtx` `2048` and `timeout` `120`; on the **Response** tab **Result Field name** `llm_json`. Select **OK**.
 
 <div align="center">
 <figure>
@@ -720,16 +717,16 @@ var unsupported_numbers = invented.join(" ");
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. Open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: every step finishes without errors. **csvi-catalog** and **js-quality** write 40 rows, **flt-weak** writes 9, and every step from **js-prompt** to **txt-enriched** writes 9. **json-describe** shows 0 under **Errors**. On the course's test machine **ai-describe** took about 15 seconds, loading the model included.
+> **Success:** Checkpoint: every step finishes without errors. **csvi-catalog** and **js-quality** write 40 rows, **flt-weak** writes 9, and every step from **js-prompt** to **txt-enriched** writes 9. **json-describe** shows 0 under **Errors**. On the course's test machine **ai-describe** took about 6 seconds.
 
 2. Open `C:\Workshop-AI-Specialty\05-retrieval-augmented-generation\30-catalog-duplicates\enriched_descriptions.csv`.
 
-> **Success:** Checkpoint: the header `product_id,title,quality_issue,description,new_description,basis,unsupported_numbers` and 9 rows. In the course's test run with `gemma4:12b`, every `new_description` was two sentences in sentence case, such as `The Corrin Dry Bag 10 L is a functional piece of gear. This item is categorized under Accessories.`, with the product name as its title prints it (`KESTWYN CARBON TREKKING POLES` for `FM-1033`, whose title is in capitals); every `basis` listed the title, the brand and the category, and `unsupported_numbers` was empty on all 9 rows. `bad_answers.csv` is beside it, empty (0 bytes), because every answer parsed. Your wording can differ.
+> **Success:** Checkpoint: the header `product_id,title,quality_issue,description,new_description,basis,unsupported_numbers` and 9 rows. In the course's test run with `llama3.2:3b`, every `new_description` was two sentences in sentence case, such as `The Corrin Dry Bag 10 L is a versatile accessory for outdoor activities. It provides a secure and dry space for your gear.`, every `basis` listed facts from the record, and `unsupported_numbers` was empty on all 9 rows. `bad_answers.csv` holds only its header. Your wording can differ.
 
-3. Read the nine descriptions as the person who approves them would. In the test run, some added claims the record does not hold, which **js-check-facts** cannot see: `designed for hiking` for the trekking poles, `a stylish piece of headwear` for the beanie, `designed for your outdoor adventures` for the gaiters. (The earlier `llama3.2:3b` added `durable` for the paracord and `warm and comfortable` for the beanie.)
-4. Optional, on a machine with the memory for a second chat model: press `F9` again, set `MODEL_NAME` to the model you pulled in **Run and Compare with the Key** on the **Parameters** tab, and select **Run**. Compare the new `enriched_descriptions.csv` with the first.
+3. Read the nine descriptions as the person who approves them would. In the test run, some added claims the record does not hold, which **js-check-facts** cannot see: `durable` for the paracord, `support and stability on various terrain` for the trekking poles, `warm and comfortable` for the beanie.
+4. Press `F9` again, set `MODEL_NAME` to `qwen2.5:7b` on the **Parameters** tab, and select **Run**. Compare the new `enriched_descriptions.csv` with the first.
 
-> **Success:** Checkpoint: 9 rows again, and no unsupported numbers. With the earlier course model `qwen2.5:7b`, the course's test run was worse at the format: mostly one sentence instead of two, and for the beanie and the trekking poles the `new_description` was only the product's name, `kestwyn carbon trekking poles` in lower case. Another model is not automatically better at a task; compare them on your own rows.
+> **Success:** Checkpoint: 9 rows again, and no unsupported numbers. In the course's test run, `qwen2.5:7b` was more cautious and worse at the format: mostly one sentence instead of two, and for the beanie and the trekking poles the `new_description` was only the product's name, `kestwyn carbon trekking poles` in lower case. A larger model is not always the better choice for a task; compare them on your own rows.
 
 Keep the model whose output needs the fewest corrections from the person who approves it.
 
@@ -737,7 +734,7 @@ Keep the model whose output needs the fewest corrections from the person who app
 >
 > #### Write the first version of the instruction, then read the output
 >
-> The first instruction this workshop was tested with said "no capitals for emphasis". The course's earlier chat model, `llama3.2:3b`, read that as no capitals at all and wrote every description in lower case. The instruction you used names what is wanted instead, "normal sentence case with the product name capitalized as in the title", and the next run was right on all nine; so was `gemma4:12b`'s. Small models follow the words of an instruction closely, including words that were meant as an example.
+> The first instruction this workshop was tested with said "no capitals for emphasis". `llama3.2:3b` read that as no capitals at all and wrote every description in lower case. The instruction you used names what is wanted instead, "normal sentence case with the product name capitalized as in the title", and the next run was right on all nine. Small models follow the words of an instruction closely, including words that were meant as an example.
 >
 > **Why it matters:** an instruction is code. Change one sentence, run the nine rows again, and read every output; with `temperature` `0`, a difference in the output is the difference you made.
 
@@ -769,7 +766,7 @@ The catalog has not been loaded, or was loaded into another database. Run `index
 <details>
 <summary>catalog_items has more than 40 rows</summary>
 
-**emb-catalog** in `index_catalog.ktr` has no **Embedding ID field (optional)**, so each run added the products again under new random IDs. Set it to `product_id`, remove the table with `podman exec pcm-pgvector psql -U genai -d genai -c "drop table catalog_items"` (**vw-catalog** creates it again), and run `index_catalog.ktr` once more.
+**emb-catalog** in `index_catalog.ktr` has no **Embedding ID field (optional)**, so each run added the products again under new random IDs. Set it to `product_id`, empty the table with `podman exec pcm-pgvector psql -U genai -d genai -c "drop table catalog_items"`, and run `index_catalog.ktr` once more.
 
 </details>
 
@@ -783,7 +780,7 @@ The catalog has not been loaded, or was loaded into another database. Run `index
 <details>
 <summary>The verdict or description fields are null on a row</summary>
 
-The model's answer was not the JSON the instruction asked for. Preview **ai-same** or **ai-describe** and read `llm_json` for that row. If it is wrapped in a code fence, check that the instruction ends with `Write the JSON as plain text: no markdown and no code fence.` and that the **Model Configuration** grid has `think` `false`. An instruction that repeats "nothing else" also helps.
+The model's answer was not the JSON the instruction asked for. Preview **ai-same** or **ai-describe** and read `llm_json` for that row. A larger model, such as `qwen2.5:7b`, or an instruction that repeats "nothing else", usually fixes it.
 
 </details>
 

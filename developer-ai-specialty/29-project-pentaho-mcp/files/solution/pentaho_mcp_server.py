@@ -26,7 +26,7 @@ Start it with:  python pentaho_mcp_server.py              (stdio: an MCP client 
            or:  python pentaho_mcp_server.py --http      (Streamable HTTP on http://127.0.0.1:8766/mcp)
 Over stdio the client talks to it through its standard input and output, so it writes nothing else there.
 
-Needs the MCP Python SDK:  python -m pip install "mcp==1.30.0"
+Needs the MCP Python SDK:  python -m pip install "mcp<2"
 """
 import argparse
 import base64

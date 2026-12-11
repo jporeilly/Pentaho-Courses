@@ -6,23 +6,22 @@
 # Receives: log_id, asset_id, log_text, history (list of {logged_at, log_text})
 # Returns:  priority, fault_type, pattern, assessment, confidence
 #
-# Run, from the agent-maintenance folder (the one that holds this agent folder):
-#   python -m venv .venv
-#   .\.venv\Scripts\python -m pip install -r requirements.txt
-#   .\.venv\Scripts\python -m uvicorn agent.agent:app --host 127.0.0.1 --port 8000
+# Run:
+#   source agent-venv/bin/activate          # Linux / macOS
+#   .\agent-venv\Scripts\Activate.ps1       # Windows PowerShell
+#   uvicorn agent:app --host 0.0.0.0 --port 8000
 # =============================================================================
 
 import os
+import json
 import logging
-from typing import Literal
-
 import httpx
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 MODEL_URL   = os.getenv("AGENT_MODEL_URL",   "http://localhost:11434/api/generate")
-MODEL_NAME  = os.getenv("AGENT_MODEL_NAME",  "gemma4:12b")
+MODEL_NAME  = os.getenv("AGENT_MODEL_NAME",  "llama3.2:3b")
 TEMPERATURE = float(os.getenv("AGENT_TEMPERATURE", "0.1"))
 TIMEOUT     = int(os.getenv("AGENT_TIMEOUT",       "120"))
 MAX_RETRIES = int(os.getenv("AGENT_MAX_RETRIES",   "2"))
@@ -44,32 +43,14 @@ class AssessRequest(BaseModel):
     log_text: str
     history:  list[HistoryEntry]
 
-Priority = Literal["CRITICAL", "HIGH", "MEDIUM", "LOW"]
-Pattern  = Literal["RECURRENCE", "ESCALATION", "NEW_FAULT", "NORMAL_VARIATION"]
-
-
-class Assessment(BaseModel):
-    """What the model must answer. Its JSON schema goes to Ollama as
-    "format", so Ollama only lets the model write JSON of this shape:
-    these five keys, and priority and pattern from their lists."""
-    priority:   Priority
-    fault_type: str   # descriptive snake_case label
-    pattern:    Pattern
-    assessment: str   # one-to-two sentence explanation
-    confidence: int   # 0-100
-
-
-ASSESSMENT_SCHEMA = Assessment.model_json_schema()
-
-
 class AssessResponse(BaseModel):
     log_id:     str
     asset_id:   str
-    priority:   Priority
-    fault_type: str
-    pattern:    Pattern
-    assessment: str
-    confidence: int
+    priority:   str   # CRITICAL | HIGH | MEDIUM | LOW
+    fault_type: str   # descriptive snake_case label
+    pattern:    str   # RECURRENCE | ESCALATION | NEW_FAULT | NORMAL_VARIATION
+    assessment: str   # one-to-two sentence explanation
+    confidence: int   # 0-100
 
 
 # ── Prompt builder ────────────────────────────────────────────────────────────
@@ -80,8 +61,10 @@ def build_prompt(req: AssessRequest) -> str:
     History is presented BEFORE the current entry, oldest first.
 
     Key prompt design decisions:
-    - The JSON shape is enforced by Ollama (ASSESSMENT_SCHEMA), so the prompt
-      only says what each key means.
+    - JSON schema uses concrete examples for fault_type to prevent the model
+      returning the placeholder text literally.
+    - pattern field specifies "exactly one of" to prevent pipe-separated
+      multi-value responses.
     - Priority rules use ANY-condition CRITICAL with explicit numeric example.
     - HIGH rule includes explicit symptom-type equivalences.
     """
@@ -101,12 +84,14 @@ def build_prompt(req: AssessRequest) -> str:
 
     return f"""You are a maintenance engineer assistant.
 Assess the current log entry for asset {req.asset_id} given its history.
-Answer in JSON with these keys:
-- priority: CRITICAL, HIGH, MEDIUM or LOW
-- fault_type: a descriptive snake_case label, such as bearing_degradation, high_temperature_alarm, valve_sticking or normal_variation
-- pattern: RECURRENCE, ESCALATION, NEW_FAULT or NORMAL_VARIATION
-- assessment: one or two sentences explaining your reasoning
-- confidence: how sure you are, from 0 to 100
+Return ONLY valid JSON, no other text:
+{{
+  "priority":   "CRITICAL or HIGH or MEDIUM or LOW",
+  "fault_type": "descriptive_snake_case_label (e.g. bearing_degradation, high_temperature_alarm, valve_sticking, normal_variation)",
+  "pattern":    "exactly one of: RECURRENCE, ESCALATION, NEW_FAULT, NORMAL_VARIATION",
+  "assessment": "one or two sentences explaining your reasoning",
+  "confidence": 0-100
+}}
 
 Priority rules - check CRITICAL first, then HIGH, then MEDIUM, then LOW:
 - CRITICAL: apply if ANY of these are true:
@@ -144,11 +129,7 @@ async def call_llm(prompt: str) -> str:
             "model":   MODEL_NAME,
             "prompt":  prompt,
             "stream":  False,
-            "format":  ASSESSMENT_SCHEMA,
-            # gemma4 thinks before every answer unless told not to: seconds
-            # of reasoning per log entry, which this rule-following task
-            # does not need. A model that cannot think ignores the setting.
-            "think":   False,
+            "format":  "json",
             "options": {
                 "temperature": TEMPERATURE,
                 "num_predict": 300
@@ -156,6 +137,37 @@ async def call_llm(prompt: str) -> str:
         })
         r.raise_for_status()
         return r.json()["response"]
+
+
+def extract_json(text: str) -> dict:
+    s = text.find("{")
+    e = text.rfind("}") + 1
+    if s < 0 or e <= s:
+        raise ValueError(f"No JSON object found in response: {text[:150]!r}")
+    return json.loads(text[s:e])
+
+
+def sanitise_pattern(value: str) -> str:
+    """
+    Guard against the model returning pipe-separated values like
+    'ESCALATION|NEW_FAULT'. Extract the first valid token.
+    """
+    valid = {"RECURRENCE", "ESCALATION", "NEW_FAULT", "NORMAL_VARIATION"}
+    # Split on pipe, comma, or slash and take the first recognised value
+    for token in value.replace(",", "|").replace("/", "|").split("|"):
+        token = token.strip().upper()
+        if token in valid:
+            return token
+    return "NEW_FAULT"
+
+
+def sanitise_priority(value: str) -> str:
+    """
+    Guard against unexpected priority values.
+    """
+    valid = {"CRITICAL", "HIGH", "MEDIUM", "LOW"}
+    v = value.strip().upper()
+    return v if v in valid else "MEDIUM"
 
 
 # ── Endpoints ─────────────────────────────────────────────────────────────────
@@ -176,22 +188,38 @@ async def assess(req: AssessRequest):
 
     for attempt in range(MAX_RETRIES + 1):
         try:
-            raw = await call_llm(prompt)
-            # Ollama held the model to the schema, so this checks, it does
-            # not repair. It fails only on an answer cut short by
-            # num_predict, which the retry below handles.
-            data = Assessment.model_validate_json(raw)
-            data.confidence = max(0, min(100, data.confidence))
+            raw  = await call_llm(prompt)
+            data = extract_json(raw)
 
-            return AssessResponse(log_id=req.log_id, asset_id=req.asset_id,
-                                  **data.model_dump())
+            priority   = sanitise_priority(str(data.get("priority",   "MEDIUM")))
+            fault_type = str(data.get("fault_type", "unknown"))
+            pattern    = sanitise_pattern(str(data.get("pattern",    "NEW_FAULT")))
+            assessment = str(data.get("assessment", ""))
+            confidence = int(data.get("confidence", 50))
+            confidence = max(0, min(100, confidence))
 
-        except ValueError as e:   # pydantic's ValidationError is a ValueError
+            # Guard: if fault_type still contains the placeholder text,
+            # replace it with a generic label so it is at least useful
+            if "snake_case" in fault_type.lower() or "label" in fault_type.lower():
+                fault_type = "unclassified_fault"
+
+            return AssessResponse(
+                log_id     = req.log_id,
+                asset_id   = req.asset_id,
+                priority   = priority,
+                fault_type = fault_type,
+                pattern    = pattern,
+                assessment = assessment,
+                confidence = confidence,
+            )
+
+        except (ValueError, KeyError, json.JSONDecodeError) as e:
             last_error = e
             log.warning(f"Attempt {attempt + 1} failed for {req.log_id}: {e}")
-            # On retry ask for a shorter answer, the usual cause
+            # On retry prepend a stricter instruction
             prompt = (
-                "Keep the assessment to one or two short sentences.\n\n"
+                "You must return ONLY a raw JSON object. "
+                "No markdown, no explanation, no code fences.\n\n"
                 + build_prompt(req)
             )
 

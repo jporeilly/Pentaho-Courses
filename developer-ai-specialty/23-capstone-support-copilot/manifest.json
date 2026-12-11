@@ -2,7 +2,7 @@
   "title": "Capstone: Support Desk Copilot",
   "description": "Capstone: turn five support documents into a pgvector knowledge base, triage thirty tickets with a local LLM, retrieve the passages that answer each one and draft grounded replies into PostgreSQL, all from one job.",
   "kind": "workshop",
-  "estimatedMinutes": 180,
+  "estimatedMinutes": 120,
   "checks": [
     {
       "id": "job-runs-load",

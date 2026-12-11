@@ -1,6 +1,6 @@
 # Key Concepts scripts
 
-Five Python scripts for the Key Concepts Workshop of the AI Pipelines course. Each one explores an idea behind LLM pipelines (prompts, tokenization, embeddings, search and transformers) against a local Ollama server, prints what it finds and saves its charts and results under an output folder in the folder you run it from, with a timestamp in each name.
+Five Python scripts for the Key Concepts Workshop of the AI Pipelines course. Each one explores an idea behind LLM pipelines (prompts, tokenization, embeddings, search and transformers) against a local Ollama server, prints what it finds and saves its charts to a timestamped folder.
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Five Python scripts for the Key Concepts Workshop of the AI Pipelines course. Ea
   ollama pull nomic-embed-text
   ```
 
-  A chat model such as `gemma4:12b`, the course's chat model, cannot produce embeddings on current Ollama releases, so the scripts call `nomic-embed-text`.
+  A chat model such as `llama3.2:3b` cannot produce embeddings on current Ollama releases, so the scripts call `nomic-embed-text`.
 - The libraries in `requirements.txt`: matplotlib, numpy, ollama, pandas, scikit-learn, seaborn and tiktoken.
 
 ## Set up

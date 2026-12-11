@@ -10,7 +10,7 @@
 //     pattern is REST service: input, REST client, JSON input, transform,
 //     output. LX_MODEL_URL is the Ollama address (http://localhost:11434
 //     by default) and LX_DEFAULT_MODEL the model when a request names
-//     none (gemma4:12b by default; it was llama3.2:3b, then qwen2.5:7b).
+//     none (llama3.2:3b by default).
 //   - Lesson 12, API contract: the request carries text, prompt and
 //     examples, each example with extractions of extraction_class and
 //     extraction_text, plus optional model_id, max_char_buffer, overlap
@@ -85,7 +85,7 @@ d.arrow({ x1: lx.cx, y1: lx.b, x2: off.cx, y2: off.y - 3, straight: true });
 const OX = 612, OW = 172;
 d.panel({ x: OX, y: 280, w: OW, h: 248, role: 'model', iconName: 'brain', title: 'Ollama', sub: 'localhost:11434' });
 // No icon here: the panel strip carries it, and the box is narrow.
-const ol = d.box({ x: OX + 12, y: ys[3] - 8, w: OW - 24, h: BH + 16, role: 'model', title: 'The model', lines: ['model_id, or', 'LX_DEFAULT_MODEL', '(gemma4:12b)'], center: true });
+const ol = d.box({ x: OX + 12, y: ys[3] - 8, w: OW - 24, h: BH + 16, role: 'model', title: 'The model', lines: ['model_id, or', 'LX_DEFAULT_MODEL', '(llama3.2:3b)'], center: true });
 
 // Messages: REST client to the service, level; lx.extract to Ollama and
 // back; the response from the service back to JSON input.

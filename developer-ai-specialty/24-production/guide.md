@@ -43,13 +43,12 @@ The workshops so far ran every pipeline in Spoon, on one machine, with Ollama an
 **Kitchen and Pan** run a job or a transformation from the command line and stop. On Windows, Task Scheduler can start them:
 
 ```powershell
-New-Item -ItemType Directory -Force C:\ai-pipelines\logs | Out-Null
-$run = New-ScheduledTaskAction -Execute "cmd.exe" `
-  -Argument '/c call "C:\Pentaho\design-tools\data-integration\Kitchen.bat" /file:"C:\ai-pipelines\jb_rag_pipeline.kjb" /level:Basic /logfile:"C:\ai-pipelines\logs\jb_rag_pipeline.log"'
+$run = New-ScheduledTaskAction -Execute "C:\Pentaho\design-tools\data-integration\Kitchen.bat" `
+  -Argument '/file:"C:\ai-pipelines\jb_rag_pipeline.kjb" /level:Basic /logfile:"C:\ai-pipelines\logs\jb_rag_pipeline.log"'
 Register-ScheduledTask -TaskName "AI RAG pipeline" -Action $run -Trigger (New-ScheduledTaskTrigger -Daily -At 2am)
 ```
 
-Kitchen's exit code tells the scheduler how the run went: `0` for success, `1` when the job finished with errors. When a GenAI step fails its license check, Kitchen returns `1` for the job and Pan returns `2` for a transformation, because the transformation could not start. The task runs `Kitchen.bat` through `cmd.exe /c call` for that reason: started directly, `Kitchen.bat` loses the code, and a job that ended with `Abort job` showed exit code `0`; through `call`, the same job returned `1`.
+Kitchen's exit code tells the scheduler how the run went: `0` for success, `1` when the job finished with errors. When a GenAI step fails its license check, Kitchen returns `1` for the job and Pan returns `2` for a transformation, because the transformation could not start.
 
 **Carte** is a small web server that runs work sent to it. Several Carte servers can share the load of one job.
 
@@ -71,7 +70,7 @@ Kitchen's exit code tells the scheduler how the run went: `0` for success, `1` w
 | --- | --- |
 | Extract each plugin archive of the bundle, so every `pdi-step-...` folder, with its `lib` folder, sits directly under `plugins` | PDI loads plugin folders, not `.zip` files; a step without its `lib` folder fails to load |
 | Use the same bundle, `pdi-genai-plugins-bundle-1.2.0-157.zip`, for Spoon, Carte, Pentaho Server and every image | A transformation saved by one version and run by another can meet settings the other does not know |
-| Run every runtime, Pentaho Server included, on Pentaho 11.x | Suite 1.2.0 supports Pentaho 11 only; it is not supported on 10.2.x |
+| Run every runtime on Pentaho 11, the Pentaho Server included (11.x) | Suite 1.2.0 supports Pentaho 11 only; it is not supported on 10.2.x |
 | Stop the server, or close Spoon, before installing, and start it afterwards | Plugins are found only when the engine starts |
 | On an upgrade, delete the old `pdi-step-...` folders first, then extract the new ones | Extracting over an old folder leaves old libraries in `lib` beside the new ones |
 
@@ -96,7 +95,7 @@ The workshops already use variables for every connection:
 | Variable | Read by | Development | Production (example) |
 | --- | --- | --- | --- |
 | `OLLAMA_URL` | AI Chat, Text to Vector | `http://localhost:11434` | `http://gpu-ollama.example.internal:11434` |
-| `MODEL_NAME` | AI Chat, AI Segmentation | `gemma4:12b` | the model your question set accepted on the production server |
+| `MODEL_NAME` | AI Chat, AI Segmentation | `llama3.2:3b` | `qwen2.5:7b` |
 | `PG_HOST`, `PG_PORT`, `PG_DATABASE` | Vector Writer, Vector Search | `localhost`, `5433`, `genai` | the managed PostgreSQL service |
 | `PG_USER`, `PG_PASSWORD` | Vector Writer, Vector Search | `genai`, `genai` | a service account |
 | `RAG_DATA_DIR`, `RAG_OUT_DIR` | Get File Names, CSV file input, Text file output | the workshop folder | a folder the server can read and write |
@@ -138,7 +137,6 @@ The workshops already use variables for every connection:
 | `maxRetries` | Retries a failed request before the row fails |
 | `temperature` `0` | The same input gives the same answer, run after run |
 | `numCtx` | Must hold the instruction, the passages and the answer; a larger window costs memory on the model server |
-| `think` `false` | A thinking model such as `gemma4:12b` otherwise reasons before every answer: in the course's sentiment workshop, 84 s with thinking against 41 s without (see [Thinking models](../05-llm-integration/guide.md#tab-3-model-configuration)) |
 
 **Concurrency.** Each copy of an AI Chat step has one request open at a time. Four copies in each of three runs at once make twelve open requests. Ollama works on `OLLAMA_NUM_PARALLEL` requests per model at a time and queues the rest, so more copies than that only make requests wait longer, and a `timeout` set for one user can start failing rows.
 
@@ -162,7 +160,7 @@ The workshops already use variables for every connection:
 CREATE INDEX kb_chunks_hnsw ON kb_chunks USING hnsw (embedding vector_cosine_ops);
 ```
 
-`vector_cosine_ops` indexes the cosine distance, `<=>`, that **Vector Search** orders by on PGVector. Vector Search reports its scores on the same cosine basis.
+`vector_cosine_ops` indexes the cosine distance, `<=>`, that the Vector Writer guide's PGVector queries order by. Vector Search reports its scores on the same cosine basis.
 
 You can see it at work: after the index was created and sequential scans were switched off for a test, the seven questions of [Run on Pentaho Server](../25-production-server/guide.md) raised the index's `idx_scan` in `pg_stat_user_indexes` from 0 to 7, one scan per question. On a table of a few dozen rows PostgreSQL may still prefer to read the whole table, because that is faster.
 
@@ -196,7 +194,7 @@ On a step that supports it, clear **Stop on error**, create a hop from the step 
 DELETE FROM kb_chunks WHERE metadata->>'source' = 'larkspur-warranty-policy.pdf';
 ```
 
-**Jobs that stop at the first failure.** Wrap the pipeline in a job where each entry's **Follow when result is false** hop leads to **Abort job**, so the question pipeline never runs against a half-loaded knowledge base, and the scheduler records the run as failed.
+**Jobs that stop at the first failure.** Wrap the pipeline in a job whose entries follow **Follow When Result is False** hops to **Abort job**, so the question pipeline never runs against a half-loaded knowledge base, and the scheduler records the run as failed.
 
 ### 7. Observability
 
@@ -250,7 +248,7 @@ DELETE FROM kb_chunks WHERE metadata->>'source' = 'larkspur-warranty-policy.pdf'
 | Answer found | `found` is `true` for answerable questions and `false` for the others |
 | Citation | The cited sources include the expected source |
 
-**Run it again whenever something changes:** the chat model or its version, the embedding model, the chunk size or overlap, `TOP_K` or `MIN_SCORE`, the instruction, or the documents. Keep each run's results with the model name and date, and compare them with the last accepted run before the change goes to production. The [Evaluate the Answers](../27-rag-evaluation/guide.md) workshop builds such a test, with a second **AI Chat** step as judge.
+**Run it again whenever something changes:** the chat model or its version, the embedding model, the chunk size or overlap, `TOP_K` or `MIN_SCORE`, the instruction, or the documents. Keep each run's results with the model name and date, and compare them with the last accepted run before the change goes to production. The [Evaluate the Answers](../27-rag-evaluation/guide.md) workshop builds such a test, with a second model as judge.
 
 ### 10. Cost and Throughput
 
@@ -266,7 +264,7 @@ DELETE FROM kb_chunks WHERE metadata->>'source' = 'larkspur-warranty-policy.pdf'
 | `TOP_K` and chunk size | Every retrieved passage is input tokens in every prompt: 4 passages of 300 tokens is 1,200 tokens per question before the question and instruction. A hosted provider bills them |
 | Model size | A smaller model answers faster and on cheaper hardware; measure its answers with the question set first |
 | Re-embedding | Upserting unchanged documents embeds them again. Load only new and changed files: **Get File Names** gives each file's `lastmodifiedtime` |
-| Text to Vector **Batch size (rows per request)** | Embeds several rows per request (16 by default), so loading costs fewer requests than answering |
+| Text to Vector **Batch size** | Embeds several rows per request (16 by default), so loading costs fewer requests than answering |
 | GPU | Turns tens of seconds per answer on a CPU into seconds |
 
 Estimate a run as rows × seconds per row ÷ requests in parallel, measured on the production model server, and set the schedule and the `timeout` from that figure.

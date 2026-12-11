@@ -112,7 +112,7 @@
 <rect x="372" y="492" width="412" height="64" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" filter="url(#shadow)"/>
 <circle cx="402" cy="524" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
 <g transform="translate(390 512) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g>
-<text x="432" y="507" font-size="14" font-weight="700" fill="#134e4a">Ollama: ${MODEL_NAME}, gemma4:12b</text>
+<text x="432" y="507" font-size="14" font-weight="700" fill="#134e4a">Ollama: ${MODEL_NAME}, llama3.2:3b</text>
 <text x="432" y="524" font-size="12" fill="#134e4a">POST ${OLLAMA_URL}/api/chat,</text>
 <text x="432" y="539" font-size="12" fill="#134e4a">numCtx 4096 for four passages</text>
 <rect x="372" y="576" width="412" height="64" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5" filter="url(#shadow)"/>

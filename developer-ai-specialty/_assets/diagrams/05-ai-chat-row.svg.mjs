@@ -16,7 +16,7 @@
 //     copies message.content into the Result Field name (llm_json); it does
 //     not pass on prompt_eval_count, eval_count or total_duration.
 //   - JSON answers: the run instruction asks for one JSON object; JSON
-//     input, Source is from a previous step, one field per key such as
+//     input, Source is from a previous step, one row per key such as
 //     $.sentiment; Ignore missing path and Default path leaf to null turn a
 //     missing key into a null field.
 //
@@ -29,12 +29,12 @@ const { d, side } = ktrFlow({
     { role: 'source', iconName: 'rows-3', title: 'One row arrives', lines: ['a message field, such as review_text,', 'and a run_instruction field'] },
     { role: 'engine', iconName: 'messages-square', title: 'AI Chat', lines: ['Message: Stream. Model: Ollama,', '${MODEL_NAME}. Result: llm_json'] },
     { role: 'result', iconName: 'table-2', title: 'The row, plus llm_json', lines: ['the model\'s answer: one JSON', 'object, as text'] },
-    { role: 'engine', iconName: 'file-json', title: 'JSON input', lines: ['Source is from a previous step:', 'llm_json; one field per key'] },
+    { role: 'engine', iconName: 'file-json', title: 'JSON input', lines: ['Source is from a previous step:', 'llm_json; one row per key'] },
     { role: 'write', iconName: 'list-plus', title: 'The row, with new fields', lines: ['$.sentiment becomes sentiment;', 'a missing key becomes null'] },
   ],
   side: [
     { at: 0, link: 'sets', role: 'result', iconName: 'scroll-text', title: 'run_instruction: how to answer', lines: ['a command, the answer\'s exact JSON shape,', 'and "nothing else"; the data stays out'] },
-    { at: 1, link: 'out', role: 'model', iconName: 'brain', title: 'Ollama: POST ${OLLAMA_URL}/api/chat', lines: ['model; messages: system = run instruction,', 'user = message; stream false; think false; options'] },
+    { at: 1, link: 'out', role: 'model', iconName: 'brain', title: 'Ollama: POST ${OLLAMA_URL}/api/chat', lines: ['model; messages: system = run instruction,', 'user = message; stream false; options'] },
     { at: 2, link: 'in', role: 'result', iconName: 'message-square-code', title: 'Ollama\'s reply', lines: ['message.content goes into llm_json; the', 'token counts and timings are dropped'] },
   ],
 });

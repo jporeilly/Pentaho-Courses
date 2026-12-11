@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Build the Knowledge Base](../20-rag-knowledge-base/guide.md), completed and run: this workshop searches the table `kb_chunks` it loads
-> * Ollama running on `http://localhost:11434` with `gemma4:12b` and `nomic-embed-text` pulled, the GenAI plugins installed, and the pgvector container `pcm-pgvector` running, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `llama3.2:3b` and `nomic-embed-text` pulled, the GenAI plugins installed, and the pgvector container `pcm-pgvector` running, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 60 minutes
 
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/21-answer-questions-flow.png" alt="answer_questions.ktr: csvi-questions reads seven questions; emb-question embeds each with nomic-embed-text; vs-kb finds the ${TOP_K} (4) closest chunks in kb_chunks scoring at least ${MIN_SCORE} (0.75); js-prompt puts the numbered passages and their sources before the question; const-instruction adds the run_instruction; ai-answer calls Ollama, gemma4:12b, numCtx 4096; json-answer gives answer, cited_sources and found; sv-answers and txt-answers write answers.csv" width="800">
+<img src="../_assets/images/21-answer-questions-flow.png" alt="answer_questions.ktr: csvi-questions reads seven questions; emb-question embeds each with nomic-embed-text; vs-kb finds the ${TOP_K} (4) closest chunks in kb_chunks scoring at least ${MIN_SCORE} (0.75); js-prompt puts the numbered passages and their sources before the question; const-instruction adds the run_instruction; ai-answer calls Ollama, llama3.2:3b, numCtx 4096; json-answer gives answer, cited_sources and found; sv-answers and txt-answers write answers.csv" width="800">
 <figcaption>What you build: the steps of answer_questions.ktr and what each one searches, builds, calls and writes</figcaption>
 </figure>
 </div>
@@ -90,7 +90,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
+| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `PG_HOST` | `localhost` | pgvector host (lab kit: localhost) |
 | `PG_PORT` | `5433` | pgvector port (lab kit: 5433; 5432 is the Pentaho repository) |
@@ -105,7 +105,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 8. Double-click **CSV file input** and set **Step name** to `csvi-questions`.
 9. Set **Filename** to `${Internal.Entry.Current.Directory}/questions.csv`.
 10. Keep **Delimiter** `,`, **Enclosure** `"` and **Header row present?** selected. Clear **Lazy conversion?**.
-11. Select **Get Fields**. In **Sample size**, keep `100` and select **OK**, then select **Close** in **Scan results**, and compare the **Fields** grid with this table:
+11. Select **Get Fields**, then **Close** on the summary, and compare the **Fields** grid with this table:
 
 | Name | Type | Length |
 | --- | --- | --- |
@@ -144,6 +144,27 @@ Set-Location C:\Pentaho\design-tools\data-integration
 <figure>
 <img src="../_assets/images/21-answer_questions-emb-question-output.png" alt="The Text to Vector dialog for emb-question, Output tab, with the settings this workshop gives it" width="800">
 <figcaption>emb-question: the Output tab</figcaption>
+</figure>
+</div>
+
+<div align="center">
+<figure>
+<img src="../_assets/images/21-explore_retrieval-emb-question-input.png" alt="The Text to Vector dialog for emb-question in explore_retrieval.ktr, Input tab: the same settings as in answer_questions.ktr" width="800">
+<figcaption>emb-question in explore_retrieval.ktr: the same Input tab</figcaption>
+</figure>
+</div>
+
+<div align="center">
+<figure>
+<img src="../_assets/images/21-explore_retrieval-emb-question-model.png" alt="The Text to Vector dialog for emb-question in explore_retrieval.ktr, Embedding Model tab: the same settings as in answer_questions.ktr" width="800">
+<figcaption>emb-question in explore_retrieval.ktr: the same Embedding Model tab</figcaption>
+</figure>
+</div>
+
+<div align="center">
+<figure>
+<img src="../_assets/images/21-explore_retrieval-emb-question-output.png" alt="The Text to Vector dialog for emb-question in explore_retrieval.ktr, Output tab: the same settings as in answer_questions.ktr" width="800">
+<figcaption>emb-question in explore_retrieval.ktr: the same Output tab</figcaption>
 </figure>
 </div>
 
@@ -277,7 +298,6 @@ If the passages do not contain the answer, set "found" to false and set "answer"
 Cite the source file name of every passage you used.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"answer": "the answer in two or three sentences", "sources": ["the source file names you used"], "found": true or false}
-Write the JSON as plain text: no markdown and no code fence.
 ```
 
 5. Select **OK**.
@@ -302,7 +322,7 @@ Write the JSON as plain text: no markdown and no code fence.
 2. Create a hop from **const-instruction** to **AI Chat**.
 3. Double-click **AI Chat** and set **Step name** to `ai-answer`.
 4. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `prompt` and **Run instruction for LLM Field name** to `run_instruction`. Keep **Attach Document(s)** cleared.
-5. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${MODEL_NAME}`.
+5. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name** to `${MODEL_NAME}`.
 6. Fill the **Model Configuration** grid. Delete any row that is not in this table:
 
 | Parameter | Value |
@@ -310,7 +330,6 @@ Write the JSON as plain text: no markdown and no code fence.
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `4096` |
-| `think` | `false` |
 | `timeout` | `180` |
 
 7. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `llm_json`, and keep **Stop on error** selected.
@@ -346,11 +365,11 @@ Write the JSON as plain text: no markdown and no code fence.
 
 > **Under the hood:**
 >
-> #### Four passages need a larger context window than one question
+> #### Four passages need a larger context window than one review
 >
 > `numCtx` is the number of tokens the model can read and write in one request. Four chunks of up to 300 tokens, their labels, the instruction, the question and the answer come close to 2,048 tokens, so the window is `4096`, which leaves room for a few more passages. A window that is too small makes Ollama drop the start of the prompt, which here is the context itself. `temperature` `0` makes the model pick its most likely words, so the same passages give the same answer.
 >
-> **Why it matters:** raising **Max results** raises the prompt's length. If you raise `TOP_K`, keep it within what `numCtx` holds.
+> **Why it matters:** raising **Max results** raises the prompt's length. When you try a larger `TOP_K` in the last tab, keep it within what `numCtx` holds.
 
 ### 6. Parse and Write
 
@@ -438,7 +457,7 @@ Write the JSON as plain text: no markdown and no code fence.
 
 3. Select **txt-answers** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 7 rows, each with `match_count` `4`. For questions 1 to 5, `retrieved_sources` includes the `expected_source`, `found` is `true`, the `answer` says what the table in **The Questions** tab says, in the model's own words, and `cited_sources` names the `expected_source`. For example, question 4's answer says it can be returned within 14 days of delivery, with a 15% restocking fee deducted from the refund. `cited_sources` holds the file names as a JSON array, such as `["larkspur-dw500-dishwasher-manual.pdf"]`. For questions 6 and 7, `found` is `false`, `answer` is `I could not find this in the Larkspur documents.` and `cited_sources` is `[]`, even though `retrieved_sources` lists dishwasher or policy documents. With the earlier course model, `llama3.2:3b`, two answers also cited a second document, question 4's went on to the $49 collection fee, and questions 6 and 7 cited the documents they had read.
+> **Success:** Checkpoint: 7 rows, each with `match_count` `4`. For questions 1 to 5, `retrieved_sources` includes the `expected_source`, `found` is `true`, the `answer` says what the table in **The Questions** tab says, and `cited_sources` names the `expected_source`, sometimes with a second document beside it. For example, question 4's answer reads `Yes, you can return an unpacked washing machine within 14 days of delivery if you change your mind. A restocking fee of 15% of the purchase price is deducted from the refund.`, and goes on to the $49 collection fee; the wording will differ. For questions 6 and 7, `found` is `false` and `answer` is `I could not find this in the Larkspur documents.`, even though `retrieved_sources` lists dishwasher or policy documents.
 
 4. Open `C:\Workshop-AI-Specialty\05-retrieval-augmented-generation\21-rag-answer-questions\answers.csv`.
 
@@ -503,11 +522,11 @@ Write the JSON as plain text: no markdown and no code fence.
 
 14. Select **File > Open** (`Ctrl+O`) and open `answer_questions.ktr`. Press `F9`, set `TOP_K` to `1` on the **Parameters** tab, select **Run**, and compare the new `answers.csv` with the first one. Then run it with `TOP_K` `4` and `MIN_SCORE` `0.9`.
 
-> **Success:** Checkpoint: with `TOP_K` `1`, question 3 now has `found` `false`: its only passage is the washing machine manual, and the answer is `I could not find this in the Larkspur documents.`, where with four passages it gave the 10 years from the warranty policy. Every row has `match_count` `1`, and each answer cites at most the one document it was given. Question 2 declines too: its best passage is the part of the coffee machine manual that gives the hard-water advice, about once a month, but not the 200 cups. The other questions keep their `found` value, but an answer can still get worse with one passage: question 1's leaves out contacting Larkspur Service. With the earlier course model, `llama3.2:3b`, question 2 kept `found` `true` and answered with only the hard-water advice.
+> **Success:** Checkpoint: with `TOP_K` `1`, question 3 now has `found` `false`: its only passage is the washing machine manual, and the answer says the motor's warranty period is not stated, where with four passages it gave the 10 years from the warranty policy. The other questions keep their answers and their one cited source.
 
 Now open the `answers.csv` of the `MIN_SCORE` `0.9` run.
 
-> **Warning:** with `MIN_SCORE` `0.9` no passage scores high enough, so every question gets the context `(no passages were found)`, and the instruction says to answer only from the passages. With `gemma4:12b`, all seven questions declined, with `found` `false` and no sources. The earlier course model, `llama3.2:3b`, still answered from its own knowledge: question 2 got `found` `true` and "every 3-6 months" (the manual says every 200 cups), and question 4 got `found` `true` with two sources that do not exist, `return_policy.txt` and `customer_service_guidelines.pdf`. An instruction is a request, not a control, whichever model reads it: check `found` and the cited sources against what was retrieved, as [Evaluate the Answers](../27-rag-evaluation/guide.md) does, before you trust an answer.
+> **Warning:** with `MIN_SCORE` `0.9` no passage scores high enough, so every question gets the context `(no passages were found)`, and the instruction says to answer only from the passages. In the measured run, `llama3.2:3b` still answered from its own knowledge: question 2 got `found` `true` and "every 3-6 months" (the manual says every 200 cups), and question 4 got `found` `true` with two sources that do not exist, `return_policy.txt` and `customer_service_guidelines.pdf`. Questions 3, 5, 6 and 7 declined. An instruction is a request, not a control: check `found` and the cited sources against what was retrieved, as [Evaluate the Answers](../27-rag-evaluation/guide.md) does, before you trust an answer.
 
 15. In PowerShell, open `psql` with `podman exec -it pcm-pgvector psql -U genai -d genai` and run the search **Vector Search** runs, using the first chunk of the warranty policy as the question:
 
@@ -570,7 +589,7 @@ Look at `match_count` first. If it is `0` for every question, `MIN_SCORE` is too
 <details>
 <summary>The answer fields are null on a row</summary>
 
-The model's answer was not the JSON the instruction asked for. Preview **ai-answer** and read `llm_json` for that row. If it is wrapped in a code fence, check that the instruction ends with `Write the JSON as plain text: no markdown and no code fence.` and that the **Model Configuration** grid has `think` `false`.
+The model's answer was not the JSON the instruction asked for. Preview **ai-answer** and read `llm_json` for that row. A larger model, such as `qwen2.5:7b`, usually follows the JSON shape more reliably.
 
 </details>
 

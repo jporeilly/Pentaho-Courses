@@ -1,4 +1,4 @@
-// Evaluate the Answers: evaluate_rag.ktr, summarized. Its 24 steps are
+// Evaluate the Answers: evaluate_rag.ktr, summarized. Its 22 steps are
 // too many for ktr-flow's one box per step, so each lane is one stage of
 // the lesson, its box naming the real steps in it, and beside it, level
 // with it, the one thing the stage reads, adds, calls or writes.
@@ -13,12 +13,11 @@
 //     vs-kb): 15 questions x 2 settings = 30 rows.
 //   - Answer: js-prompt (the prompt from the first top_k passages;
 //     hit_rank, facts_in_context, facts_total), const-instruction,
-//     ai-answer (AI Chat, ${MODEL_NAME} gemma4:12b, llm_json),
+//     ai-answer (AI Chat, ${MODEL_NAME} llama3.2:3b, llm_json),
 //     json-answer.
 //   - Judge: js-judge-prompt (question, expected facts, passages, answer),
 //     const-judge (judge_instruction, the rubric), ai-judge (AI Chat,
-//     ${JUDGE_MODEL} gemma4:12b, the same model: the course installs one
-//     chat model; temperature 0, judge_json), json-verdict
+//     ${JUDGE_MODEL} qwen2.5:7b, temperature 0, judge_json), json-verdict
 //     (verdict, faithful, reason, missing_facts, unsupported_claims).
 //   - Scores: frmla-scores (a 0 or 1 per measure; copies each row to
 //     sv-results and srt-setting), sv-results, txt-results
@@ -45,8 +44,8 @@ const stages = [
 const side = [
   { at: 0, link: 'in', role: 'source', iconName: 'file-input', title: 'eval_set.csv: 15 questions', lines: ['expected_source and expected_facts;', '12 answerable, 3 the documents', 'cannot answer'] },
   { at: 1, link: 'in', role: 'source', iconName: 'sheet', title: 'dg-settings: Data grid', lines: ['top_k_1: the best passage only', 'top_k_4: the best 4 passages'] },
-  { at: 2, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: gemma4:12b', lines: ['${MODEL_NAME}, the model under test,', 'as in Answer Questions'] },
-  { at: 3, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: gemma4:12b again', lines: ['${JUDGE_MODEL}: here the same model,', 'temperature 0; reply in judge_json'] },
+  { at: 2, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: llama3.2:3b', lines: ['${MODEL_NAME}, the model under test,', 'as in Answer Questions'] },
+  { at: 3, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: qwen2.5:7b', lines: ['${JUDGE_MODEL}, a stronger model,', 'temperature 0; reply in judge_json'] },
   { at: 4, link: 'out', role: 'write', iconName: 'file-output', title: 'eval_results.csv', lines: ['30 rows, one per question and', 'setting, with the verdict and reason'] },
   { at: 5, link: 'out', role: 'write', iconName: 'file-output', title: 'scorecard_<date>_<time>.csv', lines: ['one row per setting: hit_rate, mrr,', 'context_recall, accuracy, faithfulness;', 'a new file on every run'] },
 ];
@@ -54,7 +53,7 @@ const side = [
 const y = (i) => TOP + i * PITCH;
 const last = y(stages.length - 1) + BH;
 const d = new Diagram(W, last + 32);
-d.panel({ x: PX, y: 16, w: PW, h: last, role: 'tool', iconName: 'workflow', title: 'Pentaho Data Integration', sub: 'evaluate_rag.ktr: its 24 steps, stage by stage' });
+d.panel({ x: PX, y: 16, w: PW, h: last, role: 'tool', iconName: 'workflow', title: 'Pentaho Data Integration', sub: 'evaluate_rag.ktr: its 22 steps, stage by stage' });
 const box = stages.map((s, i) => d.box({ x: BX, y: y(i), w: BW, h: BH, ...s }));
 box.reduce((a, b) => { d.arrow({ x1: a.cx, y1: a.b, x2: b.cx, y2: b.y - 3, straight: true }); return b; });
 side.forEach((s) => {

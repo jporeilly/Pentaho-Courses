@@ -11,7 +11,7 @@
 //   - TRUE rows go to tbl-extractions (Table output, staging.patient_extractions:
 //     patient_id, class, text, start, end); other rows have no hop and are dropped.
 //   - The request: max_char_buffer 1200, extraction_passes 2, model_id
-//     ${LX_MODEL} (gemma4:12b).
+//     ${LX_MODEL} (qwen2.5:7b).
 //
 // Run from this folder:   node 14-clinical-notes-flow.svg.mjs
 import { MODEL } from './12-langextract-model.mjs';

@@ -66,9 +66,9 @@
 <text x="627.5" y="565" text-anchor="middle" font-size="12" fill="#334155">/api/generate</text>
 <rect x="586.85" y="585.5" width="87.3" height="25" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="630.5" y="603.5" text-anchor="middle" font-size="12" fill="#334155">JSON answer</text>
-<rect x="442.8" y="620" width="194.4" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="540" y="638" text-anchor="middle" font-size="12" fill="#334155">8  check the answer against</text>
-<text x="540" y="653" text-anchor="middle" font-size="12" fill="#334155">Assessment; clamp confidence</text>
+<rect x="452.25" y="620" width="175.5" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="540" y="638" text-anchor="middle" font-size="12" fill="#334155">8  force priority and</text>
+<text x="540" y="653" text-anchor="middle" font-size="12" fill="#334155">pattern to allowed values</text>
 <rect x="345.05" y="674" width="162.9" height="40" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="426.5" y="692" text-anchor="middle" font-size="12" fill="#334155">9  200, and seven keys:</text>
 <text x="426.5" y="707" text-anchor="middle" font-size="12" fill="#334155">priority, pattern, …</text>

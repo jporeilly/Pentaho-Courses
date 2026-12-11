@@ -25,7 +25,7 @@ pipelines are yours to build.
 > - Load the results into PostgreSQL and write them to files, from one job.
 > - Produce something portfolio-worthy ("I built this for my Specialty course accreditation").
 >
-> **Estimated time:** 3 hours for a clean, well-named solution. Re-shape and revisit as you'd like.
+> **Estimated time:** 2 hours for a clean, well-named solution. Re-shape and revisit as you'd like.
 
 ---
 
@@ -172,15 +172,14 @@ them is yours. The `README.md` you create. If
 - **No duplicates.** **Vector Writer** upserts on its ID field. Without one, every run adds new records: build an ID from what identifies a chunk.
 - **The same model twice.** Load and search with the same embedding model, or the vectors are not comparable.
 - **Field values in a prompt.** **AI Chat** does not put field values into a Script message. Build the prompt in a field first, then use the step in Stream mode.
-- **JSON you can read.** Ask for JSON in the instruction, name every key and the values each allows, set the temperature to `0`, and read the answer with **JSON input**. `gemma4:12b` wraps the JSON in a ```` ```json ```` fence unless the instruction asks for plain text, as [LLM Integration](../05-llm-integration/guide.md#tab-4-json-answers) explains; if a fence still gets through, take it off in a **Modified JavaScript value** before **JSON input** reads it. Keep `think` `false` in the **Model Configuration** grid too.
-- **Pick the model by the tickets it must hand over.** Drafting a reply is easy for a small model; saying "the documents do not answer this" is not. With the same retrieval, the small models `llama3.2:3b` and `qwen2.5:7b` did not mark the unanswerable tickets `needs_human`; `gemma4:12b`, the course model, did. Keep the model in a `MODEL_NAME` parameter, so you can compare another model later without editing the steps. Asking the model first for the sentence in the passages that answers the question also helps it see when there is none.
+- **JSON you can read.** Ask for JSON in the instruction, name every key and the values each allows, set the temperature to `0`, and read the answer with **JSON input**.
 - **An answer the parser cannot read.** A small model sometimes returns broken JSON, and **JSON input** then stops the whole transformation. Give it an error hop, as in [Sentiment Analysis](../06-llm-sentiment-analysis/guide.md), to `out\bad_answers.csv`: those tickets need a person.
 - **Several passages per ticket.** **Vector Search** can return one row per match or one JSON array per ticket. Either way, the reply's prompt needs the passages' text and their sources together.
 - **"I don't know" is an answer.** Tell the model what to return when the passages do not answer the ticket, and test it on a ticket you know is not in the documents. A minimum score on the search also keeps weak matches out.
 - **One row per ticket in the table.** **Insert / Update** keyed on `ticket_id` keeps re-runs clean; create the `support` schema and the table first, in `psql`.
 - **The folders beside solution\\.** `${Internal.Entry.Current.Directory}` is `solution\`; `data\` and `out\` are its siblings, so a file name can start `${Internal.Entry.Current.Directory}/../out/`.
 - **Exact file names.** The checks look for `ticket_replies.csv` and `triage_summary.csv` by those names: keep the date and time out of them.
-- **Time.** Each ticket is one or two model calls on a local model (triage and reply can share one call that returns both). Run the job on five tickets first, with a **Sample rows** or a filter, then on all thirty.
+- **Time.** Each ticket is two model calls on a local model. Run the job on five tickets first, with a **Sample rows** or a filter, then on all thirty.
 
 ---
 
@@ -228,8 +227,8 @@ solution always passes these tests.
 | Every document is in the knowledge base | `SELECT metadata->>'source', count(*) FROM capstone_kb GROUP BY 1;` in `psql`, opened as in [Build the Knowledge Base](../20-rag-knowledge-base/guide.md) (use the source key you chose) | Five sources, each with at least one chunk |
 | A re-run adds nothing | The same query after a second run of the job | The same counts |
 | Every ticket answered or handed over | `ticket_replies.csv`, `SELECT count(*) FROM support.ticket_replies;` and `bad_answers.csv` | 30 tickets between them: a ticket whose answer could not be parsed is in `bad_answers.csv`, for a person, and not in the other two |
-| The categories add up | `triage_summary.csv` | The counts add up to the rows in `ticket_replies.csv`; `battery`, `warranty` and `maintenance` together hold more than half the tickets; a model files a few borderline tickets differently, such as a battery fault under `warranty` |
-| The copilot knows its limits | `needs_human` in `ticket_replies.csv` | Four tickets ask what no document answers: all four are marked `Y`, with no invented answer. A cautious model may hand over one more; an invented reply to one of the four is the fault to fix |
+| The categories add up | `triage_summary.csv` | The counts add up to the rows in `ticket_replies.csv`; `battery`, `warranty` and `maintenance` are the biggest groups; a model files a few borderline tickets differently, such as a battery fault under `warranty` |
+| The copilot knows its limits | `needs_human` in `ticket_replies.csv` | Four tickets ask what no document answers: they should be the ones marked `Y`, with no invented answer |
 | Replies cite their sources | `sources` in `ticket_replies.csv` | Every row marked `N` names at least one of the five documents, and the document holds the answer |
 
 > **Under the hood:**

@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Support Tickets](../13-langextract-support-tickets/guide.md) and [Clinical Notes](../14-langextract-clinical-notes/guide.md): the same request, call, parse and pivot, built step by step
-> * The LangExtract service running on `http://localhost:8765` with Ollama and `gemma4:12b`, as the [Overview](../12-langextract/guide.md) page sets up
+> * The LangExtract service running on `http://localhost:8765` with Ollama and `qwen2.5:7b`, as the [Overview](../12-langextract/guide.md) page sets up
 > * The pgvector lab kit's PostgreSQL running (container `pcm-pgvector`, port `5433`), as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 50 minutes
@@ -30,7 +30,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/15-contract-documents-flow.png" alt="The steps of langextract_contracts.ktr: gfn-contracts, load-contracts, js-request building contract_id and request_json, rest-extract to the LangExtract service on localhost:8765 and gemma4:12b on Ollama, json-clauses, flt-grounded keeping rows with a start, sys-extracted-at stamping extracted_at, sv-pivot, dnorm-contracts, js-validate and flt-valid on validation_status = Y. Branch A loads staging.clause_details; TRUE rows load contract_master and FALSE rows contract_review_queue" width="800">
+<img src="../_assets/images/15-contract-documents-flow.png" alt="A Pentaho Data Integration column for langextract_contracts.ktr: gfn-contracts, load-contracts, js-request building contract_id and request_json, rest-extract to the LangExtract service on localhost:8765 and qwen2.5:7b on Ollama, json-clauses, flt-grounded keeping rows with a start, sys-extracted-at stamping extracted_at, sv-pivot, dnorm-contracts, js-validate and flt-valid on validation_status = Y. Branch A loads staging.clause_details; TRUE rows load contract_master and FALSE rows contract_review_queue" width="800">
 <figcaption>One stream, two branches: a row per clause, and a wide row per contract that is validated before it loads</figcaption>
 </figure>
 </div>
@@ -70,7 +70,7 @@ The transformation writes two branches:
 Invoke-RestMethod http://localhost:8765/health
 ```
 
-> **Success:** Checkpoint: `status` is `ok`, `model` is `gemma4:12b` and `model_url` is `http://localhost:11434`.
+> **Success:** Checkpoint: `status` is `ok`, `model` is `qwen2.5:7b` and `model_url` is `http://localhost:11434`.
 
 2. Open `psql` inside the lab kit's container. In PowerShell, run:
 
@@ -139,7 +139,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `LX_MODEL` | `gemma4:12b` | Ollama model the LangExtract service runs |
+| `LX_MODEL` | `qwen2.5:7b` | Ollama model the LangExtract service runs |
 | `PG_HOST` | `localhost` | pgvector host (lab kit: localhost) |
 | `PG_PORT` | `5433` | pgvector port (lab kit: 5433; 5432 is the Pentaho repository) |
 | `PG_DATABASE` | `genai` | Database |
@@ -170,7 +170,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 12. On the **Design** tab, open the **Input** folder and drag **Load file content in memory** onto the canvas.
 13. Create a hop from **gfn-contracts** to **Load file content in memory**: hold `Shift` and drag from one step to the other.
 14. Double-click **Load file content in memory**. Set **Step name** to `load-contracts`.
-15. On the **File** tab, select **Filename is defined in a field?** and set **get filename from a field** to `filename`.
+15. On the **File** tab, select **Filename is defined in a field?** and set **Get filename from field** to `filename`.
 16. On the **Content** tab, set **Encoding** to `UTF-8`.
 17. On the **Fields** tab, fill the grid with one row: **Name** `contract_text`, **Element** `File content`, **Type** `String`.
 18. Select **OK**.
@@ -217,7 +217,7 @@ var request_json = JSON.stringify({
           'If a term is not in the contract, leave it out: do not use placeholder values such as "none", ' +
           '"not specified" or "N/A".',
   examples: few_shot,
-  model_id: getVariable('LX_MODEL', 'gemma4:12b'),
+  model_id: getVariable('LX_MODEL', 'qwen2.5:7b'),
   max_char_buffer: 1500,
   overlap: 200,
   extraction_passes: 2
@@ -237,7 +237,7 @@ var request_json = JSON.stringify({
 >
 > #### A contract longer than max_char_buffer is read in chunks, with the end of the one before
 >
-> The contracts are 1,255 to 2,505 characters long, as the course installs them with Windows line endings, so with `max_char_buffer` `1500` LangExtract cuts `contract-001` and `contract-002` into two chunks each, between sentences, and asks the model about each chunk on its own. The service passes `overlap` to LangExtract as `context_window_chars`, so each chunk goes to the model with the last 200 characters of the one before. `extraction_passes` `2` reads every chunk twice and keeps the first of two extractions that cover the same text.
+> The contracts are 1,220 to 2,446 characters long, so with `max_char_buffer` `1500` LangExtract cuts `contract-001` and `contract-002` into two chunks each, between sentences, and asks the model about each chunk on its own. The service passes `overlap` to LangExtract as `context_window_chars`, so each chunk goes to the model with the last 200 characters of the one before. `extraction_passes` `2` reads every chunk twice and keeps the first of two extractions that cover the same text.
 >
 > **Why it matters:** a clause that starts at the end of one chunk is still read in context in the next. A term the model cannot see in its chunk, such as the governing law while it reads clause 1, is where models invent placeholder values; the prompt forbids them, and part 4 drops any that get through.
 
@@ -290,7 +290,7 @@ var request_json = JSON.stringify({
 >
 > After the model answers, LangExtract looks for each extracted text in the chunk it came from and records where it found it, `start` and `end`. A value the model wrote itself, such as `not explicitly stated in the provided text`, is in no contract, so its `start` and `end` come back `null`. **flt-grounded** keeps the rows that have a `start`; the others have no hop to take and are dropped.
 >
-> **Why it matters:** without this filter, a placeholder from one chunk can overwrite a real value from another when **Row denormaliser** pivots the rows, and a contract would pass validation with `not explicitly stated` as its governing law. The match is fuzzy, though: a made-up value can still match a few characters of the text, so a stricter pipeline also compares `end - start` with the length of `text`, allowing a character for each line break the clause runs over.
+> **Why it matters:** without this filter, a placeholder from one chunk can overwrite a real value from another when **Row denormaliser** pivots the rows, and a contract would pass validation with `not explicitly stated` as its governing law. The match is fuzzy, though: a made-up value can still match a few characters of the text, so a stricter pipeline also compares `end - start` with the length of `text`.
 
 7. Double-click **Get system info**. Set **Step name** to `sys-extracted-at`, and fill the **Fields** grid with one row: **Name** `extracted_at`, **Type** `system date (variable)`. Select **OK**.
 8. On the **Design** tab, open the **Output** folder and drag **Table output** onto the canvas.
@@ -337,15 +337,6 @@ var request_json = JSON.stringify({
 | `governing_law` | `text` | `governing_law` | String |
 
 9. Select **OK**. If Spoon shows a **Notice** that the incoming data should be sorted on the grouping fields, select **Close**: the rows of one contract arrive together, as they leave **json-clauses**.
-
-> **Under the hood:**
->
-> #### Copy puts every clause on both branches, and the wide row keeps the time of its last clause
->
-> **sys-extracted-at** has two hops out. With **Copy**, Pentaho Data Integration writes each row to both, which is why **Step Metrics** shows it writing twice what it reads; **Distribute** would deal the rows out in turn, half to each branch. `system date (variable)` reads the clock for each row as it passes, so every clause row has its own time, milliseconds apart; `system date (fixed)` would stamp every row with the time the transformation started. **dnorm-contracts** keeps `extracted_at` because it is neither the key, the value nor the group field, and takes it from the last row of each contract: in the run that proved this page, each contract's `extracted_at` equalled the latest of its clause rows.
->
-> **Why it matters:** with **Distribute**, the clause table would miss half the clauses and each contract would be pivoted from half its terms, with no error anywhere. And a wide row's time sits within milliseconds of its clauses, so you can tell which run wrote both.
-
 10. On the **Design** tab, open the **Scripting** folder and drag **Modified JavaScript value** onto the canvas.
 11. Create a hop from **dnorm-contracts** to the new **Modified JavaScript value**.
 12. Double-click it. Set **Step name** to `js-validate`, and replace `//Script here` on the **Script 1** tab with this script, which sets `validation_status` to `Y` only when `party_a`, `party_b`, `effective_date` and `governing_law` all have a value:
@@ -387,12 +378,12 @@ var validation_status = (party_a != null && party_b != null &&
 >
 > #### Run and Validate
 >
-> Run the transformation with the service running, then read both branches back from staging. About a minute for the three contracts on a machine with a GPU. `contract_id` is the primary key of `staging.contract_master`, so to run again, empty the tables first (step 6).
+> Run the transformation with the service running, then read both branches back from staging. About 40 seconds for the three contracts on a machine with a GPU. `contract_id` is the primary key of `staging.contract_master`, so to run again, empty the tables first (step 6).
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: no step shows an error. **gfn-contracts** to **rest-extract** each write 3 rows. On the course PC with `gemma4:12b`, **json-clauses** wrote 23 rows and **flt-grounded** kept all 23: the model made up no value. With the earlier `qwen2.5:7b`, **json-clauses** wrote 28 to 36 rows in three runs and **flt-grounded** kept 20 to 23 of them: the others were values the model made up, such as `not specified`, with no `start`. **sys-extracted-at** writes twice what **flt-grounded** kept, a copy of each row to each branch, and **tbl-clause-details** the same number as **flt-grounded**. **dnorm-contracts** writes 3 rows, one per contract; **tbl-contract-master** writes 2 and **tbl-review-queue** 1. The extraction counts are the model's, so they vary from run to run.
+> **Success:** Checkpoint: no step shows an error. **gfn-contracts** to **rest-extract** each write 3 rows. In two runs on the course PC **json-clauses** wrote 36 rows and **flt-grounded** kept 22 and 23 of them: the others were values the model made up, with no `start`. **sys-extracted-at** writes twice what **flt-grounded** kept, a copy of each row to each branch, and **tbl-clause-details** the same number as **flt-grounded**. **dnorm-contracts** writes 3 rows, one per contract; **tbl-contract-master** writes 2 and **tbl-review-queue** 1. The extraction counts are the model's, so they vary from run to run.
 
 3. Open `psql` (`podman exec -it pcm-pgvector psql -U genai -d genai`) and run:
 
@@ -402,17 +393,17 @@ FROM staging.clause_details
 ORDER BY contract_id, start;
 ```
 
-> **Success:** Checkpoint: one row per grounded clause, every one with a `start`. On the course PC: 9 rows for `contract-001` and 9 for `contract-002`, each with both parties twice, in the opening and in the signature line, and 5 for `contract-003`, which has no `effective_date` and no `governing_law`. With the earlier `qwen2.5:7b` there were 7 or 8, 7 to 9 and 6.
+> **Success:** Checkpoint: one row per grounded clause, every one with a `start`. On the course PC: 7 or 8 rows for `contract-001`, 9 for `contract-002` (both parties appear twice, in the opening and in the signature line) and 6 for `contract-003`, which has no `effective_date`.
 
 4. Look at the wide rows of the valid contracts:
 
 ```sql
-SELECT contract_id, party_a, party_b, effective_date, LEFT(liability_cap, 30) AS liability_cap, LEFT(governing_law, 50) AS governing_law
+SELECT contract_id, party_a, party_b, effective_date, LEFT(governing_law, 50) AS governing_law
 FROM staging.contract_master
 ORDER BY contract_id;
 ```
 
-> **Success:** Checkpoint: 2 rows. `contract-001`: `Acme Software Ltd`, `Brightwater Holdings PLC`, `1 January 2025`, governed by the laws of England and Wales. `contract-002`: `Halcyon Cloud Services Inc.`, `Copperleaf Retail Group LLC`, `15 March 2025`, the laws of the State of New York. With the earlier `qwen2.5:7b`, the parties of `contract-002` sometimes came with the words that follow each name, such as `a Delaware corporation`, and the `liability_cap` of `contract-001` was the weak spot: empty in two runs, and in another `A: [Not specified]`, a made-up value that LangExtract matched to a single character of the contract, so it passed **flt-grounded**. With `gemma4:12b` it is `GBP 500,000`, the cap clause 6 states.
+> **Success:** Checkpoint: 2 rows. `contract-001`: `Acme Software Ltd`, `Brightwater Holdings PLC`, `1 January 2025`, governed by the laws of England and Wales. `contract-002`: `Halcyon Cloud Services Inc.`, `Copperleaf Retail Group LLC`, `15 March 2025`, the laws of the State of New York. The `liability_cap` of `contract-001` is the weak spot: in one run on the course PC it was empty, in the other it was `A: [Not specified]`, a made-up value that LangExtract matched to a single character of the contract, so it passed **flt-grounded**.
 
 5. Look at the review queue:
 
@@ -421,7 +412,7 @@ SELECT contract_id, party_a, effective_date, governing_law, validation_status
 FROM staging.contract_review_queue;
 ```
 
-> **Success:** Checkpoint: 1 row, `contract-003`, with `validation_status` `N`, and no `effective_date` and no `governing_law`: the draft leaves both "to be confirmed", and `gemma4:12b` left both out. With the earlier `qwen2.5:7b`, `governing_law` was `to be confirmed by the Authority's legal team before signature`: grounded words from the draft, but no governing law, and only the missing date sent the draft to the queue. Either way the draft reaches the review queue, where a person reads the rest.
+> **Success:** Checkpoint: 1 row, `contract-003`, with `validation_status` `N` and no `effective_date`. Its `governing_law` is `to be confirmed by the Authority's legal team before signature`: grounded words from the draft, but no governing law. The check found the missing date; a person in the review queue reads the rest.
 
 6. To run the transformation again, empty the three tables first:
 
@@ -445,7 +436,7 @@ The table still holds the rows of an earlier run, and `contract_id` is its prima
 <details>
 <summary>Every contract goes to the review queue</summary>
 
-Preview **dnorm-contracts**. If the term columns are all `<null>`, look at **json-clauses**: when every row has an empty `start`, the model answered with words that are not in the contracts, and **flt-grounded** dropped them all. Check that `LX_MODEL` is `gemma4:12b`.
+Preview **dnorm-contracts**. If the term columns are all `<null>`, look at **json-clauses**: when every row has an empty `start`, the model answered with words that are not in the contracts, and **flt-grounded** dropped them all. Check that `LX_MODEL` is `qwen2.5:7b` or a larger model.
 
 </details>
 

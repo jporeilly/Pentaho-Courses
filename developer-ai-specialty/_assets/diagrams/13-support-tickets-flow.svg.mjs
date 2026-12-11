@@ -12,7 +12,7 @@
 //     class, text), dnorm-tickets (Row denormaliser, key class, group
 //     ticket_id), flt-critical (Filter rows urgency = Critical).
 //   - The request: text (ticket_text), prompt, one worked example with five
-//     classes, model_id ${LX_MODEL} (gemma4:12b), max_char_buffer 1200,
+//     classes, model_id ${LX_MODEL} (qwen2.5:7b), max_char_buffer 1200,
 //     extraction_passes 2.
 //   - The ticket row: issue_type, affected_system (system), urgency,
 //     submitter (user), error_code.

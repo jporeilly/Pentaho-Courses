@@ -16,7 +16,7 @@
 > **Prerequisites:**
 >
 > * [Support Tickets](../13-langextract-support-tickets/guide.md): the same request, call and parse, built step by step
-> * The LangExtract service running on `http://localhost:8765` with Ollama and `gemma4:12b`, as the [Overview](../12-langextract/guide.md) page sets up
+> * The LangExtract service running on `http://localhost:8765` with Ollama and `qwen2.5:7b`, as the [Overview](../12-langextract/guide.md) page sets up
 > * The pgvector lab kit's PostgreSQL running (container `pcm-pgvector`, port `5433`), as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 40 minutes
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/14-clinical-notes-flow.png" alt="A Pentaho Data Integration column for clinical_notes.ktr: gfn-notes (Get file names on the notes folder, .*\.txt), load-notes reading each file into note_text, js-request building patient_id and request_json, rest-extract posting to the LangExtract service on localhost:8765, which calls gemma4:12b on Ollama, json-extractions with one row per extraction, and flt-classes on class IN LIST medication;symptom;diagnosis;allergy. TRUE rows load staging.patient_extractions; a row of any other class is dropped" width="800">
+<img src="../_assets/images/14-clinical-notes-flow.png" alt="A Pentaho Data Integration column for clinical_notes.ktr: gfn-notes (Get file names on the notes folder, .*\.txt), load-notes reading each file into note_text, js-request building patient_id and request_json, rest-extract posting to the LangExtract service on localhost:8765, which calls qwen2.5:7b on Ollama, json-extractions with one row per extraction, and flt-classes on class IN LIST medication;symptom;diagnosis;allergy. TRUE rows load staging.patient_extractions; a row of any other class is dropped" width="800">
 <figcaption>What you build: the steps of clinical_notes.ktr, the service they call, and where each fact goes</figcaption>
 </figure>
 </div>
@@ -58,7 +58,7 @@ The workshop folder holds five synthetic notes in `notes`, one file per patient,
 Invoke-RestMethod http://localhost:8765/health
 ```
 
-> **Success:** Checkpoint: `status` is `ok`, `model` is `gemma4:12b` and `model_url` is `http://localhost:11434`.
+> **Success:** Checkpoint: `status` is `ok`, `model` is `qwen2.5:7b` and `model_url` is `http://localhost:11434`.
 
 2. Open `psql` inside the lab kit's container. In PowerShell, run:
 
@@ -112,7 +112,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `LX_MODEL` | `gemma4:12b` | Ollama model the LangExtract service runs |
+| `LX_MODEL` | `qwen2.5:7b` | Ollama model the LangExtract service runs |
 | `PG_HOST` | `localhost` | pgvector host (lab kit: localhost) |
 | `PG_PORT` | `5433` | pgvector port (lab kit: 5433; 5432 is the Pentaho repository) |
 | `PG_DATABASE` | `genai` | Database |
@@ -148,7 +148,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 14. On the **Design** tab, open the **Input** folder and drag **Load file content in memory** onto the canvas.
 15. Create a hop from **gfn-notes** to **Load file content in memory**: hold `Shift` and drag from one step to the other.
 16. Double-click **Load file content in memory**. Set **Step name** to `load-notes`.
-17. On the **File** tab, select **Filename is defined in a field?** and set **get filename from a field** to `filename`.
+17. On the **File** tab, select **Filename is defined in a field?** and set **Get filename from field** to `filename`.
 18. On the **Content** tab, set **Encoding** to `UTF-8`.
 19. On the **Fields** tab, fill the grid with one row: **Name** `note_text`, **Element** `File content`, **Type** `String`.
 20. Select **OK**.
@@ -196,7 +196,7 @@ var request_json = JSON.stringify({
   prompt: 'Extract medications with their dose, symptoms, diagnoses, and allergies. ' +
           'Use the exact words of the note. Use only the classes medication, symptom, diagnosis and allergy.',
   examples: few_shot,
-  model_id: getVariable('LX_MODEL', 'gemma4:12b'),
+  model_id: getVariable('LX_MODEL', 'qwen2.5:7b'),
   max_char_buffer: 1200,
   extraction_passes: 2
 });
@@ -290,12 +290,12 @@ var request_json = JSON.stringify({
 >
 > #### Run and Validate
 >
-> Run the transformation with the service running, then read the facts back from the staging table. The run waits on the model for every note: about a minute and a half for the five on a machine with a GPU.
+> Run the transformation with the service running, then read the facts back from the staging table. The run waits on the model for every note: about 50 seconds for the five on a machine with a GPU.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: no step shows an error. **gfn-notes**, **load-notes**, **js-request** and **rest-extract** each write 5 rows. **json-extractions** writes one row per extraction, a number the model decides: 56 on the course PC with `gemma4:12b`, where the earlier `qwen2.5:7b` gave 48 in two runs and 51 in a third. **flt-classes** passed all of them, so **tbl-extractions** writes the same number.
+> **Success:** Checkpoint: no step shows an error. **gfn-notes**, **load-notes**, **js-request** and **rest-extract** each write 5 rows. **json-extractions** writes one row per extraction: 48 in each of two runs on the course PC, which the model decides. **flt-classes** passed all of them, so **tbl-extractions** writes the same number.
 
 3. Open `psql` (`podman exec -it pcm-pgvector psql -U genai -d genai`) and run:
 
@@ -306,7 +306,7 @@ GROUP BY patient_id
 ORDER BY patient_id;
 ```
 
-> **Success:** Checkpoint: 5 rows, one per patient. On the course PC: `NB-004821` 12, `NB-005107` 12, `NB-005392` 11, `NB-005660` 7 and `NB-005884` 14. With the earlier `qwen2.5:7b`, `NB-005107` had 8 and `NB-005392` 10: `gemma4:12b` also took the diagnoses and medications of the assessment and the plan, such as `Asthma exacerbation` and `Prednisolone 40mg once daily for five days` for `NB-005107`.
+> **Success:** Checkpoint: 5 rows. On the course PC: `NB-004821` 12, `NB-005107` 8, `NB-005392` 10, `NB-005660` 7 and `NB-005884` 11.
 
 4. Look at one patient's facts:
 
@@ -317,38 +317,19 @@ WHERE patient_id = 'NB-004821'
 ORDER BY start;
 ```
 
-> **Success:** Checkpoint: 12 rows on the course PC, in the order they appear in the note: three symptoms from `persistent fatigue` (start `240`), three diagnoses from `Type 2 Diabetes Mellitus` to `Hyperlipidemia`, the allergies `Penicillin - rash and urticaria` and `Sulfa drugs - anaphylaxis`, and four medications from `Metformin 1000mg twice daily with meals` to `Aspirin 81mg once daily`. Every row has a `start` and an `end`.
+> **Success:** Checkpoint: 12 rows on the course PC, in the order they appear in the note: three symptoms from `persistent fatigue` (start `234`), three diagnoses from `Type 2 Diabetes Mellitus diagnosed 2014`, the allergies `Penicillin - rash and urticaria` and `Sulfa drugs - anaphylaxis`, and four medications from `Metformin 1000mg twice daily with meals` to `Aspirin 81mg once daily`. Every row has a `start` and an `end`.
 
-5. The offsets point into the note file itself. Open a second PowerShell window, read the note, and take the characters from `start` to `end` of the first row (`240` and `258` on the course PC; use the values your query shows):
-
-```powershell
-$note = [IO.File]::ReadAllText('C:\Workshop-AI-Specialty\06-langextract\14-langextract-clinical-notes\notes\NB-004821.txt')
-$note.Substring(240, 258 - 240)
-```
-
-> **Success:** Checkpoint: PowerShell prints the symptom's `text`, `persistent fatigue`.
-
-6. Close the second PowerShell window and go back to the one running `psql`.
-
-> **Under the hood:**
->
-> #### start and end count characters of the file, line breaks included
->
-> The service returns the position LangExtract found in the text it was sent, which is the whole file as **load-notes** read it. The course installs the notes with Windows line endings, two characters per line break, so `persistent fatigue` starts at `240`; the same note saved with Unix line endings, one character per break, puts it at `234`. The value in `text` is the model's copy: where a fact runs over a line break, it can be a character or two shorter than `end - start`.
->
-> **Why it matters:** an offset is only meaningful against the exact bytes it was measured on. Keep the file, or `note_text`, alongside the offsets if a reviewer is to highlight the fact in the note later.
-
-7. Read the facts whose place in the note needs a second look. Run:
+5. Read the facts the model got wrong. Run:
 
 ```sql
-SELECT patient_id, class, text, start, "end"
+SELECT patient_id, class, text
 FROM staging.patient_extractions
-WHERE text ILIKE 'No known%' OR text ILIKE '%culture%' OR text ILIKE '%urinary tract%';
+WHERE text ILIKE 'No known%' OR text ILIKE '%culture%';
 ```
 
-> **Success:** Checkpoint: on the course PC, 2 rows, both `NB-005884` `diagnosis`: `Recurrent urinary tract infections` from `392` to `427`, and `Urinary tract infection` from `402` to `427`. The second is the assessment's `Urinary tract infection, possible early pyelonephritis`, but LangExtract placed it on the same words of the medical history, `urinary tract infections`, because they match too. Grounding proves that the words are in the note, not that the place is the one the model read. With the earlier `qwen2.5:7b`, this query found 2 different rows: `NB-005660` `allergy` `No known drug allergies`, and `NB-005884` `medication` `Urine culture sent`, words the note contains in the wrong class. `gemma4:12b` extracted neither.
+> **Success:** Checkpoint: on the course PC, 2 rows: `NB-005660` `allergy` `No known drug allergies`, and `NB-005884` `medication` `Urine culture sent`. Both are words the note contains, in the wrong class: grounding proves where a value came from, not that its class is right.
 
-8. Clinical notes often repeat a fact, and two extraction passes can find it twice. Look for duplicates:
+6. Clinical notes often repeat a fact, and two extraction passes can find it twice. Look for duplicates:
 
 ```sql
 SELECT patient_id, class, text, start, "end", COUNT(*)
@@ -357,9 +338,9 @@ GROUP BY patient_id, class, text, start, "end"
 HAVING COUNT(*) > 1;
 ```
 
-> **Success:** Checkpoint: one row for each fact stored more than once, with its count. On the course PC it returned no rows: when the second pass finds a fact the first pass already found, LangExtract keeps the first.
+> **Success:** Checkpoint: one row for each fact stored more than once, with its count. On the course PC it returned no rows: LangExtract keeps the first of two overlapping extractions.
 
-9. Enter `\q` to leave `psql`. Each run adds its rows again: to start over, run `TRUNCATE staging.patient_extractions;` in `psql` first.
+7. Enter `\q` to leave `psql`. Each run adds its rows again: to start over, run `TRUNCATE staging.patient_extractions;` in `psql` first.
 
 ::::
 

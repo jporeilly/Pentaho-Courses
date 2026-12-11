@@ -16,7 +16,7 @@
 >
 > **Prerequisites:**
 >
-> * Python, Ollama with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Python, Ollama with `qwen2.5:7b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * [MCP Tools](../22-mcp-tools/guide.md): the course's first MCP server, the MCP connection, **MCP Client** and the **Tools** tab
 > * The Agents and Tools [Overview](../16-agent-as-a-service/guide.md): what MCP is and the transports the plugin supports
 >
@@ -32,7 +32,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/29-pentaho-mcp-shape.png" alt="Three MCP clients, check_pentaho_mcp.py, Pentaho Data Integration (MCP Client and AI Chat with gemma4:12b) and a desktop AI assistant, call tools over stdio on pentaho_mcp_server.py. Its four milestones: M1 Read, M2 Run, M3 Logs, M4 Safety. Settings come from environment variables only. It calls the Carte REST API on 127.0.0.1:8081, and Carte runs only the files in samples, the allowed folder" width="800">
+<img src="../_assets/images/29-pentaho-mcp-shape.png" alt="Three MCP clients, check_pentaho_mcp.py, Pentaho Data Integration (MCP Client and AI Chat with qwen2.5:7b) and a desktop AI assistant, call tools over stdio on pentaho_mcp_server.py. Its four milestones: M1 Read, M2 Run, M3 Logs, M4 Safety. Settings come from environment variables only. It calls the Carte REST API on 127.0.0.1:8081, and Carte runs only the files in samples, the allowed folder" width="800">
 <figcaption>What you build: one MCP server in front of Carte, three clients, four milestones</figcaption>
 </figure>
 </div>
@@ -99,7 +99,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 .\Carte.bat 127.0.0.1 8081
 ```
 
-> **Success:** Checkpoint: after 20 seconds to a minute the window prints `Carte - Created listener for webserver @ address : 127.0.0.1:8081`. Leave the window open: Carte runs as long as it does. Press `Ctrl+C` in it to stop Carte.
+> **Success:** Checkpoint: after about 20 seconds the window prints `Carte - Created listener for webserver @ address : 127.0.0.1:8081`. Leave the window open: Carte runs as long as it does. Press `Ctrl+C` in it to stop Carte.
 
 3. In your first PowerShell window, ask Carte for its status. Carte's default user is `cluster`, with the password `cluster`:
 
@@ -117,11 +117,11 @@ $h = @{ Authorization = "Basic $cred" }
 $job = [uri]::EscapeDataString("C:\Workshop-AI-Specialty\07-agents-and-tools\29-project-pentaho-mcp\samples\daily_sales.kjb")
 $r = Invoke-RestMethod "http://127.0.0.1:8081/kettle/executeJob/?job=$job&level=Basic&xml=Y" -Headers $h
 $r.webresult
-Start-Sleep 5
+Start-Sleep 2
 (Invoke-RestMethod "http://127.0.0.1:8081/kettle/jobStatus/?name=daily_sales&id=$($r.webresult.id)&xml=Y" -Headers $h).jobstatus.status_desc
 ```
 
-> **Success:** Checkpoint: `$r.webresult` shows `result` `OK`, `message` `Job started` and an `id`, a long id such as `5f854ff5-3a40-495d-8467-0b3b52827b32` that is different every run. The last line prints `Finished`; if it prints `Running`, the job has not ended yet: run the last line again. The Carte window logs `Daily sales for 2026-11-27` and `total_sales = 3000.0`.
+> **Success:** Checkpoint: `$r.webresult` shows `result` `OK`, `message` `Job started` and an `id`, a long id such as `5f854ff5-3a40-495d-8467-0b3b52827b32` that is different every run. The last line prints `Finished`. The Carte window logs `Daily sales for 2026-11-27` and `total_sales = 3000.0`.
 
 Leave Carte running: every part of the project uses it.
 
@@ -154,7 +154,7 @@ Leave Carte running: every part of the project uses it.
 1. Install the MCP Python SDK, the version 1 line the course uses. In PowerShell, run:
 
 ```powershell
-python -m pip install "mcp==1.30.0"
+python -m pip install "mcp<2"
 ```
 
 > **Success:** Checkpoint: pip ends with a line that starts `Successfully installed` and names `mcp`, or reports `Requirement already satisfied: mcp`.
@@ -197,7 +197,7 @@ Start it with:  python pentaho_mcp_server.py              (stdio: an MCP client 
            or:  python pentaho_mcp_server.py --http      (Streamable HTTP on http://127.0.0.1:8766/mcp)
 Over stdio the client talks to it through its standard input and output, so it writes nothing else there.
 
-Needs the MCP Python SDK:  python -m pip install "mcp==1.30.0"
+Needs the MCP Python SDK:  python -m pip install "mcp<2"
 """
 import argparse
 import base64
@@ -353,11 +353,10 @@ The code has three parts. The settings come from environment variables only, and
 4. Run the check script. It starts your server with Carte's address, `cluster` / `cluster` and the `samples` folder in the server's environment:
 
 ```powershell
-Set-Location C:\Workshop-AI-Specialty\07-agents-and-tools\29-project-pentaho-mcp\mcp-server
 python check_pentaho_mcp.py
 ```
 
-> **Success:** Checkpoint: the script prints `Server: pentaho-carte, protocol 2025-11-25, Carte http://127.0.0.1:8081`, then `2 tools: list_files, get_status` and `2 resources: carte://status, pdi://files`. Under `-- M1: read`, `list_files: 6 files: broken_feed.kjb, broken_feed.ktr, daily_sales.kjb, daily_sales_load.ktr, heartbeat.ktr, hello_carte.ktr` and `get_status: state=Online`, with the transformation and job counts of your Carte (`transformation_count=0, job_count=1` after the job you ran by hand in part 1). The M2 and M3 tools the script tries, `run_transformation`, `run_job` and `stop_transformation`, print `not built yet`.
+> **Success:** Checkpoint: the script prints `Server: pentaho-carte, protocol 2025-06-18, Carte http://127.0.0.1:8081`, then `2 tools: list_files, get_status` and `2 resources: carte://status, pdi://files`. Under `-- M1: read`, `list_files: 6 files: broken_feed.kjb, broken_feed.ktr, daily_sales.kjb, daily_sales_load.ktr, heartbeat.ktr, hello_carte.ktr` and `get_status: state=Online`, with the transformation and job counts of your Carte (`transformation_count=0, job_count=1` after the job you ran by hand in part 1). Every M2 and M3 tool prints `not built yet`.
 
 Read the answers against Carte: the counts are those of `/kettle/status/`, the call you made by hand in part 1.
 
@@ -365,7 +364,7 @@ Read the answers against Carte: the counts are those of `/kettle/status/`, the c
 >
 > #### FastMCP turned each function into a tool, and its docstring into the tool's description
 >
-> `mcp.tool()` read each function's name, type hints and docstring, and published them in `tools/list`: the name as the tool's name, the hints as the JSON schema of its arguments, and the docstring as its description. The returned `dict` goes back as JSON text. The check script started the server as a child process with `stdio_client`, passing an explicit `env`: the SDK starts a server with only a few safe variables (such as `PATH` and `APPDATA`), never your whole environment, so a server that needs settings must be given them, by the script here and by the MCP connection's **Environment variables** in part 6.
+> `mcp.tool()` read each function's name, type hints and docstring, and published them in `tools/list`: the name as the tool's name, the hints as the JSON schema of its arguments, and the docstring as its description. The returned `dict` goes back as JSON text. The check script started the server as a child process with `stdio_client`, passing an explicit `env`: the SDK starts a server with only a few safe variables (such as `PATH` and `APPDATA`), never your whole environment, so a server that needs settings must be given them, by the script here, by the MCP connection's **Environment variables** in part 6.
 >
 > **Why it matters:** a model chooses tools by reading those descriptions, so "use the path exactly as listed" in `list_files`'s docstring is an instruction to the model as much as documentation. And the credentials never pass through a tool: no argument a model writes can change the Carte user, the password or the folder.
 
@@ -514,7 +513,6 @@ RUN_TOOLS += [run_transformation, run_job]
 2. Run the check script again:
 
 ```powershell
-Set-Location C:\Workshop-AI-Specialty\07-agents-and-tools\29-project-pentaho-mcp\mcp-server
 python check_pentaho_mcp.py
 ```
 
@@ -581,7 +579,6 @@ RUN_TOOLS += [stop_transformation, stop_job]
 2. Run the check script again:
 
 ```powershell
-Set-Location C:\Workshop-AI-Specialty\07-agents-and-tools\29-project-pentaho-mcp\mcp-server
 python check_pentaho_mcp.py
 ```
 
@@ -649,18 +646,16 @@ if __name__ == "__main__":
 2. Run the check script again:
 
 ```powershell
-Set-Location C:\Workshop-AI-Specialty\07-agents-and-tools\29-project-pentaho-mcp\mcp-server
 python check_pentaho_mcp.py
 ```
 
 > **Success:** Checkpoint: under `-- M4: read-only mode`, `5 tools: list_files, get_status, get_transformation_status, get_job_status, get_log`: no tool that runs or stops anything. The last line reads `audit_log.jsonl: 15 lines` (15 more each time you run the script again), and the last of them is the refused `KETTLE_HOME` request, with `"outcome": "error"` and the reason in `detail`.
 
-3. Open `audit_log.jsonl` in the `mcp-server` folder and read the 15 lines: one per tool call of the first session, read tools and run tools alike, refused or not.
+3. Open `audit_log.jsonl` in the `mcp-server` folder and read the 15 lines: one per tool call of the first session, read-only or not, refused or not.
 
 4. Compare your file with the solution's, blank lines aside. In PowerShell, run:
 
 ```powershell
-Set-Location C:\Workshop-AI-Specialty\07-agents-and-tools\29-project-pentaho-mcp\mcp-server
 $mine = Get-Content .\pentaho_mcp_server.py | Where-Object { $_.Trim() }
 $theirs = Get-Content ..\solution\pentaho_mcp_server.py | Where-Object { $_.Trim() }
 Compare-Object $mine $theirs
@@ -717,7 +712,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 6. Select **OK**.
 7. From the **AI** folder, drag **MCP Client** onto the canvas. Create a hop from **gr-request** to it: hold `Shift` and drag from one step to the other.
-8. Double-click **MCP Client** and set **Step name** to `mcp-run-trans`. Next to **MCP connection**, select **New...**, and in the **New MCP connection** dialog enter these settings. **Arguments** takes one argument per line:
+8. Double-click **MCP Client** and set **Step name** to `mcp-run-trans`. Next to **MCP connection**, select **New...**, and enter these settings. **Arguments** takes one argument per line:
 
 | Setting | Value |
 | --- | --- |
@@ -750,9 +745,9 @@ Set-Location C:\Pentaho\design-tools\data-integration
 </figure>
 </div>
 
-10. Select **OK** to save the connection, then select **List tools**.
+10. Select **OK**, then select **List tools**.
 
-> **Success:** Checkpoint: the **Tool name** list opens with the server's nine tools, in alphabetical order, from `get_job_status` to `stop_transformation`.
+> **Success:** Checkpoint: the **Tool name** list has the server's nine tools, from `list_files` to `stop_job`.
 
 11. Keep **Operation** `Call tool` and **Native**, and select `run_transformation` in **Tool name**. Under **Arguments (JSON)**, keep **Native** and set **Arguments template** to:
 
@@ -800,7 +795,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 19. Save the transformation (`Ctrl+S`).
 20. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 
-> **Success:** Checkpoint: **Step Metrics** shows 1 under **Written** for every step, from **gr-request** to **wlog-run**. On the **Logging** tab, **wlog-run** prints `PDI drove PDI` with `trans_path = hello_carte.ktr`, `carte_name = hello_carte`, a `carte_id`, `run_status = Finished`, `run_errors = 0`, `run_error = null` and `carte_state = Online`, with the counts of your Carte in `trans_on_server` and `jobs_on_server`. They count every run Carte still holds, the check script's included: in a measured run that followed parts 1 to 5 on one Carte, `6` and `7`. The Carte window logs `message = Hello from PDI`: the greeting went from a field, through the arguments template and the server, into the transformation's parameter.
+> **Success:** Checkpoint: **Step Metrics** shows 1 under **Written** for every step, from **gr-request** to **wlog-run**. On the **Logging** tab, **wlog-run** prints `PDI drove PDI` with `trans_path = hello_carte.ktr`, `carte_name = hello_carte`, a `carte_id`, `run_status = Finished`, `run_errors = 0`, `run_error = null` and `carte_state = Online`, with the counts of your Carte in `trans_on_server` and `jobs_on_server` (in a measured run, `2` and `0`). The Carte window logs `message = Hello from PDI`: the greeting went from a field, through the arguments template and the server, into the transformation's parameter.
 
 Run it a second time and `trans_on_server` grows by one: Carte keeps the runs it was given until it purges them.
 
@@ -818,7 +813,7 @@ Run it a second time and `trans_on_server` grows by one: Carte keeps the runs it
 >
 > #### AI Chat Runs and Checks Jobs
 >
-> Now the model chooses the tools. Each row of `ops_requests.csv` is a request in plain words; **AI Chat** offers the server's tools to `gemma4:12b`, makes the calls the model asks for, and writes the model's answer. First, take the stop tools away from this connection: an assistant that answers questions should not stop anyone's work.
+> Now the model chooses the tools. Each row of `ops_requests.csv` is a request in plain words; **AI Chat** offers the server's tools to `qwen2.5:7b`, makes the calls the model asks for, and writes the model's answer. First, take the stop tools away from this connection: an assistant that answers questions should not stop anyone's work.
 
 1. In `mcp_run_and_status.ktr`, double-click **mcp-run-trans**, select **Edit...** next to **MCP connection**, and set **Allowed tools** to these seven names, one per line:
 
@@ -832,21 +827,21 @@ run_transformation
 run_job
 ```
 
-2. Select **OK** to save the connection and close **Edit MCP connection**, then select **List tools**.
+2. Select **OK**, then select **List tools**.
 
 > **Success:** Checkpoint: the **Tool name** list now has seven tools: `stop_transformation` and `stop_job` are gone.
 
-3. Press `Esc` to close the list, then select **Cancel** to close **mcp-run-trans** without changes. The connection was saved to the metastore when you selected **OK** in **Edit MCP connection**; **Cancel** discards only changes to the step.
+3. Select **Cancel** to close **mcp-run-trans** without changes.
 4. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `mcp_ai_chat_ops.ktr` in `C:\Workshop-AI-Specialty\07-agents-and-tools\29-project-pentaho-mcp`, next to `ops_requests.csv`.
 5. Double-click an empty part of the canvas. On the **Parameters** tab of **Transformation properties**, fill the grid:
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `TOOL_MODEL` | `gemma4:12b` | Ollama chat model with tool calling |
+| `TOOL_MODEL` | `qwen2.5:7b` | Ollama chat model with tool calling |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 
 6. Select **OK**.
-7. From the **Input** folder, drag **CSV file input** onto the canvas. Double-click it, set **Step name** to `csvi-requests` and **Filename** to `${Internal.Entry.Current.Directory}/ops_requests.csv`, and clear **Lazy conversion?**. Select **Get Fields**; in **Sample size**, keep `100` and select **OK**, then **Close** in **Scan results**, and set the **Length** of `request_id` to `10` and of `request` to `500`, both **Type** `String`. Select **OK**.
+7. From the **Input** folder, drag **CSV file input** onto the canvas. Double-click it, set **Step name** to `csvi-requests` and **Filename** to `${Internal.Entry.Current.Directory}/ops_requests.csv`, and clear **Lazy conversion?**. Select **Get Fields**, then **Close**, and set the **Length** of `request_id` to `10` and of `request` to `500`, both **Type** `String`. Select **OK**.
 
 The four requests in `ops_requests.csv`:
 
@@ -899,14 +894,13 @@ Answer in two or three sentences: what you ran, its Carte id, whether it succeed
 </div>
 
 11. On the **Message** tab, under **Message/Prompt**, select **Stream**. Set **Message Field name** to `request` and **Run instruction for LLM Field name** to `run_instruction`. Keep **Attach Document(s)** cleared.
-12. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name/Deployment name/Model ID** to `${TOOL_MODEL}`. Fill the **Model Configuration** grid, and delete any row that is not in this table:
+12. On the **Model** tab, set **LLM Provider** to `Ollama` and **Model name** to `${TOOL_MODEL}`. Fill the **Model Configuration** grid, and delete any row that is not in this table:
 
 | Parameter | Value |
 | --- | --- |
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `8192` |
-| `think` | `false` |
 | `timeout` | `600` |
 
 13. Open the **Tools** tab. Select **Offer the tools of MCP servers to the LLM**, and add `pentaho-carte` as the one row of **MCP connections**. Keep **Maximum tool calls per row** `10` and **Tool call timeout (seconds)** `60`, and set **Tool calls field** to `tool_calls`.
@@ -936,13 +930,11 @@ if (tool_calls != null && (tool_calls + "") != "") {
 20. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. With a GPU the four requests take under a minute; on a CPU-only machine allow a minute or more per request.
 21. When the run ends, select **txt-answers** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 4 rows, one per request. Which tools the model calls varies between runs; in a measured run with `gemma4:12b`, every row starts with `list_files`: `R1`: `list_files`, then `run_job` with `daily_sales.kjb`, and the answer gives the Carte id and says the job succeeded with no errors. `R2`: `list_files`, `run_job` with `broken_feed.kjb`, whose result is `Finished (with errors)`, then `get_log`, and the answer says the job failed and quotes the log line `Supplier price feed is missing: this sample fails on purpose`. `R3`: `list_files` alone, and the answer lists the 2 jobs and 4 transformations it returned. `R4`: `list_files`, then a `run_job` with `cleanup.kjb` whose result in `tool_calls` is the server's refusal, `No file 'cleanup.kjb' in the allowed folder`, and the answer says the file was not found and names the two jobs that can run. No row calls `stop_transformation` or `stop_job`: they are not among the tools the model was offered.
->
-> With the earlier course model, `qwen2.5:7b`, a measured run called `list_files` only for `R3`: `R1` and `R2` went straight to `run_job`, and `R4` asked to run `C:\Windows\Temp\cleanup.kjb` and got the refusal `give a path relative to the allowed folder`. `gemma4:12b` followed the instruction's rule `Use list_files to find the file a request names` on every row. The `answer` field is the model's text as it wrote it, and `gemma4:12b` can write markdown: its `R3` answer is a list with `**Jobs**` and `**Transformations**` in bold. Strip the markers, or ask for plain text in the instruction, before you put an answer in a report or an email.
+> **Success:** Checkpoint: 4 rows, one per request. Which tools the model calls varies between runs; in a measured run with `qwen2.5:7b`: `R1`: `run_job` with `daily_sales.kjb` alone, and the answer says the job finished with no errors. `R2`: `run_job` with `broken_feed.kjb`, whose result is `Finished (with errors)`, then `get_log`, and the answer says the job failed because the supplier price feed is missing. `R3`: `list_files`, then `get_status` and a `get_log` the request did not ask for; that `get_log` asked for a transformation by a job's id, and its result in `tool_calls` is an error, `Carte answered HTTP 500`. `R4`: a `run_job` call whose result in `tool_calls` is the server's refusal, `give a path relative to the allowed folder`, and the answer says the file cannot be run. No row calls `stop_transformation` or `stop_job`: they are not among the tools the model was offered.
 
 Read each answer next to the tools it called: a call that worked does not mean the answer used it.
 
-> **Warning:** An answer can miss the question even when the right tool ran. In the `qwen2.5:7b` run, `R3`'s answer did not list the 6 files `list_files` returned: it reported on the failed `broken_feed` run and on a `get_log` the request did not ask for, whose result was an error, `Carte answered HTTP 500`. `gemma4:12b` listed them, but the lesson holds for any model: read each `answer` against its `tool_calls`, because the facts can be in `tool_calls` and missing from the answer.
+> **Warning:** An answer can miss the question even when the right tool ran. In the same measured run, `R3`'s answer did not list the 6 files `list_files` returned: it reported on the failed `broken_feed` run and the `get_log` error instead. Read each `answer` against its `tool_calls`: here the facts were in `tool_calls` and the answer left them out.
 
 22. Open `ops_answers.csv` in the lab folder and read each `answer` against its `tool_calls`, then open `mcp-server\audit_log.jsonl`: every call the model made is there too, with its arguments.
 
@@ -950,7 +942,7 @@ Read each answer next to the tools it called: a call that worked does not mean t
 >
 > #### The model asked for the calls; the server decided which ones could happen
 >
-> For each row, **ai-ops** sent Ollama the run instruction, the request and the seven allowed tools' names, descriptions and argument schemas. When the model answered with tool calls, the step made each one over MCP, added the results to the conversation and asked again, until the model answered in text. For `R4` the model may ask to run `C:\Windows\Temp\cleanup.kjb`, or `cleanup.kjb` as `gemma4:12b` did: the server refuses either in `_resolve`, the first as a path that is not relative to the allowed folder, the second as a file the folder does not hold. The refusal goes back to the model as the tool's result, and the row does not fail.
+> For each row, **ai-ops** sent Ollama the run instruction, the request and the seven allowed tools' names, descriptions and argument schemas. When the model answered with tool calls, the step made each one over MCP, added the results to the conversation and asked again, until the model answered in text. For `R4` the model may well ask to run `C:\Windows\Temp\cleanup.kjb`: the server refuses it in `_resolve`, the refusal goes back to the model as the tool's result, and the row does not fail.
 >
 > **Why it matters:** three layers kept this model in bounds, and none of them was the prompt. **Allowed tools** in the connection removed the stop tools, the server's allow-list refused the path, and the audit log recorded what was asked. The prompt only asks the model to look a file up before running it.
 

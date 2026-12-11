@@ -18,7 +18,7 @@ An MCP client (the MCP Client step, the AI Chat step's Tools tab, or
 check_server.py) starts it as a child process and talks to it through its
 standard input and output, so this script writes nothing else to stdout.
 
-Needs the MCP Python SDK 1.x:  python -m pip install "mcp==1.30.0"
+Needs the MCP Python SDK:  python -m pip install mcp
 """
 import json
 import os
