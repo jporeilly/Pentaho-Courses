@@ -195,9 +195,9 @@ Use these values, not the example in the guide's section 6.3: the master's file 
    EOF
    ```
 
-   On both slaves, create the same unit with `carte-slave-config.xml` at the end of `ExecStart`. The guide's unit names `carte-master-config.xml` on every host; a slave started with it would be a second master.
+   On both slaves, create the same unit with two changes: `carte-slave-config.xml` at the end of `ExecStart`, and `Restart=always` in place of `Restart=on-failure`. The guide's unit names `carte-master-config.xml` on every host; a slave started with it would be a second master.
 
-   `Restart=on-failure` does not cover a slave that cannot register: Carte then logs `Unable to register to master slave server` and exits with status 0, which systemd counts as success, so `systemctl is-active carte` says `inactive`.
+   A slave needs `Restart=always` because of how it fails. A slave that cannot register, for example because it started before the master answered, logs `Unable to register to master slave server` and exits with status 0. systemd counts that as success, so with `Restart=on-failure` the slave stays down, and `systemctl is-active carte` says `inactive`. That happens after any restart of the lab machine, to whichever slave starts first. With `Restart=always`, systemd starts the slave again 10 seconds later, until the master answers. `systemctl stop carte` still stops it for good.
 
 6. Start the master, then, once it answers, the two slaves:
 

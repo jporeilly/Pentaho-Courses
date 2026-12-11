@@ -13,7 +13,7 @@
   },
   "title": "Solution Architect - High Availability Specialty",
   "description": "Deploy the Pentaho Server for high availability: two server nodes behind an HAProxy pair with a Keepalived virtual IP, one shared PostgreSQL repository, the Jackrabbit cluster journal and clustered Quartz, then Carte clustering for Pentaho Data Integration execution and Tray.io driving it through the Carte REST API, and six failure scenarios that break the cluster and watch it recover.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "kind": "workshop",
   "level": {
     "number": 2,
@@ -88,6 +88,30 @@
           "certified": true
         }
       ]
+    }
+  },
+  "completionCertificate": {
+    "title": "Pentaho Solution Architect - High Availability - Specialty Level",
+    "topics": [
+      "HAProxy and Keepalived in front of two Pentaho nodes",
+      "A shared PostgreSQL repository",
+      "The Jackrabbit cluster journal and clustered Quartz",
+      "Carte clustering with static and dynamic schemas",
+      "Driving Carte through its REST API",
+      "Failure scenarios and recovery"
+    ],
+    "capstone": "Built a highly available Pentaho stack, broke it six ways and recovered it, and proved it healthy with a probe of every part.",
+    "validYears": 2,
+    "signatory": {
+      "name": "Cameron Fortier",
+      "title": "President Pentaho - A Leo Software Group Company"
+    },
+    "watermark": "PENTAHO",
+    "requires": {
+      "labChecks": [
+        "07-ha-health-check"
+      ],
+      "beforeExam": true
     }
   },
   "moduleSummaries": [
