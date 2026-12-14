@@ -19,7 +19,7 @@
 > * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * The LLM Integration [Overview](../05-llm-integration/guide.md): what the AI Chat step does with a row
 >
-> **Estimated time:** 40 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 

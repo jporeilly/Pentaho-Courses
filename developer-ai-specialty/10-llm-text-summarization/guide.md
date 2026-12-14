@@ -19,7 +19,7 @@
 > * [Data Quality](../07-llm-data-quality/guide.md): the AI Chat, run instruction and JSON input pattern this workshop reuses
 > * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
-> **Estimated time:** 45 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 

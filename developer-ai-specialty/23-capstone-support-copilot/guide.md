@@ -25,7 +25,7 @@ pipelines are yours to build.
 > - Load the results into PostgreSQL and write them to files, from one job.
 > - Produce something portfolio-worthy ("I built this for my Specialty course accreditation").
 >
-> **Estimated time:** 3 hours for a clean, well-named solution. Re-shape and revisit as you'd like.
+> **Estimated time:** 2 hours for a clean, well-named solution. Re-shape and revisit as you'd like.
 
 ---
 

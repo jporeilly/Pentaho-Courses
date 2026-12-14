@@ -21,7 +21,7 @@
 > * Ollama and the pgvector container running, as for the RAG workshops
 > * The production [Overview](../24-production/guide.md)
 >
-> **Estimated time:** 75 minutes
+> **Estimated time:** 60 minutes
 
 <figure>
 

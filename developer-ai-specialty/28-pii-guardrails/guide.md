@@ -21,7 +21,7 @@
 > * The data governance part of the [Moving to Production overview](../24-production/guide.md)
 > * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
-> **Estimated time:** 75 minutes
+> **Estimated time:** 60 minutes
 
 <figure>
 

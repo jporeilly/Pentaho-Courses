@@ -21,7 +21,7 @@
 > * Python 3.12, installed in [Before You Start](../00-before-you-start/guide.md)
 > * Ollama running on `http://localhost:11434`
 >
-> **Estimated time:** 45 minutes
+> **Estimated time:** 35 minutes
 
 :::: tabs
 

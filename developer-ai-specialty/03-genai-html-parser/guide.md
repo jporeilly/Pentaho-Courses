@@ -19,7 +19,7 @@
 > * The GenAI plugin suite installed, with a license that includes GenAI (GENAI-EE) rights, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * The Documents to Text [Overview](../02-genai/guide.md)
 >
-> **Estimated time:** 35 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 

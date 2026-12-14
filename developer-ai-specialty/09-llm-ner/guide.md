@@ -20,7 +20,7 @@
 > * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * At least 6 GB of free memory: the **NER Extractor** user guide asks for a 4 GB Java heap for the CoreNLP models
 >
-> **Estimated time:** 40 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 

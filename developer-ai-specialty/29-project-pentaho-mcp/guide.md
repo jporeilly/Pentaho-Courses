@@ -20,7 +20,7 @@
 > * [MCP Tools](../22-mcp-tools/guide.md): the course's first MCP server, the MCP connection, **MCP Client** and the **Tools** tab
 > * The Agents and Tools [Overview](../16-agent-as-a-service/guide.md): what MCP is and the transports the plugin supports
 >
-> **Estimated time:** 180 minutes, over several sessions
+> **Estimated time:** 120 minutes, over several sessions
 >
 > No GenAI license is needed until part 6: Carte, the server and its check script run on any Pentaho Data Integration 11 install.
 

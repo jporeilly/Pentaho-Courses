@@ -21,7 +21,7 @@
 > * Python 3.12 and Ollama with `gemma4:12b`, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * [Sentiment Analysis](../06-llm-sentiment-analysis/guide.md), whose **Under the hood** panels show the **REST client** call that **AI Chat** replaces: here you make that call yourself, to the agent
 >
-> **Estimated time:** 90 minutes
+> **Estimated time:** 60 minutes
 
 :::: tabs
 
