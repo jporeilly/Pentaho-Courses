@@ -21,7 +21,7 @@
 <circle cx="62" cy="118" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
 <g transform="translate(50 106) scale(1)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></g>
 <text x="92" y="93.5" font-size="14" font-weight="700" fill="#1e3a8a">1 · Business Analyst</text>
-<text x="92" y="110.5" font-size="12" fill="#1e3a8a">15 lessons · 6 modules · ~6h 40m</text>
+<text x="92" y="110.5" font-size="12" fill="#1e3a8a">15 lessons · 6 modules · ~6h 10m</text>
 <text x="92" y="125.5" font-size="12" fill="#1e3a8a">Runs in a hosted lab</text>
 <text x="92" y="140.5" font-size="12" fill="#1e3a8a">Interactive Reports, Analyzer and Dashboard Designer in the User Console, ending in a capstone</text>
 <rect x="656.8" y="87" width="99.19999999999999" height="20" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
@@ -30,7 +30,7 @@
 <circle cx="62" cy="250" r="19" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
 <g transform="translate(50 238) scale(1)" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></g>
 <text x="92" y="225.5" font-size="14" font-weight="700" fill="#134e4a">2 · Metadata Editor</text>
-<text x="92" y="242.5" font-size="12" fill="#134e4a">13 lessons · 6 modules · ~9h 15m</text>
+<text x="92" y="242.5" font-size="12" fill="#134e4a">13 lessons · 6 modules · ~6h 5m</text>
 <text x="92" y="257.5" font-size="12" fill="#134e4a">Runs in a hosted lab</text>
 <text x="92" y="272.5" font-size="12" fill="#134e4a">Metadata domains for Interactive Reports: business models and views, row-level security</text>
 <rect x="676.6" y="219" width="79.4" height="20" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1"/>
@@ -48,7 +48,7 @@
 <circle cx="62" cy="514" r="19" fill="#ffffff" stroke="#6d28d9" stroke-width="1.2"/>
 <g transform="translate(50 502) scale(1)" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
 <text x="92" y="489.5" font-size="14" font-weight="700" fill="#3b0764">4 · Report Designer</text>
-<text x="92" y="506.5" font-size="12" fill="#3b0764">39 lessons · 11 modules · ~15h 30m</text>
+<text x="92" y="506.5" font-size="12" fill="#3b0764">39 lessons · 11 modules · ~12h 55m</text>
 <text x="92" y="521.5" font-size="12" fill="#3b0764">Runs in a hosted lab</text>
 <text x="92" y="536.5" font-size="12" fill="#3b0764">Print-quality, parameterised reports: groups, charts, sub-reports, bursting by territory</text>
 <rect x="676.6" y="483" width="79.4" height="20" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1"/>
