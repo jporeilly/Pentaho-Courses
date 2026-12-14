@@ -38,20 +38,20 @@ heading in case you want to look back.
 >
 > | # | What must be there | Where |
 > | --- | --- | --- |
-> | 1 | Your dashboard's CDA, with the `statusQuery` data source | `C:\Workshop-CT-Associate\capstone\solution\Order-Operations\order-operations.cda` |
+> | 1 | Your dashboard's CDA, with the `statusQuery` data source | `~/Workshop-CT-Associate/capstone/solution/Order-Operations/order-operations.cda` |
 > | 2 | In it, the `ordersQuery` data source | the same file |
-> | 3 | Your dashboard, with the `statusChart` component | `C:\Workshop-CT-Associate\capstone\solution\Order-Operations\order-operations.cdfde` |
+> | 3 | Your dashboard, with the `statusChart` component | `~/Workshop-CT-Associate/capstone/solution/Order-Operations/order-operations.cdfde` |
 > | 4 | In it, a click action that calls `fireChange` | the same file |
 > | 5 | In it, the `ordersTable` component | the same file |
 > | 6 | In it, the `exportOrders` component | the same file |
-> | 7 | In the CDA, the `lineSalesQuery` data source, an MDX query on a Mondrian JNDI connection | `...\Order-Operations\order-operations.cda` |
-> | 8 | In the dashboard, the `lineSalesChart` component | `...\Order-Operations\order-operations.cdfde` |
+> | 7 | In the CDA, the `lineSalesQuery` data source, an MDX query on a Mondrian JNDI connection | `.../Order-Operations/order-operations.cda` |
+> | 8 | In the dashboard, the `lineSalesChart` component | `.../Order-Operations/order-operations.cdfde` |
 > | 9 | In the dashboard, the `exportChart` component | the same file |
-> | 10 | The CGG script CDE writes for `statusChart` | `...\Order-Operations\statusChart.js` |
+> | 10 | The CGG script CDE writes for `statusChart` | `.../Order-Operations/statusChart.js` |
 >
 > All the files arrive together when you download your `Order-Operations`
 > folder from the User Console and extract the zip into
-> `capstone\solution\` (stage 6). Use the folder, file and component
+> `capstone/solution/` (stage 6). Use the folder, file and component
 > names exactly: the checks look for them. Select **Run checks** under
 > **Verification checks** to see where you stand.
 
@@ -116,7 +116,7 @@ deliver:
    - `exportChart`: an Export Popup Component, titled `Export chart`,
      that exports `statusChart` as an image and its data.
 6. **Handed in:** the `Order-Operations` folder downloaded from Browse
-   Files and extracted into `capstone\solution\`, with the CGG scripts
+   Files and extracted into `capstone/solution/`, with the CGG scripts
    CDE wrote for `statusChart`.
 
 ---
@@ -154,19 +154,21 @@ way to dress them (see **Polish** under the hints).
 Your capstone folder, where the accreditation checks look:
 
 ```text
-C:\Workshop-CT-Associate\capstone\    (your machine)
-└── solution\
+~/Workshop-CT-Associate/capstone/    (your machine)
+└── solution/
     ├── exportManifest.xml                      from the download
-    └── Order-Operations\
+    └── Order-Operations/
         ├── order-operations.wcdf               the dashboard's settings
         ├── order-operations.cdfde              its layout, components and data sources
         ├── order-operations.cda                the queries CDE wrote from the data sources
         └── statusChart.js                      the chart's CGG script (and order-operations_statusChart.js)
 ```
 
-The installer makes `capstone\solution\` for you, empty. If
-`C:\Workshop-CT-Associate\` has no `capstone` folder, create
-`capstone\solution\` there yourself.
+Make the folder before you start, if it is not there yet:
+
+```bash
+mkdir -p ~/Workshop-CT-Associate/capstone/solution
+```
 
 ---
 
@@ -180,7 +182,7 @@ The installer makes `capstone\solution\` for you, empty. If
 - **A parameter inside MDX.** CDA writes a parameter's value into the query as text, so `[Time].[${yearParameter}]` becomes `[Time].[2005]` and `[Order Status].[${statusParameter}]` becomes `[Order Status].[On Hold]`. Give both parameters the type **String** in `lineSalesQuery`.
 - **The CGG script.** Choose the chart from the Export Popup's **Chart Component to Export** list: that switches on the chart's CGG support, and the next **Save** writes `statusChart.js` beside the dashboard, as in [Sales Dashboard](../12-community-dashboard-editor-carrier-dashboard/guide.md). Typing the name does not.
 - **Dates on screen.** HSQLDB's `TO_CHAR(date, 'YYYY-MM-DD')` gives a date without the time.
-- **The download.** **Download...** on a folder writes a zip with the folder inside it and an `exportManifest.xml` beside it. Extract it as it is into `capstone\solution\`.
+- **The download.** **Download...** on a folder writes a zip with the folder inside it and an `exportManifest.xml` beside it. Extract it as it is into `capstone/solution/`.
 - **Polish (optional).** An **Html** element in the header's first column holds the title. **Add Resource** with the type **Css** and **Code Snippet** styles the page; a column's **Name** is the `id` of the element a component draws into, so `#statusChartObj` styles the chart's card. A card title that names the year and status can come from each component's **Pre Execution**: `this.placeholder().attr('data-title', ...)`, shown by a CSS rule with `content: attr(data-title)`. A chart's **Colors** take a list such as `["#00857c"]`.
 
 ---
@@ -285,7 +287,12 @@ a technique; the settings are yours to work out.
 **Must do:** requirement 6.
 
 1. In **Browse Files**, select your **Order-Operations** folder and, under **Folder Actions**, select **Download...**.
-2. Extract the downloaded zip into `C:\Workshop-CT-Associate\capstone\solution\`, so that the three files sit in `solution\Order-Operations\`.
+2. Extract the downloaded zip, `Order-Operations.zip` in your **Downloads** folder, into `~/Workshop-CT-Associate/capstone/solution/`, so that the files sit in `solution/Order-Operations/`. In a terminal:
+
+   ```bash
+   unzip -o ~/Downloads/Order-Operations.zip -d ~/Workshop-CT-Associate/capstone/solution
+   ```
+
 3. Under **Verification checks**, select **Run checks**.
 
 > **Success:** Checkpoint: all ten checks pass.
@@ -298,14 +305,14 @@ a technique; the settings are yours to work out.
 
 _No bundled files for this lab._ The data is the server's `sampledata`
 database, your dashboard is built from nothing in CDE, and the
-accreditation checks read `C:\Workshop-CT-Associate\capstone\`.
+accreditation checks read `~/Workshop-CT-Associate/capstone/`.
 
 ---
 
 ## Verification checks
 
 > **Warning:** These ten checks decide your course accreditation, and
-> they look only in `C:\Workshop-CT-Associate\capstone\solution\Order-Operations\`:
+> they look only in `~/Workshop-CT-Associate/capstone/solution/Order-Operations/`:
 > the `statusQuery`, `ordersQuery` and MDX `lineSalesQuery` data sources
 > in `order-operations.cda`; the `statusChart`, its `fireChange` click
 > action, `ordersTable`, `exportOrders`, `lineSalesChart` and
@@ -339,9 +346,9 @@ numbers yourself in your dashboard:
 2. Three sql over sqlJndi data sources on SampleData, `yearQuery`, `statusQuery` and `ordersQuery`, and the mdx over mondrianJndi `lineSalesQuery` on SteelWheels
 3. A year selector, a status chart whose click sets the status, an order list and a product-line pie that follow it, giving the figures above
 4. A CSV export of the list, and a CGG export of the status chart
-5. `C:\Workshop-CT-Associate\capstone\solution\Order-Operations\` with the dashboard's files and the chart's CGG script
+5. `~/Workshop-CT-Associate/capstone/solution/Order-Operations/` with the dashboard's files and the chart's CGG script
 
-> **Warning:** Save into `capstone\solution\`, not into the course
+> **Warning:** Save into `capstone/solution/`, not into the course
 > folder. Course content is refreshed from the repository on every
 > launch, so anything you leave there will be overwritten. Reinstalling
 > or upgrading the course never touches that folder.

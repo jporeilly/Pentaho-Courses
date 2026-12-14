@@ -74,8 +74,8 @@ The value in the export is the one the parameter had when the chart last execute
 
 1. Make sure the Pentaho Server is running. On a lab VM it already is; on your own machine start it as in [Before You Start](../00-before-you-start/guide.md):
 
-```powershell
-C:\Pentaho\server\pentaho-server\start-pentaho.bat
+```bash
+sudo systemctl start pentaho-server
 ```
 
 It takes a few minutes; the console is ready when http://localhost:8080/pentaho opens the login page.
@@ -160,7 +160,7 @@ function f(data){
 
 ## Lab Files
 
-Click a file to download. Every file is also on disk in this workshop's folder, `C:\Workshop-CT-Associate\05-community-graphics-generator\14-community-graphics-generator-carrier-dashboard`.
+Click a file to download it: it saves to your **Downloads** folder.
 
 ### Solution <!-- no-step -->
 

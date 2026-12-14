@@ -53,8 +53,8 @@ The work follows CDE's three perspectives, then a test:
 
 1. Make sure the Pentaho Server is running. On a lab VM it already is; on your own machine start it as in [Before You Start](../00-before-you-start/guide.md):
 
-```powershell
-C:\Pentaho\server\pentaho-server\start-pentaho.bat
+```bash
+sudo systemctl start pentaho-server
 ```
 
 It takes a few minutes; the console is ready when http://localhost:8080/pentaho opens the login page.
@@ -561,7 +561,7 @@ The finished dashboard is in **Lab Files**, as a zip to upload into **Public > C
 
 ## Lab Files
 
-Click a file to download. Every file is also on disk in this workshop's folder, `C:\Workshop-CT-Associate\06-use-cases\15-use-cases-sales-analysis-dashboard`.
+Click a file to download it: it saves to your **Downloads** folder.
 
 The CDA file from the third tab: `allYearsQuery` and the five queries the dashboard's components use.
 

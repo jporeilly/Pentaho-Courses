@@ -13,9 +13,10 @@
 //     needs no containers, no MySQL and no desktop design tool; the
 //     CTools (CDE, CDF, CDA and the CCC charts) are plugins inside the
 //     Pentaho Server, and every dashboard is built in the browser.
-//   - Lesson 00, tab 1: start-pentaho.bat starts the server, which
+//   - Lesson 00, tab 1: systemd starts the server (sudo systemctl start
+//     pentaho-server), which
 //     brings up the User Console, the sample data and the CTools plugins
-//     together; stop-pentaho.bat shuts it down; the server answers at
+//     together; sudo systemctl stop pentaho-server shuts it down; the server answers at
 //     http://localhost:8080/pentaho.
 //   - Lesson 00, tab 2: sign in as admin / password; Create New offers
 //     CDE Dashboard when the CTools are present.
@@ -54,7 +55,7 @@ const cn = d.box({ x: 732, y: 244, w: BW, h: BH, role: 'support', iconName: 'plu
 const sd = d.box({ x: 732, y: 92, w: BW, h: BH, role: 'store', iconName: 'database', title: 'sampledata', lines: ['HSQLDB, port 9001', 'the Steel Wheels data'] });
 
 // Underneath: the start script that brings it all up (slate).
-d.bar({ x: 16, y: 376, w: 968, h: 70, role: 'support', iconName: 'play', title: 'start-pentaho.bat starts it all', line: 'the User Console, the sample data and the CTools plugins come up together; stop-pentaho.bat stops them' });
+d.bar({ x: 16, y: 376, w: 968, h: 70, role: 'support', iconName: 'play', title: 'systemctl start pentaho-server starts it all', line: 'the User Console, the sample data and the CTools plugins come up together; systemctl stop pentaho-server stops them' });
 
 // The User Console opens the CDE editor on the server.
 d.arrow({ x1: uc.r, y1: uc.cy + 22, x2: ct.x - 3, y2: ct.cy - 16, label: ['CDE Dashboard', 'opens the editor'], lx: 352, ly: 214 });

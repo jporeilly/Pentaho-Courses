@@ -39,8 +39,8 @@
 
 1. Make sure the Pentaho Server is running. On a lab VM it already is; on your own machine start it as in [Before You Start](../00-before-you-start/guide.md):
 
-```powershell
-C:\Pentaho\server\pentaho-server\start-pentaho.bat
+```bash
+sudo systemctl start pentaho-server
 ```
 
 It takes a few minutes; the console is ready when http://localhost:8080/pentaho opens the login page.
@@ -177,7 +177,7 @@ The template's layout has five main rows: **Header**, **Spacer**, **Body**, **Sm
 
 #### Footer
 
-The footer shows a logo from a folder beside the dashboard. Download the lab's logo, [logo_pentaho.png](./files/logo_pentaho.png), from **Lab Files** at the end of this page; it is also on disk in this workshop's folder.
+The footer shows a logo from a folder beside the dashboard. Download the lab's logo, [logo_pentaho.png](./files/logo_pentaho.png), from **Lab Files** at the end of this page; it saves to your **Downloads** folder.
 
 5. In the PUC, open **Browse Files** and select **My-First-Dashboard**. Under **Folder Actions**, select **New Folder...**, enter `resources` and select **OK**.
 
@@ -533,7 +533,7 @@ The server reaches the database through a named connection, **SampleData**. Open
 
 ## Lab Files
 
-Click a file to download. Every file is also on disk in this workshop's folder, `C:\Workshop-CT-Associate\01-getting-started\03-getting-started-my-first-dashboard`.
+Click a file to download it: it saves to your **Downloads** folder.
 
 The footer logo for tab 2:
 

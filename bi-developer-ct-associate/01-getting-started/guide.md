@@ -145,17 +145,17 @@ Read the diagram from the top. Everything in the amber panel runs in the browser
 >
 > Pentaho 11 installs the CTools plugins with their User Console entries switched off. Your lab server has them switched on, so there is nothing to change. **Do not edit these files**: a broken `plugin.xml` stops the plugin loading, and every lab in this course needs it. This tab shows what was changed, so you can recognize it on a server of your own.
 
-Three files in the server's `C:\Pentaho\server\pentaho-server\pentaho-solutions\system` folder were edited, each by removing the `<!--` and `-->` comment tags around a block, and the server was restarted.
+Three files in the server's `/opt/pentaho/server/pentaho-server/pentaho-solutions/system` folder were edited, each by removing the `<!--` and `-->` comment tags around a block, and the server was restarted.
 
 | File | Block switched on | What it adds to the User Console |
 | --- | --- | --- |
-| `pentaho-cdf-dd\plugin.xml` | the `EDIT` operation | **Edit** on a CDE dashboard (`.wcdf`), which opens it in the editor |
-| `pentaho-cdf-dd\plugin.xml` | the `<overlays>` block | **CDE Dashboard** on **Create New** and under **File > New** |
-| `pentaho-cdf-dd\settings.xml` | the `new-toolbar-button` line | the **New CDE Dashboard** toolbar entry |
-| `cda\plugin.xml` | the `EDIT` operation | **Edit** on a `.cda` file, which opens the CDA editor |
-| `cda\plugin.xml` | the `<overlays>` block | **CDA Cache Manager** on the **Tools** menu and **CDA Cache** under **Tools > Refresh** |
+| `pentaho-cdf-dd/plugin.xml` | the `EDIT` operation | **Edit** on a CDE dashboard (`.wcdf`), which opens it in the editor |
+| `pentaho-cdf-dd/plugin.xml` | the `<overlays>` block | **CDE Dashboard** on **Create New** and under **File > New** |
+| `pentaho-cdf-dd/settings.xml` | the `new-toolbar-button` line | the **New CDE Dashboard** toolbar entry |
+| `cda/plugin.xml` | the `EDIT` operation | **Edit** on a `.cda` file, which opens the CDA editor |
+| `cda/plugin.xml` | the `<overlays>` block | **CDA Cache Manager** on the **Tools** menu and **CDA Cache** under **Tools > Refresh** |
 
-This is the CDE block from `pentaho-cdf-dd\plugin.xml` once its comment tags are gone:
+This is the CDE block from `pentaho-cdf-dd/plugin.xml` once its comment tags are gone:
 
 ```xml
 <overlays>
@@ -174,7 +174,7 @@ This is the CDE block from `pentaho-cdf-dd\plugin.xml` once its comment tags are
 >
 > #### A plugin declares its own menu entries
 >
-> Each CTools plugin is a folder under `pentaho-solutions\system` with a
+> Each CTools plugin is a folder under `pentaho-solutions/system` with a
 > `plugin.xml`, which the server reads at startup. `<content-types>`
 > tells the User Console which actions a file type offers (RUN,
 > NEWWINDOW, EDIT), and `<overlays>` are XUL fragments merged into the
