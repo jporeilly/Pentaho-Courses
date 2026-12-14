@@ -1,4 +1,4 @@
-# Developer - ML Specialty
+# Developer - Machine Learning Specialty
 
 ## Getting Started
 

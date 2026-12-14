@@ -20,7 +20,7 @@
       ],
       "correct": 0,
       "explanation": "The marked history is what makes this a **supervised learning** problem: each past transaction carries its known outcome, so the model can learn which attributes go with fraud. The course's Gradient Boosting Machine, trained with H2O in a Python Executor step, learns exactly this from the historical fraud cases and then scores new transactions with a fraud probability.\n\nHigh accuracy alone is no test of a fraud model: on real card data, where fraud is rare, a model can be highly accurate and still miss the fraud.",
-      "source": "Developer - ML Specialty: Overview"
+      "source": "Developer - Machine Learning Specialty: Overview"
     },
     {
       "id": "ml-m1-q2",
@@ -36,7 +36,7 @@
       ],
       "correct": 1,
       "explanation": "In a **supervised learning** model, the system learns from historical cases where the outcome is already known. The records in the CSV serve as the **target label**, which allows the training process to associate specific order attributes with the known result of fraud or non-fraud.\n\nThis label is the essential component that allows the model to learn the outcome of the training data.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m1-q3",
@@ -52,7 +52,7 @@
       ],
       "correct": 2,
       "explanation": "Trees added after the AUC on the held-back rows stops improving fit the training rows more closely without helping on rows the model has not seen: the model **overfits**.\n\nThe training script guards against it with `stopping_rounds=5` and `stopping_metric=\"AUC\"`: H2O stops adding trees when five scoring rounds in a row do not improve the AUC on the held-back rows.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m1-q4",
@@ -68,7 +68,7 @@
       ],
       "correct": 0,
       "explanation": "The list `x` holds every column of the frame except `reported_as_fraud_historic`, so the model treats `transaction_id` as a **predictor**.\n\nA unique identifier carries no information about fraud, and H2O does not drop a column because its values are unique. The lab's training transformation keeps it out: **sv-convert_booleans_to_numbers** passes only the eight features and the label to the step.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m1-q5",
@@ -84,7 +84,7 @@
       ],
       "correct": 2,
       "explanation": "`asfactor()` turns the 0 and 1 values into a **class label**. With a categorical target, H2O trains a **classifier**, whose predictions include `p1`, the probability of fraud, which the prediction script reads.\n\nLeft as numbers, the same column would make H2O train a regression model that predicts a number, not a class.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m1-q6",
@@ -100,7 +100,7 @@
       ],
       "correct": 3,
       "explanation": "Scoring involves loading the **saved model** from a previous training session and applying it to new data. The process uses the existing model to perform predictions on the current transactions without requiring any additional training or updates to the underlying algorithm.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m1-q7",
@@ -116,7 +116,7 @@
       ],
       "correct": 0,
       "explanation": "The **Python Executor** step starts the virtual environment's Python as a **separate process**. An error in the script fails the step, and the transformation reports it, but Spoon's own process is untouched.\n\nThe R step ran R inside Spoon's process, so a crash in R took Spoon down with it.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m1-q8",
@@ -132,7 +132,7 @@
       ],
       "correct": 0,
       "explanation": "The model crosses from training to prediction as a **folder on disk**. Training now saves `train_output/gbm_fraud`, while the prediction script still calls `h2o.load_model` on `train_model_output/gbm_fraud`, which a fresh lab folder does not have, so **py-predict_fraud** fails.\n\nThe two scripts must name the same folder.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m2-q1",
@@ -148,7 +148,7 @@
       ],
       "correct": 0,
       "explanation": "The step uses exactly the Python it is given. With **Use a Python virtual environment** cleared, it runs a Python other than `h2o-env`'s, which has no H2O, so `import h2o` fails with `No module named h2o`.\n\nThe fix is to select **Use a Python virtual environment** and name the environment's Python program.",
-      "source": "Developer - ML Specialty: Prerequisite Tasks"
+      "source": "Developer - Machine Learning Specialty: Prerequisite Tasks"
     },
     {
       "id": "ml-m2-q2",
@@ -164,7 +164,7 @@
       ],
       "correct": 2,
       "explanation": "The step **runs** what the box names, and a folder cannot be run. Naming the environment's **Python program**, `${user.home}\\h2o-env\\Scripts\\python.exe`, fixes it.\n\nOn Linux the program is `${user.home}/h2o-env/bin/python`.",
-      "source": "Developer - ML Specialty: Prerequisite Tasks"
+      "source": "Developer - Machine Learning Specialty: Prerequisite Tasks"
     },
     {
       "id": "ml-m2-q3",
@@ -180,7 +180,7 @@
       ],
       "correct": 2,
       "explanation": "On Linux a virtual environment keeps its Python program in `bin`, so the box takes `${user.home}/h2o-env/bin/python`. The step runs that program, so it needs the **program**, not the folder.\n\nWindows keeps it in `Scripts`: `${user.home}\\h2o-env\\Scripts\\python.exe`.",
-      "source": "Developer - ML Specialty: Prerequisite Tasks"
+      "source": "Developer - Machine Learning Specialty: Prerequisite Tasks"
     },
     {
       "id": "ml-m2-q4",
@@ -196,7 +196,7 @@
       ],
       "correct": 2,
       "explanation": "Google Colab provides a **browser-based Jupyter** environment with **preconfigured runtimes** for common machine learning libraries, so the search runs on the uploaded H2O data with nothing to install on the learner's machine. The data then leaves the machine for Google's cloud.",
-      "source": "Developer - ML Specialty: Prerequisite Tasks"
+      "source": "Developer - Machine Learning Specialty: Prerequisite Tasks"
     },
     {
       "id": "ml-m2-q5",
@@ -216,7 +216,7 @@
         4
       ],
       "explanation": "`pip list` in `h2o-env` proves that the **libraries** are installed in the environment, and previewing `test_python.ktr` proves that **Spoon can run Python** from it: its Python Executor step imports H2O, pandas and NumPy and returns their versions.\n\nThe course needs Python 3.11 or later, and Colab is optional.",
-      "source": "Developer - ML Specialty: Prerequisite Tasks"
+      "source": "Developer - Machine Learning Specialty: Prerequisite Tasks"
     },
     {
       "id": "ml-m2-q6",
@@ -232,7 +232,7 @@
       ],
       "correct": 0,
       "explanation": "`${user.home}` is the home folder of the user **running** the transformation. For the scheduled user it names a home with no `h2o-env`, so the step finds no Python program to start.\n\nCreating `h2o-env` for that user, or naming the full path of an environment that user can read, fixes it.",
-      "source": "Developer - ML Specialty: Prerequisite Tasks"
+      "source": "Developer - Machine Learning Specialty: Prerequisite Tasks"
     },
     {
       "id": "ml-m2-q7",
@@ -248,7 +248,7 @@
       ],
       "correct": 3,
       "explanation": "Previewing a small Python Executor step that imports H2O, pandas and NumPy and returns their versions, as `test_python.ktr` does, exercises the whole chain, from Spoon through the virtual environment's Python to its libraries.\n\nIt confirms the connection at once, without running a full job and without relying on configuration fields alone.",
-      "source": "Developer - ML Specialty: Prerequisite Tasks"
+      "source": "Developer - Machine Learning Specialty: Prerequisite Tasks"
     },
     {
       "id": "ml-m3-q1",
@@ -264,7 +264,7 @@
       ],
       "correct": 2,
       "explanation": "H2O AutoML automatically discovers well-performing models and provides a **shortlist of candidates** to compare on the appropriate metric.\n\nThe team then compares how the algorithms perform before choosing one for production.",
-      "source": "Developer - ML Specialty: Overview"
+      "source": "Developer - Machine Learning Specialty: Overview"
     },
     {
       "id": "ml-m3-q2",
@@ -280,7 +280,7 @@
       ],
       "correct": 3,
       "explanation": "**AUCPR** (Area Under the Precision-Recall Curve) is built from precision and recall, which both focus on the fraud class, so the score is not inflated by the 99% of rows that are not fraud, as accuracy is. It also ranks candidates before any threshold is tuned.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m3-q3",
@@ -296,7 +296,7 @@
       ],
       "correct": 0,
       "explanation": "Accuracy is a misleading metric on **imbalanced data**. Because fraud is only 1% of cases, a model that predicts every transaction as legitimate is still 99% accurate while catching no fraud at all.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m3-q4",
@@ -312,7 +312,7 @@
       ],
       "correct": 1,
       "explanation": "The **AUC metric** measures how well a model ranks fraud over legitimate transactions. While a high score indicates good ranking, it does not guarantee that the **precision at the specific threshold** used in production will be sufficient to meet business requirements.\n\nAUC is a classification metric that can be calculated on imbalanced data, but it does not define the behavior of the model at a specific cutoff point.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m3-q5",
@@ -328,7 +328,7 @@
       ],
       "correct": 2,
       "explanation": "The **precision** of a model is the ratio of true positives to the total number of alerts, which in this case is 20 out of 100, or 20%. The **recall** is the ratio of true positives to the total number of actual occurrences, which is 20 out of 50, or 40%.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m3-q6",
@@ -344,7 +344,7 @@
       ],
       "correct": 3,
       "explanation": "When fraud losses are expensive, the guidance is to prioritize **recall** because missed fraud is the costlier error. Precision remains informative because it measures the burden of the alert volume that the team must process.\n\nWhile the bank can control both types of errors by adjusting the threshold, a focus on **recall** ensures that the primary financial risk is mitigated.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m3-q7",
@@ -360,7 +360,7 @@
       ],
       "correct": 1,
       "explanation": "Comparing candidates using **AUCPR** allows for an objective evaluation of models before thresholds are tuned. Once the optimal model is selected, the **threshold** is adjusted to balance precision and recall for the specific business requirements.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m3-q8",
@@ -376,7 +376,7 @@
       ],
       "correct": 0,
       "explanation": "The handover is a **file**: `autoML.ktr` writes the training set to `data/H2O.csv`, and the notebook reads that file to run the AutoML search.\n\nIn Colab, the same file is uploaded to the notebook instead.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m3-q9",
@@ -392,7 +392,7 @@
       ],
       "correct": 1,
       "explanation": "The H2O results point to GBM, and the PDI workflow puts that choice into practice by training a GBM with **H2O in a Python Executor step** on the same data, saving the model, and scoring with it.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m3-q10",
@@ -408,7 +408,7 @@
       ],
       "correct": 2,
       "explanation": "Root Mean Square Error (RMSE) and Mean Squared Error (MSE) are **regression-style errors** calculated on predicted probabilities. These metrics do not provide an accurate measure of the quality of a final decision in a classification task such as fraud detection.\n\nMetrics like AUCPR are better suited for ranking candidates because they evaluate the actual **classification performance**.",
-      "source": "Developer - ML Specialty: AutoML"
+      "source": "Developer - Machine Learning Specialty: AutoML"
     },
     {
       "id": "ml-m4-q1",
@@ -428,7 +428,7 @@
         4
       ],
       "explanation": "`ntrees` and `learn_rate` are **hyperparameters**: the most trees to build and the learning rate. They are passed to `H2OGradientBoostingEstimator` before the model is trained.\n\n`trees`, `validation_auc`, and `fraud_probability` are results of training and scoring.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q2",
@@ -444,7 +444,7 @@
       ],
       "correct": 1,
       "explanation": "`sample_rate` sets the share of rows each tree is trained on. At 0.5, every tree is fitted on a **random half** of the rows, chosen afresh for each tree, which is **stochastic gradient boosting**.\n\nThe rows held back to measure the model are a separate, fixed split, made once with `split_frame`.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q3",
@@ -460,7 +460,7 @@
       ],
       "correct": 0,
       "explanation": "The **quality gate** sends a validation AUC below 0.85 to an **Abort** step, so `train_fraud_model.ktr` fails. The job runs `screen_orders.ktr` only when training succeeded, so it takes its red hop instead and **screens no orders** that night.\n\nThe gate does not change the threshold or retrain the model; it stops the night's run.",
-      "source": "Developer - ML Specialty: Capstone: Nightly Fraud Screening"
+      "source": "Developer - Machine Learning Specialty: Capstone: Nightly Fraud Screening"
     },
     {
       "id": "ml-m4-q4",
@@ -476,7 +476,7 @@
       ],
       "correct": 1,
       "explanation": "`max_depth` sets the most levels in each tree, and `min_rows` the fewest rows a leaf, or **terminal node**, may hold.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q5",
@@ -492,7 +492,7 @@
       ],
       "correct": 3,
       "explanation": "On the **Output** tab, **Variables to fields** reads the variables the script leaves behind and turns them into **one row**, with one field for each variable in the mapping grid.\n\nThe training script leaves `rows_trained`, `trees`, `validation_auc`, `validation_aucpr`, and `model_path`, and **wlog-model** writes them to the log.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q6",
@@ -508,7 +508,7 @@
       ],
       "correct": 1,
       "explanation": "For a two-class model, `gbm.predict` returns the predicted class and the probability of each class. `p1` is the **probability of fraud**, on a 0 to 1 scale.\n\nThe script makes the 0 or 1 flag itself, in `predicted_fraud`, from `p1` at a threshold of 0.5.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q7",
@@ -524,7 +524,7 @@
       ],
       "correct": 0,
       "explanation": "Lowering the **prediction threshold** flags transactions based on weaker evidence. This results in more fraud being caught, but it also increases the number of false alarms, which is only acceptable if the reviewers can manage the higher volume of flagged records.\n\nThe threshold determines the logic for the `predicted_fraud` result. Because it is applied to probabilities the model already generates, no retraining is required to implement the change.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q8",
@@ -540,7 +540,7 @@
       ],
       "correct": 3,
       "explanation": "Pentaho Data Integration replaces the variable before Python runs, but it hands the folder over as a **file URL**. `local_path` turns the URL into a plain **path**, which `h2o.save_model` and `h2o.load_model` can use.\n\nThe variable **follows the transformation's own folder**, so the lab folder can move.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q9",
@@ -556,7 +556,7 @@
       ],
       "correct": 1,
       "explanation": "`gbm.predict` returns only the prediction columns. The script copies the input data frame, `scored = test.copy()`, and adds `fraud_probability`, `fraud_pct`, `predicted_fraud` and `top_reason` to the **copy**, so every input field, including `customer_id` and `transaction_id`, travels downstream with its score.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q1",
@@ -572,7 +572,7 @@
       ],
       "correct": 3,
       "explanation": "Splitting the process into two transformations lets each one run, be tested, and be rerun on its own, with the **saved model** as the handoff between them: training writes the **artifact**, and prediction reads it.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q2",
@@ -588,7 +588,7 @@
       ],
       "correct": 1,
       "explanation": "With **Row processing** set to **All rows** on the **Input** tab, the step waits for the whole stream, builds one pandas data frame, and runs the script **once**, so one model is fitted on the whole data set.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q3",
@@ -604,7 +604,7 @@
       ],
       "correct": 1,
       "explanation": "The **Variable name** on the **Input** tab is the name the rows have in Python: the step hands them over as a pandas data frame called `train`. The script asks for `test`, which does not exist, so the script fails.\n\nPentaho Data Integration does not change the script to match the variable name.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q4",
@@ -620,7 +620,7 @@
       ],
       "correct": 1,
       "explanation": "The data is **prepared** first, so AutoML has a clean table to shortlist models from. AutoML points to GBM, and the training transformation trains a **GBM** with H2O and saves the model.\n\nOnly then can the prediction transformation load the model and **score the transactions**.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q5",
@@ -636,7 +636,7 @@
       ],
       "correct": 0,
       "explanation": "Both scripts build the model folder from `${Internal.Transformation.Filename.Directory}`, which **follows the transformation's own folder**: it resolves to wherever the transformation is saved, so the handoff holds whatever the folder is called on the new machine.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q6",
@@ -652,7 +652,7 @@
       ],
       "correct": 0,
       "explanation": "The job entry points to a specific **file path** for the transformation. Because the job does not embed a copy of the file, any change to the filename or its location breaks the **file reference** until the entry is updated.\n\nWhen a transformation is renamed or moved, the absolute or relative path in the job file no longer matches the actual location of the .ktr file.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q7",
@@ -668,7 +668,7 @@
       ],
       "correct": 3,
       "explanation": "The prediction job writes a **CSV file** to the `output` folder and adds the time of the run to its name: `credit_card_fraud_<HHmmss>.csv`. Each row is a scored transaction: `customer_id`, `transaction_id`, the eight model inputs, and `fraud_probability`, `fraud_pct`, `predicted_fraud` and `top_reason`, so a reviewer can open and sort it without PDI. The same scores also go to the MySQL table `fraud.transaction_scores`.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m4-q10",
@@ -684,7 +684,7 @@
       ],
       "correct": 0,
       "explanation": "A model scores well only on features made exactly as they were when it was trained. In the Credit Card workshop, training and prediction both run **tr_features.ktr** through a **Mapping** step, so the zip match and the flags are made in one place and cannot drift apart. H2O saves the model, not the feature logic.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m5-q8",
@@ -700,7 +700,7 @@
       ],
       "correct": 0,
       "explanation": "**Insert / Update** looks each `transaction_id` up in the table: a new one is inserted and an existing one has its score fields updated, so a second run leaves one row per transaction. **Table output** inserts every row it receives, so a second run would double the table.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m6-q1",
@@ -716,7 +716,7 @@
       ],
       "correct": 0,
       "explanation": "The cheapest threshold here is **0.15**. Lowering the threshold flags more orders, so the team reviews more of them, but it catches more of the fraud: at these costs a missed fraud costs eight reviews, so the trade pays, and it pays until about 25 / 200 = 0.125. The threshold is a business choice, not a property of the model.",
-      "source": "Developer - ML Specialty: Monitoring and Tuning"
+      "source": "Developer - Machine Learning Specialty: Monitoring and Tuning"
     },
     {
       "id": "ml-m6-q2",
@@ -732,7 +732,7 @@
       ],
       "correct": 0,
       "explanation": "**Join rows (cartesian product)** with no condition pairs every row of one input with every row of the other: 10,000 x 9 = 90,000 rows. **Group by** then sums the caught, needless and missed flags for each threshold, after a **Sort rows** puts each threshold's rows together.",
-      "source": "Developer - ML Specialty: Monitoring and Tuning"
+      "source": "Developer - Machine Learning Specialty: Monitoring and Tuning"
     },
     {
       "id": "ml-m6-q3",
@@ -748,7 +748,7 @@
       ],
       "correct": 0,
       "explanation": "**Set variables** with the scope **Valid in the parent job** writes `RETRAIN_NEEDED` into the job that ran the transformation, when the transformation ends. The **Simple evaluation** entry then checks `${RETRAIN_NEEDED}` and the job follows the green hop to retrain, or the red hop to log that the model is healthy.",
-      "source": "Developer - ML Specialty: Monitoring and Tuning"
+      "source": "Developer - Machine Learning Specialty: Monitoring and Tuning"
     },
     {
       "id": "ml-m6-q4",
@@ -764,7 +764,7 @@
       ],
       "correct": 0,
       "explanation": "The slow, fixed costs, starting H2O's Java engine and loading the model from disk, are paid once, when the service starts. A scoring step only connects with `h2o.connect`, sends the rows, and gets the scores back. The model and the features are the same as Credit Card's.",
-      "source": "Developer - ML Specialty: Scoring as a Service"
+      "source": "Developer - Machine Learning Specialty: Scoring as a Service"
     },
     {
       "id": "ml-m6-q5",
@@ -780,7 +780,7 @@
       ],
       "correct": 0,
       "explanation": "The service holds the model in memory under its key, `gbm_fraud`, and does not watch the folder. **tr_publish_model** removes that key and loads the saved model under it again, so the next scoring call uses the new model, with no restart and no change to the scoring transformation.",
-      "source": "Developer - ML Specialty: Scoring as a Service"
+      "source": "Developer - Machine Learning Specialty: Scoring as a Service"
     },
     {
       "id": "ml-m6-q6",
@@ -796,7 +796,7 @@
       ],
       "correct": 0,
       "explanation": "With **Commit when batch completed**, the unfinished batch's offsets were never committed, so the consumer group starts again at the first of them and reads the batch again. Orders may be scored twice, never zero times, and **Insert / Update** keyed on `transaction_id` makes the second time harmless.",
-      "source": "Developer - ML Specialty: Real-time Scoring"
+      "source": "Developer - Machine Learning Specialty: Real-time Scoring"
     },
     {
       "id": "ml-m6-q7",
@@ -812,7 +812,7 @@
       ],
       "correct": 0,
       "explanation": "A failed batch stops the **Kafka consumer**, and because its offsets were never committed, the next start reads the same bad message and fails again. **fltr-parsed** sends rows with no `transaction_id` to `rejected_messages.csv`, with their partition and offset, and the good orders keep flowing.",
-      "source": "Developer - ML Specialty: Real-time Scoring"
+      "source": "Developer - Machine Learning Specialty: Real-time Scoring"
     },
     {
       "id": "ml-m5-q9",
@@ -828,7 +828,7 @@
       ],
       "correct": 0,
       "explanation": "**Insert / Update** handles one row at a time, so with four copies four connections write in parallel; every row has its own key, so no two copies touch the same row. A **Python Executor** step with **All rows** must stay at one copy: each copy would receive only part of the rows, and a script that needs the whole set, such as training, would work on fragments.",
-      "source": "Developer - ML Specialty: Credit Card"
+      "source": "Developer - Machine Learning Specialty: Credit Card"
     },
     {
       "id": "ml-m6-q8",
@@ -844,7 +844,7 @@
       ],
       "correct": 0,
       "explanation": "All the steps of a transformation start at once. Without the blocking step, the summary writer could open the workbook while the queue writer is still creating it, and one of them fails or a sheet is lost. **Block this step until steps finish** holds the summary row until **xls-review_queue** has closed the file.",
-      "source": "Developer - ML Specialty: Scoring as a Service"
+      "source": "Developer - Machine Learning Specialty: Scoring as a Service"
     }
   ]
 }
