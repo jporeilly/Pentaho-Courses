@@ -19,7 +19,7 @@
 > * [Publishing Reports](../26-mod9-publishing/guide.md), and the Pentaho Server running, with its administrator sign-in from [Before You Start](../01-mod1-getting-started/guide.md)
 > * Mailpit, the test mail server: on a lab VM in `C:\Mailpit`; on your own machine, see step 1 of tab 3
 >
-> **Estimated time:** 40 minutes
+> **Estimated time:** 30 minutes
 
 <figure>
 

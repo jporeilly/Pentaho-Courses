@@ -13,7 +13,7 @@
   },
   "title": "BI Developer - RD Associate",
   "description": "Hands-on workshop for Pentaho Report Designer: data sources, report elements and groups, calculations, formatting, parameters, charts, sub-reports, and publishing to the BA repository.",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "kind": "workshop",
   "platform": "windows11",
   "level": { "number": 2, "name": "Associate" },

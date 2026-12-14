@@ -206,7 +206,7 @@ Also on disk at `C:\Workshop-RD-Associate\08-charts-sub-reports\23-mod8-multiple
 
 [Training Guided Demo Report 8-2 multiple sub.prpt](./files/solution/Training%20Guided%20Demo%20Report%208-2%20multiple%20sub.prpt) <button data-launch="prd" data-path="files/solution/Training Guided Demo Report 8-2 multiple sub.prpt">Open in Pentaho Report Designer</button>
 
-The same report with a third sub-report in the **Details** band, which lists the North American order lines with their country and total price:
+The same report with a third sub-report in the **Report Footer**, below the two charts, which lists the North American order lines with their country and total price. It sits in the footer because a band prints once per report there; in the **Details** band it would run once for every row of the master query and repeat the whole list each time:
 
 [Training Guided Demo Report 8-2a multiple sub.prpt](./files/solution/Training%20Guided%20Demo%20Report%208-2a%20multiple%20sub.prpt) <button data-launch="prd" data-path="files/solution/Training Guided Demo Report 8-2a multiple sub.prpt">Open in Pentaho Report Designer</button>
 

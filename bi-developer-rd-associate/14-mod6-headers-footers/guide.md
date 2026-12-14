@@ -15,7 +15,7 @@
 >
 > **Prerequisites:** [Totals](../11-mod5-totals/guide.md) and its report, `Demo - totals.prpt`; the Pentaho Server installed in `C:\Pentaho`, for the logo image
 >
-> **Estimated time:** 15 minutes
+> **Estimated time:** 5 minutes
 
 <figure>
 
