@@ -33,7 +33,7 @@ Its dialog has five tabs:
 | Tab | What it sets | What the workshops use |
 | --- | --- | --- |
 | **Message** | The message (prompt) and the run instruction, typed in the step (**Script**) or read from fields (**Stream**); optionally an attached document or image | **Stream**, with a message field and a run-instruction field |
-| **Model** | **LLM Provider**, **Model name**, and the **Model Configuration** grid of parameters | `Ollama`, `${MODEL_NAME}`, and the rows in the **Model Configuration** tab of this page |
+| **Model** | **LLM Provider**, **Model name/Deployment name/Model ID**, and the **Model Configuration** grid of parameters | `Ollama`, `${MODEL_NAME}`, and the rows in the **Model Configuration** tab of this page |
 | **Tools** | Model Context Protocol (MCP) servers whose tools the model may call | Not used in this module; the [MCP Tools](../22-mcp-tools/guide.md) workshop uses it |
 | **Proxy** | A proxy host, port and credentials between Pentaho Data Integration and the model | Empty: Ollama runs on the same machine |
 | **Response** | **Response format** (`text` or `json_object`), **Result Field name**, **Stop on error**, and embedding outputs for attached documents | `text`, a result field such as `llm_json`, **Stop on error** selected |
@@ -76,13 +76,14 @@ Company: acme corp
 
 ### 3. Model Configuration
 
-On the **Model** tab, **LLM Provider** `Ollama` and **Model name** `${MODEL_NAME}` choose the model; `MODEL_NAME` and `OLLAMA_URL` are transformation parameters, so a run can switch model or server in the **Run Options** dialog. The **Model Configuration** grid holds one parameter per row. Rows the provider does not use are ignored, so delete them. For Ollama, the workshops set:
+On the **Model** tab, **LLM Provider** `Ollama` and **Model name/Deployment name/Model ID** `${MODEL_NAME}` choose the model; `MODEL_NAME` and `OLLAMA_URL` are transformation parameters, so a run can switch model or server in the **Run Options** dialog. The **Model Configuration** grid holds one parameter per row. Rows the provider does not use are ignored; delete them so the grid shows only what is sent. For Ollama, the workshops set:
 
 | Parameter | Value | What it does |
 | --- | --- | --- |
 | `endpoint` | `${OLLAMA_URL}` | The Ollama server, `http://localhost:11434`. **Get models** on the **Model** tab lists the models this server has pulled |
 | `temperature` | `0` | How random the answer is. `0` makes the model pick its most likely answer, so the same row gets the same answer on every run; the default is `0.7` |
 | `numCtx` | `2048` to `8192` | The context window in tokens: the instruction, the message and the answer must all fit. A token is about four characters of English |
+| `think` | `false` | Turns off a thinking model's reasoning, so it answers at once. See **Thinking models** below |
 | `timeout` | `120` to `300` | Seconds to wait for one answer. A long document on a CPU-only machine can need minutes |
 
 Other Ollama parameters the grid accepts include `numPredict` (the most tokens the answer may have), `topP`, `topK`, `seed`, `stop`, `repeatPenalty` and `maxRetries`. A value in the wrong format fails the row with a message such as `Expected decimal, e.g. 0.9`.
@@ -90,6 +91,29 @@ Other Ollama parameters the grid accepts include `numPredict` (the most tokens t
 > **Tip:**
 >
 > Size `numCtx` for the longest row, not the average. Ollama does not fail when the input is longer than the window: it cuts the input to fit and the model answers about what is left. Text Summarization shows how to split a document that is too long for any window.
+
+#### Thinking models <!-- no-step -->
+
+The course model, `gemma4:12b`, is a **thinking model**: before it answers, it writes out its reasoning, which Ollama returns apart from the answer. That helps with a hard question. For classifying a review or cleaning a record, it costs time and gives nothing back. On a 12 GB GPU, one review took 557 tokens with thinking and 20 without, and the whole Sentiment Analysis run, Java start-up included, took 84 seconds with thinking and 41 without, with the same answers.
+
+**How to tell whether a model thinks.** Run `ollama show` with the model's name. A thinking model lists `thinking` under **Capabilities**:
+
+```text
+ollama show gemma4:12b
+```
+
+Of the models this course has used, `gemma4:12b` thinks; `gemma3:12b`, `qwen2.5:7b` and `llama3.2:3b` do not. `deepseek-r1` is another thinking model.
+
+**Turn it off in the grid, not in the instruction.** The `think` row with `false` makes AI Chat send Ollama's `think` setting, which switches the reasoning off. Every workshop's grid has it. Leave the row out and nothing is sent, and Ollama uses the model's default, which for `gemma4:12b` is to think. A model that does not think ignores the row, so it is safe on any model.
+
+> **Warning:**
+>
+> #### What the step cannot do
+>
+> * **There is no thinking switch on the dialog.** The setting exists only as the `think` row you type into the **Model Configuration** grid. Hover over **Parameter** to see every parameter the chosen provider accepts.
+> * **A line in the instruction does not turn thinking off.** Tested on `gemma4:12b`: "/no_think", "Do not think or reason first" and "Reasoning: none" each still gave about 2,000 characters of reasoning per answer. Some model families react to such a line; it is not a standard.
+> * **Not every thinking model can stop.** Ollama's documentation says a model that cannot turn thinking off thinks at its lowest level instead. Check the model before you rely on `false`.
+> * **The row is for Ollama.** Other providers name the setting differently, for example `reasoningEffort` for OpenAI; the **Parameter** tooltip lists them.
 
 ### 4. JSON Answers
 
@@ -101,7 +125,10 @@ A pipeline needs the answer as fields, so every workshop asks for one JSON objec
 You classify the sentiment of one customer review.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"sentiment": "positive" | "negative" | "neutral", "score": a number from -1.0 to 1.0, "confidence": an integer from 0 to 100, "key_phrases": ["up to four short phrases from the review"], "summary": "one sentence"}
+Write the JSON as plain text: no markdown and no code fence.
 ```
+
+**Why the last line.** `gemma4:12b` formats its answers as markdown, so without that line it wraps the JSON in a code fence, three backticks and `json` before it and three backticks after. **JSON input** cannot read that, and every field it parses comes back null. With the line, none of the answers in the tests had a fence. The smaller models the course used before did not add one, so their instructions did not need the line.
 
 **Parse it with JSON input.** Select **Source is from a previous step**, choose the result field, and add one row per key, such as `$.sentiment`. With **Ignore missing path** and **Default path leaf to null** selected, a key the model leaves out becomes a null field, and an answer that is not JSON at all gives null fields instead of failing the row. A path with `[*]`, such as `$.entities[*].text`, gives one row per array element.
 
@@ -113,6 +140,8 @@ Answer with one JSON object and nothing else, in exactly this shape:
 | Too many fields in one call | A small model fills some of them by guessing | Split the work into stages, as Multi-staged does |
 | Temperature left at `0.7` | The same row gets a different answer on the next run | `temperature` `0` for extraction and classification |
 | `numCtx` too small | The answer is about part of the input only | Size it for the longest row, or split the text |
+| No plain-text line in the instruction | The JSON comes inside a markdown code fence and every parsed field is null | End the instruction with "Write the JSON as plain text: no markdown and no code fence." |
+| No `think` row with a thinking model | Each row takes several times longer, and a long run can run past `timeout` | Add `think` `false` to the grid |
 
 ### 5. Prompt Templates
 
@@ -139,11 +168,12 @@ The request, as you would send it yourself from PowerShell:
 
 ```powershell
 $body = @{
-  model    = "llama3.2:3b"
+  model    = "gemma4:12b"
   stream   = $false
+  think    = $false
   options  = @{ temperature = 0; num_ctx = 2048 }
   messages = @(
-    @{ role = "system"; content = 'You classify the sentiment of one customer review. Answer with one JSON object and nothing else: {"sentiment": "positive|negative|neutral"}' }
+    @{ role = "system"; content = 'You classify the sentiment of one customer review. Answer with one JSON object and nothing else: {"sentiment": "positive|negative|neutral"} Write the JSON as plain text: no markdown and no code fence.' }
     @{ role = "user";   content = "This product is amazing! Best purchase ever." }
   )
 } | ConvertTo-Json -Depth 4
@@ -154,11 +184,12 @@ What each part does, and what the step does for you:
 
 | Part of the request | What it does | In AI Chat |
 | --- | --- | --- |
-| `model` | Which pulled model answers | **Model name**, `${MODEL_NAME}` |
+| `model` | Which pulled model answers | **Model name/Deployment name/Model ID**, `${MODEL_NAME}` |
 | `messages`, role `system` | How to behave and what to return | **Run instruction for LLM Field name** |
 | `messages`, role `user` | The text to work on | **Message Field name** |
 | `stream: false` | One complete answer instead of a stream of tokens: a pipeline writes one value per row | Always |
 | `options.temperature`, `options.num_ctx` | Randomness and context window | The `temperature` and `numCtx` rows |
+| `think: false` | No reasoning before the answer; a field of the request itself, not of `options` | The `think` row |
 | `message.content` in the reply | The model's answer, as text, inside Ollama's JSON | Copied into the **Result Field name** |
 
 The reply also carries timing and token counts: `prompt_eval_count` (tokens in the input), `eval_count` (tokens in the answer), and `total_duration` in nanoseconds. They are useful when you tune `numCtx` by hand, but the step does not pass them on.
@@ -179,4 +210,4 @@ This module includes seven hands-on use cases, each a self-contained workshop on
 * [Named Entity Recognition](../09-llm-ner/guide.md) — extract entities with the **NER Extractor** step (no LLM) and with **AI Chat**, and compare them.
 * [Text Summarization](../10-llm-text-summarization/guide.md) — summarize documents, and a report too long for one call by map-reduce over its chunks.
 * [Multi-staged](../11-llm-multi-staged/guide.md) — chain five AI Chat calls, each stage building on the last.
-* [Invoices with a Vision Model](../26-llm-vision-documents/guide.md) — read invoice and receipt images with the vision model `gemma3:12b`, and check that subtotal plus tax equals total.
+* [Invoices with a Vision Model](../26-llm-vision-documents/guide.md) — read invoice and receipt images with `gemma4:12b`, which also reads images, and check that subtotal plus tax equals total.

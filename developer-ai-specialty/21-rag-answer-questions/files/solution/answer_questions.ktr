@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -533,7 +533,7 @@ pcm-pgvector container and a GENAI-EE license.
 5. const-instruction: Add constants, run_instruction: answer only from the context, say when it does not
    hold the answer, cite the file names, answer in JSON.
 6. ai-answer: AI Chat, Stream, message prompt, instruction run_instruction, Ollama ${MODEL_NAME} at
-   ${OLLAMA_URL}, temperature 0, numCtx 4096, timeout 180, result llm_json.
+   ${OLLAMA_URL}, temperature 0, numCtx 4096, think false, timeout 180, result llm_json.
 7. json-answer: JSON input from llm_json: answer, cited_sources ($.sources), found.
 8. sv-answers: Select values, question_id, question, expected_source, match_count, retrieved_sources,
    found, answer, cited_sources.
@@ -892,7 +892,8 @@ Use only the numbered passages under "Context". Do not use any other knowledge.
 If the passages do not contain the answer, set "found" to false and set "answer" to "I could not find this in the Larkspur documents."
 Cite the source file name of every passage you used.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"answer": "the answer in two or three sentences", "sources": ["the source file names you used"], "found": true or false}</nullif>
+{"answer": "the answer in two or three sentences", "sources": ["the source file names you used"], "found": true or false}
+Write the JSON as plain text: no markdown and no code fence.</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -947,6 +948,10 @@ Answer with one JSON object and nothing else, in exactly this shape:
     <model_parameter>
       <MODEL_PARAMETER_NAME>numCtx</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>4096</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>

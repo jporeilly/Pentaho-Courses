@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Data Quality](../07-llm-data-quality/guide.md): the message, AI Chat and JSON input pattern this workshop reuses
-> * Ollama running on `http://localhost:11434` with `llama3.2:3b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 30 minutes
 
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/08-data-enrichment-flow.png" alt="data_enrichment.ktr: csvi-customers reads data_enrichment_customers.csv, ten customers; ai-template, AI Chat Message Box, adds the task and run_instruction with ${INDUSTRY_LIST} and ${EMPLOYEE_RANGES} filled in; js-message builds customer_message from the task and the record's values; ai-enrich, AI Chat, calls Ollama, llama3.2:3b; json-enrich gives city, state, country, industry, industry_basis and employee_range; txt-results writes customers_enriched.csv" width="800">
+<img src="../_assets/images/08-data-enrichment-flow.png" alt="data_enrichment.ktr: csvi-customers reads data_enrichment_customers.csv, ten customers; ai-template, AI Chat Message Box, adds the task and run_instruction with ${INDUSTRY_LIST} and ${EMPLOYEE_RANGES} filled in; js-message builds customer_message from the task and the record's values; ai-enrich, AI Chat, calls Ollama, gemma4:12b; json-enrich gives city, state, country, industry, industry_basis and employee_range; sv-results keeps the identity, the address and the new fields; txt-results writes customers_enriched.csv" width="800">
 <figcaption>What you build: the steps of data_enrichment.ktr and what each one builds, calls and writes</figcaption>
 </figure>
 </div>
@@ -88,24 +88,25 @@ customer_id,name,email,phone,address,company_name
 (Invoke-RestMethod http://localhost:11434/api/tags).models | Select-Object name
 ```
 
-> **Success:** Checkpoint: the list of models includes `llama3.2:3b`.
+> **Success:** Checkpoint: the list of models includes `gemma4:12b`.
 
 2. Send customer 1004 to the model. In PowerShell, run:
 
 ```powershell
 $body = @{
-  model    = "llama3.2:3b"
+  model    = "gemma4:12b"
   stream   = $false
+  think    = $false
   options  = @{ temperature = 0 }
   messages = @(
-    @{ role = "system"; content = 'You enrich one customer record. Read city and state (two letters) from the address. industry: one of Technology, Finance, Services, Consulting. Answer with one JSON object and nothing else: {"city": "...", "state": "XX", "industry": "..."}' }
+    @{ role = "system"; content = 'You enrich one customer record. Read city and state (two letters) from the address. industry: one of Technology, Finance, Services, Consulting. Answer with one JSON object and nothing else: {"city": "...", "state": "XX", "industry": "..."} Write the JSON as plain text: no markdown and no code fence.' }
     @{ role = "user";   content = "Company: global solutions ltd`nAddress: 321 Elm Street, Houston, Texas 77001" }
   )
 } | ConvertTo-Json -Depth 4
 (Invoke-RestMethod -Uri http://localhost:11434/api/chat -Method Post -ContentType "application/json" -Body $body).message.content
 ```
 
-> **Success:** Checkpoint: one line of JSON with `city`, `state` and `industry`, such as `{"city": "Houston", "state": "TX", "industry": "Technology"}`. The address fixes `Houston` and `TX`; the industry is the model's estimate from the name `global solutions ltd`, and can differ from run to run and from the transformation's answer.
+> **Success:** Checkpoint: one line of JSON with `city`, `state` and `industry`, such as `{"city": "Houston", "state": "TX", "industry": "Services"}`. The address fixes `Houston` and `TX`; the industry is the model's estimate from the name `global solutions ltd`, and can differ from run to run and from the transformation's answer.
 
 ### 3. Read the Customers
 
@@ -131,7 +132,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model |
+| `MODEL_NAME` | `gemma4:12b` | Ollama chat model |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `STEP_COPIES` | `4` | Parallel copies of ai-enrich |
 | `INDUSTRY_LIST` | `Technology, Finance, Healthcare, Retail, Manufacturing, Services, Real Estate, Consulting` | The industries the model may choose from |
@@ -187,7 +188,10 @@ industry: one of ${INDUSTRY_LIST}, judged from the company name and the email do
 employee_range: one of ${EMPLOYEE_RANGES}, estimated from the company name; UNKNOWN when the name gives no clue.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"city": "...", "state": "XX", "country": "...", "industry": "...", "industry_basis": "the words in the record that suggest the industry", "employee_range": "..."}
+Write the JSON as plain text: no markdown and no code fence.
 ```
+
+> **Note:** Keep the last line. In a measured run without it, `gemma4:12b` put every answer in a markdown code fence, and **json-enrich** gave all six fields null on all ten rows, with 0 under **Errors**. The earlier course model, `llama3.2:3b`, did not add a fence. See [JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers).
 
 <div align="center">
 <figure>
@@ -260,6 +264,7 @@ The record's name is left out of the message on purpose: a person's name says no
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `2048` |
+| `think` | `false` |
 | `timeout` | `120` |
 
 7. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `llm_json`, and keep **Stop on error** selected.
@@ -327,7 +332,7 @@ The record's name is left out of the message on purpose: a person's name says no
 > A small model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other records carry on.
 
 1. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, below **json-enrich**.
-2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`. Select **OK**.
+2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. Select **OK**.
 3. Create a hop from **json-enrich** to **txt-bad-answers**, and select **Error handling of step** in the menu that opens. The hop is drawn red, with a red error icon.
 4. Right-click **json-enrich** and select **Error Handling...**. In **Step error handling settings**, enter these settings, then select **OK**:
 
@@ -366,11 +371,13 @@ The record's name is left out of the message on purpose: a person's name says no
 8. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 9. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: **csvi-customers** shows 10 under **Written**, and the four copies of **ai-enrich** read 10 rows between them (for example 3, 3, 2 and 2). **json-enrich** writes 10 with 0 under **Errors**: every answer parsed, so none went down the error hop, and **txt-results** shows 10 under **Written**. On a machine with a GPU the ten model calls take about 5 seconds.
+> **Success:** Checkpoint: **csvi-customers** shows 10 under **Written**, and the four copies of **ai-enrich** read 10 rows between them (for example 3, 3, 2 and 2). **json-enrich** writes 10 with 0 under **Errors**: every answer parsed, so none went down the error hop, and **txt-results** shows 10 under **Written**. On a machine with a GPU the ten model calls take about 20 seconds.
 
 10. Select **txt-results** on the canvas and open the **Preview data** tab.
 
-> **Success:** Checkpoint: 10 rows, one per customer, with the six new fields. `city` and `state` match each address (customer 1004, `Houston, Texas 77001`, as `Houston` and `TX`) and `country` is `USA`. `industry` is one of the eight in `INDUSTRY_LIST`, for example `Services` for 1004 and `Real Estate` for 1008, with the words it was judged from in `industry_basis`; `employee_range` is one of the bands, such as `1-10` or `51-200`. The estimates are the model's and will differ from run to run. Read `industry_basis` critically: in the measured run the model copied the instruction's placeholder, `the words in the record that suggest the industry`, into it for customer 1001 instead of real words.
+> **Success:** Checkpoint: 10 rows, one per customer, with the six new fields. `city` and `state` match each address (customer 1004, `Houston, Texas 77001`, as `Houston` and `TX`; the city keeps the address's case, so 1001 has `new york`) and `country` is `USA`. `industry` is one of the eight in `INDUSTRY_LIST`, for example `Services` for 1004 and `Real Estate` for 1008, with the words it was judged from in `industry_basis`; `employee_range` is one of the bands, such as `1-10` or `11-50`, or `UNKNOWN`: six of the ten in the measured run, as the instruction allows when the name gives no clue. The estimates are the model's and will differ from run to run. Read `industry_basis` critically: in the measured run `mountain ventures` became `Finance` on the one word `ventures`.
+>
+> With the earlier course model, `llama3.2:3b`, every customer got a band, `1-10` or `51-200`, and for customer 1001 it copied the instruction's placeholder, `the words in the record that suggest the industry`, into `industry_basis` instead of real words. `gemma4:12b` answered `UNKNOWN` where the name gives no clue, and gave words from the record in every `industry_basis`.
 
 11. Open `customers_enriched.csv` in `C:\Workshop-AI-Specialty\04-llm-integration\08-llm-data-enrichment`.
 
@@ -399,7 +406,7 @@ The parameter is missing or misspelled. Double-click an empty part of the canvas
 <details>
 <summary>The new fields are null on a row</summary>
 
-The model's answer was not the JSON the instruction asked for. Preview **ai-enrich** and read `llm_json` for that row. A larger model (`qwen2.5:7b`) usually fixes it.
+The model's answer was not the JSON the instruction asked for. Preview **ai-enrich** and read `llm_json`. If the answer starts with three backticks, the instruction is missing its last line (`Write the JSON as plain text: no markdown and no code fence.`); see [JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers).
 
 </details>
 

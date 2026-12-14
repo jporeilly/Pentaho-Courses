@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>LX_MODEL</name>
-        <default_value>qwen2.5:7b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama model the LangExtract service runs</description>
       </parameter>
       <parameter>
@@ -568,7 +568,7 @@
     <notepad>
       <note>langextract_contracts - extracts seven key terms from each contract with the LangExtract service, loads one
 row per clause and one wide row per contract.
-Needs: the LangExtract service on http://localhost:8765 (qwen2.5:7b) and the three staging tables in the
+Needs: the LangExtract service on http://localhost:8765 (gemma4:12b) and the three staging tables in the
 pgvector kit's genai database.
 
 1. gfn-contracts: Get file names, ${Internal.Entry.Current.Directory}/../contracts, Regular Expression .*\.txt.
@@ -593,9 +593,9 @@ pgvector kit's genai database.
 13. tbl-contract-master, tbl-review-queue: Table output on genai, staging.contract_master and
     staging.contract_review_queue, the wide row.
 
-Parameters: LX_MODEL qwen2.5:7b; PG_HOST localhost, PG_PORT 5433, PG_DATABASE genai, PG_USER
+Parameters: LX_MODEL gemma4:12b; PG_HOST localhost, PG_PORT 5433, PG_DATABASE genai, PG_USER
 genai, PG_PASSWORD genai.
-Shipped data: 3 contracts; on the course PC 22 to 23 grounded clauses of 36, contract-001 and
+Shipped data: 3 contracts; on the course PC 23 grounded clauses of 23, contract-001 and
 contract-002 in contract_master, contract-003 in the review queue.</note>
       <xloc>160</xloc>
       <yloc>32</yloc>
@@ -835,7 +835,7 @@ var request_json = JSON.stringify({
           'If a term is not in the contract, leave it out: do not use placeholder values such as "none", ' +
           '"not specified" or "N/A".',
   examples: few_shot,
-  model_id: getVariable('LX_MODEL', 'qwen2.5:7b'),
+  model_id: getVariable('LX_MODEL', 'gemma4:12b'),
   max_char_buffer: 1500,
   overlap: 200,
   extraction_passes: 2

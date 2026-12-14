@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>TOOL_MODEL</name>
-        <default_value>qwen2.5:7b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model with tool calling</description>
       </parameter>
       <parameter>
@@ -486,25 +486,25 @@
       <note>mcp_ai_chat_tools - answers customer questions with AI Chat, letting the model choose which tools of the
 Ridgeline Outfitters MCP server to call.
 Needs the MCP connection retail-tools in your metastore (Allowed tools lookup_order, check_stock,
-get_return_policy) and Ollama with qwen2.5:7b.
+get_return_policy) and Ollama with gemma4:12b.
 
 1. csvi-questions: CSV file input, ../customer_questions.csv: question_id, customer_question (String).
 2. const-instruction: Add constants, run_instruction (String): the support assistant's instruction.
 3. ai-support: AI Chat, Stream: message customer_question, run instruction run_instruction; Ollama, model
-   ${TOOL_MODEL}, endpoint ${OLLAMA_URL}, temperature 0, numCtx 8192, timeout 300; Tools: offer the
-   tools of retail-tools, maximum 10 calls per row, tool call timeout 60, Tool calls field tool_calls; result field
-   answer.
+   ${TOOL_MODEL}, endpoint ${OLLAMA_URL}, temperature 0, numCtx 8192, think false, timeout 300; Tools:
+   offer the tools of retail-tools, maximum 10 calls per row, tool call timeout 60, Tool calls field tool_calls;
+   result field answer.
 4. js-tools-used: Modified JavaScript value, reads the tool_calls array into tools_used (String) and
    tool_call_count (Integer).
 5. sv-answers: Select values, question_id, customer_question, answer, tool_call_count, tools_used, tool_calls.
 6. txt-answers: Text file output, ${Internal.Entry.Current.Directory}/support_answers.csv.
 
-Parameters: TOOL_MODEL qwen2.5:7b, OLLAMA_URL http://localhost:11434.
+Parameters: TOOL_MODEL gemma4:12b, OLLAMA_URL http://localhost:11434.
 Shipped data: 6 questions; the answers and the tools the model calls are the model's and vary between
 models.</note>
       <xloc>160</xloc>
       <yloc>32</yloc>
-      <width>629</width>
+      <width>630</width>
       <heigth>350</heigth>
       <fontname>Segoe UI</fontname>
       <fontsize>10</fontsize>
@@ -608,7 +608,7 @@ models.</note>
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>430</yloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -651,7 +651,7 @@ If no tool can answer the question, say so and suggest contacting the store.</nu
     </remotesteps>
     <GUI>
       <xloc>340</xloc>
-      <yloc>430</yloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -692,6 +692,10 @@ If no tool can answer the question, say so and suggest contacting the store.</nu
       <MODEL_PARAMETER_VALUE>8192</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>300</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -724,7 +728,7 @@ If no tool can answer the question, say so and suggest contacting the store.</nu
     </remotesteps>
     <GUI>
       <xloc>520</xloc>
-      <yloc>430</yloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -788,7 +792,7 @@ if (tool_calls != null &amp;&amp; (tool_calls + "") != "") {
     </remotesteps>
     <GUI>
       <xloc>700</xloc>
-      <yloc>430</yloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -852,7 +856,7 @@ if (tool_calls != null &amp;&amp; (tool_calls + "") != "") {
     </remotesteps>
     <GUI>
       <xloc>880</xloc>
-      <yloc>430</yloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -981,7 +985,7 @@ if (tool_calls != null &amp;&amp; (tool_calls + "") != "") {
     </remotesteps>
     <GUI>
       <xloc>1060</xloc>
-      <yloc>430</yloc>
+      <yloc>448</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

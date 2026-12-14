@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -509,7 +509,8 @@ Needs Ollama at OLLAMA_URL with MODEL_NAME pulled, and the GenAI plugins with a 
 3. js-message: Modified JavaScript value, customer_message = task, then Company:, Email:, Phone: and
    Address: lines.
 4. ai-enrich: AI Chat x${STEP_COPIES}, Stream message customer_message, run instruction run_instruction,
-   Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 2048, timeout 120, result llm_json.
+   Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 2048, think false, timeout 120,
+   result llm_json.
 5. json-enrich: JSON input from llm_json: city, state, country, industry, industry_basis, employee_range.
 6. sv-results: keeps customer_id, name, company_name, address and the six new fields.
 7. txt-results: Text file output, customers_enriched.csv beside this file.
@@ -521,7 +522,7 @@ employee_range are the model's estimates.</note>
       <xloc>160</xloc>
       <yloc>32</yloc>
       <width>630</width>
-      <heigth>368</heigth>
+      <heigth>386</heigth>
       <fontname>Segoe UI</fontname>
       <fontsize>10</fontsize>
       <fontbold>N</fontbold>
@@ -678,7 +679,7 @@ employee_range are the model's estimates.</note>
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>448</yloc>
+      <yloc>466</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -701,7 +702,8 @@ country: USA unless the record says otherwise.
 industry: one of ${INDUSTRY_LIST}, judged from the company name and the email domain.
 employee_range: one of ${EMPLOYEE_RANGES}, estimated from the company name; UNKNOWN when the name gives no clue.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"city": "...", "state": "XX", "country": "...", "industry": "...", "industry_basis": "the words in the record that suggest the industry", "employee_range": "..."}</SYSTEM_PROMPT>
+{"city": "...", "state": "XX", "country": "...", "industry": "...", "industry_basis": "the words in the record that suggest the industry", "employee_range": "..."}
+Write the JSON as plain text: no markdown and no code fence.</SYSTEM_PROMPT>
     <SYSTEM_PROMPT_RESULT_FIELD>run_instruction</SYSTEM_PROMPT_RESULT_FIELD>
     <attributes/>
     <cluster_schema/>
@@ -713,7 +715,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>448</yloc>
+      <yloc>466</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -762,7 +764,7 @@ var customer_message = task + "\n\n" +
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>448</yloc>
+      <yloc>466</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -803,6 +805,10 @@ var customer_message = task + "\n\n" +
       <MODEL_PARAMETER_VALUE>2048</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -828,7 +834,7 @@ var customer_message = task + "\n\n" +
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>448</yloc>
+      <yloc>466</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -964,7 +970,7 @@ var customer_message = task + "\n\n" +
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>448</yloc>
+      <yloc>466</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1052,7 +1058,7 @@ var customer_message = task + "\n\n" +
     </remotesteps>
     <GUI>
       <xloc>960</xloc>
-      <yloc>448</yloc>
+      <yloc>466</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1229,7 +1235,7 @@ var customer_message = task + "\n\n" +
     </remotesteps>
     <GUI>
       <xloc>1120</xloc>
-      <yloc>448</yloc>
+      <yloc>466</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1322,7 +1328,7 @@ var customer_message = task + "\n\n" +
     </remotesteps>
     <GUI>
       <xloc>800</xloc>
-      <yloc>608</yloc>
+      <yloc>626</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

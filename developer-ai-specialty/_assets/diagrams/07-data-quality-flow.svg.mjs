@@ -16,7 +16,7 @@
 //     txt-review (customers_review.csv, the original values).
 //   - A null quality, from an answer the parser could not read, takes the
 //     FALSE path.
-//   - Ollama ${MODEL_NAME} llama3.2:3b on ${OLLAMA_URL}/api/chat.
+//   - Ollama ${MODEL_NAME} gemma4:12b on ${OLLAMA_URL}/api/chat.
 //
 // Run from this folder:   node 07-data-quality-flow.svg.mjs
 import { ktrFlow, stepY, RX, RW, BH } from './ktr-flow.mjs';
@@ -37,7 +37,7 @@ const { d, box } = ktrFlow({
     { at: 0, link: 'in', role: 'source', iconName: 'file-text', title: 'data_quality_customers.csv', lines: ['ten messy customers, 1001 to 1010,', 'one row each, six columns'] },
     { at: 1, link: 'sets', role: 'result', iconName: 'layers', title: 'customer_record', lines: ['five labeled lines, from', 'Name: john smith to Company: acme corp'] },
     { at: 2, link: 'sets', role: 'result', iconName: 'scroll-text', title: 'run_instruction', lines: ['the house format of each value, and one', 'JSON object with a quality verdict'] },
-    { at: 3, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, llama3.2:3b', lines: ['POST ${OLLAMA_URL}/api/chat,', 'one request per record'] },
+    { at: 3, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, gemma4:12b', lines: ['POST ${OLLAMA_URL}/api/chat,', 'one request per record'] },
     { at: 4, link: 'sets', role: 'result', iconName: 'table-2', title: 'Fields from llm_json', lines: ['clean_name, clean_email, clean_phone,', 'clean_address, clean_company, issues, quality'] },
   ],
 });

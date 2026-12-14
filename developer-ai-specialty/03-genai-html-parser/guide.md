@@ -93,7 +93,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 </figure>
 </div>
 
-10. On the **Main** tab, under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/homepage.html`. Keep **File encoding** `UTF-8`, its default.
+10. On the **Main** tab, under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/homepage.html`. Keep **File encoding** `UTF-8`, its default. The pictures show the solution's `${Internal.Entry.Current.Directory}/../homepage.html`: the solution sits in `solution\`, one folder down, and reads one folder up.
 11. Under **Selector**, select **XPath** and leave **XPath Selector** empty.
 12. Under **Target**, set **Result Field name** to `page_text`. Select **OK**.
 13. Add two more **HTML Parser** steps with the same **Source** settings (**File**, `${Internal.Entry.Current.Directory}/homepage.html`) and **Selector** **XPath**, and create the hops **html-page-text** to **html-titles** and **html-titles** to **html-authors**:
@@ -105,15 +105,15 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 <div align="center">
 <figure>
-<img src="../_assets/images/03-html_xpath-html-authors.png" alt="The HTML Parser dialog for html-authors, with the settings this workshop gives it" width="800">
-<figcaption>html-authors: its settings</figcaption>
+<img src="../_assets/images/03-html_xpath-html-titles.png" alt="The HTML Parser dialog for html-titles, with the settings this workshop gives it" width="800">
+<figcaption>html-titles: its settings</figcaption>
 </figure>
 </div>
 
 <div align="center">
 <figure>
-<img src="../_assets/images/03-html_xpath-html-titles.png" alt="The HTML Parser dialog for html-titles, with the settings this workshop gives it" width="800">
-<figcaption>html-titles: its settings</figcaption>
+<img src="../_assets/images/03-html_xpath-html-authors.png" alt="The HTML Parser dialog for html-authors, with the settings this workshop gives it" width="800">
+<figcaption>html-authors: its settings</figcaption>
 </figure>
 </div>
 
@@ -175,7 +175,7 @@ Compare the values with the page in your browser: the titles and authors are tho
 
 1. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `html_css.ktr` in `C:\Workshop-AI-Specialty\03-documents-to-text\03-genai-html-parser`.
 2. Add **Generate rows** as in the first part: **Step name** `gr-one-row`, **Limit** `1`, one field **Name** `page`, **Type** `String`, **Value** `landingpage.html`.
-3. Add three **HTML Parser** steps, each after the one before it, the first after **gr-one-row**. In each, under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/landingpage.html`; under **Selector**, select **CSS**:
+3. Add three **HTML Parser** steps, each after the one before it, the first after **gr-one-row**. In each, under **Source**, select **File** and set **File name** to `${Internal.Entry.Current.Directory}/landingpage.html` (the pictures show the solution's `/../landingpage.html`); under **Selector**, select **CSS**:
 
 | Step name | CSS Selector | Result Field name |
 | --- | --- | --- |
@@ -246,7 +246,7 @@ Compare the values with the page in your browser: the titles and authors are tho
 1. Select **File > New > Transformation** (`Ctrl+N`), then **File > Save as**, and save it as `html_stream.ktr` in `C:\Workshop-AI-Specialty\03-documents-to-text\03-genai-html-parser`.
 2. On the **Design** tab, open the **Input** folder and drag **Get file names** onto the canvas.
 3. Double-click **Get file names** and set **Step name** to `gfn-pages`.
-4. On the **File** tab, set **File or directory** to `${Internal.Entry.Current.Directory}` and **Wildcard (RegExp)** to `.*\.html`, and select **Add**. The pair moves to the **Selected files** grid.
+4. On the **File** tab, set **File or directory** to `${Internal.Entry.Current.Directory}` and **Regular Expression** to `.*\.html`, and select **Add**. The pair moves to the **Selected files** grid, into its **File/Directory** and **Wildcard (RegExp)** columns.
 5. Select **Show filename(s)...**.
 
 > **Success:** Checkpoint: the list shows 2 files, `homepage.html` and `landingpage.html`, in the lab folder. Select **Close**, then **OK**.

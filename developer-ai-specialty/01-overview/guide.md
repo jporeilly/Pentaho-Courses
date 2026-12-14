@@ -1,10 +1,16 @@
 # Overview of a Prompt
 
-> **Note:**
->
-> #### What Happens When You Send a Prompt
->
-> Every time you send a message to a chatbot built on a Large Language Model (LLM), the same four stages run: tokenization, embedding, neural network processing and generation. This page gives the big picture; the workshop after it runs each stage against your local Ollama.
+<div class="pcm-intro">
+
+Every time you send a message to a chatbot built on a Large Language Model (LLM), the same four stages run: tokenization, embedding, neural network processing and generation. This page gives the big picture; the workshop after it runs each stage against your local Ollama.
+
+</div>
+
+**What You'll Learn**
+
+* The four stages between a prompt and a response
+* What a token and an embedding are
+* Which business problems the course's workshops solve, and which workshop teaches each
 
 <div align="center">
 <figure>
@@ -13,7 +19,7 @@
 </figure>
 </div>
 
-**Tokenization** splits your message into pieces the model can process. A token is not always a whole word: parts of words and punctuation can be tokens of their own, so "tokenization is fun!" is five tokens. It turns any text into a sequence from a fixed vocabulary before any other processing happens.
+**Tokenization** splits your message into pieces the model can process. A token is not always a whole word: parts of words and punctuation can be tokens of their own, so "tokenization is fun!" is five tokens in the `cl100k_base` encoding the workshop uses: `token`, `ization`, ` is`, ` fun` and `!`. Each model has its own tokenizer, so another model can count the same text differently. It turns any text into a sequence from a fixed vocabulary before any other processing happens.
 
 **Embedding** maps each token to a point in a high-dimensional space, where meaning is encoded as position. Words with similar meanings end up close together, which is how the model represents *dog* and *cat* as more closely related than *dog* and *bicycle*.
 

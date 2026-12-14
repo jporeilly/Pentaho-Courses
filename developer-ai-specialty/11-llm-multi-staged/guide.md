@@ -17,7 +17,7 @@
 > **Prerequisites:**
 >
 > * [Data Quality](../07-llm-data-quality/guide.md): the message, AI Chat and JSON input pattern each stage repeats
-> * Ollama running on `http://localhost:11434` with `llama3.2:3b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 >
 > **Estimated time:** 50 minutes
 
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/11-five-stages.png" alt="multi_stage_pipeline.ktr reads 15 documents, then runs five stages, each a starting step, one AI Chat call and the fields it adds: 1 Classification, doc_type; 2 Priority, urgency and priority; 3 Extraction, extracted_details by doc_type; 4 Actions, actions and requires_escalation; 5 Routing, primary_dept, escalate_to, cc_depts and sla_hours. Each script first fills a safe default for the stage before; js-finish, sv-results and txt-results write processed_documents.csv, all on llama3.2:3b" width="800">
+<img src="../_assets/images/11-five-stages.png" alt="multi_stage_pipeline.ktr reads 15 documents, then runs five stages, each a starting step, one AI Chat call and the fields it adds: 1 Classification, doc_type; 2 Priority, urgency and priority; 3 Extraction, extracted_details by doc_type; 4 Actions, actions and requires_escalation; 5 Routing, primary_dept, escalate_to, cc_depts and sla_hours. Each script first fills a safe default for the stage before; js-finish, sv-results and txt-results write processed_documents.csv, all on gemma4:12b" width="800">
 <figcaption>What you build: five stages, each a script, one AI Chat call and the fields it adds</figcaption>
 </figure>
 </div>
@@ -58,7 +58,7 @@
 
 | Aspect | One prompt | Five stages |
 | --- | --- | --- |
-| Task per call | Six tasks at once | One task per call |
+| Task per call | Five tasks at once | One task per call |
 | Conditional logic | Not possible: every document gets the same questions | Stage 3 asks different questions per document type |
 | An answer with no JSON in it | Loses everything | Loses one stage; the others keep their results |
 | Debugging | Hard to tell which part went wrong | Each stage's answer is a field you can read |
@@ -67,7 +67,7 @@
 
 **The principles:**
 
-1. **One responsibility per stage.** A focused instruction is easier for a small model to follow well than one with six tasks.
+1. **One responsibility per stage.** A focused instruction is easier for a small model to follow well than one with five tasks.
 2. **Context passes forward.** Stage 2 knows the document is a `security_incident`; Stage 5 knows its type, priority, details and actions.
 3. **Conditional branching.** A security incident needs a vulnerability type and a disclosure deadline; a legal threat needs the deadline and the party making the claim.
 4. **Error isolation.** Each script that starts a stage first replaces a missing answer of the stage before with a safe default (`general_inquiry`, urgency `5`, `Support`), so a stage that fails passes a usable value on. An answer that is broken JSON, which the parser cannot read at all, leaves by that stage's error hop to a file of its own instead of stopping the run.
@@ -99,7 +99,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model for every stage |
+| `MODEL_NAME` | `gemma4:12b` | Ollama chat model for every stage |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `STEP_COPIES` | `2` | Parallel copies of each AI Chat step |
 
@@ -126,6 +126,7 @@ Types: security_incident (vulnerability reports, breaches), legal_threat (cease 
 Choose the most specific type that fits.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"doc_type": "one of the types above", "confidence": a number from 0.0 to 1.0, "reasoning": "one sentence"}
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 `stage2_instruction`:
@@ -136,6 +137,7 @@ Typical urgency by type: security_incident 8-10, legal_threat 7-9, critical_tick
 priority follows from urgency: 9-10 CRITICAL, 7-8 HIGH, 4-6 MEDIUM, 1-3 LOW.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"urgency": an integer from 1 to 10, "priority": "LOW" | "MEDIUM" | "HIGH" | "CRITICAL", "reasoning": "one sentence"}
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 `stage4_instruction`:
@@ -146,6 +148,7 @@ Each action says who does what, with a timeframe when the priority is HIGH or CR
 Examples: a security_incident needs the security team alerted and a patch scheduled; a legal_threat goes to legal counsel with a reply prepared before the deadline; a critical_ticket gets a senior engineer and a call to the customer within 2 hours; a business_opportunity gets a discovery call and an account executive.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"actions": ["up to four actions"], "requires_escalation": true or false}
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 `stage5_instruction`:
@@ -156,6 +159,7 @@ Routing rules: security_incident to Security (SLA 2-4 hours), escalate to CTO wh
 Urgency 9 or more always escalates to an executive.
 Answer with one JSON object and nothing else, in exactly this shape:
 {"primary_dept": "Security" | "Legal" | "Support" | "Engineering" | "Product" | "Sales" | "Marketing", "escalate_to": "CEO" | "CTO" | "CFO" | "VP" | "none", "cc_depts": ["other departments to inform"], "sla_hours": an integer}
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 16. Select **OK**, and save the transformation (`Ctrl+S`).
@@ -179,6 +183,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `4096` |
+| `think` | `false` |
 | `timeout` | `120` |
 
 6. On the **Response** tab, keep **Response format** `text`, set **Result Field name** to `stage1_json`, and keep **Stop on error** selected.
@@ -338,7 +343,8 @@ if (doc_type == "security_incident") {
   shape = '{"summary": "one sentence", "key_points": ["up to three points"], "mentions_deadline": true or false}';
 }
 var stage3_instruction = "You extract the details that matter from one " + doc_type + " document.\n" +
-  "Answer with one JSON object and nothing else, in exactly this shape:\n" + shape;
+  "Answer with one JSON object and nothing else, in exactly this shape:\n" + shape + "\n" +
+  "Write the JSON as plain text: no markdown and no code fence.";
 ```
 
 4. Fill the **Fields** grid:
@@ -389,6 +395,8 @@ var stage3_instruction = "You extract the details that matter from one " + doc_t
 > The canvas has one path, but each row takes its own branch inside the script: an `if` on `doc_type` picks the JSON shape for `security_incident`, `legal_threat`, `critical_ticket` or `business_opportunity`, and every other type gets a generic summary shape. **AI Chat** reads a different instruction for each row, because the instruction is a stream field. A **Switch / case** step could split the rows onto five paths instead, at the cost of five sets of AI Chat steps.
 >
 > **Why it matters:** a new document type is a new `else if` with its own shape, not new steps, and `extracted_details` keeps the different shapes in one field.
+>
+> The instruction's last line matters even though no **JSON input** reads this answer. In a measured run without it, `gemma4:12b` wrapped every `extracted_details` in a markdown code fence, which went on into the Stage 5 message and `processed_documents.csv`. See [JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers).
 
 ### 6. Stage 4: Actions
 
@@ -560,7 +568,7 @@ if (sla_hours == null) sla_hours = 48;
 > A small model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other documents carry on.
 
 1. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, below **json-classify**.
-2. Double-click it and set **Step name** to `txt-bad-classify`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_classify` and **Extension** to `csv`. Select **OK**.
+2. Double-click it and set **Step name** to `txt-bad-classify`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_classify` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. Select **OK**.
 3. Create a hop from **json-classify** to **txt-bad-classify**, and select **Error handling of step** in the menu that opens. The hop is drawn red, with a red error icon.
 4. Right-click **json-classify** and select **Error Handling...**. In **Step error handling settings**, enter these settings, then select **OK**:
 
@@ -572,7 +580,7 @@ if (sla_hours == null) sla_hours = 48;
 | **Error descriptions fieldname** | `err_desc` |
 
 5. Double-click **txt-bad-classify**. On the **Fields** tab, select **Get Fields**, then **Minimal width**, and delete every row except `document_id`, `stage1_json` and `err_desc`. Select **OK**.
-6. Give the three other **JSON input** steps their own error hop the same way, steps 1 to 5 with the settings above, each to its own **Text file output**:
+6. Give the three other **JSON input** steps their own error hop the same way, steps 1 to 5 with the settings above, but with each step's own **Text file output** as **Target step**:
 
 | JSON input | Text file output | Filename | Fields kept |
 | --- | --- | --- | --- |
@@ -601,11 +609,13 @@ Stage 3 has no **JSON input**: **ai-extract** keeps its answer whole as text, so
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
-> **Success:** Checkpoint: **csvi-documents** shows 15 under **Written**, and the two copies of each AI Chat step read 15 rows between them (8 and 7). In the measured run every JSON input step, **json-classify**, **json-priority**, **json-actions** and **json-route**, wrote 15 with 0 under **Errors**, so no row went down an error hop and **txt-results** shows 15 under **Written**. On a machine with a GPU the 75 calls take about 35 seconds.
+> **Success:** Checkpoint: **csvi-documents** shows 15 under **Written**, and the two copies of each AI Chat step read 15 rows between them (8 and 7). In the measured run every JSON input step, **json-classify**, **json-priority**, **json-actions** and **json-route**, wrote 15 with 0 under **Errors**, so no row went down an error hop and **txt-results** shows 15 under **Written**. On a machine with a GPU the 75 calls take about two minutes.
 
 3. Open `processed_documents.csv` in `C:\Workshop-AI-Specialty\04-llm-integration\11-llm-multi-staged`.
 
-> **Success:** Checkpoint: its first line is `document_id,source,received_date,doc_type,classification_confidence,urgency,priority,extracted_details,actions,requires_escalation,primary_dept,escalate_to,cc_depts,sla_hours`, followed by one row per document that no stage sent to an error hop: 15 in the measured run. The praise, the dashboard chat `DOC-004`, the thank-you email `DOC-012` and the post `DOC-015`, came back as `positive_feedback` with urgency `1`, priority `LOW` and an SLA of `168` hours, and `extracted_details` differs in its keys from one type to another: `vuln_type` and `severity` for a security incident, `legal_issue` and `deadline_days` for the trademark notice `DOC-005`. Watch how one stage's mistake carries forward: `llama3.2:3b` classified the outage email `DOC-001` as a `security_incident`, so the extract stage looked for a vulnerability (`vuln_type` `Connection timeout`) and the route stage sent it to Security with `escalate_to` `CTO`, where Engineering was the right team. The labels are the model's and can differ from run to run. `bad_classify.csv`, `bad_priority.csv`, `bad_actions.csv` and `bad_route.csv` are there too, but empty, without even a header line, when every answer of their stage parsed.
+> **Success:** Checkpoint: its first line is `document_id,source,received_date,doc_type,classification_confidence,urgency,priority,extracted_details,actions,requires_escalation,primary_dept,escalate_to,cc_depts,sla_hours`, followed by one row per document that no stage sent to an error hop: 15 in the measured run. The thank-you email `DOC-012` and the post `DOC-015` came back as `positive_feedback` with urgency `1`, priority `LOW` and an SLA of `168` hours; the dashboard chat `DOC-004`, praise with a question about dark mode, as a `feature_request` for Product, also with `168` hours. `extracted_details` differs in its keys from one type to another: `vuln_type` and `severity` for a security incident, `legal_issue` and `deadline_days` for the trademark notice `DOC-005`. Watch how one stage's mistake carries forward: `gemma4:12b` classified the outage email `DOC-001`, a message from the operations team to engineering, as a `critical_ticket`, so the extract stage named the sender's own company, `TechCorp`, as the customer, the actions stage planned a call to the customer within 2 hours, and the route stage sent it to Support, where Engineering was the right team. The labels are the model's and can differ from run to run. `bad_classify.csv`, `bad_priority.csv`, `bad_actions.csv` and `bad_route.csv` are there too, but empty, without even a header line, when every answer of their stage parsed.
+>
+> With the earlier course model, `llama3.2:3b`, `DOC-001` went wrong another way: classified as a `security_incident`, it got a `vuln_type` of `Connection timeout` and went to Security with `escalate_to` `CTO`. That model also called the dashboard chat `DOC-004` `positive_feedback`, and the alert about unusual API activity, `DOC-013`, a `critical_ticket`, where `gemma4:12b` classified `DOC-013` as a `security_incident` and sent it to Security.
 
 4. Look for defaults: a `general_inquiry` with urgency `5` and actions `["Review manually"]` is a row where an early stage's answer held none of the fields asked for. Preview that stage's AI Chat step to see why.
 
@@ -630,7 +640,7 @@ The copy keeps every setting of **ai-classify**. Double-click it and change **Me
 <details>
 <summary>Many rows carry the defaults</summary>
 
-The answers were not the JSON the instructions asked for. Preview the first AI Chat step whose JSON input has null fields and read its result field. A larger model (`qwen2.5:7b`) usually fixes it.
+The answers were not the JSON the instructions asked for. Preview the first AI Chat step whose JSON input has null fields and read its result field. If it starts with three backticks, that stage's instruction is missing its last line (`Write the JSON as plain text: no markdown and no code fence.`); see [JSON Answers](../05-llm-integration/guide.md#tab-4-json-answers).
 
 </details>
 
@@ -658,7 +668,7 @@ multi_stage_pipeline in Spoon, with its note:
 
 <div align="center">
 <figure>
-<img src="../_assets/images/11-multi_stage_pipeline-canvas.png" alt="The multi_stage_pipeline.ktr solution open in Spoon: its blue note above the steps and hops, left to right" width="740">
+<img src="../_assets/images/11-multi_stage_pipeline-canvas.png" alt="The multi_stage_pipeline.ktr solution open in Spoon: its blue note above the steps, which wrap in rows from top to bottom, with four red error hops to the txt-bad files" width="740">
 <figcaption>multi_stage_pipeline.ktr in Spoon</figcaption>
 </figure>
 </div>

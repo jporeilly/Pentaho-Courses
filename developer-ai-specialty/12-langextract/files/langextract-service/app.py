@@ -8,7 +8,7 @@ LangExtract module's transformations call:
           "text": "...", "prompt": "...",
           "examples": [ { "text": "...", "extractions": [
               { "extraction_class": "...", "extraction_text": "..." } ] } ],
-          "model_id": "qwen2.5:7b",         # optional
+          "model_id": "gemma4:12b",         # optional
           "max_char_buffer": 1200,           # optional
           "overlap": 100,                    # optional
           "extraction_passes": 2             # optional
@@ -31,10 +31,12 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 MODEL_URL = os.getenv("LX_MODEL_URL", "http://localhost:11434")
-# qwen2.5:7b, not the course's llama3.2:3b: measured 2026-11-27, llama3.2:3b
-# answered none of the Support Tickets in LangExtract's format (every chunk
-# "must contain an 'extractions' key"), qwen2.5:7b found 5 to 6 fields in each.
-DEFAULT_MODEL = os.getenv("LX_DEFAULT_MODEL", "qwen2.5:7b")
+# gemma4:12b, the course's one chat model (2026-12-10). LangExtract 1.7.2 sends
+# think=false to Ollama itself, so the thinking model answers at once. Measured
+# 2026-11-27: llama3.2:3b answered none of the Support Tickets in LangExtract's
+# format (every chunk "must contain an 'extractions' key"); a 7B model or larger
+# is needed.
+DEFAULT_MODEL = os.getenv("LX_DEFAULT_MODEL", "gemma4:12b")
 
 app = FastAPI(title="LangExtract service", version="1.0.0")
 

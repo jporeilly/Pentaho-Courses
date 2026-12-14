@@ -7,7 +7,7 @@
 // Facts it encodes (all from lesson 17 unless named):
 //   - Part 1: the agent is a FastAPI service, agent.py, run by uvicorn on
 //     port 8000, with one endpoint, POST /assess; it asks Ollama for
-//     AGENT_MODEL_NAME (llama3.2:3b in the course); Ollama answers on
+//     AGENT_MODEL_NAME (gemma4:12b in the course); Ollama answers on
 //     http://localhost:11434.
 //   - Part 4: both databases are SQLite files in the agent's data folder,
 //     maintenance_log.db and asset_history.db. Read Log Entries (Table
@@ -30,8 +30,8 @@
 //   - Part 3, "Under the hood": FastAPI validates the body first (422 when
 //     it does not fit); build_prompt writes one prompt, history oldest
 //     first and the current entry last; call_llm sends it to Ollama's
-//     /api/generate with "format": "json"; the agent forces priority and
-//     pattern into their allowed values and keeps confidence 0 to 100;
+//     /api/generate with "format": the Assessment schema; the agent checks
+//     the answer against Assessment and keeps confidence 0 to 100;
 //     the answer has seven keys: log_id, asset_id, priority, fault_type,
 //     pattern, assessment, confidence. One LLM call per log entry.
 //   - Lesson 16: Pentaho Data Integration retrieves the history; the
@@ -94,7 +94,7 @@ msg(d, agent, oll, 552, ['7  one call:', '/api/generate']);
 msg(d, oll, agent, 598, 'JSON answer', { dashed: true });
 
 // 8: the agent's last check before it answers.
-note(d, agent, 640, ['8  force priority and', 'pattern to allowed values']);
+note(d, agent, 640, ['8  check the answer against', 'Assessment; clamp confidence']);
 
 // 9: the answer, HTTP status and seven keys, into agent_response.
 msg(d, agent, pdi, 694, ['9  200, and seven keys:', 'priority, pattern, …'], { dashed: true });

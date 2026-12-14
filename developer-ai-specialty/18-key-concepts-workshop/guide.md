@@ -52,9 +52,9 @@ ollama list
 
 > **Success:** Checkpoint: `ollama pull` ends with `success`, and `ollama list` includes `nomic-embed-text:latest`.
 
-The scripts call `nomic-embed-text`, not the course's chat model `llama3.2:3b`: an embedding model returns numbers rather than text, and on current Ollama releases a chat model such as `llama3.2` cannot produce embeddings. The course installer pulls `nomic-embed-text` when it sets up Ollama, so on a lab machine the pull only confirms that the model is there.
+The scripts call `nomic-embed-text`, not the course's chat model `gemma4:12b`: an embedding model returns numbers rather than text, and Ollama refuses to embed text with a chat model such as `gemma4:12b`. None of the scripts calls a chat model. The course installer pulls `nomic-embed-text` when it sets up Ollama, so on a lab machine the pull only confirms that the model is there.
 
-Run every script from the lab folder: each one writes its output folder, such as `embedding_visualizations`, into the folder you run it from. Every script except `tokenization.py` starts by asking whether to use a different Ollama server; press `Enter` to keep `http://localhost:11434`.
+Run every script from the lab folder: each one writes its output folder, such as `embedding_visualizations`, into the folder you run it from. Every script except `tokenization.py` asks, before it calls Ollama, whether to use a different Ollama server; press `Enter` to keep `http://localhost:11434`.
 
 ### 2. Prompt
 
@@ -717,12 +717,50 @@ Set-Location C:\Workshop-AI-Specialty\02-ai-pipelines\18-key-concepts-workshop
 .\.venv\Scripts\python tokenization.py
 ```
 
-<div align="center">
-<figure>
-<img src="../_assets/images/tokenization_py_output.png" alt="Terminal output of tokenization.py: the cl100k_base vocabulary sample from token ID 0 to 18, the token mapping of the five example texts, each ending Matches original: True, and the three encodings, each giving 13 tokens" width="800">
-<figcaption>The whole output: vocabulary sample, five token mappings, three encodings</figcaption>
-</figure>
-</div>
+The output, shortened here (`...` marks the lines left out; the folder name carries your run's date and time):
+
+```text
+Analysis results will be saved to: tokenization_analysis\analysis_20261210_005808
+
+Exploring tokenizer vocabulary...
+
+Sample of cl100k_base vocabulary:
+--------------------------------------------------
+Token ID:     0 | Token Text: '!'
+Token ID:     1 | Token Text: '"'
+...
+Token ID:    18 | Token Text: '3'
+
+Token mapping analysis for: 'OpenAI'
+--------------------------------------------------
+Step 1: Text to Tokens
+Original text: OpenAI
+Token IDs: [5109, 15836]
+
+Step 2: Individual Token Analysis
+Position 1: Token ID  5109 → 'Open'
+Position 2: Token ID 15836 → 'AI'
+
+Step 3: Reconstruction
+Reconstructed text: OpenAI
+Matches original: True
+...
+Comparing different encodings:
+--------------------------------------------------
+
+cl100k_base:
+Number of tokens: 13
+Token breakdown:
+   5109 → 'Open'
+  15836 → 'AI'
+  39671 → ' develops'
+...
+      0 → '!'
+...
+All analysis results have been saved to: tokenization_analysis\analysis_20261210_005808
+```
+
+The four other texts (`machine learning`, `https://example.com`, `Python3.9` and `Hello, world!`) get the same three steps, each ending `Matches original: True`, and `p50k_base` and `r50k_base` also give 13 tokens.
 
 > **Success:** Checkpoint: under `Sample of cl100k_base vocabulary:` the script lists token IDs `0` to `18`: the punctuation marks `!` to `/` and the digits `0` to `3`. Each of the five token mapping analyses ends `Matches original: True`, and under `Comparing different encodings:` all three encodings show `Number of tokens: 13`.
 
@@ -750,7 +788,7 @@ That is what `Matches original: True` confirms for every example: tokenization i
 >
 > #### tiktoken looked each piece up in a fixed vocabulary; no model ran
 >
-> `tiktoken` is a byte-pair encoding (BPE) tokenizer: it splits text into pieces its vocabulary holds and replaces each piece with that piece's fixed ID, so the same text gives the same IDs on any machine. Decoding is the reverse lookup, which is why every example rebuilds its original text exactly. Each model family has its own vocabulary: `cl100k_base` and `p50k_base` gave `Open` different IDs, and the models you run in Ollama, `llama3.2:3b` and `nomic-embed-text`, use their own tokenizers again.
+> `tiktoken` is a byte-pair encoding (BPE) tokenizer: it splits text into pieces its vocabulary holds and replaces each piece with that piece's fixed ID, so the same text gives the same IDs on any machine. Decoding is the reverse lookup, which is why every example rebuilds its original text exactly. Each model family has its own vocabulary: `cl100k_base` and `p50k_base` gave `Open` different IDs, and the models you run in Ollama, `gemma4:12b` and `nomic-embed-text`, use their own tokenizers again.
 >
 > **Why it matters:** context windows and prompt limits are counted in the tokens of the model's own tokenizer, so a count from `tiktoken` is only an estimate for a model in Ollama. Ollama reports the real count for each request as `prompt_eval_count` in its response.
 
@@ -758,7 +796,7 @@ That is what `Matches original: True` confirms for every example: tokenization i
 
 > **Success:** Checkpoint: the folder holds 7 text files: `vocabulary_sample.txt`, `encoding_comparison.txt` and the five token mapping files, `token_mapping_OpenAI.txt`, `token_mapping_machine_learning.txt`, `token_mapping_https___example_com.txt`, `token_mapping_Python3_9.txt` and `token_mapping_Hello__world_.txt`.
 
-`tokenization.py` writes text files only. The three figures below show the four questions from the **Prompt** part tokenized with `cl100k_base`, drawn as token boxes with each token's ID in red underneath. They are the same pieces as the token list `transformers.py` uses in the last part: `What`, `is`, `the`, `capital`, `of`, `France` and `?`.
+`tokenization.py` writes text files only. The three figures below show the four questions from the **Prompt** part tokenized with `cl100k_base`, drawn as token boxes with each token's ID in red underneath. They are the same pieces, apart from the leading spaces, as the token list `transformers.py` uses in the last part: `What`, `is`, `the`, `capital`, `of`, `France` and `?`.
 
 <div align="center">
 <figure>
@@ -1316,18 +1354,26 @@ This kind of view shows how a language model groups similar concepts together an
 
 <div align="center">
 <figure>
-<img src="../_assets/images/topic_clustering.png" alt="2D Visualization of Text Embeddings: nine points, three each for Tech (blue dots), Sports (orange crosses) and Cooking (green squares); the cooking points sit along the top left, and the tech and sports points are mixed together" width="800">
+<img src="../_assets/images/topic_clustering.png" alt="2D Visualization of Text Embeddings: nine points, three each for Tech (blue dots), Sports (orange crosses) and Cooking (green squares); the cooking points sit apart, at the left and the top, and the tech and sports points are mixed together" width="800">
 <figcaption>Nine questions in two dimensions: cooking sits apart, tech and sports mix</figcaption>
 </figure>
 </div>
 
-> **Success:** Checkpoint: `embedding_clusters.png`, **2D Visualization of Text Embeddings**, shows 9 points with a legend of `Tech`, `Sports` and `Cooking`, 3 points each. Where the points land depends on the vectors, so compare the layout with the figure, not the coordinates.
+> **Success:** Checkpoint: `embedding_clusters.png`, **2D Visualization of Text Embeddings**, shows 9 points with a legend of `Tech`, `Sports` and `Cooking`, 3 points each. Where the points land depends on the vectors and on the scikit-learn release, so your layout can differ from the figure's, and the topics may not group at all.
 
 This plot shows how the topics group when their embeddings are reduced to two dimensions with t-SNE, in the script's `visualize_embedding_clusters` method. Each point is one question, colored and shaped by its category: Tech (blue dots), Sports (orange crosses) and Cooking (green squares). The questions include "How do computers process information?" (Tech), "Who won the last World Cup?" (Sports) and "What's the best way to cook pasta?" (Cooking).
 
-With only three questions per topic, the picture is rough. In the run shown, the cooking questions sit apart along the top left, while the tech and sports questions are interleaved. t-SNE, which squeezes 768 dimensions into two, has very little to work with at nine points, and a small change in the vectors can rearrange its layout; the similarity scores, as in the heatmap, are the more reliable view of what the model groups together.
+With only three questions per topic, the picture is rough. In the run shown, the cooking questions sit apart, at the left and the top, while the tech and sports questions are interleaved. t-SNE, which squeezes 768 dimensions into two, has very little to work with at nine points, and a small change in the vectors can rearrange its layout; the similarity scores, as in the heatmap, are the more reliable view of what the model groups together.
 
 Try adding a few more questions per topic to `mixed_topics` in `demonstrate_embeddings`, with a matching label for each in `topic_labels`, and run the script again: with more points, t-SNE has more to work with when it lays the topics out.
+
+> **Under the hood:**
+>
+> #### t-SNE placed nine points by who their neighbors were, not by how far apart they were
+>
+> `visualize_embedding_clusters` stacks the nine 768-number vectors into one matrix and hands it to scikit-learn's `TSNE` with `n_components=2`, `random_state=42` and a perplexity of `min(30, n_samples - 1)`, which is 8 for nine questions. t-SNE starts from a random layout, fixed by the seed, and moves the points until each one's nearest neighbors on the page resemble its nearest neighbors among the vectors. Distances between groups, and the axes, carry no meaning, and another scikit-learn release can lay the same vectors out differently.
+>
+> **Why it matters:** a 2D map is for looking, not for deciding. Search, clustering and deduplication in a pipeline compare the full vectors, as the cosine scores in the heatmap do; nothing in the course's RAG workshops reduces the dimensions first.
 
 ### Analysis
 
@@ -1386,18 +1432,18 @@ In the run shown, the semantic search results were:
 Semantic Search Results:
 Query: 'A fox jumping over a dog'
 
-Score: 0.9186 | Document: The quick brown fox jumps over the lazy dog
-Score: 0.8975 | Document: A fast auburn canine leaps across a sleepy hound
-Score: 0.8602 | Document: The cat chases the mouse in the garden
-Score: 0.8511 | Document: A feline pursues a rodent through the flowers
-Score: 0.7778 | Document: The weather is sunny and warm today
+Score: 0.8789 | Document: The quick brown fox jumps over the lazy dog
+Score: 0.7071 | Document: A fast auburn canine leaps across a sleepy hound
+Score: 0.5315 | Document: A feline pursues a rodent through the flowers
+Score: 0.4910 | Document: The cat chases the mouse in the garden
+Score: 0.4617 | Document: The weather is sunny and warm today
 ```
 
 This example shows how embedding-based search works: it compares a query with five documents and ranks them by similarity score, which reflects meaning rather than shared keywords. "The quick brown fox jumps over the lazy dog" is the closest match to the query.
 
-The first two results score highest (0.9186 and 0.8975 in the run shown) because they are variations of the same idea: a fox or canine jumping or leaping over a dog or hound. The next two score lower but still fairly high (0.8602 and 0.8511): they share the idea of one animal chasing another, with different animals (cat and mouse, feline and rodent). The last result scores much lower (0.7778), because it is about the weather, an unrelated topic.
+The first two results score highest (0.8789 and 0.7071 in the run shown) because they are variations of the same idea: a fox or canine jumping or leaping over a dog or hound. The second shares almost no words with the query, yet scores well above the rest. The next two score much lower (0.5315 and 0.4910): they share only the idea of one animal chasing another, with different animals (feline and rodent, cat and mouse). The weather sentence scores lowest (0.4617), because it is about an unrelated topic.
 
-The model treats "fox" and "canine" as related, "jumps", "leaps" and even "chases" as similar actions, and the weather as a different topic, whatever words the sentences share.
+The model treats "fox" and "canine" as related, "jumps" and "leaps" as similar actions, and the weather as a different topic, whatever words the sentences share. Notice too how close the last three scores are: below the top results, the ranking says little, which is why a search keeps only its best few matches.
 
 :::
 
@@ -2138,7 +2184,7 @@ These search capabilities come from vector embeddings: by turning words and phra
 
 ### Direct Phrase
 
-**Direct phrase matching** combines keyword matching and vector similarity. Keyword search looks for exact words, such as `fox` and `dog`; vector matching also recognizes variations in phrasing, so it can see that "a quick auburn canine leaps" is close in meaning to "a fox jumping".
+**Direct phrase matching** is the case where the query's own words appear in a document. Keyword search looks for exact words, such as `fox` and `dog`; vector search also recognizes variations in phrasing, so it can see that "a quick auburn canine leaps" is close in meaning to "a fox jumping".
 
 Keyword search gave `Doc 0` the top score, 3, for `fox`, `over` and `dog`; `jumps` did not count, because it is not `jumping`. In the run shown, vector search ranked the same documents first with more graded scores, recognizing related phrases such as "canine leaps".
 
@@ -2232,7 +2278,7 @@ Keyword search could match only `forest`: no document says `wildlife`, and `Doc 
 >
 > #### Transformers
 >
-> Everything is now in place for the model to deal with the prompt, in the heart of the LLM: the transformer. The diagram shows the original transformer architecture, an encoder (green) and a decoder (blue); chat models such as `llama3.2` use only the decoder half.
+> Everything is now in place for the model to deal with the prompt, in the heart of the LLM: the transformer. The diagram shows the original transformer architecture, an encoder (green) and a decoder (blue); chat models such as the course's `gemma4:12b` use only the decoder half to write text.
 
 <div align="center">
 <figure>
@@ -2829,7 +2875,7 @@ The diagram shows six stages a transformer processes a prompt through, in order:
 >
 > `transformers.py` never sends the prompt to a chat model: the 7 tokens are a fixed list in the script, and so is the response, `Paris`. Its "attention" is the cosine similarity between the separate embeddings of each pair of tokens, with each row divided by its sum so that it adds up to 1, a stand-in for the softmax a real transformer applies to its query-key scores. In a real model, attention weights come from learned query and key projections, in every layer and every head, and they change with each token's context.
 >
-> **Why it matters:** the heatmap shows how related the tokens are on their own, not what a model such as `llama3.2:3b` attends to. Ollama's API does not return a model's attention weights, so reading a real model's attention needs a library that exposes them.
+> **Why it matters:** the heatmap shows how related the tokens are on their own, not what a model such as `gemma4:12b` attends to. Ollama's API does not return a model's attention weights, so reading a real model's attention needs a library that exposes them.
 
 ::::
 
@@ -2865,7 +2911,7 @@ Python is not installed, or the terminal was opened before it was. Install Pytho
 
 ## Lab Files
 
-Click a file to download. For `.ktr` and `.kjb` files, **Open in Pentaho Data Integration** launches Pentaho Data Integration with the file loaded. If Pentaho Data Integration is already running, the path is copied to your clipboard — switch to Pentaho Data Integration and press `Ctrl+O`, `Ctrl+V`, `Enter`.
+Click a file to download.
 
 The five scripts this workshop runs, in the order of its parts, and the list of libraries they need:
 

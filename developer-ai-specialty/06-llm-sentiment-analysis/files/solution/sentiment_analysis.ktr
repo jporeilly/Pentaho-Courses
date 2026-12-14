@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -490,19 +490,19 @@
     <notepad>
       <note>sentiment_analysis - asks a local LLM for the sentiment of each customer review and writes the answers as
 fields.
-Needs Ollama with ${MODEL_NAME} (llama3.2:3b) and the GenAI plugins with a GENAI-EE license.
+Needs Ollama with ${MODEL_NAME} (gemma4:12b) and the GenAI plugins with a GENAI-EE license.
 
 1. csvi-reviews: CSV file input, ../customer_reviews.csv, five reviews.
 2. const-instruction: Add constants, run_instruction: classify the review and answer with one JSON object
    (sentiment, score, confidence, key_phrases, summary).
 3. ai-sentiment: AI Chat, ${STEP_COPIES} copies; Stream message review_text, run instruction
-   run_instruction; Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 2048, timeout 120;
-   result llm_json.
+   run_instruction; Ollama ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 2048, think false,
+   timeout 120; result llm_json.
 4. json-sentiment: JSON input from llm_json: sentiment, score, confidence, key_phrases, summary.
 5. sv-results: Select values, the review and its five sentiment fields, in order.
 6. txt-results: Text file output, sentiment_results.csv beside this file.
 
-Parameters: MODEL_NAME llama3.2:3b, OLLAMA_URL http://localhost:11434, STEP_COPIES 4.
+Parameters: MODEL_NAME gemma4:12b, OLLAMA_URL http://localhost:11434, STEP_COPIES 4.
 Shipped data: 5 reviews; reviews 1 and 4 come back positive, 2 and 5 negative.
 Error hop: json-sentiment sends an answer it cannot parse to txt-bad-answers: review_id, llm_json,
 err_desc to bad_answers.csv beside this file (0 bytes when every answer parsed).</note>
@@ -650,7 +650,7 @@ err_desc to bad_answers.csv beside this file (0 bytes when every answer parsed).
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>412</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -675,7 +675,8 @@ err_desc to bad_answers.csv beside this file (0 bytes when every answer parsed).
         <group/>
         <nullif>You classify the sentiment of one customer review.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"sentiment": "positive" | "negative" | "neutral", "score": a number from -1.0 to 1.0, "confidence": an integer from 0 to 100, "key_phrases": ["up to four short phrases from the review"], "summary": "one sentence"}</nullif>
+{"sentiment": "positive" | "negative" | "neutral", "score": a number from -1.0 to 1.0, "confidence": an integer from 0 to 100, "key_phrases": ["up to four short phrases from the review"], "summary": "one sentence"}
+Write the JSON as plain text: no markdown and no code fence.</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -691,7 +692,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>340</xloc>
-      <yloc>412</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -732,6 +733,10 @@ Answer with one JSON object and nothing else, in exactly this shape:
       <MODEL_PARAMETER_VALUE>2048</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>120</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -757,7 +762,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>520</xloc>
-      <yloc>412</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -880,7 +885,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>700</xloc>
-      <yloc>412</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -968,7 +973,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>880</xloc>
-      <yloc>412</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1145,7 +1150,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>1060</xloc>
-      <yloc>412</yloc>
+      <yloc>430</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1238,7 +1243,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>700</xloc>
-      <yloc>572</yloc>
+      <yloc>590</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

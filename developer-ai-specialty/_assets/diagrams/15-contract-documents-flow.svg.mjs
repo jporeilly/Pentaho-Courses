@@ -15,7 +15,7 @@
 //     tbl-contract-master (staging.contract_master), FALSE to tbl-review-queue
 //     (staging.contract_review_queue).
 //   - The request: max_char_buffer 1500, overlap 200, extraction_passes 2,
-//     model_id ${LX_MODEL} (qwen2.5:7b).
+//     model_id ${LX_MODEL} (gemma4:12b).
 //
 // Run from this folder:   node 15-contract-documents-flow.svg.mjs
 import { MODEL } from './12-langextract-model.mjs';

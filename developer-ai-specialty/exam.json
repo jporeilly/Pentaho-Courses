@@ -1,6 +1,6 @@
 {
   "title": "AI Pipelines Specialty Exam",
-  "description": "30 questions drawn from a pool of 69, covering how LLMs work and the patterns for building them into PDI pipelines. Pass mark is 80%. Open-book — browse any page, hover glossary terms, or ask the AI assistant. Your answers are saved as you go. Explanations appear after submission.",
+  "description": "30 questions drawn from a pool of 72, covering how LLMs work and the patterns for building them into PDI pipelines. Pass mark is 80%. Open-book — browse any page, hover glossary terms, or ask the AI assistant. Your answers are saved as you go. Explanations appear after submission.",
   "passMark": 80,
   "questionsPerAttempt": 30,
   "shuffle": true,
@@ -90,16 +90,16 @@
       "id": "ai-m1-q6",
       "module": "AI-PDI Pipelines",
       "bloom": "Analyze",
-      "scenario": "In a semantic search, a sentence about the weather scores a cosine similarity of 0.78 against a query about a fox jumping over a dog. A close paraphrase of the query scores 0.92.",
-      "prompt": "How should the 0.78 be read?",
+      "scenario": "A semantic search for `A fox jumping over a dog` ranks five sentences. A paraphrase that shares almost no words with the query scores 0.71, and a sentence about the weather scores 0.46.",
+      "prompt": "How should the 0.46 be read?",
       "options": [
         "As a fault, since unrelated texts should score close to 0",
-        "As a near duplicate, since cosine scores run from 0 to 1",
+        "As half related, since cosine scores run from 0 to 1",
         "As unrelated here: what counts is its rank below the others",
-        "As a close match, since anything above 0.5 is related"
+        "As a match, since any score above 0.4 is related"
       ],
       "correct": 2,
-      "explanation": "With this embedding model, even the unrelated weather sentence scores 0.78, below the 0.92 of a close paraphrase, so the scores are read **relative to one another** and the ranking is what matters. A fixed line such as 0.5 would call everything related.",
+      "explanation": "With this embedding model the unrelated weather sentence still scores 0.46, not 0, while a paraphrase with almost no shared words scores 0.71. Scores are read **relative to one another**: the ranking is what matters, and a fixed line such as 0.4 would call everything related.",
       "source": "Developer - AI Specialty: Key Concepts Workshop"
     },
     {
@@ -1125,6 +1125,54 @@
       "explanation": "A numbers check catches invented figures only. Claims made in words, such as durable or warm, pass it, so a person still reads the rewritten descriptions.",
       "source": "Developer - AI Specialty: Catalog Duplicates and Enrichment",
       "correct": 3
+    },
+    {
+      "id": "ai-m3-q21",
+      "module": "LLM Integration",
+      "bloom": "Apply",
+      "scenario": "A team moves its AI Chat steps from a small model to gemma4:12b, a thinking model on Ollama. The answers are as good, but each run takes several times longer than before.",
+      "prompt": "Which change brings the run time back down?",
+      "options": [
+        "A think row set to false in the step's Model Configuration grid",
+        "A line in the run instruction telling the model not to think first",
+        "A larger numCtx, so that the reasoning fits inside the context window",
+        "Response format json_object, so that the model returns only the answer"
+      ],
+      "correct": 0,
+      "explanation": "A thinking model writes out its reasoning before every answer unless the request turns it off. AI Chat sends Ollama's `think` setting only when the **Model Configuration** grid has a `think` row; with `false`, gemma4:12b answers at once. In the course's tests, lines such as \"Do not think\" in the instruction did not stop the reasoning, and neither `numCtx` nor `json_object` (which is not passed to Ollama) affects it.",
+      "source": "Developer - AI Specialty: LLM Integration"
+    },
+    {
+      "id": "ai-m3-q22",
+      "module": "LLM Integration",
+      "bloom": "Remember",
+      "scenario": "A developer pulls a new model into Ollama and must decide whether its AI Chat steps need the think row.",
+      "prompt": "What tells them that the model thinks before it answers?",
+      "options": [
+        "Its name ends in -r1, which marks the models that reason",
+        "ollama show lists thinking among the model's capabilities",
+        "Its size on disk is larger than 10 GB, so it must reason",
+        "It answers a prompt in JSON when the instruction asks it to"
+      ],
+      "correct": 1,
+      "explanation": "`ollama show` lists a model's capabilities; a model that reasons before it answers lists **thinking**. Name and size say nothing about it. A model that does not think ignores the `think` row, so the row is safe either way.",
+      "source": "Developer - AI Specialty: LLM Integration"
+    },
+    {
+      "id": "ai-m3-q23",
+      "module": "LLM Integration",
+      "bloom": "Analyze",
+      "scenario": "After a model change, every field that JSON input parses from an AI Chat result is null. Previewing the result field shows the model's JSON, starting with three backticks and the word json on the line before it.",
+      "prompt": "What fixes this at the source?",
+      "options": [
+        "Setting Response format to json_object on the Response tab",
+        "Ending the instruction with a line asking for plain text, no code fence",
+        "Adding a think row set to false to the Model Configuration grid",
+        "Raising the temperature so that the model formats its answer differently"
+      ],
+      "correct": 1,
+      "explanation": "The model wrapped its JSON in a markdown code fence, which JSON input cannot read. The run instruction is what shapes the answer, so a last line such as \"Write the JSON as plain text: no markdown and no code fence.\" fixes it. `json_object` is not passed to Ollama, and `think` and the temperature do not control the format.",
+      "source": "Developer - AI Specialty: LLM Integration"
     }
   ]
 }

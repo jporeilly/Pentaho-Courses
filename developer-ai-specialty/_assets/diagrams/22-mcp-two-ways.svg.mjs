@@ -9,7 +9,7 @@
 //     arguments {"order_id": "{{order_id}}"}: one call per row, the same
 //     tool every row, no LLM; adds tool_result and tool_error.
 //   - AI Chat, Tools tab, connection retail-tools: the step offers the
-//     server's tools to the model (Ollama, qwen2.5:7b) with every row; the
+//     server's tools to the model (Ollama, gemma4:12b) with every row; the
 //     model asks for the calls it wants, the step makes them and the model
 //     answers; adds answer and the Tool calls field tool_calls.
 //   - Both reach the same MCP server through the same connection,
@@ -38,8 +38,8 @@ d.arrow({ x1: l2.cx, y1: l2.b, x2: l3.cx, y2: l3.y - 3, straight: true });
 const RX = 408;
 d.panel({ x: RX, y: 16, w: PW, h: 356, role: 'support', title: 'AI Chat step, Tools tab', sub: 'the model chooses the tools' });
 const r1 = d.box({ x: RX + 40, y: rows[0], w: PW - 56, h: BH, role: 'source', iconName: 'rows-3', title: '1 row', lines: ['customer_question'] });
-const r2 = d.box({ x: RX + 40, y: rows[1], w: 184, h: BH, role: 'engine', iconName: 'messages-square', title: 'AI Chat', lines: ['makes the calls', 'the model asks for'] });
-const rm = d.box({ x: RX + 236, y: rows[1], w: 124, h: BH, role: 'model', iconName: 'brain', title: 'Ollama', lines: ['qwen2.5:7b'] });
+const r2 = d.box({ x: RX + 40, y: rows[1], w: 164, h: BH, role: 'engine', iconName: 'messages-square', title: 'AI Chat', lines: ['makes the calls', 'the model asks for'] });
+const rm = d.box({ x: RX + 216, y: rows[1], w: 144, h: BH, role: 'model', iconName: 'brain', title: 'Ollama', lines: ['gemma4:12b'] });
 const r3 = d.box({ x: RX + 40, y: rows[2], w: PW - 56, h: BH, role: 'result', iconName: 'table-2', title: 'answer, tool_calls', lines: ['the reply, and every call it made'] });
 d.arrow({ x1: r2.cx, y1: r1.b, x2: r2.cx, y2: r2.y - 3, straight: true });
 d.arrow({ x1: r2.r, y1: r2.cy - 14, x2: rm.x - 3, y2: rm.cy - 14, straight: true });

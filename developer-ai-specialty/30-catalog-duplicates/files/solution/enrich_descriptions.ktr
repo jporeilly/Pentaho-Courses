@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -495,7 +495,7 @@ Needs Ollama with ${MODEL_NAME} and a GENAI-EE license.
 5. const-instruction: Add constants, run_instruction: use only the record's facts, no new numbers, two
    sentences, no price, answer in JSON.
 6. ai-describe: AI Chat, Stream, message prompt, instruction run_instruction, Ollama ${MODEL_NAME},
-   temperature 0, numCtx 2048, timeout 120, result llm_json.
+   temperature 0, numCtx 2048, think false, timeout 120, result llm_json.
 7. json-describe: JSON input from llm_json: new_description ($.description), basis. Error hop to
    txt-bad-answers (bad_answers.csv).
 8. js-check-facts: Modified JavaScript value, unsupported_numbers = numbers in new_description that are
@@ -841,7 +841,8 @@ var prompt = "Title: " + title + "\nBrand: " + brand + "\nCategory: " + category
 Use only the facts in the record: the title, brand, category and price. Do not add materials, weights, sizes, ratings, features or numbers that are not in the record.
 Write two sentences in plain American English, in normal sentence case with the product name capitalized as in the title, and no exclamation marks. Do not mention the price or the store.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"description": "the new description", "basis": "the facts from the record you used, separated by semicolons"}</nullif>
+{"description": "the new description", "basis": "the facts from the record you used, separated by semicolons"}
+Write the JSON as plain text: no markdown and no code fence.</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -896,6 +897,10 @@ Answer with one JSON object and nothing else, in exactly this shape:
     <model_parameter>
       <MODEL_PARAMETER_NAME>numCtx</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>2048</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>

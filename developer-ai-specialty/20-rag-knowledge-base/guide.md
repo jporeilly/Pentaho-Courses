@@ -55,7 +55,7 @@ The documents are in the `docs` folder of the workshop folder, `C:\Workshop-AI-S
 | `larkspur-warranty-policy.pdf` | PDF | The 2-year warranty, extended cover for motors and tubs, Care+, exclusions, claims |
 | `larkspur-wm800-washing-machine-manual.docx` | Word | FreshSpin WM-800 washing machine: transport bolts, programs, error codes F01 to F21, care |
 
-The transformation you build reads every file, whatever its format, in the same five steps:
+The transformation you build reads every file, whatever its format, in the same six steps:
 
 | Step | Name | What it adds to the row |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `MODEL_NAME` | `llama3.2:3b` | Ollama chat model (AI Segmentation only labels its token estimate with it) |
+| `MODEL_NAME` | `gemma4:12b` | Ollama chat model (AI Segmentation only labels its token estimate with it) |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 | `PG_HOST` | `localhost` | pgvector host (lab kit: localhost) |
 | `PG_PORT` | `5433` | pgvector port (lab kit: 5433; 5432 is the Pentaho repository) |
@@ -194,7 +194,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
    * Set **Split strategy** to `Split by Recursion (Paragraph > Line > Sentence > Word)`.
    * Set **Output field Name** to `chunk`.
    * Keep **Add segment index to result** and **Stop on error** selected.
-5. On the **Config** tab, select **Using Tokens**, set **LLM provider** to `Ollama`, **Model name** to `${MODEL_NAME}`, **Max Segment size** to `300` and **Max Overlap size** to `30`. Keep the **Using Chars** sizes at `1024` and `0`.
+5. On the **Config** tab, select **Using Tokens**, set **LLM provider** to `Ollama`, **Model name** to `${MODEL_NAME}`, **Max Segment size** to `300` and **Max Overlap size** to `30`. Keep the **Using Chars** sizes at `1024` and `0` (select **Using Chars** to see them, then select **Using Tokens** again).
 <div align="center">
 <figure>
 <img src="../_assets/images/20-build_knowledge_base-seg-chunks-main.png" alt="The AI Segmentation dialog for seg-chunks, Main tab, with the settings this workshop gives it" width="800">
@@ -309,7 +309,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 | Password | `${PG_PASSWORD}` |
 
 5. On the **Fields** tab, set **Vector field** to `embedding`, **ID field (optional)** to `embedding_id`, **Text field (optional)** to `chunk` and **Metadata field (optional)** to `embedding_metadata`. Leave the **Metadata fields** grid empty.
-6. On the **Options** tab, keep **Write mode** `Upsert`, **Batch size (records per request)** `100` and **Create the collection if missing** selected. Set **Vector dimension** to `768` and **Stored ID output field (optional)** to `stored_id`. Keep **Stop on error** selected.
+6. On the **Options** tab, keep **Write mode** `Upsert`, **Batch size (records per request)** `100` and **Create the collection if missing** selected. Set **Vector dimension** to `768` and **Stored ID output field (optional)** to `stored_id`. **Distance metric** stays gray at `Cosine`: it applies only to a Qdrant or Milvus collection. Keep **Stop on error** selected.
 <div align="center">
 <figure>
 <img src="../_assets/images/20-build_knowledge_base-vw-kb-connection.png" alt="The Vector Writer dialog for vw-kb, Connection tab, with the settings this workshop gives it" width="800">
@@ -368,6 +368,16 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 > **Success:** Checkpoint: its first line is `chunk_id,index,stored_id,embedding_dimensions`, followed by 15 rows, from `larkspur-cm300-coffee-machine-manual.txt#0` to `larkspur-wm800-washing-machine-manual.docx#2`. Every row has a `chunk_id` such as `larkspur-warranty-policy.pdf#0`, a UUID in `stored_id` and `768` in `embedding_dimensions`. Each document's `index` starts at `0`.
 
+The last `index` of a document is one less than its number of chunks: `2` for the three chunks of the coffee machine manual, `0` for the single chunk of the support FAQ.
+
+> **Under the hood:**
+>
+> #### The number of chunks follows the length of each document
+>
+> **seg-chunks** fills each chunk up to the cap of 300 estimated tokens, about 1,200 characters, and cuts at a paragraph, line or sentence break that fits. In the course's run, every full chunk held between about 1,040 and 1,180 characters, and the last chunk of each document held what was left: 182 characters for the coffee machine manual, 449 for the dishwasher manual. The support FAQ, 848 characters in all, fits in one chunk. So the six documents give 15 chunks, and **emb-chunks** sends them to Ollama in one batch of 15, under its **Batch size** of 16.
+>
+> **Why it matters:** the row count after **AI Segmentation** is set by the length of the text and **Max Segment size**, not by the number of files. Halve the size and you roughly double the chunks, the embedding requests and the rows in `kb_chunks`.
+
 ### 8. Inspect the Table
 
 > **Note:**
@@ -409,7 +419,7 @@ ORDER BY 1;
 SELECT DISTINCT json_object_keys(metadata) AS metadata_key FROM kb_chunks ORDER BY 1;
 ```
 
-> **Success:** Checkpoint: 8 keys: `chunk_index` and `source` from the **Metadata fields** grid, and `created_at`, `dimensions`, `embedding_model`, `embedding_provider`, `source_field` and `text`, which **Text to Vector** adds.
+> **Success:** Checkpoint: 8 keys: `chunk_index` and `source` from the metadata grid of **emb-chunks**, and `created_at`, `dimensions`, `embedding_model`, `embedding_provider`, `source_field` and `text`, which **Text to Vector** adds.
 
 5. Read the start of each chunk of the warranty policy:
 
@@ -457,7 +467,7 @@ CREATE INDEX IF NOT EXISTS kb_chunks_embedding_hnsw ON kb_chunks USING hnsw (emb
 podman exec pcm-pgvector psql -U genai -d genai -c "select count(*) from kb_chunks"
 ```
 
-> **Success:** Checkpoint: `15`, the same count as after the first run, and `kb_load_log.csv` lists the same `stored_id` for each `chunk_id` as before.
+> **Success:** Checkpoint: `15`, the same count as after the first run, and the `stored_id` values in `kb_load_log.csv` are the UUIDs the first run wrote: the upsert replaced each chunk in place.
 
 3. When a document changes and gets shorter, delete its rows before the next run, so that no chunk of the old version stays behind. For example, for the warranty policy, in PowerShell, run:
 

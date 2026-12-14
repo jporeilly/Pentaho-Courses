@@ -6,7 +6,7 @@
 //   - Three clients start the server over stdio: check_pentaho_mcp.py (the
 //     mcp stdio client, calls every tool); Pentaho Data Integration, through
 //     the connection pentaho-carte (MCP Client calls run_transformation and
-//     get_status; AI Chat's Tools tab lets qwen2.5:7b choose); a desktop AI
+//     get_status; AI Chat's Tools tab lets gemma4:12b choose); a desktop AI
 //     assistant that supports MCP (command, args, env).
 //   - The server pentaho_mcp_server.py (FastMCP, mcp<2) is built in four
 //     milestones: M1 list_files, get_status and two resources; M2
@@ -17,7 +17,7 @@
 //     CARTE_PASSWORD, PDI_ALLOWED_DIR, PDI_MCP_READ_ONLY.
 //   - It calls Carte's REST API with HTTP Basic: /kettle/status,
 //     /kettle/registerTrans + /kettle/startTrans, /kettle/executeJob,
-//     /kettle/transStatus, /kettle/jobStatus, /kettle/stopTrans. The lab's
+//     /kettle/transStatus, /kettle/jobStatus, /kettle/stopTrans, /kettle/stopJob. The lab's
 //     Carte runs on 127.0.0.1:8081 (8080 is the Pentaho Server).
 //   - Only files in the allowed folder, samples\, can run.
 //
@@ -31,7 +31,7 @@ const CW = 248, CH = 80, CY = 16;
 
 // Top: the three MCP clients.
 const c1 = d.box({ x: 16, y: CY, w: CW, h: CH, role: 'check', iconName: 'list-checks', title: 'check_pentaho_mcp.py', lines: ['the mcp stdio client', 'calls every tool'] });
-const c2 = d.box({ x: 276, y: CY, w: CW, h: CH, role: 'source', iconName: 'workflow', title: 'Pentaho Data Integration', lines: ['MCP Client: run, then status', 'AI Chat Tools tab: qwen2.5:7b'] });
+const c2 = d.box({ x: 276, y: CY, w: CW, h: CH, role: 'source', iconName: 'workflow', title: 'Pentaho Data Integration', lines: ['MCP Client: run, then status', 'AI Chat Tools tab: gemma4:12b'] });
 const c3 = d.box({ x: 536, y: CY, w: CW, h: CH, role: 'source', iconName: 'laptop', title: 'Desktop AI assistant', lines: ['any that supports MCP', 'command, args, env'] });
 
 // Middle: the server, its four milestones.
@@ -50,7 +50,7 @@ for (const c of [c1, c2, c3]) d.arrow({ x1: c.cx, y1: c.b, x2: c.cx, y2: PY - 3,
 d.pill(c2.cx, (c2.b + PY) / 2, 'tools/call over stdio');
 
 // Carte, then the allowed folder.
-const carte = d.bar({ x: 16, y: 392, w: W - 32, h: 64, role: 'server', iconName: 'server-cog', title: 'Carte on 127.0.0.1:8081 (HTTP Basic, from the environment)', line: '/kettle/status, registerTrans + startTrans, executeJob, transStatus, jobStatus, stopTrans' });
+const carte = d.bar({ x: 16, y: 392, w: W - 32, h: 64, role: 'server', iconName: 'server-cog', title: 'Carte on 127.0.0.1:8081 (HTTP Basic, from the environment)', line: '/kettle/status, registerTrans + startTrans, executeJob, transStatus, jobStatus, stopTrans, stopJob' });
 d.arrow({ x1: W / 2, y1: PY + PH, x2: W / 2, y2: carte.y - 3, straight: true, label: 'Carte REST API', lx: W / 2, ly: (PY + PH + carte.y) / 2 });
 const folder = d.bar({ x: 16, y: 488, w: W - 32, h: 56, role: 'store', iconName: 'folder-open', title: 'samples\\ (PDI_ALLOWED_DIR): the only files that can run', line: 'hello_carte.ktr, heartbeat.ktr, daily_sales.kjb, broken_feed.kjb and their transformations' });
 d.arrow({ x1: W / 2, y1: carte.b, x2: W / 2, y2: folder.y - 3, straight: true });

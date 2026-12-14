@@ -20,7 +20,7 @@
 //     5, priority MEDIUM; js-stage4 extracted_details {}; js-stage5 actions
 //     ["Review manually"], requires_escalation false; js-finish Support,
 //     escalate_to none, cc_depts [], sla_hours 48.
-//   - Every AI Chat step: Ollama, ${MODEL_NAME} llama3.2:3b, ${STEP_COPIES}
+//   - Every AI Chat step: Ollama, ${MODEL_NAME} gemma4:12b, ${STEP_COPIES}
 //     2 copies. Fifteen documents, five calls each: 75 model calls.
 //
 // Run from this folder:   node 11-five-stages.svg.mjs
@@ -76,6 +76,6 @@ d.arrow({ x1: prev.cx, y1: prev.b, x2: fin.cx, y2: fin.y - 3, vertical: true });
 d.arrow({ x1: fin.r, y1: fin.cy, x2: sv.x - 3, y2: sv.cy, straight: true });
 d.arrow({ x1: sv.r, y1: sv.cy, x2: tx.x - 3, y2: tx.cy, straight: true });
 
-d.bar({ x: 16, y: panelB + 16, w: W - 32, h: 64, role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, llama3.2:3b, on ${OLLAMA_URL}', line: 'every AI Chat step calls it, in ${STEP_COPIES} (2) copies; parallel within a stage, never between stages' });
+d.bar({ x: 16, y: panelB + 16, w: W - 32, h: 64, role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, gemma4:12b, on ${OLLAMA_URL}', line: 'every AI Chat step calls it, in ${STEP_COPIES} (2) copies; parallel within a stage, never between stages' });
 
 d.write(import.meta.url);

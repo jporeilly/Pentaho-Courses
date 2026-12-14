@@ -588,7 +588,7 @@
       <note>maintenance_assessment - sends each unprocessed maintenance log entry, with its asset's history, to the
 assessment agent and writes the assessments to assessed_log.
 Needs the agent running (agent-maintenance: python -m uvicorn agent.agent:app --port 8000) and
-Ollama with llama3.2:3b. Empty assessed_log before a second run.
+Ollama with gemma4:12b. Empty assessed_log before a second run.
 
 1. Read Log Entries: Table input, maintenance_log_db, the rows of maintenance_log WHERE processed =
    0, by logged_at.
@@ -1051,13 +1051,11 @@ var history_json = JSON.stringify(history_buffer);</jsScript_script>
 //   agent_payload - serialized JSON string, the REST client body
 // ==========================================================================
 
-// 1. Clean log_text.
-//    Engineers enter free text - quotes and newlines are common.
+// 1. Clean log_text. JSON.stringify below escapes quotes and backslashes,
+//    so only the line breaks are handled here.
 var safe_text = (log_text + "")
-    .replace(/\\/g, "\\\\")   // escape backslashes first
-    .replace(/"/g,  '\\"')      // escape double quotes
-    .replace(/\n/g, " ")         // replace newlines with space
-    .replace(/\r/g, "");         // remove carriage returns
+    .replace(/\r/g, "")          // remove carriage returns
+    .replace(/\n/g, " ");        // replace newlines with space
 
 // 2. Parse the history JSON array.
 //    history_json arrives as a string: '[{"logged_at":"...","log_text":"..."}]'

@@ -5,7 +5,7 @@
 //   - Steps and hops, in order: csvi-reviews (CSV file input,
 //     customer_reviews.csv, five reviews), const-instruction (Add constants,
 //     run_instruction), ai-sentiment (AI Chat, Stream: message review_text,
-//     run instruction run_instruction; Ollama, ${MODEL_NAME} llama3.2:3b;
+//     run instruction run_instruction; Ollama, ${MODEL_NAME} gemma4:12b;
 //     result llm_json; ${STEP_COPIES} = 4 copies), json-sentiment (JSON
 //     input: sentiment, score, confidence, key_phrases, summary),
 //     sv-results (Select values), txt-results (Text file output,
@@ -29,7 +29,7 @@ const { d } = ktrFlow({
   side: [
     { at: 0, link: 'in', role: 'source', iconName: 'file-text', title: 'customer_reviews.csv', lines: ['five reviews: review_id, customer_name,', 'product, review_text, date'] },
     { at: 1, link: 'sets', role: 'result', iconName: 'scroll-text', title: 'run_instruction', lines: ['"You classify the sentiment of one customer', 'review." One JSON object, nothing else'] },
-    { at: 2, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, llama3.2:3b', lines: ['POST ${OLLAMA_URL}/api/chat, one request', 'per row, up to four at a time'] },
+    { at: 2, link: 'call', role: 'model', iconName: 'brain', title: 'Ollama: ${MODEL_NAME}, gemma4:12b', lines: ['POST ${OLLAMA_URL}/api/chat, one request', 'per row, up to four at a time'] },
     { at: 3, link: 'sets', role: 'result', iconName: 'table-2', title: 'Fields from llm_json', lines: ['sentiment, score, confidence,', 'key_phrases, summary'] },
     { at: 5, link: 'out', role: 'write', iconName: 'file-output', title: 'sentiment_results.csv', lines: ['one row per review, with its', 'sentiment fields, beside the .ktr'] },
   ],

@@ -11,7 +11,7 @@
     <parameters>
       <parameter>
         <name>MODEL_NAME</name>
-        <default_value>llama3.2:3b</default_value>
+        <default_value>gemma4:12b</default_value>
         <description>Ollama chat model</description>
       </parameter>
       <parameter>
@@ -503,14 +503,15 @@ for CoreNLP, and Ollama at OLLAMA_URL with MODEL_NAME pulled.
 6. const-instruction: Add constants, run_instruction (ten custom entity types and the JSON shape), method
    = AI Chat.
 7. ai-extract: AI Chat x${STEP_COPIES}, Stream message text, run instruction run_instruction, Ollama
-   ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 4096, timeout 180, result llm_json.
+   ${MODEL_NAME} at ${OLLAMA_URL}, temperature 0, numCtx 4096, think false, timeout 180, result
+   llm_json.
 8. json-llm: JSON input from llm_json: entity_text $.entities[*].text, entity_type $.entities[*].type.
 9. sv-llm: the same five fields as sv-ner.
 10. sort-entities: Sort rows by document_id, method, entity_type; copies its rows to txt-entities and
     grp-counts.
 11. txt-entities: entities.csv beside this file, one row per entity per method.
-12. grp-counts / txt-counts: Group by document_id, method, entity_count = number of rows (COUNT_ALL
-    of entity_text); entity_counts.csv.
+12. grp-counts / txt-counts: Group by document_id, method, entity_count = Number of Values (N) of
+    entity_text, which counts no null; entity_counts.csv.
 Error hop: json-llm sends an answer it cannot parse to txt-bad-answers: document_id, llm_json, err_desc
 to bad_answers.csv beside this file (0 bytes when every answer parsed). ai-extract caps each answer at
 numPredict 1024 tokens.
@@ -519,7 +520,7 @@ Shipped data: 10 documents of 10 kinds, from a customer email to an HR memo.</no
       <xloc>160</xloc>
       <yloc>32</yloc>
       <width>623</width>
-      <heigth>512</heigth>
+      <heigth>530</heigth>
       <fontname>Segoe UI</fontname>
       <fontsize>10</fontsize>
       <fontbold>N</fontbold>
@@ -678,7 +679,7 @@ Shipped data: 10 documents of 10 kinds, from a customer email to an HR memo.</no
     </remotesteps>
     <GUI>
       <xloc>160</xloc>
-      <yloc>752</yloc>
+      <yloc>770</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -718,7 +719,7 @@ Shipped data: 10 documents of 10 kinds, from a customer email to an HR memo.</no
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>592</yloc>
+      <yloc>610</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -802,7 +803,7 @@ Shipped data: 10 documents of 10 kinds, from a customer email to an HR memo.</no
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>592</yloc>
+      <yloc>610</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -841,7 +842,7 @@ Shipped data: 10 documents of 10 kinds, from a customer email to an HR memo.</no
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>592</yloc>
+      <yloc>610</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -899,7 +900,7 @@ Shipped data: 10 documents of 10 kinds, from a customer email to an HR memo.</no
     </remotesteps>
     <GUI>
       <xloc>960</xloc>
-      <yloc>592</yloc>
+      <yloc>610</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -926,7 +927,8 @@ Shipped data: 10 documents of 10 kinds, from a customer email to an HR memo.</no
 Use these entity types only: PERSON, ORGANIZATION, LOCATION, DATE, MONEY, PRODUCT, POSITION (a job title), CONTACT (an email address, phone number or extension), ID (a customer, employee, invoice, ticket or order number), TECHNOLOGY (software, a platform or a system).
 List every entity once, with its text exactly as it appears in the document.
 Answer with one JSON object and nothing else, in exactly this shape:
-{"entities": [{"text": "exact text from the document", "type": "one of the types above"}]}</nullif>
+{"entities": [{"text": "exact text from the document", "type": "one of the types above"}]}
+Write the JSON as plain text: no markdown and no code fence.</nullif>
         <length>-1</length>
         <precision>-1</precision>
         <set_empty_string>N</set_empty_string>
@@ -954,7 +956,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>320</xloc>
-      <yloc>912</yloc>
+      <yloc>930</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -999,6 +1001,10 @@ Answer with one JSON object and nothing else, in exactly this shape:
       <MODEL_PARAMETER_VALUE>1024</MODEL_PARAMETER_VALUE>
     </model_parameter>
     <model_parameter>
+      <MODEL_PARAMETER_NAME>think</MODEL_PARAMETER_NAME>
+      <MODEL_PARAMETER_VALUE>false</MODEL_PARAMETER_VALUE>
+    </model_parameter>
+    <model_parameter>
       <MODEL_PARAMETER_NAME>timeout</MODEL_PARAMETER_NAME>
       <MODEL_PARAMETER_VALUE>180</MODEL_PARAMETER_VALUE>
     </model_parameter>
@@ -1024,7 +1030,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>480</xloc>
-      <yloc>912</yloc>
+      <yloc>930</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1108,7 +1114,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>912</yloc>
+      <yloc>930</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1166,7 +1172,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>960</xloc>
-      <yloc>912</yloc>
+      <yloc>930</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1259,7 +1265,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>640</xloc>
-      <yloc>1072</yloc>
+      <yloc>1090</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1317,7 +1323,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>1120</xloc>
-      <yloc>752</yloc>
+      <yloc>770</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1434,7 +1440,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>1280</xloc>
-      <yloc>672</yloc>
+      <yloc>690</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1483,7 +1489,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>1280</xloc>
-      <yloc>832</yloc>
+      <yloc>850</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1576,7 +1582,7 @@ Answer with one JSON object and nothing else, in exactly this shape:
     </remotesteps>
     <GUI>
       <xloc>1440</xloc>
-      <yloc>832</yloc>
+      <yloc>850</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

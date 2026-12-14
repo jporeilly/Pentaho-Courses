@@ -16,7 +16,7 @@
 >
 > **Prerequisites:**
 >
-> * Ollama running on `http://localhost:11434` with the vision model `gemma3:12b` pulled (8.1 GB; it needs about 8.3 GB of memory while it runs), and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
+> * Ollama running on `http://localhost:11434` with `gemma4:12b` pulled (7.6 GB), the course's chat model, which also reads images, and the GenAI plugins installed, as set up in [Before You Start](../00-before-you-start/guide.md)
 > * [Sentiment Analysis](../06-llm-sentiment-analysis/guide.md): a run instruction, **AI Chat** in Stream mode and **JSON input**
 >
 > **Estimated time:** 50 minutes
@@ -29,7 +29,7 @@
 
 <div align="center">
 <figure>
-<img src="../_assets/images/26-vision-flow.png" alt="invoices_vision.ktr top to bottom: gfn-invoices lists the seven images, const-instruction adds run_instruction, ai-invoice sends it as the message with each image attached and calls gemma3:12b on Ollama, json-invoice parses nine fields, js-validate checks subtotal plus tax against total and sets needs_review, and sv-results and txt-results write invoice_results.csv. Below, invoices_base64.ktr adds b64-image, which encodes each file into image_b64 for ai-invoice." width="800">
+<img src="../_assets/images/26-vision-flow.png" alt="invoices_vision.ktr top to bottom: gfn-invoices lists the seven images, const-instruction adds run_instruction, ai-invoice sends it as the message with each image attached and calls gemma4:12b on Ollama, json-invoice parses nine fields, js-validate checks subtotal plus tax against total and sets needs_review, and sv-results and txt-results write invoice_results.csv. Below, invoices_base64.ktr adds b64-image, which encodes each file into image_b64 for ai-invoice." width="800">
 <figcaption>The two transformations: the image attached as a file, and as Base64 text</figcaption>
 </figure>
 </div>
@@ -83,10 +83,10 @@ Three more fields come from the check you build: `difference` (subtotal + tax - 
 1. Check that the model reads images. In PowerShell, run:
 
 ```powershell
-ollama show gemma3:12b
+ollama show gemma4:12b
 ```
 
-> **Success:** Checkpoint: under **Capabilities**, the list shows `completion` and `vision`. If Ollama answers that the model is not found, pull it with `ollama pull gemma3:12b`.
+> **Success:** Checkpoint: under **Capabilities**, the list shows `completion` and `vision`, with `audio`, `tools` and `thinking`. If Ollama answers that the model is not found, pull it with `ollama pull gemma4:12b`.
 
 2. Send the first invoice to the model, with a question. In PowerShell, run:
 
@@ -95,8 +95,9 @@ Set-Location C:\Workshop-AI-Specialty\04-llm-integration\26-llm-vision-documents
 $image = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\invoices\inv_01_cedar_ridge.png"))
 $image.Length
 $body = @{
-  model    = "gemma3:12b"
+  model    = "gemma4:12b"
   stream   = $false
+  think    = $false
   options  = @{ temperature = 0 }
   messages = @(
     @{ role = "user"; content = "Who issued this invoice, and what is its total? Answer in one line."; images = @($image) }
@@ -105,7 +106,7 @@ $body = @{
 (Invoke-RestMethod -Uri http://localhost:11434/api/chat -Method Post -ContentType "application/json" -Body $body).message.content
 ```
 
-The first call takes longer while Ollama loads the model into memory.
+The first call takes longer while Ollama loads the model into memory. `think = $false` keeps `gemma4:12b` from reasoning before it answers, as the `think` row does in **AI Chat** (see [Thinking models](../05-llm-integration/guide.md#tab-3-model-configuration)).
 
 > **Success:** Checkpoint: `$image.Length` is `120120`, and the model answers with one line such as `Cedar Ridge Office Supply issued the invoice, and its total is $415.33.` The wording is the model's and can differ.
 
@@ -143,7 +144,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 | Parameter | Default Value | Description |
 | --- | --- | --- |
-| `VISION_MODEL` | `gemma3:12b` | Ollama vision model |
+| `VISION_MODEL` | `gemma4:12b` | Ollama model that reads images |
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama server |
 
 6. Select **OK**.
@@ -180,6 +181,7 @@ Answer with one JSON object and nothing else, without code fences, in exactly th
 Write numbers without currency symbols or thousands separators, with a dot for decimals.
 Copy the figures exactly as printed; do not calculate or correct them.
 If the document is not an invoice or a receipt, set is_invoice to false and every other value to null.
+Write the JSON as plain text: no markdown and no code fence.
 ```
 
 6. Select **OK**.
@@ -223,6 +225,7 @@ If the document is not an invoice or a receipt, set is_invoice to false and ever
 | `endpoint` | `${OLLAMA_URL}` |
 | `temperature` | `0` |
 | `numCtx` | `4096` |
+| `think` | `false` |
 | `timeout` | `300` |
 
 `numCtx` `4096` leaves room for the image's tokens, the instruction and the answer. `timeout` `300` allows for a slow first request while the model loads, or a machine without a graphics card.
@@ -262,9 +265,9 @@ If the document is not an invoice or a receipt, set is_invoice to false and ever
 
 > **Under the hood:**
 >
-> #### Model choice: the smallest model that reads images and answers in plain JSON
+> #### Model choice: one model that reads images and answers in plain JSON
 >
-> Three installed models list `vision`. Sent this workshop's request through Ollama's API, `gemma3:12b` answered every image with bare JSON. `gemma4:12b`, slightly smaller on disk, read the same figures but wrapped most answers in a Markdown code fence, which **JSON input** cannot parse. `gemma4:e4b` answered `is_invoice: false` with nulls for all seven images. `llama3.2:3b`, the course's chat model, has no `vision` capability at all.
+> `gemma4:12b`, the course's chat model, lists `vision` among its capabilities, so this workshop needs no second model. In an earlier test through Ollama's API, before the instruction ended with its plain-text line, it wrapped most answers in a Markdown code fence, which **JSON input** cannot parse; with that line and `think` `false`, it answered all seven images with plain JSON. The course first used a separate vision model, `gemma3:12b`, which also answered with plain JSON but, on the same test machine, took 526 seconds for the seven images where `gemma4:12b` takes 46. `gemma4:e4b` answered `is_invoice: false` with nulls for all seven images, and `llama3.2:3b` has no `vision` capability at all.
 >
 > **Why it matters:** check the capability with `ollama show`, then test the model on your own documents and your own instruction before you build on it. The model is a parameter, `VISION_MODEL`, so trying another one is a change in the **Run Options** dialog.
 
@@ -354,9 +357,9 @@ if (is_invoice == null || is_invoice == false) {
 >
 > #### Vision models misread digits, and the arithmetic check catches the inconsistent ones
 >
-> A vision model does not look a digit up; it predicts the most likely text for a patch of pixels. On a sharp scan that is almost always right. On a small, blurred photo a `5` and a `0`, or an `8` and a `9`, look alike, and the model returns a confident, well-formed wrong number. In the measured run, `gemma3:12b` read the amounts of the other five invoices and receipts exactly, but on the blurred receipt it returned subtotal `42.35` (printed `42.55`) and tax `2.99` (printed `2.98`), with the total right at `45.53`: 42.35 + 2.99 - 45.53 is `-0.19`, so this check flags the row. The check has limits: on the same photo the model also read the receipt number as `7793` (printed `7781`) and the year as `2020`, which no sum can catch, and a misreading that still adds up passes.
+> A vision model does not look a digit up; it predicts the most likely text for a patch of pixels. On a sharp scan that is almost always right. On a small, blurred photo a `5` and a `0`, or an `8` and a `9`, look alike, and the model returns a confident, well-formed wrong number. In the measured run, `gemma4:12b` read the amounts of the other five invoices and receipts exactly, but on the blurred receipt it returned subtotal `45.00`, tax `2.90` and total `47.90` (printed `42.55`, `2.98` and `45.53`). Those three wrong readings add up, 45.00 + 2.90 = 47.90, so this check passes the row: a misreading that still adds up is the check's limit, and so are the receipt number `4791` (printed `7781`) and the date `2016-10-20` (printed `2026-10-29`) on the same photo, which no sum can catch. With the earlier vision model, `gemma3:12b`, the amounts of that photo did not add up (a difference of `-0.19`), and the check flagged the row.
 >
-> **Why it matters:** a rule that costs nothing catches the errors that would otherwise reach the ledger unnoticed. Route `needs_review` rows to a person, and compare a sample of the rest with the documents.
+> **Why it matters:** a rule that costs nothing catches the inconsistent errors that would otherwise reach the ledger unnoticed, but not the consistent ones. Route `needs_review` rows to a person, and compare a sample of the rest with the documents, the blurred photos first.
 
 ### 8. Write the Results
 
@@ -386,7 +389,7 @@ if (is_invoice == null || is_invoice == false) {
 > A small model sometimes closes a JSON answer with the wrong bracket. An error hop sends such a row to a file of its own, with the parser's message, and the other documents carry on.
 
 1. On the **Design** tab, open the **Output** folder and drag **Text file output** onto the canvas, below **json-invoice**.
-2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`. Select **OK**.
+2. Double-click it and set **Step name** to `txt-bad-answers`. On the **File** tab, set **Filename** to `${Internal.Entry.Current.Directory}/bad_answers` and **Extension** to `csv`, and select **Create Parent folder**. On the **Content** tab, set **Encoding** to `UTF-8`. Select **OK**.
 3. Create a hop from **json-invoice** to **txt-bad-answers**, and select **Error handling of step** in the menu that opens. The hop is drawn red, with a red error icon.
 4. Right-click **json-invoice** and select **Error Handling...**. In **Step error handling settings**, enter these settings, then select **OK**:
 
@@ -413,7 +416,7 @@ if (is_invoice == null || is_invoice == false) {
 >
 > #### Run the Transformation
 >
-> Each image is one model call. With `gemma3:12b` on a graphics card, the seven took about 55 seconds, loading the model included; without one, allow several minutes.
+> Each image is one model call. With `gemma4:12b` on a graphics card, the seven took about 46 seconds, loading the model included; without one, allow several minutes.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
@@ -422,7 +425,7 @@ if (is_invoice == null || is_invoice == false) {
 
 3. Open `C:\Workshop-AI-Specialty\04-llm-integration\26-llm-vision-documents\invoice_results.csv`.
 
-> **Success:** Checkpoint: the header `short_filename,supplier,invoice_number,invoice_date,currency,subtotal,tax,total,line_count,is_invoice,difference,needs_review,review_reason` and 7 rows. Six documents are invoices or receipts, with `is_invoice` `Y`, and the agenda has `is_invoice` `N` with `needs_review` `Y` and `not an invoice`. The answers are the model's: compare them with `invoice_truth.csv`. In the measured run `gemma3:12b` returned these:
+> **Success:** Checkpoint: the header `short_filename,supplier,invoice_number,invoice_date,currency,subtotal,tax,total,line_count,is_invoice,difference,needs_review,review_reason` and 7 rows. Six documents are invoices or receipts, with `is_invoice` `Y`, and the agenda has `is_invoice` `N` with `needs_review` `Y` and `not an invoice`. The answers are the model's: compare them with `invoice_truth.csv`. In the measured run `gemma4:12b` returned these:
 
 | Document | Returned subtotal, tax, total | Printed | `needs_review` |
 | --- | --- | --- | --- |
@@ -430,11 +433,11 @@ if (is_invoice == null || is_invoice == false) {
 | `inv_02_blue_heron.jpg` | 565.85, 33.95, 599.80 | the same | `N` |
 | `inv_03_atelier_lumen.png` | 2800.00, 532.00, 3332.00 | the same | `N` |
 | `rcpt_04_maple_street.png` | 72.67, 4.00, 76.67 | the same | `N` |
-| `rcpt_05_harbor_deli_photo.jpg` | 42.35, 2.99, 45.53 | 42.55, 2.98, 45.53 | `Y`, difference `-0.19`, `subtotal + tax is not total` |
+| `rcpt_05_harbor_deli_photo.jpg` | 45.00, 2.90, 47.90 | 42.55, 2.98, 45.53 | `N`: the wrong amounts add up |
 | `inv_06_northgate_it.png` | 2359.50, 471.90, 2831.40 | the same | `N` |
 | `memo_07_all_hands_agenda.png` | empty | not an invoice | `Y`, `not an invoice` |
 
-It also returned the supplier names in the case they are printed in (`BLUE HERON Coffee Roasters`, `MAPLE STREET HARDWARE`), the receipt number `#004512` with its `#`, and for the photo the wrong receipt number `7793` (printed `7781`) and date `2020-10-29` (printed `2026-10-29`). Every line count was right except the Maple Street receipt's, `5` for 6 lines. For the agenda, the model ignored "every other value to null": it returned `invoice_date` `2026-12-10` and `line_count` `6`, which **js-validate** ignores because `is_invoice` is false. The figures can differ from run to run.
+It returned the supplier names in the case they are printed in, such as `MAPLE STREET HARDWARE`, and the Blue Heron invoice's only as `BLUE HERON`, without `Coffee Roasters`. The Maple Street receipt number came back as printed, `004512`, leading zeros kept, and for the photo the receipt number `4791` (printed `7781`) and the date `2016-10-20` (printed `2026-10-29`). Every line count was right except the Maple Street receipt's, `5` for 6 lines. For the agenda, every other value was null, as the instruction asks (the earlier `gemma3:12b` returned a date and a line count for it). The figures can differ from run to run.
 
 4. Open `bad_answers.csv` in the same folder.
 
@@ -481,7 +484,7 @@ It also returned the supplier names in the case they are printed in (`BLUE HERON
 14. Save the transformation (`Ctrl+S`).
 15. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 
-> **Success:** Checkpoint: **b64-image** shows 7 under **Written**, and so do **ai-invoice**, **json-invoice** (0 under **Errors**) and **txt-results**. `invoice_results_base64.csv` has the same 13 columns and 7 rows as `invoice_results.csv`; in the measured run they were identical, the photo receipt's `-0.19` included. `bad_answers_base64.csv` is empty when every answer parsed. `image_b64` is not in the file: **sv-results** keeps only the fields it lists.
+> **Success:** Checkpoint: **b64-image** shows 7 under **Written**, and so do **ai-invoice**, **json-invoice** (0 under **Errors**) and **txt-results**. `invoice_results_base64.csv` has the same 13 columns and 7 rows as `invoice_results.csv`; in the measured run they were identical, the photo receipt's wrong amounts included. `bad_answers_base64.csv` is empty when every answer parsed. `image_b64` is not in the file: **sv-results** keeps only the fields it lists.
 
 The model sees the same pictures either way, so its answers should match the first run's, row for row.
 
@@ -507,21 +510,21 @@ The Pentaho license on this machine has no GenAI rights. Every GenAI plugin step
 <details>
 <summary>ai-invoice fails with model not found</summary>
 
-Ollama does not have the model named in `VISION_MODEL`. Run `ollama pull gemma3:12b`, or change the parameter to a vision model you have (`ollama show <model>` lists `vision` under **Capabilities**).
+Ollama does not have the model named in `VISION_MODEL`. Run `ollama pull gemma4:12b`, or change the parameter to a vision model you have (`ollama show <model>` lists `vision` under **Capabilities**).
 
 </details>
 
 <details>
 <summary>The model answers, but says nothing about the image</summary>
 
-The model has no `vision` capability, so it never saw the picture. `llama3.2:3b` is one of these. Set `VISION_MODEL` to a vision model such as `gemma3:12b`.
+The model has no `vision` capability, so it never saw the picture. A text-only model such as `llama3.2:3b` is one of these. Set `VISION_MODEL` to a model that reads images, such as `gemma4:12b`.
 
 </details>
 
 <details>
 <summary>json-invoice fails on a row, or the nine fields are null</summary>
 
-The model's answer was not bare JSON: a model can wrap it in a Markdown code fence or add a sentence. An answer **json-invoice** cannot parse goes down the error hop to `bad_answers.csv`, with the parser's message in `err_desc`; without that hop it stops the transformation. Preview **ai-invoice** and read `llm_json` for that row. Use a model that follows the instruction, such as `gemma3:12b`.
+The model's answer was not bare JSON: a model can wrap it in a Markdown code fence or add a sentence. An answer **json-invoice** cannot parse goes down the error hop to `bad_answers.csv`, with the parser's message in `err_desc`; without that hop it stops the transformation. Preview **ai-invoice** and read `llm_json` for that row. Check that the instruction ends with its plain-text line and that the **Model Configuration** grid has `think` `false`, or use a model that follows the instruction.
 
 When every row comes out with the nine fields empty and `not an invoice`, double-click **ai-invoice**: on its **Message** tab, **Message Field name** must be `run_instruction`. With an image attached, the step does not apply the **Run instruction for LLM Field name** field, so a model given only a short message answers in a JSON shape of its own, often in a code fence, and **JSON input** finds none of the nine keys.
 
