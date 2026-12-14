@@ -21,7 +21,7 @@
 > * The lab's three Carte hosts, `carte-master` (`10.0.1.40`), `carte-slave-01` (`10.0.1.41`) and `carte-slave-02` (`10.0.1.42`), each with `pdi-ee-client-11.0.0.3-312.zip` and the license file `elmLicInfo.plt` in its home folder ([Before You Start](../00-before-you-start/guide.md))
 > * Spoon on your lab machine, in `~/Pentaho/design-tools/data-integration`
 >
-> **Estimated time:** 55 minutes
+> **Estimated time:** 40 minutes
 
 :::: tabs
 

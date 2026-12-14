@@ -14,7 +14,7 @@
 >
 > **Prerequisites:** the Linux command line (`bash`, `sudo`, `ssh`, a text editor), and a Pentaho Server installed from the archive at least once, as in the Solution Architect - Installation - Certified course
 >
-> **Estimated Time:** 15 minutes
+> **Estimated Time:** 5 minutes
 
 ## Meet your lab guide
 
