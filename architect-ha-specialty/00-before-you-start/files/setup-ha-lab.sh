@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # setup-ha-lab.sh - prepares the lab for the course
-# "Solution Architect - High Availability Specialty".
+# "Administrator - HA Specialty".
 # Run it once, as root, on the course's Ubuntu 24.04 machine; a prepared lab
 # VM has already had it run:
 #

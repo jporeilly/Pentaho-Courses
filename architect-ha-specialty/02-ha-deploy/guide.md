@@ -18,7 +18,7 @@
 > * [Before You Start](../00-before-you-start/guide.md): the lab check green, and `ssh` to a host tried once
 > * The [Overview of Pentaho HA](../01-ha-overview/guide.md)
 >
-> **Estimated time:** 90 minutes
+> **Estimated time:** 120 minutes
 
 Every step names the host it runs on. Keep one terminal tab per host you are working on (`Ctrl+Shift+T` opens a tab), and one on your lab machine: the prompt tells them apart, `labuser@db-01` on a host and `pentaho@…` or your own name on the lab machine. A code block that starts with `ssh` runs from the lab machine.
 

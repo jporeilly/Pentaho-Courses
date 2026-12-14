@@ -18,7 +18,7 @@
 > * [Carte Cluster for Pentaho Data Integration Execution HA](../03-carte-cluster/guide.md): the Carte master on `10.0.1.40:9001`, with its license
 > * Python 3 on your lab machine (the lab check in [Before You Start](../00-before-you-start/guide.md) has a row for it)
 >
-> **Estimated time:** 30 minutes
+> **Estimated time:** 45 minutes
 
 :::: tabs
 

@@ -75,7 +75,7 @@ You build the Pentaho Server from the licensed archive and run it three
 ways: with Podman Compose against PostgreSQL and Vault, on
 K3s from plain manifests, and on K3s again from a Helm chart. Running
 the server as a cluster, on virtual machines, is a course of its own:
-Solution Architect - High Availability Specialty.
+Administrator - HA Specialty.
 
 Read the diagram from the top: the licensed archive goes into the build,
 and the image it makes comes down into the three ways to run it. The

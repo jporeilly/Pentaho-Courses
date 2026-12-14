@@ -1,0 +1,682 @@
+{
+  "title": "Specialty Exam",
+  "description": "30 questions drawn at random from a pool of 42, covering the reference HA topology, the shared PostgreSQL repository, the Jackrabbit cluster journal and clustered Quartz, HAProxy and Keepalived, Carte clustering and its REST API, and failure scenarios and recovery. Pass mark is 80%. Open-book - browse any module to refresh your memory or ask the AI assistant for help. Your answers are saved as you go, so leaving the page to look something up is fine. Explanations show after submission so you can learn from any answers you missed.",
+  "passMark": 80,
+  "questionsPerAttempt": 30,
+  "shuffle": true,
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbzsCLkWA07Nr7qQCwibn6_RiyhYi33xzeq529mlYhf3xYZPAxKOntIN-Wd1qjv4M4c/exec",
+  "questions": [
+    {
+      "id": "ha-m1-q1",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "Each of the lab's eight hosts is a Podman container started from one Ubuntu 24.04 image, with `systemd` as its first process.",
+      "prompt": "Why are the hosts built this way?",
+      "options": [
+        "So `systemctl` and `apt` work on each host as on a real server",
+        "So the hosts share one Pentaho installation and save disk space",
+        "So each host goes back to empty whenever the lab machine restarts",
+        "So the hosts need no network addresses or names of their own"
+      ],
+      "correct": 0,
+      "explanation": "With `systemd` first, **every host behaves like a server**: `sudo systemctl start pentaho` and `apt install` work as on a virtual machine. The hosts are long-lived, not throwaway: what you install stays across restarts until you reset that host.",
+      "source": "Administrator - HA Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "ha-m1-q2",
+      "module": "Getting Started",
+      "bloom": "Understand",
+      "scenario": "The lab differs from the installation guide's separate servers in three ways that the workshops point out.",
+      "prompt": "Which of the guide's tasks does the lab let you skip?",
+      "options": [
+        "Installing Java, since the image already has it on every host",
+        "Installing the license, since the hosts read it from your machine",
+        "Setting up NTP, since the hosts share the lab machine's clock",
+        "Creating the `pentaho` user, since the image already has it"
+      ],
+      "correct": 2,
+      "explanation": "The three differences are that the hosts **already have their names**, they **share the lab machine's clock** (so there is no NTP to set up), and each host's interface is `eth0`. Everything else, Java, the `pentaho` user and the license, you install as on fresh servers.",
+      "source": "Administrator - HA Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "ha-m1-q3",
+      "module": "Getting Started",
+      "bloom": "Apply",
+      "scenario": "You reset `db-01` with `sudo bash setup-ha-lab.sh --reset db-01`, which puts it back to empty. Both Pentaho nodes were running against it.",
+      "prompt": "What do you do next?",
+      "options": [
+        "Nothing: the nodes copy the repository back to `db-01` when it returns",
+        "Run the repository part again, then restart both Pentaho nodes",
+        "Run `--reset all`, because the other hosts depend on `db-01`'s state",
+        "Restart the lab machine, which brings every host back as it was"
+      ],
+      "correct": 1,
+      "explanation": "Resetting a host **empties everything installed on it** and touches no other host. For `db-01` that is the whole repository, so you run the repository part of Deploy Pentaho in HA again, then **restart both nodes** so they start against the new databases.",
+      "source": "Administrator - HA Specialty: Getting Started — Before You Start"
+    },
+    {
+      "id": "ha-m2-q1",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "To save hardware, a team runs both Pentaho Server nodes on one large server, behind an HAProxy pair with a Keepalived VIP.",
+      "prompt": "What does the second node add to the service's availability?",
+      "options": [
+        "Full HA, as long as each node has its own Jackrabbit cluster ID",
+        "Full HA, as long as each node listens on a port of its own",
+        "Faster failover, because the two nodes share one network card",
+        "Nothing: the one server is still a single point of failure"
+      ],
+      "correct": 3,
+      "explanation": "The overview's rules include **one Pentaho node per machine**: stacking nodes on one host adds no availability, because when that host fails, both nodes go with it.",
+      "source": "Administrator - HA Specialty: High Availability — Overview of Pentaho HA"
+    },
+    {
+      "id": "ha-m2-q2",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "In a two-node cluster, `pentaho-node-02`'s clock runs 90 seconds behind `pentaho-node-01`'s.",
+      "prompt": "Which part of the cluster does that put at risk?",
+      "options": [
+        "The Jackrabbit journal, which orders its records by their clock time",
+        "HAProxy's sticky sessions, which expire by the nodes' own clocks",
+        "The clustered scheduler, which compares check-in times across nodes",
+        "Keepalived, which times its VRRP adverts by the nodes' wall clock"
+      ],
+      "correct": 2,
+      "explanation": "**Quartz compares check-in times across nodes** to decide when a node has failed, so mismatched clocks corrupt its execution timestamps: hence **NTP everywhere**. The journal orders its records by **revision number**, not by time.",
+      "source": "Administrator - HA Specialty: High Availability — Overview of Pentaho HA"
+    },
+    {
+      "id": "ha-m2-q3",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "The reference topology has a Pentaho cluster of two nodes behind a VIP, and a Carte cluster of a master and two slaves. Tray.io drives event-based ETL.",
+      "prompt": "Where do Tray.io's calls go?",
+      "options": [
+        "To the Carte master on `9001`, which is not behind the VIP",
+        "To the VIP, which HAProxy sends on to one of the Pentaho nodes",
+        "To a Carte slave, which passes each call on to the master",
+        "To the Pentaho node that holds the workflow's session cookie"
+      ],
+      "correct": 0,
+      "explanation": "The Carte cluster is a **second, separate cluster**: its slaves register with the master on `9001`, and **Tray.io calls the same master** through the Carte REST API. The VIP and HAProxy serve only the Pentaho nodes.",
+      "source": "Administrator - HA Specialty: High Availability — Overview of Pentaho HA"
+    },
+    {
+      "id": "ha-m2-q4",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "Two Pentaho Server nodes sit behind HAProxy. Pentaho doesn't copy sessions between nodes.",
+      "prompt": "What does HAProxy's `cookie JSESSIONID prefix nocache` do?",
+      "options": [
+        "Encrypts the session cookie between the browser and HAProxy",
+        "Sends each new request to whichever node has fewer sessions",
+        "Copies each session to both nodes, so either one can answer it",
+        "Pins each session to one node through Tomcat's own cookie"
+      ],
+      "correct": 3,
+      "explanation": "HAProxy puts the server's `cookie` value and a `~` **in front of `JSESSIONID`** on the way out, reads it on the way in to pick the node, and strips it before Tomcat sees it. When that node fails, `option redispatch` sends the user to the other node, where they sign in again.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q5",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "Both Pentaho nodes in a cluster are configured with the same Jackrabbit cluster node ID.",
+      "prompt": "What goes wrong?",
+      "options": [
+        "HAProxy can no longer tell the two nodes apart by their cookie values",
+        "Each node skips the other's changes, so their content drifts apart",
+        "Neither node starts, because Jackrabbit rejects a duplicate ID",
+        "Quartz fires every schedule twice, once on each of the two nodes"
+      ],
+      "correct": 1,
+      "explanation": "Jackrabbit writes each change to a **journal shared through the `jackrabbit` database**, with the ID of the node that wrote it, and each node applies the records other nodes wrote. With one ID, each node skips the other's changes as its own, and its caches and search index drift.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q6",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "Two clustered Quartz nodes share the `qrtz6_` tables in one repository database.",
+      "prompt": "How does each schedule fire only once across the cluster?",
+      "options": [
+        "HAProxy sends every scheduler request to the same one node",
+        "A node holds the `TRIGGER_ACCESS` row lock while it takes triggers",
+        "Only the node that holds the Keepalived VIP runs the scheduler",
+        "Each node fires only the triggers whose names hash to its instance ID"
+      ],
+      "correct": 1,
+      "explanation": "To fire a trigger, a node first takes **the `TRIGGER_ACCESS` row with `SELECT ... FOR UPDATE`**, so only one node at a time acquires triggers. Check-ins every 20 seconds let a node recover a failed node's jobs, which is why the clocks must agree.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q7",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "The first Pentaho node can't reach the repository. On `db-01`, `pg_hba.conf` has `md5` host lines for both nodes, and `postgresql.conf` is as the package installed it.",
+      "prompt": "Why does the node still fail to connect?",
+      "options": [
+        "`pg_hba.conf` needs a `trust` line for each node instead of `md5`",
+        "The node's archive ships no PostgreSQL driver for Tomcat",
+        "`max_connections` is too low for a second node's pool",
+        "`listen_addresses` accepts connections on `localhost` only"
+      ],
+      "correct": 3,
+      "explanation": "A node passes **two gates**. `listen_addresses` decides which of `db-01`'s addresses PostgreSQL listens on, out of the box **only `localhost`**, so nothing from another host gets through at all; `pg_hba.conf` then decides who may connect from where. The 11.0 archive already ships `postgresql-42.5.6.jar`.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q8",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "Node 1 is running against the shared repository. While setting up node 2, an administrator is about to run the archive's repository scripts on `db-01` again.",
+      "prompt": "What would that do?",
+      "options": [
+        "Destroy repository data that node 1 is already using",
+        "Nothing: each script skips what already exists in the database",
+        "Give node 2 its own copy of the three repository databases",
+        "Fail, because the scripts run only from a Pentaho node"
+      ],
+      "correct": 0,
+      "explanation": "The JCR, Quartz and repository scripts **start by dropping the databases or tables they create**, so a second run destroys data node 1 is already using. Both nodes share these databases: **run the scripts only once**.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q9",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "The repository moves from `db-01` to a new database host. Both nodes run the 11.0 archive's configuration.",
+      "prompt": "What do you change on each node?",
+      "options": [
+        "The address in `repository.xml`, `quartz.properties` and Hibernate's file",
+        "Only `fully-qualified-server-url` in `server.properties`",
+        "The address in `context.xml`, where Tomcat defines each connection",
+        "Nothing: each node finds the repository through the VIP"
+      ],
+      "correct": 2,
+      "explanation": "`context.xml` declares **each database connection once, as a JNDI resource** such as `jdbc/Hibernate`. Hibernate, Quartz and Jackrabbit look their connection up **by name**, so moving the repository is one edit in one file, and that file must be the same on both nodes.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q10",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "On node 1, `fully-qualified-server-url` is the node's own address, `http://10.0.1.10:8080/pentaho`. Everything else matches node 2.",
+      "prompt": "What goes wrong?",
+      "options": [
+        "HAProxy marks node 1 `DOWN` because its address doesn't match",
+        "Node 1's journal records carry the wrong cluster ID",
+        "Node 1's scheduler leaves the clustered Quartz",
+        "Links the node hands out lead around HAProxy, losing failover"
+      ],
+      "correct": 3,
+      "explanation": "The server writes `fully-qualified-server-url` into **every link it hands out**: redirects after sign-in, links in scheduled emails, addresses for the client tools. With a node's address there, a user who follows one talks to that node directly, outside HAProxy. **Both nodes carry the VIP.**",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q11",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "After both nodes are installed, each scheduled job runs twice: once on each node.",
+      "prompt": "What must `quartz.properties` have on both nodes?",
+      "options": [
+        "`tablePrefix = QRTZ5_`, the bundled guide's prefix",
+        "`misfireThreshold = 0`, so a late trigger never runs",
+        "`isClustered = true` and `instanceId = AUTO`",
+        "`instanceId = 1`, the same on both nodes"
+      ],
+      "correct": 2,
+      "explanation": "Quartz is clustered only with **`isClustered = true`** and a **distinct instance per node**, which `instanceId = AUTO` builds from the host name. Then `qrtz6_scheduler_state` shows one row per node. Keep `QRTZ6_`: `QRTZ5_` is the 10.x prefix, and the 11.0 script created `QRTZ6_` tables.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q12",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "The balancers use the bundled guide's health check, `option httpchk GET /pentaho/Login`. The VIP answers `503`, and the statistics page shows both nodes `DOWN` with `L7STS/500`. Each node's sign-in page opens in a browser.",
+      "prompt": "Why?",
+      "options": [
+        "The check sends no `User-Agent`, which Pentaho 11 answers with `500`",
+        "The check starts before Keepalived has given the VIP to either balancer",
+        "The check needs the statistics page's user and password to pass",
+        "Pentaho 11 has moved its sign-in page away from `/pentaho/Login`"
+      ],
+      "correct": 0,
+      "explanation": "That one-line check sends a bare `HTTP/1.0` request **with no `User-Agent`**, and Pentaho 11's sign-in page answers it with `500`. The workshop's `http-check send` line sends the same `GET` **with a `User-Agent`**, which gets `200`.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q13",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "`lb-01` has priority 110 and `lb-02` 100. Both track `chk_haproxy`, which adds a weight of 2 while HAProxy runs. You stop HAProxy on `lb-01` only.",
+      "prompt": "Which balancer holds the VIP?",
+      "options": [
+        "`lb-02`, because the failed check takes `lb-01` out of VRRP",
+        "`lb-01`, at 110, still above `lb-02`'s 102",
+        "`lb-02`, at 102, against `lb-01`'s 100",
+        "Both of them, until HAProxy starts again on `lb-01`"
+      ],
+      "correct": 1,
+      "explanation": "While HAProxy runs, `lb-01` has **110 + 2 = 112** and `lb-02` **100 + 2 = 102**. Stopping HAProxy removes only `lb-01`'s 2, leaving **110**, still above 102, so it keeps the VIP. Stopping **Keepalived** on `lb-01` is what moves it.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q14",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "`lb-01` stops sending VRRP adverts, and `lb-02` adds `10.0.1.100` to its own interface.",
+      "prompt": "How do the other machines on the network learn to send to `lb-02`?",
+      "options": [
+        "Clients switch to `lb-02`'s own address, `10.0.1.21`, after a timeout",
+        "Keepalived updates the DNS record of the VIP's host name",
+        "It sends a gratuitous ARP: `10.0.1.100` is now at its MAC address",
+        "`lb-01` forwards the VIP's traffic on to `lb-02`"
+      ],
+      "correct": 2,
+      "explanation": "The new master announces the VIP with a **gratuitous ARP**, a broadcast that tells every machine `10.0.1.100` is now at its MAC address. **Clients never change the address they use**: a failover is a few seconds without answers.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q15",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "A firewall between `lb-01` and `lb-02` is changed to admit only TCP and UDP. Both balancers keep running.",
+      "prompt": "What stops working between them?",
+      "options": [
+        "HAProxy's health checks of the two Pentaho nodes",
+        "Keepalived's heartbeat: VRRP is IP protocol 112, neither TCP nor UDP",
+        "The statistics page on `8888`, which each balancer serves for the other",
+        "Nothing: the two balancers need no traffic between them"
+      ],
+      "correct": 1,
+      "explanation": "**VRRP is IP protocol 112**, its own protocol, which the port table lists between `lb-01` and `lb-02`. Without it, `lb-02` hears no adverts and takes the VIP while `lb-01` still holds it. HAProxy's checks run from each balancer to the nodes, not between the balancers.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q16",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "A node serves the User Console, but `qrtz6_scheduler_state` shows only the other node, and this node's log repeats `missing or expired license`.",
+      "prompt": "What is the fix?",
+      "options": [
+        "Set `isClustered = true` in this node's `quartz.properties`",
+        "Restart the other node first, so that this one can join the cluster",
+        "Run `create_quartz_postgresql.sql` again on `db-01`",
+        "Install the license in `pentaho`'s `~/.pentaho`, then restart"
+      ],
+      "correct": 3,
+      "explanation": "Without a license the node starts and serves the User Console, but **its scheduler never joins the cluster**. Install the license file as `/opt/pentaho/.pentaho/.elmLicInfo.plt`, owned by `pentaho`, then `sudo systemctl restart pentaho`. Running the Quartz script again would drop the shared scheduler tables.",
+      "source": "Administrator - HA Specialty: High Availability — Deploy Pentaho in HA"
+    },
+    {
+      "id": "ha-m2-q17",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "A Carte slave's `<masters>` entry has the master's password in the `OBF:` form. The slave's log says `Unable to register to master slave server`.",
+      "prompt": "Why can't the slave register?",
+      "options": [
+        "It sends the `OBF:` string as it is, and the master answers `401`",
+        "The master accepts only plain passwords in a slave's `<masters>` list",
+        "`OBF:` passwords must be decoded with `encr.sh` on the master first",
+        "The slave has no license, so the master refuses to register it"
+      ],
+      "correct": 0,
+      "explanation": "A slave's file is read by Pentaho Data Integration, which **decodes only its own `Encrypted ` form**, or plain text. Given `OBF:`, the slave sends it unchanged, the master answers `401 Unauthorized`, and the slave stops. Use `encr.sh -kettle` for both of a slave's passwords.",
+      "source": "Administrator - HA Specialty: High Availability — Carte Cluster for Pentaho Data Integration Execution HA"
+    },
+    {
+      "id": "ha-m2-q18",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "`getSlaves` on the master lists a slave with `<active>N</active>` more than 30 seconds after it registered. Carte is running on the slave.",
+      "prompt": "What do you change?",
+      "options": [
+        "The slave's own `<password>` to the `Encrypted ` form, then restart it",
+        "The master's own `<password>` to the `Encrypted ` form, then restart the master",
+        "`report_to_masters` to `N`, so the master stops checking the slave",
+        "Nothing: the master marks a slave active after a few minutes"
+      ],
+      "correct": 0,
+      "explanation": "The slave sends **its own `<password>`** to the master at registration, and the master uses it for its **30-second checks**. Given `OBF:`, those checks fail and the master marks the slave inactive. A dynamic cluster schema uses only active slaves.",
+      "source": "Administrator - HA Specialty: High Availability — Carte Cluster for Pentaho Data Integration Execution HA"
+    },
+    {
+      "id": "ha-m2-q19",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "After a restart of the lab machine, one Carte slave is down: `systemctl is-active carte` says `inactive`, and its log ends with `Unable to register to master slave server`. Its unit has `Restart=on-failure`.",
+      "prompt": "Why didn't systemd start it again?",
+      "options": [
+        "systemd never restarts a unit that stopped while the machine was booting",
+        "`Restart=on-failure` waits for the master to ask for the slave",
+        "The slave crashed too often, and systemd gave up on it",
+        "The slave exits with status 0, which `on-failure` counts as success"
+      ],
+      "correct": 3,
+      "explanation": "A slave that can't register, for example because it **started before the master answered**, logs the error and **exits with status 0**. With `Restart=always`, systemd starts it again 10 seconds later until the master answers, and `systemctl stop carte` still stops it for good.",
+      "source": "Administrator - HA Specialty: High Availability — Carte Cluster for Pentaho Data Integration Execution HA"
+    },
+    {
+      "id": "ha-m2-q20",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "A job runs a transformation with **Run clustered**. Two of its steps are assigned to the clustering schema `HA_Carte_Cluster`; the rest are not.",
+      "prompt": "Where do the steps that are not clustered run?",
+      "options": [
+        "On each slave, after the clustered steps finish",
+        "On the machine that runs Kitchen, which started the job",
+        "In a master transformation, on the Carte master",
+        "On whichever slave finishes its share first"
+      ],
+      "correct": 2,
+      "explanation": "Pentaho Data Integration **splits the transformation before it runs anything**: the clustered steps become a slave transformation on each slave, and **the rest becomes the master transformation** on the master. Rows cross over sockets from the schema's port, `40000` up; no row passes through the machine that runs Kitchen.",
+      "source": "Administrator - HA Specialty: High Availability — Carte Cluster for Pentaho Data Integration Execution HA"
+    },
+    {
+      "id": "ha-m2-q21",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "In `tr_ha_cluster_rows`, **Generate Rows** (100,000 rows) and **Count rows** run on two slaves. **Add up the counts** and **Write to log** run on the master.",
+      "prompt": "What does **Add up the counts** receive?",
+      "options": [
+        "200,000 rows, which it counts again on the master",
+        "Two rows, one count from each slave, which it sums to 200,000",
+        "One row from whichever slave finished first, which it doubles to 200,000",
+        "100,000 rows, because both slaves generate the same rows"
+      ],
+      "correct": 1,
+      "explanation": "Each slave generates **its own** 100,000 rows and counts them, and its **Remote output** sends the one row of its count to the master. The step after the cluster must **combine the slaves' partial results**, which is why the slaves count and the master sums: `total_rows = 200000`, `slaves = 2`.",
+      "source": "Administrator - HA Specialty: High Availability — Carte Cluster for Pentaho Data Integration Execution HA"
+    },
+    {
+      "id": "ha-m2-q22",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "A Tray.io workflow starts a one-hour job with Carte's `executeJob`. Carte answers at once with the job's ID while the job is still running.",
+      "prompt": "How does the workflow learn that the job has ended?",
+      "options": [
+        "It keeps the `executeJob` call open until Carte answers again",
+        "It polls `jobStatus` with that ID until the job ends",
+        "Carte posts the job's result to the workflow's webhook",
+        "It reads the job's log file from the Carte host over SSH"
+      ],
+      "correct": 1,
+      "explanation": "`executeJob` starts the job on its own thread and **returns its ID at once**, so no HTTP call is held open for an hour and no timeout can cut it off. The price is that the caller polls `jobStatus`, which is why the workflow loops on it.",
+      "source": "Administrator - HA Specialty: High Availability — Tray.io Integration with Pentaho Carte"
+    },
+    {
+      "id": "ha-m2-q23",
+      "module": "High Availability",
+      "bloom": "Evaluate",
+      "scenario": "Tray.io calls Carte over `http://` with HTTP Basic authentication, the credentials kept in a Tray.io authentication.",
+      "prompt": "What is the risk, and what does the installation guide add against it?",
+      "options": [
+        "The header can be read in transit: add TLS and a firewall rule",
+        "Carte refuses Basic authentication over `http://`: use HTTPS in Tray.io only",
+        "The password is stored hashed but can be replayed: rotate it hourly",
+        "Basic authentication locks the user after three failures: use a token"
+      ],
+      "correct": 0,
+      "explanation": "Basic authentication **only encodes `user:password` in Base64**, which anyone can reverse, so over `http://` it crosses every network readable. The guide's section 7.6 adds TLS on Carte, or a reverse proxy in front of it, and a firewall rule that admits only the integration's address.",
+      "source": "Administrator - HA Specialty: High Availability — Tray.io Integration with Pentaho Carte"
+    },
+    {
+      "id": "ha-m2-q24",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "Carte has no repository configured. A workflow calls `runJob` with `job=/opt/pentaho/etl/LoadCustomer.kjb`.",
+      "prompt": "What happens, and what is the fix?",
+      "options": [
+        "`Job started`, since `runJob` also accepts a path on the Carte host",
+        "`404`: `runJob` is no longer an endpoint in Pentaho 11",
+        "`Unable to connect to repository`: call `executeJob` with the path",
+        "`401`: `runJob` needs the repository's user in the URL"
+      ],
+      "correct": 2,
+      "explanation": "`runJob` **loads the job from the repository Carte is configured with**, and answers `Unable to connect to repository` without one. **`executeJob` takes a file path**, or a repository's name with `rep`, `user` and `pass`; both answer the same way.",
+      "source": "Administrator - HA Specialty: High Availability — Tray.io Integration with Pentaho Carte"
+    },
+    {
+      "id": "ha-m2-q25",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "A workflow starts `LoadCustomer.kjb` with `executeJob/?job=...&level=Basic&CUSTOMER_ID=42`. The job declares a parameter `CUSTOMER_ID`.",
+      "prompt": "How does `CUSTOMER_ID=42` reach the job?",
+      "options": [
+        "Carte ignores it: a job's parameters come only from its file",
+        "Carte passes it as an environment variable of its own process",
+        "Carte passes it to the job as its first command-line argument",
+        "Carte sets it as the job's parameter of that name"
+      ],
+      "correct": 3,
+      "explanation": "Every URL parameter other than `job` and `level` is **set on the job**: as a parameter when the job declares one of that name, otherwise as a variable. That is how a webhook's payload becomes the job's parameters.",
+      "source": "Administrator - HA Specialty: High Availability — Tray.io Integration with Pentaho Carte"
+    },
+    {
+      "id": "ha-m2-q26",
+      "module": "High Availability",
+      "bloom": "Evaluate",
+      "scenario": "A source system posts an event to a webhook and gives it 10 seconds to answer, retrying when it doesn't. The load the event starts takes 20 minutes.",
+      "prompt": "How should the webhook answer?",
+      "options": [
+        "Wait for the load to end, then answer with its final status",
+        "Answer `500` until the load ends, so that the source system asks again",
+        "Answer only after Carte has returned the job's final ID",
+        "`202 Accepted` at once, then run the workflow and notify the result"
+      ],
+      "correct": 3,
+      "explanation": "The webhook **answers before it does anything else**: `202 Accepted`, then it runs the workflow. A webhook that waited for the job would **look broken to the source**, which retries and might start the job twice. How the load went is the notification's business.",
+      "source": "Administrator - HA Specialty: High Availability — Tray.io Integration with Pentaho Carte"
+    },
+    {
+      "id": "ha-m2-q27",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "`pentaho-node-02` is stopped while folders are created through node 1. Then node 2 starts again.",
+      "prompt": "How does node 2 get the changes it missed?",
+      "options": [
+        "It copies the repository from node 1 as it starts",
+        "It replays the cluster journal from the revision it last read",
+        "It doesn't: an administrator imports them into node 2",
+        "HAProxy replays to node 2 every request it missed while it was down"
+      ],
+      "correct": 1,
+      "explanation": "Each node keeps **its own position in `cl_j_local_revisions`**. When it starts, and every few seconds after, it reads the journal records after that position and applies the ones another node wrote. It catches up **from the journal on `db-01`, not from the other node**.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q28",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "You retire `pentaho-node-02` for good. Node 1 keeps running.",
+      "prompt": "What else must you do in the `jackrabbit` database?",
+      "options": [
+        "Delete `NODE_2`'s row from `cl_j_local_revisions`",
+        "Delete every journal record `NODE_2` wrote from `cl_j_journal`",
+        "Reset `cl_j_global_revision` to node 1's revision",
+        "Nothing: the janitor drops a node that stops reading"
+      ],
+      "correct": 0,
+      "explanation": "The journal's **janitor deletes only the records every node has read**, and a stopped node keeps its row at the revision it last read. A node that never returns therefore keeps the journal growing: **delete its row**, or the janitor never cleans up again.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q29",
+      "module": "High Availability",
+      "bloom": "Evaluate",
+      "scenario": "A schedule runs a two-hour load. One hour in, the node running it is killed with `kill -9`, and the other node is healthy.",
+      "prompt": "What happens to the schedule and to that run?",
+      "options": [
+        "The other node restarts the killed run from where it stopped",
+        "The schedule stops until the crashed node starts again",
+        "The other node takes its triggers; nothing finishes the killed run",
+        "Both nodes start the load again, because the lock died with the node"
+      ],
+      "correct": 2,
+      "explanation": "A crashed node **leaves its check-in row behind**: once it is overdue, the other node declares it failed, releases its triggers and fires them itself. A run in progress is different: **nothing finishes it**. Make long jobs safe to run again from the start, and check for unfinished runs after a node fails.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q30",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "Users who open the VIP get a page that reads `503 Service Unavailable`.",
+      "prompt": "What does that tell you?",
+      "options": [
+        "A node answered and failed the request",
+        "The repository database on `db-01` is down",
+        "No node is `UP` in HAProxy's back end",
+        "Keepalived has lost the VIP on both balancers"
+      ],
+      "correct": 2,
+      "explanation": "With **no node `UP`**, HAProxy has nowhere to send a request and **answers `503` itself**. A `500` from Pentaho's own page means a node answered and failed; with no VIP at all, nothing would answer. Monitor the VIP **and** each node.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q31",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "PostgreSQL on `db-01` stops. Both Pentaho nodes and both balancers keep running.",
+      "prompt": "What do users and the balancer see?",
+      "options": [
+        "Every request fails, and both nodes go `DOWN` on the balancer",
+        "Writes queue on each node until the database is back",
+        "Both nodes stay `UP`, and reads and writes both still work",
+        "Reads work and writes fail, while both nodes stay `UP`"
+      ],
+      "correct": 3,
+      "explanation": "Each node **serves what it has already read** from its caches, so browsing and signing in keep working, but **a write must reach PostgreSQL** and fails with `500`, as does anything not yet cached; no schedule fires. The balancer's check asks for the sign-in page, which doesn't need the database, so **both nodes stay `UP`**.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q32",
+      "module": "High Availability",
+      "bloom": "Evaluate",
+      "scenario": "A customer's design has two Pentaho nodes, two balancers with a VIP, and one PostgreSQL server for the repository.",
+      "prompt": "What does it still need to be highly available?",
+      "options": [
+        "A third Pentaho node, so that two remain when one fails",
+        "A PostgreSQL standby with automatic failover, behind a moving address",
+        "A health check on each balancer that also asks the repository database",
+        "Nothing: the database is covered by the two Pentaho nodes"
+      ],
+      "correct": 1,
+      "explanation": "**`db-01` is the one server with no partner**, and the balancer's check doesn't even notice it is gone. Use PostgreSQL **with a standby and automatic failover**, and point `context.xml` at an address that follows the primary.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q33",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "A firewall change on `lb-02` drops every VRRP packet, IP protocol 112, that reaches it. `lb-01` keeps running and advertising.",
+      "prompt": "What happens to the VIP?",
+      "options": [
+        "Both balancers hold it; each client reaches the one it learned last",
+        "`lb-01` keeps it, because it never stopped sending its adverts to `lb-02`",
+        "Neither holds it, until the adverts get through again",
+        "`lb-02` takes it, and `lb-01` gives it up at once"
+      ],
+      "correct": 0,
+      "explanation": "`lb-02` hears no adverts, takes the VIP and announces it, while `lb-01` keeps it too: **split brain**. Each client's **ARP entry** decides which balancer gets its traffic. When the adverts get through again, the higher priority wins and `lb-02` steps back.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q34",
+      "module": "High Availability",
+      "bloom": "Evaluate",
+      "scenario": "In the lab, a split brain did no harm: both balancers sent requests to the same two nodes, and the session cookie worked through either.",
+      "prompt": "Why is it still a fault to act on?",
+      "options": [
+        "Its cause also means there is no working failover: alert on it",
+        "It doubles every request, because both balancers forward each one",
+        "It locks both nodes out of the Jackrabbit cluster journal",
+        "It moves every user's session cookie to the other balancer"
+      ],
+      "correct": 0,
+      "explanation": "The real cause, a firewall or switch change that **blocks protocol 112**, also means the balancers **can't fail over** properly. Alert when the VIP is on two hosts, let VRRP through every firewall between the balancers, and where multicast is blocked give Keepalived its peer with `unicast_peer`.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q35",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "`carte-slave-02` is stopped, and the master shows it `<active>N</active>`. Two jobs each run a 100,000-rows-per-slave transformation: one on the static schema naming both slaves, one on a dynamic schema naming only the master.",
+      "prompt": "What happens?",
+      "options": [
+        "Both runs finish, each with `total_rows = 100000`",
+        "Only the dynamic run finishes, with `total_rows = 100000`",
+        "Only the static run finishes, on the one slave that is left",
+        "Neither run starts until the slave is active again"
+      ],
+      "correct": 1,
+      "explanation": "A **static schema's list is fixed**, so a slave that doesn't answer stops the run before any row moves. A **dynamic schema asks the master** for its active slaves at the start of each run, so it goes ahead on one; each slave generates its own rows, so the total halves.",
+      "source": "Administrator - HA Specialty: High Availability — Failure Scenarios"
+    },
+    {
+      "id": "ha-m2-q36",
+      "module": "High Availability",
+      "bloom": "Analyze",
+      "scenario": "A K3s Deployment runs Pentaho Server as two replicas of one image. The image's `repository.xml` fixes `<Cluster id=\"node1\">`.",
+      "prompt": "What goes wrong?",
+      "options": [
+        "Kubernetes refuses to schedule two pods with one cluster ID",
+        "Only the first pod starts; the second waits for the ID to free",
+        "Traefik sends every session to the first pod that started, and only to it",
+        "Every pod claims the same journal ID, so each skips the other's changes"
+      ],
+      "correct": 3,
+      "explanation": "Every replica runs the same image, so **every pod claims the same ID**: the failure the HA workshop warns about, where each node skips the other's changes. A working version removes the `id` attribute and has **each pod set its own ID at start**, for example from its pod name.",
+      "source": "Administrator - HA Specialty: High Availability — Adaptation: HA on K3s"
+    },
+    {
+      "id": "ha-m2-q37",
+      "module": "High Availability",
+      "bloom": "Understand",
+      "scenario": "The same HA rules are mapped from virtual machines onto the Containers course's K3s stack.",
+      "prompt": "What takes the place of HAProxy's cookie and the Keepalived VIP?",
+      "options": [
+        "A second HAProxy pod per node, and a Keepalived DaemonSet for the VIP",
+        "Kubernetes session replication, and the `postgres` Service",
+        "Traefik's sticky cookie on the ingress, and the ingress itself",
+        "Nothing: on K3s, Pentaho shares sessions between pods"
+      ],
+      "correct": 2,
+      "explanation": "On K3s, **Traefik's sticky cookie on the ingress** takes the place of HAProxy's cookie, and **the ingress itself** takes the place of the Keepalived virtual IP. The shared repository is the `postgres` Service, and the servers a Deployment with more than one replica.",
+      "source": "Administrator - HA Specialty: High Availability — Adaptation: HA on K3s"
+    },
+    {
+      "id": "ha-m2-q38",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "Every probe of `check-ha-lab.sh` passes except `vip-one-holder`, which reports that both `lb-01` and `lb-02` hold `10.0.1.100`.",
+      "prompt": "What is the most likely cause?",
+      "options": [
+        "Keepalived is stopped on both balancers",
+        "The VRRP drop rule from the split-brain part is still on `lb-02`",
+        "HAProxy is stopped on `lb-01`, so `lb-02` has taken the VIP over too",
+        "A Pentaho node is still starting and fails its check"
+      ],
+      "correct": 1,
+      "explanation": "Two holders is **split brain**: `lb-02` hears no adverts while `lb-01` still holds the VIP. Delete the rule with `sudo iptables -D INPUT -p vrrp -j DROP`. Keepalived stopped on both would give **no** holder, and stopping only HAProxy on `lb-01` doesn't move the VIP.",
+      "source": "Administrator - HA Specialty: High Availability — HA Health Check"
+    },
+    {
+      "id": "ha-m2-q39",
+      "module": "High Availability",
+      "bloom": "Apply",
+      "scenario": "`carte-slaves` fails. Carte is running on both slaves, but `getSlaves` lists neither. The master was restarted a few minutes ago.",
+      "prompt": "What do you do?",
+      "options": [
+        "Wait 30 seconds for the master's next check of the slaves",
+        "Restart the master again, so it reads the slaves' files",
+        "Restart Carte on each slave, so that it registers again",
+        "Set the slaves' passwords to the `OBF:` form"
+      ],
+      "correct": 2,
+      "explanation": "**A restarted master forgets its slaves**, and a slave that is already running doesn't register again: it registers **only when it starts**. Restart Carte on each slave, `sudo systemctl restart carte`, then run the health check again.",
+      "source": "Administrator - HA Specialty: High Availability — HA Health Check"
+    }
+  ]
+}

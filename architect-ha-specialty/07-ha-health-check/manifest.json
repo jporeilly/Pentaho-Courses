@@ -1,0 +1,88 @@
+{
+  "title": "HA Health Check",
+  "description": "",
+  "order": 7,
+  "kind": "workshop",
+  "stepCount": 3,
+  "hasVideo": false,
+  "estimatedMinutes": 15,
+  "checks": [
+    {
+      "id": "vip-login",
+      "kind": "file-contains",
+      "label": "The VIP answers the sign-in page",
+      "path": "~/ha-lab-check.txt",
+      "text": "vip-login: PASS"
+    },
+    {
+      "id": "node-01-login",
+      "kind": "file-contains",
+      "label": "pentaho-node-01 answers directly",
+      "path": "~/ha-lab-check.txt",
+      "text": "node-01-login: PASS"
+    },
+    {
+      "id": "node-02-login",
+      "kind": "file-contains",
+      "label": "pentaho-node-02 answers directly",
+      "path": "~/ha-lab-check.txt",
+      "text": "node-02-login: PASS"
+    },
+    {
+      "id": "balancer-backends",
+      "kind": "file-contains",
+      "label": "HAProxy's statistics show both nodes UP",
+      "path": "~/ha-lab-check.txt",
+      "text": "balancer-backends: PASS"
+    },
+    {
+      "id": "vip-one-holder",
+      "kind": "file-contains",
+      "label": "Exactly one balancer holds 10.0.1.100",
+      "path": "~/ha-lab-check.txt",
+      "text": "vip-one-holder: PASS"
+    },
+    {
+      "id": "repository-shared",
+      "kind": "file-contains",
+      "label": "pentaho-node-02 lists ha-while-node2-down and ha-db-back",
+      "path": "~/ha-lab-check.txt",
+      "text": "repository-shared: PASS"
+    },
+    {
+      "id": "journal-in-step",
+      "kind": "file-contains",
+      "label": "Both nodes are in the cluster journal and see the same repository",
+      "path": "~/ha-lab-check.txt",
+      "text": "journal-in-step: PASS"
+    },
+    {
+      "id": "scheduler-cluster",
+      "kind": "file-contains",
+      "label": "Both nodes checked in to the clustered scheduler in the last minute",
+      "path": "~/ha-lab-check.txt",
+      "text": "scheduler-cluster: PASS"
+    },
+    {
+      "id": "carte-master",
+      "kind": "file-contains",
+      "label": "The Carte master is Online",
+      "path": "~/ha-lab-check.txt",
+      "text": "carte-master: PASS"
+    },
+    {
+      "id": "carte-slaves",
+      "kind": "file-contains",
+      "label": "Both dynamic slaves are registered and active",
+      "path": "~/ha-lab-check.txt",
+      "text": "carte-slaves: PASS"
+    },
+    {
+      "id": "all-passed",
+      "kind": "file-contains",
+      "label": "The health check passed, all 10 probes",
+      "path": "~/ha-lab-check.txt",
+      "text": "RESULT: PASSED, all 10 probes"
+    }
+  ]
+}
