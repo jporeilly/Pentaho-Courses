@@ -153,7 +153,7 @@ C:\Workshop\pdi-2hr\02-see-it-work\02-build-the-pipeline\sales_20260101.csv
 ### 3. Validate the keys
 > **Note:**
 >
-> Think of the **Filter rows** step as a fork in the road. It evaluates a condition and decides where each row should go next. In this lab, we use it to split the stream: valid records continue forward, while records that fail the validation (like a missing key) are diverted to a separate "rejects" file..
+> Think of the **Filter rows** step as a fork in the road. It evaluates a condition and decides where each row should go next. In this lab, we use it to split the stream: valid records continue forward, while records that fail the validation (like a missing key) are diverted to a separate "rejects" file.
 
 1. On the **Design** tab, open the **Flow** folder and drag **Filter rows** onto the canvas.
 2. Create a hop from **Read sales** to **Filter rows**: hold `Shift` and

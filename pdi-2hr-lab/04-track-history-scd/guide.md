@@ -139,7 +139,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
   just looking up.
   - **Connection:** `warehouse` · **Target table:** `dim_customer`
   - **Technical key field:** `customer_tk` · **Version field:** `version`
-  - **Date range start field:** `date_from` · **Table daterange end:** `date_to`
+  - **Date range start field:** `date_from` · **Table date range end:** `date_to`
   - On the **Keys** tab: dimension field `customer_id` matches stream
     field `customer_id`.
   - On the **Fields** tab, add `customer_name` and `region_code`, both
@@ -159,10 +159,10 @@ C:\Workshop\pdi-2hr\03-make-it-yours\04-track-history\customers.json
 > **Critical:** Not everything executes perfectly first time. 
 > Expect issues to occur: The error comes from the DDL Pentaho Data Integration generated: 
 > the three string columns came out as TINYTEXT, and MySQL refuses to 
-> index a TEXT column without a key length (its a .json file). 
-> Pentaho Data Integration maps a String field with no length to TINYTEXT.
+> index a TEXT column without a key length in the index. 
+> Pentaho Data Integration maps a String field with no length to TINYTEXT, and the fields read from `customers.json` have no length.
 >
-> This can cause data loss or a broken environment.
+> Nothing is lost: the table was created, but not its index on `customer_id`. The next step replaces the table.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788436628184.png" alt="Error executing SQL: BLOB/TEXT column customer_id used in key specification without a key length" width="544">
@@ -265,8 +265,9 @@ report today's and they're in the North East — both correct.
 > whole of that:
 >
 > 1. Looked up the customer's current version by the id the source
->    system uses (`customer_id`, the *natural key*), from a lookup
->    cache it built rather than a database query per row.
+>    system uses (`customer_id`, the *natural key*), with a query to
+>    the table for each row. For a large table, **Enable the cache?**
+>    keeps the current versions in memory instead.
 > 2. Compared the tracked fields, name and region, to decide
 >    **unchanged, changed or new**. Nineteen rows were unchanged and
 >    cost nothing.

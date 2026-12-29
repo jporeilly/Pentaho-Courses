@@ -29,8 +29,8 @@
 </figure>
 
 > **Note:** **Get the files first.** Check `customers.json`,
-> `products.csv`, and `regions.csv` have been downloaded into
-> this lab's workshop folder:
+> `products.csv`, `regions.csv` and `sales_20260101.csv` have been
+> downloaded into this lab's workshop folder:
 
 ```text
 C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\
@@ -48,7 +48,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\
 ### 1. Read the customer master (JSON)
 > **Note:**
 >
-> **JSON input** step is used to parse and "flatten" semi-structured JSON data into a standard row-based stream. By using **JSONPath** expressions, you can navigate nested objects and extract specific fields into individual columns. This step is essential for normalizing data early in the pipeline, allowing you to join JSON-based data with other sources (like CSVs or SQL tables) as if they were all in the same format..
+> **JSON input** step is used to parse and "flatten" semi-structured JSON data into a standard row-based stream. By using **JSONPath** expressions, you can navigate nested objects and extract specific fields into individual columns. This step is essential for normalizing data early in the pipeline, allowing you to join JSON-based data with other sources (like CSVs or SQL tables) as if they were all in the same format.
 
 1. Select **File > Open** (`Ctrl+O`) and open your Lab 2 transformation, `C:\Workshop\pdi-2hr\02-see-it-work\02-build-the-pipeline\check_keys.ktr`. 
 2. Select **File > Save as** and save it as `enrich_sales.ktr` in `C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join`.
@@ -66,9 +66,9 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\customers.json
 </figure>
 </div>
 
-4. Select **Add**. The path is added to **Selected files**.
+5. Select **Add**. The path is added to **Selected files**.
 
-5. Open the **Fields** tab and fill the **Fields** grid, one row per field. **Path** uses JSONPath, relative to the array of customer objects:
+6. Open the **Fields** tab and fill the **Fields** grid, one row per field. **Path** uses JSONPath, relative to the array of customer objects:
 
 | Name          | Path                       | Type   |
 | ------------- | -------------------------- | ------ |
@@ -83,7 +83,7 @@ C:\Workshop\pdi-2hr\03-make-it-yours\03-enrich-and-join\customers.json
 </figure>
 </div>
 
-6. Select **Preview rows** — 20 customers. The nested JSON is now
+7. Select **Preview rows** — 20 customers. The nested JSON is now
    just another stream of rows, identical in kind to the CSV stream.
 <div align="center">
 <figure>
@@ -364,7 +364,7 @@ Three practical consequences worth carrying home:
 
 **`[ ]`** Preview shows 37 enriched rows.
 
-**`[ ]`**`gross` keeps its pennies (row 1 is 99.98, not 100).
+**`[ ]`**`gross` keeps its pennies (order `10001`, on row 14, is 99.98, not 100).
 
 **`[ ]`**`margin` is populated and plausible (mostly positive).
 
@@ -484,6 +484,8 @@ list in the order you want).
 [products.csv](./files/products.csv)
 
 [regions.csv](./files/regions.csv)
+
+[sales_20260101.csv](./files/sales_20260101.csv)
 
 ### Solution <!-- no-step -->
 

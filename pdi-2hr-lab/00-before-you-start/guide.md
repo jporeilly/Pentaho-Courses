@@ -22,9 +22,11 @@
 >
 > **Estimated time:** 5 minutes — before the session.
 
+https://vimeo.com/1258515785#t=0
+
 <figure>
 
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Course Introduction (3:07)</figcaption>
 
 </figure>
 

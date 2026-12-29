@@ -128,8 +128,8 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
    - On the **Fields** tab, add three **String** fields by hand: `col_store`,
    `col_date`, `col_amount` (the feeds all share this column
    *order*, whatever the columns are called). 
-   - On the **Content** tab, make sure **Header** is selected. Select **No empty rows** — that's
-   injected at runtime.
+   - On the **Content** tab, make sure **Header** is selected. Select **No empty rows**. Leave the
+   file name and the separator alone: those two are injected at run time.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788853669370.png" alt="Text file input dialog for Read feed, Fields tab: col_store, col_date and col_amount typed by hand as String, with no file selected" width="800">
@@ -167,7 +167,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-   - On the **Content** tab, select **Append** and clear **Header**. 
+   - On the **Content** tab, set **Separator** to `,` (a comma: the step's default is a semicolon), select **Append** and clear **Header**. 
    - **Fields**: add `store`, `sale_date`, `amount`.
 <div align="center">
 <figure>
@@ -331,7 +331,7 @@ C:\Workshop\pdi-2hr\04-see-it-scale\05-one-pipeline-many-files\mi_template.ktr
 </figure>
 </div>
 
-3. Open `all_feeds.csv`: **18 rows** — north, south, and EU feeds, three shapes, one standard output.
+3. Open `all_feeds.csv`: **18 rows** — north, south, and EU feeds, three shapes, one set of columns. Only the columns are standardized: the north's dates still read `01/01/2026` where the others read `2026-01-01`, and the EU amounts are still in euros. A real pipeline would convert those too.
 <div align="center">
 <figure>
 <img src="../_assets/images/1788857159836.png" alt="all_feeds.csv opened in a spreadsheet: eighteen rows of store, date and amount from all three feeds, with no header row" width="230">
@@ -344,7 +344,8 @@ Now the punchline:
 4. Copy `stores_north.csv` to `stores_scotland.csv`, change the
    store names, and **add one line to `control.csv`** with its path
    and separator.
-5. Run the job again: press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. Four feeds. You did not open a pipeline.
+5. Delete `all_feeds.csv` from `C:\Workshop\pdi-2hr\out`. The template **appends**, so without this the first three feeds would be in the file twice.
+6. Run the job again: press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog. Four feeds, **24 rows**. You did not open a pipeline.
 
 > **Under the hood:**
 >
@@ -395,19 +396,23 @@ re-reads the template.
 
 <details>
 
-<summary>The job runs but all_feeds.csv has rows from only one feed</summary>
+<summary>The job runs but all_feeds.csv has more rows than it should</summary>
 
-The second transformation entry isn't iterating — check that **Execute
-every input row** is selected on its **Options** tab, and that
-`read_control.ktr` ends in **Copy rows to result**.
+The template appends to the file, so each run adds to the last one.
+Delete `all_feeds.csv` and run the job once.
 
 </details>
 
 <details>
 
-<summary>The EU feed's rows look wrong / arrive as one column</summary>
+<summary>The south and EU rows arrive as one column</summary>
 
-Its control row must carry `;` as the separator — check the
+The second transformation entry isn't iterating, so every feed was read
+with the first separator, the comma. The job still ends successfully.
+Check that **Execute every input row** is selected on its **Options**
+tab, and that `read_control.ktr` ends in **Copy rows to result**.
+
+If only the EU rows look wrong, their control row must carry `;` as the separator — check the
 `separator` column parsed correctly (the comma row needs quoting:
 `","`).
 
