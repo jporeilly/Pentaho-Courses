@@ -22,10 +22,10 @@
 >
 > **Estimated time:** 20 minutes
 
+https://vimeo.com/1258516005?share=copy&fl=sv&fe=ci
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Metadata Injection (3.37)</figcaption>
 </figure>
 
 ---
