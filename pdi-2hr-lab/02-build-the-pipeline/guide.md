@@ -18,9 +18,11 @@
 >
 > **Estimated time:** 15 minutes
 
+https://vimeo.com/1258515912#t=0
+
 <figure>
 
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Build the pipeline</figcaption>
 
 </figure>
 
