@@ -22,7 +22,7 @@
 >
 > **Estimated time:** 20 minutes
 
-https://vimeo.com/1258515949?share=copy&fl=sv&fe=ci#t=0
+https://vimeo.com/1258515949?share=copy&fl=sv&fe=ci
 
 <figure>
 <figcaption class="pcm-video-caption">Walkthrough: **Enrich and Join** (3.23) </figcaption>

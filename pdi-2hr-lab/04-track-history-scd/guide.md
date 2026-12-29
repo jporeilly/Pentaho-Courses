@@ -22,9 +22,7 @@
 https://vimeo.com/1258515977?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: Track History (3.30) </figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Track History (3.30)</figcaption>
 </figure>
 
 <div align="center">
