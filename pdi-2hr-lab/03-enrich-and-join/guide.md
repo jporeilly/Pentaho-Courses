@@ -26,7 +26,7 @@ https://vimeo.com/1258515949#t=0
 
 <figure>
 
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: **uild the Pipeline**</figcaption>
 
 </figure>
 
