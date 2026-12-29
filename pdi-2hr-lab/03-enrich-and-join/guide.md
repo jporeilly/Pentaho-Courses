@@ -22,6 +22,8 @@
 >
 > **Estimated time:** 20 minutes
 
+https://vimeo.com/1258515949#t=0
+
 <figure>
 
 <figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
