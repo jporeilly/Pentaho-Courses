@@ -20,11 +20,11 @@
 >
 > **Estimated time:** 10 minutes
 
-https://vimeo.com/1258515866#t=0
+https://vimeo.com/1258515866?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
 
-<figcaption class="pcm-video-caption">Walkthrough: First Win</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: First Win (3.29)</figcaption>
 
 </figure>
 
