@@ -17,10 +17,10 @@
 > 
 > **Estimated time:** 20 minutes
 
+https://vimeo.com/1258594502?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Join Rows (3:08)</figcaption>
 </figure>
 
 ---

@@ -21,10 +21,10 @@
 >
 > **Estimated time:** 20 minutes
 
+https://vimeo.com/1258533248?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Slowly Changing Dimensions (3:18)</figcaption>
 </figure>
 
 ---

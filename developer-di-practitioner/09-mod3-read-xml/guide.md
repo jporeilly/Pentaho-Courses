@@ -18,10 +18,10 @@
 > 
 > **Estimated time:** 10 minutes
 
+https://vimeo.com/1258532991?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Read XML (3:07)</figcaption>
 </figure>
 
 ---

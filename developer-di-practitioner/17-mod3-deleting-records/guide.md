@@ -21,10 +21,10 @@
 >
 > **Estimated time:** 15 minutes
 
+https://vimeo.com/1258533214?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Deleting Records (3:08)</figcaption>
 </figure>
 
 ---

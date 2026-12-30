@@ -26,10 +26,10 @@
 | Fraud Detection          | lookups and joins, rule-based scoring       | 15 min |
 | Data Lake Ingestion      | three formats, one schema                   | 25 min |
 
+https://vimeo.com/1258533292?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: MinIO (3:20)</figcaption>
 </figure>
 
 ---

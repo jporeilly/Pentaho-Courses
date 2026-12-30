@@ -21,10 +21,10 @@
 > 
 > **Estimated time:** 15 minutes
 
+https://vimeo.com/1258533148?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Writing to a Database (3:16)</figcaption>
 </figure>
 
 <div align="center">

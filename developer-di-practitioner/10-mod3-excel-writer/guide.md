@@ -20,10 +20,10 @@
 > 
 > **Estimated time:** 20 minutes
 
+https://vimeo.com/1258533021?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Excel Writer (3:14)</figcaption>
 </figure>
 
 ---
