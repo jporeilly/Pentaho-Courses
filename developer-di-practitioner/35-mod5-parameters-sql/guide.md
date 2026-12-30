@@ -319,7 +319,7 @@ AND    PRODUCTSCALE = ?
 
 <div align="center">
 <figure>
-<img src="../_assets/images/param-results-1-row.png" alt="Preview data: the Classic Cars products in 1:10 scale, as in tab 1" width="800">
+<img src="../_assets/images/param-results-1-row.png" alt="Preview data: the Classic Cars products in 1:10 scale, as in tab 2" width="800">
 <figcaption>The same result as one row</figcaption>
 </figure>
 </div>

@@ -20,6 +20,12 @@
 >
 > **Estimated time:** 5 minutes
 
+https://vimeo.com/1258515785?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Walkthrough: Course Introduction (3:07)</figcaption>
+</figure>
+
 ## Meet your lab guide
 
 This panel stays beside your tools for the whole workshop:

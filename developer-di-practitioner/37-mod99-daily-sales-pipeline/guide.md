@@ -14,11 +14,17 @@ scheduling, and scaling.
 
 > **Objectives:**
 >
-> - Build a parameterized Pentaho Data Integration **job** that ingests three data sources, validates them, enriches with master data, and loads a fact + dimension table.
+> - Build a parameterized Pentaho Data Integration **job** that ingests three data sources and a region reference file, validates the sales, enriches with master data, and loads a fact + dimension table.
 > - Demonstrate **production-readiness**: error handling, logging, parameters, scheduled execution.
 > - Produce a complete artifact you can show in interviews ("I built this for my Practitioner course accreditation").
 >
 > **Estimated time:** 90-120 minutes for a clean, well-named solution. Re-shape and revisit as you'd like.
+
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
 
 ---
 
@@ -104,6 +110,9 @@ Three transformations, each reading one source:
 - `stage_orders.ktr` — **Text file input** → `sales_${SALES_DATE}.csv`
 - `stage_customers.ktr` — **JSON input** → `customers.json`, field paths under `$.customers[*]`
 - `stage_products.ktr` — **Text file input** → `products.csv`
+
+The fourth file, `regions.csv`, is reference data. You read it in
+stages 4 and 6.
 
 ### 3. Validate *(Module 2)*
 
@@ -347,7 +356,7 @@ Requirements 4, 5, 7 and 9.
 one row per region with total revenue, total gross margin and the
 number of orders. Requirement 7.
 
-> **Success:** Checkpoint: 5 rows, one per region, matching the figures in **Verification checks** above.
+> **Success:** Checkpoint: 5 rows, one per region, matching the figures in **Verification Checks** below (tab 6).
 
 <details>
 <summary>Hints</summary>
@@ -376,7 +385,7 @@ as a whole if any one fails. Requirement 8.
 **Must do:** run the whole pipeline in order with the three parameters,
 and on any failure notify ops and abort. Requirements 8 and 10.
 
-> **Success:** Checkpoint: a Kitchen run ends successfully and every check under **Verification checks** passes.
+> **Success:** Checkpoint: a Kitchen run ends successfully and every check under **Verification Checks** passes.
 
 <details>
 <summary>Hints</summary>

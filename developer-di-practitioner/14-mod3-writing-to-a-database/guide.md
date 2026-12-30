@@ -170,9 +170,9 @@ Set-Location C:\Pentaho\design-tools\data-integration
 11. Select **Execute**. In **Results of the SQL statements**, select **OK**, then select **Close** in the **Simple SQL editor**.
 12. Select **SQL** again.
 
-> **Success:** Checkpoint: Spoon reports `No SQL needs to be executed to make this step function properly.` `STG_SALES_DATA` now exists, with a column for every stream field.
+> **Success:** Checkpoint: Spoon no longer offers a `CREATE TABLE`, because `STG_SALES_DATA` now exists, with a column for every stream field. It may offer two `ALTER TABLE` statements that change `PRICEEACH` and `SALES` to `DOUBLE`. They already are, so there is nothing to run.
 
-13. Select **OK** to close the message, then select **OK** to close **Table output**.
+13. Select **Close** without running anything (or **OK**, if a message says that no SQL is needed), then select **OK** to close **Table output**.
 
 > **Under the hood:**
 >
@@ -411,7 +411,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 <summary>"No SQL needs to be executed to make this step function properly"</summary>
 
-The table already exists with the same columns. Nothing to do: run the transformation.
+The table already exists with the same columns. Nothing to do: run the transformation. For `STG_SALES_DATA`, Spoon may instead offer to change `PRICEEACH` and `SALES` to `DOUBLE`, which they already are. The load works either way.
 
 </details>
 

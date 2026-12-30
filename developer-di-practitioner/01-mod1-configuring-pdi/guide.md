@@ -17,10 +17,10 @@
 >
 > **Estimated time:** 10 minutes
 
+https://vimeo.com/1258515785?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Configuring PDI (3:07)</figcaption>
 </figure>
 
 ---
@@ -87,7 +87,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > Clearing it means every dialog re-reads the live schema. That is a little slower on a large database, and exactly what you want while you are still creating and altering tables, as the workshops ahead do: a cached column list can lag behind an `ALTER TABLE` and make a step insist a column doesn't exist when it does.
 >
-> **Why it matters:** when a step "can't see" a column you just added, the cache is the first suspect. Right-click the connection in the **View** tab and select **Clear DB Cache**; no restart needed.
+> **Why it matters:** when a step "can't see" a column you just added, the cache is the first suspect. Right-click the connection in the **View** tab and select **Clear DB Cache of** followed by its name; no restart needed.
 
 ### 3. Turn on the canvas grid
 
@@ -95,7 +95,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 2. Select **Show Canvas Grid**.
 3. Check that **Canvas Grid Size** is `16`. Steps you place on the canvas snap to this grid, so they line up.
 4. Leave **Canvas anti-aliasing** selected and the other options as they are.
-5. Select **OK** to save the options and close the dialog.
+5. Select **OK** to save the options and close the dialog. An **Info** message says that Spoon needs a restart before the look and feel changes take effect. Select **OK**: you restart it at the end of this workshop.
 
 <div align="center">
 <figure>

@@ -17,6 +17,14 @@
 > 
 > **Estimated time:** 10 minutes
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
+---
+
 <div align="center">
 <figure>
 <img src="../_assets/images/27-formula-what-you-build-two-small-flows.png" alt="The solution on the Spoon canvas: its note, Generate Rows into Formula [a]+[b], and Generate Rows 2 into IF Formula b-a, the second hop grey because it is disabled" width="580">

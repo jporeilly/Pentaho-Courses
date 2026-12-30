@@ -378,7 +378,7 @@ ZONE String : couldn't convert String to number : non-numeric character found at
 </figure>
 </div>
 
-> **Warning:** **Get fields** guessed `ZONE` from the first plants, whose zones are numbers. Further down, plant 23 (`Black-Eyed Susan`) has the zone `Annual`, which no Integer can hold; 8 of the 36 plants do. `ZONE` is really text.
+> **Warning:** **Get fields** guessed `ZONE` from the first plants, whose zones are numbers. Further down, plant 23 (`Black-Eyed Susan`) has the zone `Annual`, which no Integer can hold; 8 of the 36 plants do. Plant 28 (`Primrose`) has `3 - 5`, which isn't a number either. `ZONE` is really text.
 
 7. Double-click **Read Url** and open the **Fields** tab.
 8. Set the **Type** of `ZONE` to `String`. The grid now has these types:

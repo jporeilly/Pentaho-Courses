@@ -240,6 +240,8 @@ Set-Location C:\Pentaho\design-tools\data-integration
 </figure>
 </div>
 
+> **Note:** The format `MMM yyyy` changes nothing here, because `order_date` is still a String. **Select values** uses the same format later in this workshop to turn it into a Date.
+
 > **Warning:** Set **Trim** to **both** on both fields. The date follows the colon with a space (two spaces in the fourth order), and an untrimmed ` January 2004` won't parse as a date later.
 
 7. Select **OK**.

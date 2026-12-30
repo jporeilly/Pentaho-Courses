@@ -145,7 +145,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > #### Error hop
 >
-> An error hop sends the rows that fail in a step to a separate step, so the valid rows keep flowing. Each failed row arrives with extra fields that say why it failed.
+> An error hop sends the rows that fail in a step to a separate step, so the valid rows keep flowing. It also sends extra fields that say why each row failed. From **CSV file input**, those fields are all you get: the customer's own values stay behind in the file.
 
 <div align="center">
 <figure>
@@ -158,7 +158,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 2. Right-click **CSV file input** and select **Error Handling...**. The **Step error handling settings** dialog opens.
 3. Check that **Target step** is `Errors` and that **Enable the error handling?** is selected. Spoon set both when you selected **Error handling of step**.
 
-Next, name the four fields that Pentaho Data Integration adds to every failed row. The names are yours to choose; these are the solution's.
+Next, name the four fields that Pentaho Data Integration sends for every failed row. The names are yours to choose; these are the solution's.
 
 4. Set **Nr of errors fieldname** to `errorCount`: the number of errors in the row.
 5. Set **Error descriptions fieldname** to `errorDescriptions`: the error messages.
@@ -182,12 +182,19 @@ Next, name the four fields that Pentaho Data Integration adds to every failed ro
 >
 > #### Run the Transformation
 >
-> Run it, then preview both streams: one holds the valid rows, the other the failed rows with their error fields.
+> Run it, then preview both streams: one holds the valid rows, the other the error fields of each failed row.
 
 1. Press `F9` (**Action > Run**), and select **Run** in the **Run Options** dialog.
 2. In **Execution Results**, open the **Step Metrics** tab.
 
 > **Success:** Checkpoint: **CSV file input** shows **Input** 101 (the header line and 100 customers) and **Written** 97, and **Rejected** 3: a row sent down the error hop counts as rejected, not as an error of the step. **Dummy (do nothing)** shows **Read** 97, and **Errors** shows **Read** 3.
+
+<div align="center">
+<figure>
+<img src="../_assets/images/05-error-handling-step-metrics.png" alt="The canvas and the Step Metrics tab after the run: CSV file input Written 97, Input 101 and Rejected 3; Dummy (do nothing) Read 97; Errors Read 3" width="800">
+<figcaption>97 valid rows, 3 rejected</figcaption>
+</figure>
+</div>
 
 3. Select **Dummy (do nothing)** on the canvas and open the **Preview data** tab.
 
@@ -205,7 +212,7 @@ Next, name the four fields that Pentaho Data Integration adds to every failed ro
 <div align="center">
 <figure>
 <img src="../_assets/images/errors-for-incorrectly-formatted-birthdates.png" alt="Preview data of the Errors step: the three rejected rows, each with its error count, description, field and code" width="800">
-<figcaption>The rejected rows and their error fields</figcaption>
+<figcaption>The error fields of the three rejected rows</figcaption>
 </figure>
 </div>
 
@@ -230,10 +237,13 @@ Don't change the mask to make customer 3 pass: it is right for the other 99 birt
 > Without an error hop, a value that won't parse throws an exception
 > inside the step, the step stops, and the whole transformation stops
 > with it. Defining error handling changes what the engine does with
-> that exception: the step catches it, appends the four fields you
-> named — count, description, field, code — to the offending row,
-> pushes that row onto the red hop's row set, and carries on with the
-> next row. The normal hop only ever sees rows that parsed.
+> that exception: the step catches it, fills in the four fields you
+> named (count, description, field, code), pushes them onto the red
+> hop's row set, and carries on with the next row. A step that reads
+> rows from another step sends the failed row along with them. **CSV
+> file input** has no finished row to send, so only the four fields
+> arrive, and you go back to the file to see which customer it was.
+> The normal hop only ever sees rows that parsed.
 >
 > Nothing about *how* the date is validated changed. The same
 > `yyyy/MM/dd` mask is applied to every row; only the fate of a row

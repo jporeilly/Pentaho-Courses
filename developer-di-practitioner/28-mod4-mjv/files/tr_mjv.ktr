@@ -550,9 +550,8 @@ and resultfieldsame = This is a String  with  some weird characters  in it!</not
         <jsScript_name>ScriptValue</jsScript_name>
         <jsScript_script>var result=field.replace("/", "").replace("\\", "").replace("-", "").replace("!", "");
 
-// another possibilty: different syntax
-
-// mind the change in the backslash here (4x\ instead of 2x\)!
+// PDI's own replace(): pairs of search and replacement, every occurrence.
+// Its search is a regular expression, so a backslash is written "\\\\".
 var resultfieldsame= replace(fieldsame, "/", "", "\\\\", "", "-", "");</jsScript_script>
       </jsScript>
     </jsScripts>

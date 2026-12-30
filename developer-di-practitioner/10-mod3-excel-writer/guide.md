@@ -283,7 +283,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 >
 > #### Block until steps finish - wait year
 > 
-> This step holds its rows back until the steps you list have finished. Use it to stop two writers working on one file at once.
+> This step holds its rows back until the steps you list have finished. Use it to stop two writers working on one file at once. Without it, this run would still end without an error, but the workbook would be damaged.
 
 1. On the **Design** tab, open the **Flow** folder and drag **Block this step until steps finish** onto the canvas.
 2. Create a hop from **Read Sales** to **Block this step until steps finish**.
@@ -574,7 +574,7 @@ Click a file to download. For `.ktr` and `.kjb` files, **Open in Pentaho Data In
 
 [expenses.txt](./files/expenses.txt)
 
-`Sales_and_Expenses_2017.xlsx` is a finished example of the report, for comparison:
+`Sales_and_Expenses_2017.xlsx` is a finished example of the report, for comparing the layout. It covers 2017 and yours covers 2023, so the figures differ:
 
 [Sales_and_Expenses_2017.xlsx](./files/Sales_and_Expenses_2017.xlsx)
 

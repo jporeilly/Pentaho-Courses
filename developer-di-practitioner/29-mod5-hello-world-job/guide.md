@@ -125,7 +125,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 <div align="center">
 <figure>
-<img src="../_assets/images/job-step-metrics.png" alt="Job metrics: START, Transformation A and Success each finish with result Success" width="800">
+<img src="../_assets/images/job-step-metrics.png" alt="Job metrics: START, Transformation A and Success each finish with result Success, then the job itself finishes with result Success" width="706">
 <figcaption>Job metrics: one entry after another</figcaption>
 </figure>
 </div>

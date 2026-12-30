@@ -112,7 +112,7 @@ Set-Location C:\Pentaho\design-tools\data-integration
 
 11. Select **Preview rows**, then **OK** in **Enter preview size**. Compare the row count with the checkpoint below, then select **Close**.
 12. Select **OK**.
-13. Repeat steps 4 to 12 for the other five sheets, double-clicking each new step as you add it. Each step has its sheet's name: `OrderHeaders`, `OrderHeaderComments`, `OrderLines`, `OrderLineComments` and `OrderSubLines`.
+13. Repeat steps 4 to 12 for the other five sheets, double-clicking each new step as you add it. Each step has its sheet's name: `OrderHeaders`, `OrderHeaderComments`, `OrderLines`, `OrderLineComments` and `OrderSubLines`. For `OrderHeaderComments`, also set **Encoding** to `ISO-8859-1` on the **Content** tab: one of its comments has accented letters, and without the encoding each one arrives as a replacement mark.
 
 Leave the other columns of each grid as they are.
 
@@ -574,6 +574,8 @@ With **Complex join?** selected, the step replaces the `?` in **XPath Statement*
 > | ------ | -------------------- | ----------------------- | ----------------------------- | ------------- |
 > | `4711` | 2                    | 2, one per line         | 1                             | 2, on line 1  |
 > | `4712` | 2                    | 3, two on line 1        | 2                             | 1, on line 1  |
+>
+> `timestamp` and both `orderDate` values are `20061122`, every `expiryDate` is `20101231`, and one of the comments on order `4712` ends with `äöüÜÖÄß` and three symbols.
 >
 > Line 2 of each order has no comments, so its `OrderLineComments` placeholder stays an empty element.
 

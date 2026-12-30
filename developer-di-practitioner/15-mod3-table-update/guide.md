@@ -235,6 +235,8 @@ The table already holds the file's values: the workshop ran before. Run `employe
 
 A key in the file isn't in the table. **Update** never inserts: select **Ignore lookup failure?** to skip such rows, or use **Insert / update**.
 
+**Step Metrics** can still show `1` in **Updated** after this error. That change was taken back when the run failed, so the table is as it was before.
+
 </details>
 
 <details>

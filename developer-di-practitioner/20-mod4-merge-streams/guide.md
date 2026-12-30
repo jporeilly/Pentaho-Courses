@@ -327,7 +327,10 @@ Set-Location C:\Pentaho\design-tools\data-integration
 > values** steps had to agree on order and type, not only on names.
 >
 > Normally nothing checks this. Rows of a different shape flow on, and
-> the first symptom is a wrong value or an error far downstream. Select
+> the first symptom is a wrong value or an error far downstream. The
+> **Preview data** tab hides the mistake: rows whose fields are in
+> another order look right there, and are still written to the wrong
+> columns. Select
 > **Enable safe mode** in **Run Options** and Pentaho Data Integration compares every row
 > with the first one it saw, stopping with an error such as "you're
 > mixing rows with different layout" at the step where the streams

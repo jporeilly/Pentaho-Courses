@@ -36,7 +36,7 @@
 
 ## Connect Pentaho Data Integration to MinIO
 
-> **Warning:** Every path in these workshops starts `pvfs://MinIO/`, which means "the VFS connection named **MinIO**". Create it before you start your workshop. Connection names are case-sensitive: `pvfs://minio/...` doesn't find a connection named `MinIO`.
+> **Warning:** Every path in these workshops starts `pvfs://MinIO/`, which means "the VFS connection named **MinIO**". Create it before you start your workshop, and type the name exactly as `MinIO`. If the name in a path matches no connection, you get no error: the run ends successfully, with no rows.
 
 1. Start Spoon with the **Start Pentaho Data Integration** button below, or from PowerShell:
 
@@ -202,7 +202,7 @@ Choose one workshop from the tabs below and build it. Save the transformation in
 
 <div align="center">
 <figure>
-<img src="../_assets/images/get-fields-customers.png" alt="Products Fields tab after Get Fields: price as BigNumber, stock_quantity as Integer, last_updated as Date" width="800">
+<img src="../_assets/images/get-fields-products.png" alt="Products Fields tab after Get Fields: price as BigNumber, stock_quantity as Integer, last_updated as Date" width="800">
 <figcaption>Products fields</figcaption>
 </figure>
 </div>

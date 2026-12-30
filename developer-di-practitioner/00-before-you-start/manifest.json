@@ -5,6 +5,6 @@
   "kind": "page",
   "stepCount": 19,
   "estimatedMinutes": 5,
-  "hasVideo": false,
+  "hasVideo": true,
   "noProgress": true
 }
