@@ -21,9 +21,7 @@
 https://vimeo.com/1258515912?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: Build the pipeline (3.26)</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Build the pipeline (3:26)</figcaption>
 </figure>
 
 > **Note:** **Get the data file first.** Check the file:

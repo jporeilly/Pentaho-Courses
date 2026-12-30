@@ -23,7 +23,7 @@
 https://vimeo.com/1258515866?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: First Win (3.29)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: First Win (3:29)</figcaption>
 </figure>
 
 > **Note:** **The scenario for the next two hours.** You're the data

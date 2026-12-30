@@ -25,7 +25,7 @@
 https://vimeo.com/1258515949?share=copy&fl=sv&fe=ci
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: **Enrich and Join** (3.23) </figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: **Enrich and Join** (3:23)</figcaption>
 </figure>
 
 > **Note:** **Get the files first.** Check `customers.json`,
