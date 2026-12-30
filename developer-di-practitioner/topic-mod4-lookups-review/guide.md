@@ -12,10 +12,10 @@ Enriching one stream with values from another. Database Lookup is the most commo
 * The difference between a lookup and a join
 * When to cache a lookup, or load the whole reference table
 
+https://vimeo.com/1258825399?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Review: Lookups (2:26)</figcaption>
 </figure>
 
 > **Note:** **Introduction**

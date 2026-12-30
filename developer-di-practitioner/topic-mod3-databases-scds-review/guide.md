@@ -17,10 +17,10 @@
 > 
 > Pentaho Data Integration's **Dimension lookup/update** step, in the next workshop, handles types 1 and 2, chosen field by field: **Update** and **Punch through** overwrite (type 1), and **Insert** adds a version (type 2).
 
+https://vimeo.com/1258825281?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Review: Slowly Changing Dimensions (2:28)</figcaption>
 </figure>
 
 Every tab uses the same example. Customer `1`, `Cust_1`, has been a `Corporate` customer since 2010-07-22. On 2012-05-17 they become a `Retail` customer. Each type records that change differently; values that change are in **bold**.

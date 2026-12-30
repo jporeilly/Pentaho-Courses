@@ -12,10 +12,10 @@ Bringing two streams together by key. Database joins, join rows (cartesian-style
 * The four join types (inner, left outer, right outer, full outer)
 * How to choose a join by the size and shape of your data
 
+https://vimeo.com/1258825379?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Review: Joins (2:26)</figcaption>
 </figure>
 
 > **Note:** **Introduction**

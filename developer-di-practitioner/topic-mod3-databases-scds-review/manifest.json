@@ -4,7 +4,7 @@
   "order": 24,
   "kind": "page",
   "stepCount": 6,
-  "hasVideo": false,
+  "hasVideo": true,
   "estimatedMinutes": 20,
   "navSection": true
 }

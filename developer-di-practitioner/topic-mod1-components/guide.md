@@ -17,10 +17,10 @@ Pentaho Data Integration operates on a **client-server architecture** that separ
 * **Repository Management**: How Pentaho Data Integration manages versioning, collaboration, and content organization
 * **Database Connectivity**: The process of integrating JDBC drivers to connect to various data sources
 
+https://vimeo.com/1258825205?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Overview: Components (2:43)</figcaption>
 </figure>
 
 <div align="center">
