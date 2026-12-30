@@ -13,6 +13,12 @@ Standalone transformations don't survive contact with production. This module is
 * How parameters and variables configure a pipeline without editing it
 * How Carte servers run work remotely, and clusters share it out
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 > **Note:** **Jobs & Carte Servers**
 >
 > A **job** orchestrates tasks: it runs them in an order you set, and each hop decides what happens next from the result of the entry before it. The entries prepare the ground for the work or clean up after it: they move and check files, transfer them by FTP or SSH, check that a table exists or holds data, send mail, and run transformations and other jobs. Jobs that call jobs build up large processes from small, tested parts.

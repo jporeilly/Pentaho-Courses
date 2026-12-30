@@ -12,6 +12,12 @@ Bringing two streams together by key. Database joins, join rows (cartesian-style
 * The four join types (inner, left outer, right outer, full outer)
 * How to choose a join by the size and shape of your data
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 > **Note:** **Introduction**
 >
 > A join combines rows from two sources into one row, matched on a key or a condition. In Pentaho Data Integration the join happens in the transformation, between streams, so the sources can be files, tables, web services or anything else a step can read. Each join step suits a different situation:

@@ -13,6 +13,12 @@ Reading and writing is rarely enough. Most pipelines need to transform data in f
 * How to add values from a database table to each row
 * When to calculate with **Formula** and when to write a script
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 > **Note:**
 >
 > #### **Overview**

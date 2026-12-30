@@ -6,6 +6,12 @@ Every Pentaho Data Integration pipeline starts and ends at a data source. This m
 
 </div>
 
+https://vimeo.com/1258825329?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Walkthrough: Data Sources (2:24)</figcaption>
+</figure>
+
 ### Choose a data source
 
 Use this page to find your way, then open the section you need.

@@ -6,6 +6,12 @@ Now that Pentaho Data Integration is configured, build something with it. You'll
 
 </div>
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 > **Note:**
 >
 > #### Concepts & Terminology

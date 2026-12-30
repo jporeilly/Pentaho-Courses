@@ -16,6 +16,13 @@ Pentaho Data Integration operates on a **client-server architecture** that separ
 * **Configuration Framework**: The Kettle configuration files that control system behavior and store critical settings
 * **Repository Management**: How Pentaho Data Integration manages versioning, collaboration, and content organization
 * **Database Connectivity**: The process of integrating JDBC drivers to connect to various data sources
+
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 <div align="center">
 <figure>
 <img src="../_assets/images/pentaho-ecosystem.png" alt="The Pentaho ecosystem in four columns: flat files, databases, data lakes, object stores and APIs feed the staging and transformation layers of Pentaho Data Integration; these feed an OLAP cube and a data mart, which feed Analyzer, Report Designer and CTools. The Pentaho DI and BA Server runs underneath: scheduling, logging, security, repository" width="800">

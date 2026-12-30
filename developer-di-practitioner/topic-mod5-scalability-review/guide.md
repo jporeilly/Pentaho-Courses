@@ -12,6 +12,12 @@ Two ways to make Pentaho Data Integration go faster: Carte clusters, which share
 * How a cluster schema groups Carte servers, static or dynamic
 * What partitioning does with a stream
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 > **Note:** **Introduction**
 >
 > To speed up heavy transformations, run them on a **Carte cluster**: two or more Carte *slave* servers and one Carte *master*. The master splits the transformation, sends each slave its part, and tracks the progress, while the slaves do the work in parallel.

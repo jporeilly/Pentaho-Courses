@@ -12,6 +12,12 @@ Build a transformation once and feed it its settings at run time. Metadata injec
 * How **ETL metadata injection** fills a template's settings from data, then runs it
 * Where injection saves work, and how to see what it built
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 > **Note:**
 >
 > #### **Introduction**

@@ -4,6 +4,6 @@
   "order": 9,
   "kind": "page",
   "stepCount": 10,
-  "hasVideo": false,
+  "hasVideo": true,
   "estimatedMinutes": 30
 }

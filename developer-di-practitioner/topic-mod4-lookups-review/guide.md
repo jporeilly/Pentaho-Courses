@@ -12,6 +12,12 @@ Enriching one stream with values from another. Database Lookup is the most commo
 * The difference between a lookup and a join
 * When to cache a lookup, or load the whole reference table
 
+<figure>
+
+<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+
+</figure>
+
 > **Note:** **Introduction**
 >
 > Besides transforming data, a pipeline often needs values from somewhere else. For example:
