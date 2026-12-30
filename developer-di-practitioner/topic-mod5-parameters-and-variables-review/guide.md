@@ -6,6 +6,12 @@ Make pipelines configurable without editing them. Parameters are passed in at ru
 
 </div>
 
+https://vimeo.com/1258825562?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Review: Parameters (2:31)</figcaption>
+</figure>
+
 **What You'll Learn**
 
 * The difference between a named parameter and a variable
