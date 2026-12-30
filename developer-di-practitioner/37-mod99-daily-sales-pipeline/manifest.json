@@ -4,7 +4,7 @@
   "order": 53,
   "stepCount": 27,
   "estimatedMinutes": 120,
-  "hasVideo": false,
+  "hasVideo": true,
   "checks": [
     {
       "id": "fact-table-file",
