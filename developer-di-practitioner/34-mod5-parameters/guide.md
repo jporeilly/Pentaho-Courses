@@ -17,10 +17,10 @@
 > 
 > **Estimated time:** 10 minutes
 
+https://vimeo.com/1258595075?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Parameters (2:38)</figcaption>
 </figure>
 
 ---

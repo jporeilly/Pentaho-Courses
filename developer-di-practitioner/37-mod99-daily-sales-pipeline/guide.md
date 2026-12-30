@@ -20,10 +20,10 @@ scheduling, and scaling.
 >
 > **Estimated time:** 90-120 minutes for a clean, well-named solution. Re-shape and revisit as you'd like.
 
-https://vimeo.com/1258515785?share=copy&fl=sv&fe=ci#t=0
+https://vimeo.com/1258595243?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: Capstone Project (3:07)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Capstone Project (3:15)</figcaption>
 </figure>
 
 ---
