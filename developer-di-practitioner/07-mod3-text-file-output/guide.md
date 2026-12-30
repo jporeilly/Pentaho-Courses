@@ -20,10 +20,10 @@
 > 
 > **Estimated time:** 15 minutes
 
+https://vimeo.com/1258515785?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Text File Output (3:07)</figcaption>
 </figure>
 
 ---
