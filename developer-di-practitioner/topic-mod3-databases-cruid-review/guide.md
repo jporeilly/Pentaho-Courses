@@ -16,6 +16,12 @@
 >
 > **Delete** operations remove records from the database. This might involve permanently removing a user account or archiving old data. SQL uses the DELETE statement, while NoSQL databases typically use methods like deleteOne() or remove().
 
+https://vimeo.com/1258954514?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Review: CRUID (2:53)</figcaption>
+</figure>
+
 <div align="center">
 <figure>
 <img src="../_assets/images/cruid-operations.png" alt="The five CRUID operations on a table: Create (INSERT, Table output), Update (UPDATE, Update), Insert-update (Insert / update), Delete (DELETE, Delete) write to it; Read (SELECT, Table input) reads from it" width="800">
