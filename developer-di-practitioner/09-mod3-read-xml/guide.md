@@ -21,7 +21,7 @@
 https://vimeo.com/1258532991?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: Read XML (3:07)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Read XML (2:37)</figcaption>
 </figure>
 
 ---
