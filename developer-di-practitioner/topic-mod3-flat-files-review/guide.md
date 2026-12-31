@@ -6,6 +6,12 @@ The bread and butter of any pipeline. You'll cover the four formats you'll see m
 
 </div>
 
+https://vimeo.com/1258950231?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Review: Flat Files (2:24)</figcaption>
+</figure>
+
 > **Note:**
 >
 > #### **Flat files**

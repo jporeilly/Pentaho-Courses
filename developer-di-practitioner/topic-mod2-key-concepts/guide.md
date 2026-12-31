@@ -6,10 +6,10 @@ Now that Pentaho Data Integration is configured, build something with it. You'll
 
 </div>
 
-https://vimeo.com/1258825249?share=copy&fl=sv&fe=ci#t=0
+https://vimeo.com/1258949662?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Overview: Key Concepts (2:32)</figcaption>
+<figcaption class="pcm-video-caption">Overview: Key Concepts (3:44)</figcaption>
 </figure>
 
 > **Note:**
