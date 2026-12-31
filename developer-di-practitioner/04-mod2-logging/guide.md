@@ -18,9 +18,11 @@
 >
 > **Estimated time:** 10 minutes
 
-<figure>
+https://vimeo.com/1258532847?share=copy&fl=sv&fe=ci#t=0
 
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
+<figure>
+<figcaption class="pcm-video-caption">Walkthrough: Logging (3:39)</figcaption>
+</figure>
 
 </figure>
 
