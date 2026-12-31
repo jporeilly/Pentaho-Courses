@@ -15,10 +15,6 @@ Bringing two streams together by key. Database joins, join rows (cartesian-style
 https://vimeo.com/1258825379?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Review: CRUID (2:53)</figcaption>
-</figure>
-
-<figure>
 <figcaption class="pcm-video-caption">Review: Joins (2:26)</figcaption>
 </figure>
 

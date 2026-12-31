@@ -18,10 +18,10 @@
 > 
 > **Estimated time:** 15 minutes
 
-https://vimeo.com/1258515785?share=copy&fl=sv&fe=ci#t=0
+https://vimeo.com/1258594645?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: Database Lookups (3:01)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Database Lookups (3:02)</figcaption>
 </figure>
 
 ---

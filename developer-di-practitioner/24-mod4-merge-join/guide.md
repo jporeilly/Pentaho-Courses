@@ -20,7 +20,7 @@
 https://vimeo.com/1258594544?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: Merge Join (3:08)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Merge Join (2:36)</figcaption>
 </figure>
 
 ---
