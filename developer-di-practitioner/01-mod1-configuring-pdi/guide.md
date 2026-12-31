@@ -17,10 +17,10 @@
 >
 > **Estimated time:** 10 minutes
 
-https://vimeo.com/1258515785?share=copy&fl=sv&fe=ci#t=0
+https://vimeo.com/1258532709?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: Configuring PDI (3:07)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Configuring PDI (3:08)</figcaption>
 </figure>
 
 ---
