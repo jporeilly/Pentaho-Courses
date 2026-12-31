@@ -17,10 +17,10 @@
 > 
 > **Estimated time:** 10 minutes
 
+https://vimeo.com/1258594544?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: Merge Join (3:08)</figcaption>
 </figure>
 
 ---
