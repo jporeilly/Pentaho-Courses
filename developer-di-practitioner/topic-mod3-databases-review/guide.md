@@ -6,6 +6,12 @@ Relational databases are what Pentaho Data Integration works with most. This top
 
 </div>
 
+https://vimeo.com/1258954016?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Review: Databases (2:51)</figcaption>
+</figure>
+
 > **Note:**
 >
 > #### Steel Wheels - sampledata

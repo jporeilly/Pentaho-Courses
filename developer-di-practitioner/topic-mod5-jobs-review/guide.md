@@ -6,6 +6,12 @@ Transformations move rows; jobs orchestrate transformations. You'll build a Hell
 
 </div>
 
+
+
+<figure>
+<figcaption class="pcm-video-caption">Review: Jobs (3:26)</figcaption>
+</figure>
+
 **What You'll Learn**
 
 * What a job entry and a job hop are
