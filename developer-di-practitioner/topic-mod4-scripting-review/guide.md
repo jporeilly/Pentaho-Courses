@@ -6,6 +6,12 @@ When the visual steps don't quite fit. Formula handles spreadsheet-style express
 
 </div>
 
+https://vimeo.com/1258957297?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Review: Scripting (2:40)</figcaption>
+</figure>
+
 **What You'll Learn**
 
 * The five ways to calculate in a transformation, from no code to a Java class
