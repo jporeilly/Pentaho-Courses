@@ -20,10 +20,10 @@
 >
 > **Estimated time:** 5 minutes
 
-https://vimeo.com/1258515785?share=copy&fl=sv&fe=ci#t=0
+https://vimeo.com/1258735315?share=copy&fl=sv&fe=ci
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: Course Introduction (3:07)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Course Introduction (3:58)</figcaption>
 </figure>
 
 ## Meet your lab guide
