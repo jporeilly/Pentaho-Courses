@@ -21,10 +21,10 @@
 > 
 > **Estimated time:** 30 minutes
 
+https://vimeo.com/1258594575?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Walkthrough: XML Join (3:18)</figcaption>
 </figure>
 
 ---
