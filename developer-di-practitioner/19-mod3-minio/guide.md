@@ -149,12 +149,6 @@ Choose one workshop from the tabs below and build it. Save the transformation in
 >
 > Output: `pvfs://MinIO/staging/dashboard/sales_fact_<date>_<time>.csv`
 
-<figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
-</figure>
-
 ::: tabs
 
 ### 1. Read the Sources
@@ -477,12 +471,6 @@ Choose one workshop from the tabs below and build it. Save the transformation in
 > * `pvfs://MinIO/raw-data/csv/products.csv` (18 products)
 >
 > Outputs, in `pvfs://MinIO/staging/reconciliation/`: `urgent_actions_<date>_<time>.csv`, `review_queue_<date>_<time>.csv` and `low_priority.csv`
-
-<figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
-</figure>
 
 ::: tabs
 
@@ -1128,12 +1116,6 @@ What the script decides, row by row:
 > * `pvfs://MinIO/raw-data/json/user_events.json` (46 events, one JSON object per line)
 >
 > Output: `pvfs://MinIO/curated/customer/customer_360_<date>_<time>.csv`
-
-<figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
-</figure>
 
 ::: tabs
 
@@ -1867,12 +1849,6 @@ if (total_spent == null || total_spent == 0) {
 >
 > Input: `pvfs://MinIO/logs/app/application.log` (123 lines over four hours). Output: `pvfs://MinIO/logs/alerts/critical_alerts_<date>_<time>.csv`.
 
-<figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
-</figure>
-
 ::: tabs
 
 ### 1. Read the Log
@@ -2390,12 +2366,6 @@ if (rowNum == 1) {
 > * `pvfs://MinIO/raw-data/finance/accounts.csv` (13 accounts)
 > * `pvfs://MinIO/raw-data/finance/merchants.csv` (18 merchants)
 
-<figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
-</figure>
-
 ::: tabs
 
 ### 1. Read the Finance Files
@@ -2688,12 +2658,6 @@ if (rowNum == 1) {
 > * `pvfs://MinIO/raw-data/csv/products.csv` (18 products)
 > * `pvfs://MinIO/raw-data/json/api_response.json` (2 orders, one item each)
 > * `pvfs://MinIO/raw-data/xml/inventory.xml` (17 items)
-
-<figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
-</figure>
 
 :::: tabs
 

@@ -15,7 +15,7 @@ Two ways to make Pentaho Data Integration go faster: Carte clusters, which share
 https://vimeo.com/1258825589?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Review: Parameters (2:26)</figcaption>
+<figcaption class="pcm-video-caption">Review: Scalability (2:26)</figcaption>
 </figure>
 
 > **Note:** **Introduction**

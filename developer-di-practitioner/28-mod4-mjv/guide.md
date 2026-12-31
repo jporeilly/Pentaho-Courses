@@ -21,7 +21,7 @@
 https://vimeo.com/1258594739?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Walkthrough: Modified JavaScript Value (3:07)</figcaption>
+<figcaption class="pcm-video-caption">Walkthrough: Modified JavaScript Value (2:33)</figcaption>
 </figure>
 
 ---

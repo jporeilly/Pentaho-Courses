@@ -37,12 +37,6 @@ The layers a `${NAME}` value can come from, narrowest on top:
 
 Each layer reaches less far than the one below it: the machine, the rest of a job, one file. The side note is the choice the tabs below explain: `${}` rewrites the text before the step runs, while a `?` marker is bound by the driver as a value.
 
-<figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
-</figure>
-
 #### Workshops
 
 ::: tabs

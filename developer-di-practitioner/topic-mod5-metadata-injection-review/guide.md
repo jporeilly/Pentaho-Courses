@@ -15,7 +15,7 @@ Build a transformation once and feed it its settings at run time. Metadata injec
 https://vimeo.com/1258825481?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Review: Enterprise Solution (2:28)</figcaption>
+<figcaption class="pcm-video-caption">Review: Metadata Injection (2:28)</figcaption>
 </figure>
 
 > **Note:**
