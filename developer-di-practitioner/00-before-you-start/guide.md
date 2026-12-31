@@ -20,7 +20,7 @@
 >
 > **Estimated time:** 5 minutes
 
-https://vimeo.com/1258735315?share=copy&fl=sv&fe=ci
+https://vimeo.com/1258940876?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
 <figcaption class="pcm-video-caption">Walkthrough: Course Introduction (3:58)</figcaption>

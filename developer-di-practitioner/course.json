@@ -16,9 +16,15 @@
   "version": "0.1.30",
   "kind": "workshop",
   "platform": "windows11",
-  "level": { "number": 1, "name": "Practitioner" },
+  "level": {
+    "number": 1,
+    "name": "Practitioner"
+  },
   "mode": "sequential",
-  "welcome": { "caption": "Welcome Tour: coming soon" },
+  "welcome": {
+    "video": "https://vimeo.com/1258940876?share=copy&fl=sv&fe=ci#t=0",
+    "caption": "Course Introduction"
+  },
   "theme": {
     "accent": "#b91c1c"
   },
@@ -30,7 +36,10 @@
       "cpu": "llama3.2:3b",
       "gpu": "gemma4:12b"
     },
-    "ladder": ["gemma4:12b", "qwen2.5:7b"],
+    "ladder": [
+      "gemma4:12b",
+      "qwen2.5:7b"
+    ],
     "subject": "Pentaho Data Integration (Spoon, transformations, jobs and the Pentaho Server)",
     "startCollapsed": true,
     "suggestions": [
@@ -135,7 +144,10 @@
     "signIn": "full",
     "services": true,
     "steelWheelsExport": true,
-    "kits": ["MySQL", "minIO"],
+    "kits": [
+      "MySQL",
+      "minIO"
+    ],
     "pdiDriver": true,
     "workshop": true
   }
