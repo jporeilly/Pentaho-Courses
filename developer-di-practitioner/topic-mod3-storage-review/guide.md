@@ -6,6 +6,12 @@ Object storage as a first-class data source. Read from and write to MinIO over t
 
 </div>
 
+https://vimeo.com/1258957555?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Review: Storage (2:40)</figcaption>
+</figure>
+
 **What You'll Learn**
 
 * The three ways storage is presented: block, file and object
