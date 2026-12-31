@@ -6,6 +6,12 @@ When you have two streams that should become one. Merge Streams stacks rows; Mer
 
 </div>
 
+https://vimeo.com/1258957063?share=copy&fl=sv&fe=ci#t=0
+
+<figure>
+<figcaption class="pcm-video-caption">Review: Merge (2:51)</figcaption>
+</figure>
+
 **What You'll Learn**
 
 * How to stack two streams, with or without keeping a sort order
