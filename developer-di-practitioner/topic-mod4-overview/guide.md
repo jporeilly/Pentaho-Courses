@@ -13,10 +13,10 @@ Reading and writing is rarely enough. Most pipelines need to transform data in f
 * How to add values from a database table to each row
 * When to calculate with **Formula** and when to write a script
 
-https://vimeo.com/1258825439?share=copy&fl=sv&fe=ci#t=0
+https://vimeo.com/1258951474?share=copy&fl=sv&fe=ci#t=0
 
 <figure>
-<figcaption class="pcm-video-caption">Overview: Enriching the Dataset (2:31)</figcaption>
+<figcaption class="pcm-video-caption">Overview: Enriching the Dataset (3:30)</figcaption>
 </figure>
 
 > **Note:**

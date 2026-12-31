@@ -13,10 +13,10 @@ Standalone transformations don't survive contact with production. This module is
 * How parameters and variables configure a pipeline without editing it
 * How Carte servers run work remotely, and clusters share it out
 
+https://vimeo.com/1258952711?share=copy&fl=sv&fe=ci#t=0
+
 <figure>
-
-<figcaption class="pcm-video-caption">Walkthrough: coming soon</figcaption>
-
+<figcaption class="pcm-video-caption">Overview: Enterprise Solution (3:26)</figcaption>
 </figure>
 
 > **Note:** **Jobs & Carte Servers**
